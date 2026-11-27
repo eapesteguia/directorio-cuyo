@@ -1,0 +1,653 @@
+#!/usr/bin/env python3
+"""Build del Directorio Tech Cuyo.
+
+Lee datos/empresas.json y emite un sitio estático en site/:
+  index.html            landing del directorio + listado con filtros
+  empresa/<slug>.html   una ficha por empresa publicada
+  ecosistema.html       cámaras, parques y universidades
+  estilos.css
+
+Sin dependencias externas. Uso: python3 build.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import unicodedata
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+DATOS = RAIZ / "datos" / "empresas.json"
+PLANTILLAS = RAIZ / "plantillas"
+SITIO = RAIZ / "site"
+
+VERTICALES = {
+    "software": "Software",
+    "saas": "SaaS",
+    "datos": "Datos",
+    "infraestructura": "Infraestructura",
+    "seguridad": "Seguridad",
+    "fintech": "Fintech",
+    "agtech": "Agtech",
+    "salud": "Salud",
+    "iot": "IoT",
+    "educacion": "Educación",
+    "ecommerce": "E-commerce",
+    "consultoria": "Consultoría",
+}
+
+OFERTAS = {
+    "servicios": "Servicios a medida",
+    "producto": "Producto propio",
+    "mixto": "Servicios y producto",
+    "staff_aug": "Staff augmentation",
+    "hardware": "Hardware",
+    "consultoria": "Consultoría",
+}
+
+PROVINCIAS = ["Mendoza", "San Juan", "San Luis"]
+PROV_SLUG = {"Mendoza": "mendoza", "San Juan": "san-juan", "San Luis": "san-luis"}
+MAX_DESC = 140
+
+
+def e(t: str) -> str:
+    return html.escape(t or "", quote=True)
+
+
+def normalizar(t: str) -> str:
+    """Minúsculas y sin acentos, para que 'mendoza' encuentre 'Mendoza' y 'diseno' encuentre 'diseño'."""
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode()
+    return re.sub(r"\s+", " ", t.lower()).strip()
+
+
+def url_externa(u: str) -> str:
+    u = (u or "").strip()
+    if u.startswith("http://") or u.startswith("https://"):
+        return u
+    return "https://" + u
+
+
+def cargar() -> dict:
+    with DATOS.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def validar(empresas: list[dict]) -> list[str]:
+    """Un campo obligatorio vacío es un error de build, no un warning."""
+    errores, slugs = [], set()
+    for x in empresas:
+        if x.get("estado") != "publicada":
+            continue
+        for campo in ("nombre", "provincia", "ciudad", "vertical", "tipo_oferta", "ultima_revision"):
+            if not x.get(campo):
+                errores.append(f"{x.get('slug','?')}: falta {campo}")
+        if x.get("slug") in slugs:
+            errores.append(f"{x.get('slug')}: slug duplicado")
+        slugs.add(x.get("slug"))
+        if not x.get("web"):
+            errores.append(f"{x.get('slug')}: sin web")
+        if not x.get("descripcion"):
+            errores.append(f"{x.get('slug')}: sin descripcion")
+        elif len(x["descripcion"]) > MAX_DESC:
+            errores.append(f"{x.get('slug')}: descripcion {len(x['descripcion'])}>{MAX_DESC}")
+        if x.get("vertical") and x["vertical"] not in VERTICALES:
+            errores.append(f"{x.get('slug')}: vertical desconocida {x['vertical']}")
+        if x.get("tipo_oferta") and x["tipo_oferta"] not in OFERTAS:
+            errores.append(f"{x.get('slug')}: tipo_oferta desconocida {x['tipo_oferta']}")
+        if x.get("provincia") not in PROVINCIAS:
+            errores.append(f"{x.get('slug')}: provincia inválida")
+    return errores
+
+
+def contar(empresas: list[dict], campo: str, universo: list[str]) -> dict[str, int]:
+    cuenta = {k: 0 for k in universo}
+    for x in empresas:
+        if x.get(campo) in cuenta:
+            cuenta[x[campo]] += 1
+    return cuenta
+
+
+def inicial(nombre: str) -> str:
+    for c in nombre:
+        if c.isalnum():
+            return c.upper()
+    return "·"
+
+
+def mono_estilo(nombre: str) -> str:
+    """Color estable derivado del nombre. Todos los tonos usan L=32% para que el texto blanco tenga contraste."""
+    hue = sum((i + 1) * ord(c) for i, c in enumerate(nombre)) % 360
+    return f"--mono-h:{hue}"
+
+
+def texto_busqueda(x: dict) -> str:
+    return normalizar(" ".join([
+        x["nombre"],
+        x["descripcion"],
+        x["ciudad"],
+        x["provincia"],
+        VERTICALES[x["vertical"]],
+        x.get("razon_social", ""),
+    ] + list(x.get("stack") or [])))
+
+
+def card(x: dict, root: str) -> str:
+    exporta = '<span class="tag tag-exp">Exporta</span>' if x.get("exporta") == "si" else ""
+    dominio = x.get("web") or x.get("linkedin", "")
+    return f"""      <a class="emp-card" href="{root}empresa/{e(x['slug'])}.html"
+         data-prov="{PROV_SLUG[x['provincia']]}" data-vert="{e(x['vertical'])}" data-buscar="{e(texto_busqueda(x))}">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="{mono_estilo(x['nombre'])}" aria-hidden="true">{e(inicial(x['nombre']))}</span>
+          <div class="emp-title">
+            <h3>{e(x['nombre'])}</h3>
+            <div class="emp-lugar">{e(x['ciudad'])} · {e(x['provincia'])}</div>
+          </div>
+          <span class="tag">{e(VERTICALES[x['vertical']])}</span>
+        </div>
+        <p>{e(x['descripcion'])}</p>
+        <div class="emp-foot">
+          <span class="emp-dom">{e(dominio)}</span>
+          <span class="emp-foot-right">
+            {exporta}
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>"""
+
+
+def chips_provincia(cuenta: dict[str, int], total: int) -> str:
+    out = [f'<button class="chip" type="button" aria-pressed="true" data-f="prov" data-v="todas">Todas <span class="n">{total}</span></button>']
+    for p in PROVINCIAS:
+        n = cuenta.get(p, 0)
+        if not n:
+            continue
+        out.append(
+            f'<button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="{PROV_SLUG[p]}">'
+            f'{e(p)} <span class="n">{n}</span></button>'
+        )
+    return "\n            ".join(out)
+
+
+def chips_vertical(cuenta: dict[str, int], total: int) -> str:
+    out = [f'<button class="chip" type="button" aria-pressed="true" data-f="vert" data-v="todas">Todas <span class="n">{total}</span></button>']
+    for k, etiqueta in VERTICALES.items():
+        n = cuenta.get(k, 0)
+        if not n:
+            continue
+        out.append(
+            f'<button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="{k}">'
+            f'{e(etiqueta)} <span class="n">{n}</span></button>'
+        )
+    return "\n            ".join(out)
+
+
+JS_FILTRO = r"""
+<script>
+(function () {
+  var estado = { prov: 'todas', vert: 'todas' };
+  var q = '';
+  var qTexto = '';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.emp-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var conteo = document.getElementById('conteo');
+  var vacio = document.getElementById('vacio');
+  var directorio = document.getElementById('directorio');
+  var inputs = [
+    document.getElementById('buscar-hero'),
+    document.getElementById('buscar')
+  ].filter(Boolean);
+
+  function normalizar(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function actualizarChips(campo) {
+    chips.forEach(function (c) {
+      if (c.dataset.f === campo) {
+        c.setAttribute('aria-pressed', String(c.dataset.v === estado[campo]));
+      }
+    });
+  }
+
+  function aplicar() {
+    var visibles = 0;
+    cards.forEach(function (c) {
+      var okFiltro = (estado.prov === 'todas' || c.dataset.prov === estado.prov)
+                  && (estado.vert === 'todas' || c.dataset.vert === estado.vert);
+      var okTexto = !q || c.dataset.buscar.indexOf(q) !== -1;
+      var ok = okFiltro && okTexto;
+      c.style.display = ok ? '' : 'none';
+      if (ok) visibles++;
+    });
+
+    if (conteo) {
+      conteo.innerHTML = visibles === cards.length
+        ? '<b>' + visibles + '</b> empresas'
+        : '<b>' + visibles + '</b> de ' + cards.length + ' empresas';
+    }
+    if (vacio) {
+      vacio.style.display = visibles ? 'none' : 'block';
+      vacio.textContent = qTexto.trim()
+        ? 'Ninguna empresa coincide con «' + qTexto.trim() + '».'
+        : 'No hay empresas con esa combinación de filtros.';
+    }
+
+    var params = [];
+    if (estado.prov !== 'todas') params.push('p=' + estado.prov);
+    if (estado.vert !== 'todas') params.push('v=' + estado.vert);
+    if (qTexto.trim()) params.push('q=' + encodeURIComponent(qTexto.trim()));
+    var url = params.length ? '?' + params.join('&') : location.pathname;
+    try {
+      history.replaceState(null, '', url);
+    } catch (err) {
+      /* file:// y algunos previews no permiten tocar el historial. */
+    }
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.dataset.f;
+      var v = c.dataset.v;
+      if (v !== 'todas' && estado[f] === v) v = 'todas';
+      estado[f] = v;
+      actualizarChips(f);
+      aplicar();
+    });
+  });
+
+  inputs.forEach(function (input) {
+    input.addEventListener('input', function () {
+      qTexto = input.value;
+      q = normalizar(qTexto.trim());
+      inputs.forEach(function (other) {
+        if (other !== input && other.value !== input.value) other.value = input.value;
+      });
+      aplicar();
+    });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (directorio) directorio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  var p = new URLSearchParams(location.search);
+  var provParam = p.get('p');
+  if (provParam) {
+    var chipProv = chips.filter(function (c) { return c.dataset.f === 'prov' && c.dataset.v === provParam; })[0];
+    if (chipProv) { estado.prov = provParam; actualizarChips('prov'); }
+  }
+  var vertParam = p.get('v');
+  if (vertParam) {
+    var chipVert = chips.filter(function (c) { return c.dataset.f === 'vert' && c.dataset.v === vertParam; })[0];
+    if (chipVert) { estado.vert = vertParam; actualizarChips('vert'); }
+  }
+  var qParam = p.get('q');
+  if (qParam) {
+    qTexto = qParam;
+    q = normalizar(qParam.trim());
+    inputs.forEach(function (i) { i.value = qParam; });
+  }
+
+  aplicar();
+
+  if ((provParam || vertParam || qParam) && !location.hash && directorio) {
+    setTimeout(function () {
+      directorio.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 60);
+  }
+})();
+</script>
+"""
+
+
+def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
+    total = len(empresas)
+    c_prov = contar(empresas, "provincia", PROVINCIAS)
+    c_vert = contar(empresas, "vertical", list(VERTICALES))
+    exportan = sum(1 for x in empresas if x.get("exporta") == "si")
+    provincias_cubiertas = sum(1 for p in PROVINCIAS if c_prov.get(p))
+    rubros_cubiertos = sum(1 for n in c_vert.values() if n)
+    instituciones = len(data.get("instituciones", []))
+
+    tarjetas = "\n".join(card(x, "") for x in empresas)
+    monogramas = "\n          ".join(
+        f'<span class="mono" style="{mono_estilo(x["nombre"])}" aria-hidden="true">{e(inicial(x["nombre"]))}</span>'
+        for x in empresas[:9]
+    )
+
+    contenido = f"""<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Directorio tech de Cuyo</p>
+    <h1>La tecnología de Cuyo, empresa por empresa.</h1>
+    <p class="hero-lede">{total} empresas de Mendoza, San Juan y San Luis con el mismo formato de ficha: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas. Datos contrastados contra el sitio de cada empresa.</p>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="buscar-hero" type="search" placeholder="Buscá empresa, rubro, ciudad o stack" aria-label="Buscar empresas" autocomplete="off" spellcheck="false">
+      <a class="search-go" href="#directorio">Ver</a>
+    </div>
+    <p class="search-note">Los resultados se filtran en vivo en <a href="#directorio">el directorio</a>.</p>
+  </div>
+  <aside class="hero-panel" aria-label="Resumen del directorio">
+    <div class="mono-grid" aria-hidden="true">
+          {monogramas}
+    </div>
+    <div class="hero-panel-foot">
+      <span><strong>{total}</strong> fichas publicadas</span>
+      <span>{provincias_cubiertas} provincias · {rubros_cubiertos} rubros</span>
+    </div>
+  </aside>
+</section>
+
+<section class="stats" aria-label="El directorio en números">
+  <div class="stat"><strong>{total}</strong><span>empresas publicadas</span></div>
+  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias cubiertas</span></div>
+  <div class="stat"><strong>{exportan}</strong><span>empresas que exportan</span></div>
+  <div class="stat"><strong>{rubros_cubiertos}</strong><span>rubros con empresas</span></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Por qué este formato</p>
+    <h2>Un listado de socios no alcanza para elegir proveedor.</h2>
+    <p>Estas son las tres cosas que agrega el directorio.</p>
+  </div>
+  <div class="why-grid">
+    <article class="why-card">
+      <span class="why-num">01</span>
+      <h3>Fichas comparables</h3>
+      <p>Todas las empresas se muestran con los mismos campos: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
+    </article>
+    <article class="why-card">
+      <span class="why-num">02</span>
+      <h3>Datos que se pueden chequear</h3>
+      <p>La descripción y los datos de contacto se contrastan contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
+    </article>
+    <article class="why-card">
+      <span class="why-num">03</span>
+      <h3>Filtros que un padrón no tiene</h3>
+      <p>Provincia, rubro y búsqueda libre por nombre, ciudad o stack. El filtro queda en la URL, así se puede compartir un resultado concreto.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section directory" id="directorio">
+  <div class="section-head">
+    <p class="eyebrow">El directorio</p>
+    <h2>Las {total} empresas</h2>
+    <p>Buscá por nombre, rubro, ciudad o stack; después filtrá por provincia o rubro. La búsqueda no distingue mayúsculas ni acentos.</p>
+  </div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input id="buscar" type="search" placeholder="Buscar en las 30 fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="filter-groups" aria-label="Filtros del directorio">
+    <div class="filter-group">
+      <span class="filter-label" id="filtro-provincia">Provincia</span>
+      <div class="chips" role="group" aria-labelledby="filtro-provincia">
+            {chips_provincia(c_prov, total)}
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label" id="filtro-rubro">Rubro</span>
+      <div class="chips" role="group" aria-labelledby="filtro-rubro">
+            {chips_vertical(c_vert, total)}
+      </div>
+    </div>
+  </div>
+  <div class="results-bar">
+    <p id="conteo" aria-live="polite"><b>{total}</b> empresas</p>
+    <span class="results-hint">El filtro queda guardado en la URL</span>
+  </div>
+  <div class="emp-grid" id="grilla">
+{tarjetas}
+  </div>
+  <p class="empty" id="vacio">No hay empresas con esa combinación de filtros.</p>
+</section>
+
+<section class="section cta" id="sumar">
+  <div class="cta-box">
+    <p class="eyebrow">Sumá tu empresa</p>
+    <h2>¿Falta una empresa tech de Cuyo en el directorio?</h2>
+    <p>Estamos preparando la casilla para recibir altas y correcciones. No hay alta automática ni pago: cada ficha se revisa a mano contra el sitio de la empresa. Si ya estás en la lista y algo cambió, también vas a poder avisarnos por ahí.</p>
+    <!-- PENDIENTE: casilla real antes de publicar -->
+    <span class="cta-pending">Canal de contacto: pendiente de publicación</span>
+    <p class="cta-note">Qué vamos a pedir: nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
+  </div>
+</section>
+{JS_FILTRO}"""
+
+    return render_base(
+        base,
+        titulo="Directorio Tech Cuyo — las empresas de tecnología de Mendoza, San Juan y San Luis",
+        descripcion=f"Directorio de {total} empresas de tecnología de Cuyo: software, SaaS, datos, infraestructura, IoT y consultoría en Mendoza, San Juan y San Luis. Fichas comparables, buscador y filtros.",
+        contenido=contenido,
+        root="",
+        activo="inicio",
+    )
+
+
+def pagina_ficha(x: dict, base: str) -> str:
+    filas = []
+    razon = x.get("razon_social")
+    if razon and normalizar(razon) != normalizar(x["nombre"]):
+        filas.append(("Razón social", e(razon)))
+    filas.append(("Rubro", e(VERTICALES[x["vertical"]])))
+    filas.append(("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])))
+    if x.get("stack"):
+        filas.append(("Stack", '<div class="stack-list">' + "".join(f"<span>{e(s)}</span>" for s in x["stack"]) + "</div>"))
+    else:
+        filas.append(("Stack", "No publicado"))
+
+    if x.get("exporta") == "si":
+        mercados = ", ".join(x.get("mercados") or [])
+        valor_exporta = "Sí" + (f" — {e(mercados)}" if mercados else "")
+    elif x.get("exporta") == "no":
+        valor_exporta = "No"
+    else:
+        valor_exporta = "No declarado"
+    filas.append(("Exporta", valor_exporta))
+
+    contactos = []
+    if x.get("web"):
+        contactos.append(("Sitio", f'<a href="{e(url_externa(x["web"]))}" target="_blank" rel="noopener noreferrer">{e(x["web"])}</a>'))
+    if x.get("linkedin"):
+        contactos.append(("LinkedIn", f'<a href="{e(url_externa(x["linkedin"]))}" target="_blank" rel="noopener noreferrer">{e(x["linkedin"])}</a>'))
+
+    cont = x.get("contacto") or {}
+    if cont.get("email"):
+        contactos.append(("Email", f'<a href="mailto:{e(cont["email"])}">{e(cont["email"])}</a>'))
+    if cont.get("telefono"):
+        contactos.append(("Teléfono", f'<strong>{e(cont["telefono"])}</strong>'))
+    if cont.get("formulario"):
+        contactos.append(("Formulario", f'<a href="{e(url_externa(cont["formulario"]))}" target="_blank" rel="noopener noreferrer">Formulario en el sitio</a>'))
+
+    if contactos:
+        contacto_html = "\n".join(
+            f'        <div class="contact-item"><span>{k}</span>{v}</div>'
+            for k, v in contactos
+        )
+    else:
+        contacto_html = '        <p class="contact-empty">No hay datos de contacto públicos. El sitio de la empresa es el canal disponible.</p>'
+
+    conf = x.get("confianza") or {}
+    inferida = conf.get("descripcion") == "inferida"
+    if inferida:
+        sello = '<span class="sello sello--inferida">Descripción inferida del sitio</span>'
+        nota_confianza = "La descripción se infirió del sitio y puede estar incompleta."
+    else:
+        sello = '<span class="sello">Datos verificados en el sitio</span>'
+        nota_confianza = "La descripción y los datos de contacto se contrastaron contra el sitio de la empresa."
+
+    exporta_chip = '<span class="tag tag-exp">Exporta</span>' if x.get("exporta") == "si" else ""
+    filas_html = "\n".join(f"        <dt>{k}</dt><dd>{v}</dd>" for k, v in filas)
+
+    contenido = f"""<article class="ficha">
+  <a class="back-link" href="../index.html#directorio">← Volver al directorio</a>
+  <header class="ficha-head">
+    <span class="mono mono-lg" style="{mono_estilo(x['nombre'])}" aria-hidden="true">{e(inicial(x['nombre']))}</span>
+    <div class="ficha-head-text">
+      <p class="eyebrow">{e(VERTICALES[x['vertical']])}</p>
+      <h1>{e(x['nombre'])}</h1>
+      <p class="ficha-sub">{e(x['ciudad'])} · {e(x['provincia'])}</p>
+    </div>
+  </header>
+  <div class="ficha-chips">
+    <span class="tag">{e(VERTICALES[x['vertical']])}</span>
+    <span class="tag">{e(OFERTAS[x['tipo_oferta']])}</span>
+    {exporta_chip}
+  </div>
+  <p class="ficha-lead">{e(x['descripcion'])}</p>
+  <div class="ficha-grid">
+    <section class="ficha-panel ficha-main" aria-labelledby="datos-titulo">
+      <h2 id="datos-titulo">Datos de la empresa</h2>
+      <dl class="data-list">
+{filas_html}
+      </dl>
+    </section>
+    <aside class="ficha-side">
+      <section class="ficha-panel" aria-labelledby="contacto-titulo">
+        <h2 id="contacto-titulo">Contacto</h2>
+        <div class="contact-list">
+{contacto_html}
+        </div>
+      </section>
+      <section class="ficha-panel" aria-labelledby="confianza-titulo">
+        <h2 id="confianza-titulo">Confianza</h2>
+        {sello}
+        <p class="review-date">Última revisión: {e(x['ultima_revision'])}</p>
+        <p class="ficha-note">{nota_confianza} La ficha se revisa cada 12 meses. ¿Sos parte de {e(x['nombre'])} y hay algo para corregir? Usá <a href="../index.html#sumar">Sumá tu empresa</a>.</p>
+      </section>
+    </aside>
+  </div>
+</article>"""
+
+    return render_base(
+        base,
+        titulo=f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Directorio Tech Cuyo",
+        descripcion=x["descripcion"],
+        contenido=contenido,
+        root="../",
+        activo="inicio",
+    )
+
+
+def pagina_ecosistema(data: dict, base: str) -> str:
+    inst = data.get("instituciones", [])
+    grupos = [
+        ("cámara", "Cámaras y asociaciones"),
+        ("consorcio", "Consorcios"),
+        ("parque", "Parques tecnológicos"),
+        ("ecosistema", "Programas y redes"),
+        ("evento", "Eventos"),
+        ("red", "Redes federales"),
+        ("universidad", "Universidades"),
+    ]
+    bloques = []
+    for clave, titulo in grupos:
+        items = [i for i in inst if i.get("tipo") == clave]
+        if not items:
+            continue
+        tarjetas = []
+        for i in items:
+            dom = ""
+            if i.get("web"):
+                dom = f'<a class="eco-dom" href="{e(url_externa(i["web"]))}" target="_blank" rel="noopener noreferrer">{e(i["web"])}</a>'
+            tarjetas.append(
+                f'        <article class="eco-card"><h3>{e(i["nombre"])}</h3><p>{e(i["detalle"])}</p>{dom}</article>'
+            )
+        bloques.append(
+            f"""<section class="eco-group">
+  <div class="eco-head"><h2>{e(titulo)}</h2><span class="eco-count">{len(items)}</span></div>
+  <div class="eco-grid">
+{chr(10).join(tarjetas)}
+  </div>
+</section>"""
+        )
+
+    camaras = sum(1 for i in inst if i.get("tipo") == "cámara")
+    universidades = sum(1 for i in inst if i.get("tipo") == "universidad")
+
+    contenido = f"""<section class="eco-hero">
+  <p class="eyebrow">El ecosistema</p>
+  <h1>Las instituciones que sostienen el sector tech de Cuyo.</h1>
+  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Se listan aparte de las empresas a propósito: un padrón que mezcla una universidad con una software factory no sirve para buscar proveedores.</p>
+  <div class="eco-meta">
+    <span class="tag">{len(inst)} instituciones</span>
+    <span class="tag">{camaras} cámaras</span>
+    <span class="tag">{universidades} universidades</span>
+  </div>
+</section>
+{chr(10).join(bloques)}"""
+
+    return render_base(
+        base,
+        titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Directorio Tech Cuyo",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas y universidades del ecosistema tech de Mendoza, San Juan y San Luis.",
+        contenido=contenido,
+        root="",
+        activo="eco",
+    )
+
+
+def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str) -> str:
+    return (
+        base.replace("__TITULO__", e(titulo))
+        .replace("__DESCRIPCION__", e(descripcion))
+        .replace("__CSS__", root + "estilos.css")
+        .replace("__ROOT__", root)
+        .replace("__CONTENIDO__", contenido)
+        .replace("__NAV_INICIO__", 'class="activo"' if activo == "inicio" else "")
+        .replace("__NAV_ECO__", 'class="activo"' if activo == "eco" else "")
+    )
+
+
+def main() -> int:
+    data = cargar()
+    todas = data["empresas"]
+    publicadas = [x for x in todas if x.get("estado") == "publicada"]
+    publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
+
+    errores = validar(todas)
+    if errores:
+        print("ERRORES DE VALIDACIÓN:")
+        for err in errores:
+            print("  ✗", err)
+        return 1
+
+    base = (PLANTILLAS / "base.html").read_text(encoding="utf-8")
+
+    if SITIO.exists():
+        shutil.rmtree(SITIO)
+    (SITIO / "empresa").mkdir(parents=True)
+
+    (SITIO / "estilos.css").write_text((RAIZ / "estilos.css").read_text(encoding="utf-8"), encoding="utf-8")
+    (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
+    (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
+    for x in publicadas:
+        (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, base), encoding="utf-8")
+
+    pendientes = []
+    for archivo in SITIO.rglob("*.html"):
+        if re.search(r"__[A-Z_]+__", archivo.read_text(encoding="utf-8")):
+            pendientes.append(archivo.relative_to(SITIO).as_posix())
+    if pendientes:
+        print("ERROR: placeholders sin reemplazar en:", ", ".join(pendientes))
+        return 1
+
+    borradores = [x for x in todas if x.get("estado") != "publicada"]
+    print(f"OK · {len(publicadas)} fichas publicadas · {len(borradores)} en borrador")
+    for p in PROVINCIAS:
+        print(f"   {p}: {sum(1 for x in publicadas if x['provincia'] == p)}")
+    print(f"   exportan: {sum(1 for x in publicadas if x.get('exporta') == 'si')}")
+    print(f"   rubros con empresas: {sum(1 for n in contar(publicadas, 'vertical', list(VERTICALES)).values() if n)}")
+    print(f"   ecosistema: {len(data.get('instituciones', []))} instituciones")
+    print(f"   salida: {SITIO}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

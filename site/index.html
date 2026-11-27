@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directorio Tech Cuyo — las empresas de tecnología de Mendoza, San Juan y San Luis</title>
+<meta name="description" content="Directorio de 30 empresas de tecnología de Cuyo: software, SaaS, datos, infraestructura, IoT y consultoría en Mendoza, San Juan y San Luis. Fichas comparables, buscador y filtros.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">DC</span>
+      <span class="brand-text">Directorio Tech Cuyo</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html#directorio" class="activo">Empresas</a>
+      <a href="ecosistema.html" >Ecosistema</a>
+      <a class="nav-cta" href="index.html#sumar">Sumá tu empresa</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="site-main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Directorio tech de Cuyo</p>
+    <h1>La tecnología de Cuyo, empresa por empresa.</h1>
+    <p class="hero-lede">30 empresas de Mendoza, San Juan y San Luis con el mismo formato de ficha: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas. Datos contrastados contra el sitio de cada empresa.</p>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="buscar-hero" type="search" placeholder="Buscá empresa, rubro, ciudad o stack" aria-label="Buscar empresas" autocomplete="off" spellcheck="false">
+      <a class="search-go" href="#directorio">Ver</a>
+    </div>
+    <p class="search-note">Los resultados se filtran en vivo en <a href="#directorio">el directorio</a>.</p>
+  </div>
+  <aside class="hero-panel" aria-label="Resumen del directorio">
+    <div class="mono-grid" aria-hidden="true">
+          <span class="mono" style="--mono-h:104" aria-hidden="true">A</span>
+          <span class="mono" style="--mono-h:185" aria-hidden="true">A</span>
+          <span class="mono" style="--mono-h:290" aria-hidden="true">C</span>
+          <span class="mono" style="--mono-h:25" aria-hidden="true">C</span>
+          <span class="mono" style="--mono-h:204" aria-hidden="true">E</span>
+          <span class="mono" style="--mono-h:69" aria-hidden="true">G</span>
+          <span class="mono" style="--mono-h:200" aria-hidden="true">G</span>
+          <span class="mono" style="--mono-h:62" aria-hidden="true">I</span>
+          <span class="mono" style="--mono-h:12" aria-hidden="true">K</span>
+    </div>
+    <div class="hero-panel-foot">
+      <span><strong>30</strong> fichas publicadas</span>
+      <span>3 provincias · 9 rubros</span>
+    </div>
+  </aside>
+</section>
+
+<section class="stats" aria-label="El directorio en números">
+  <div class="stat"><strong>30</strong><span>empresas publicadas</span></div>
+  <div class="stat"><strong>3</strong><span>provincias cubiertas</span></div>
+  <div class="stat"><strong>10</strong><span>empresas que exportan</span></div>
+  <div class="stat"><strong>9</strong><span>rubros con empresas</span></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Por qué este formato</p>
+    <h2>Un listado de socios no alcanza para elegir proveedor.</h2>
+    <p>Estas son las tres cosas que agrega el directorio.</p>
+  </div>
+  <div class="why-grid">
+    <article class="why-card">
+      <span class="why-num">01</span>
+      <h3>Fichas comparables</h3>
+      <p>Todas las empresas se muestran con los mismos campos: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
+    </article>
+    <article class="why-card">
+      <span class="why-num">02</span>
+      <h3>Datos que se pueden chequear</h3>
+      <p>La descripción y los datos de contacto se contrastan contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
+    </article>
+    <article class="why-card">
+      <span class="why-num">03</span>
+      <h3>Filtros que un padrón no tiene</h3>
+      <p>Provincia, rubro y búsqueda libre por nombre, ciudad o stack. El filtro queda en la URL, así se puede compartir un resultado concreto.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section directory" id="directorio">
+  <div class="section-head">
+    <p class="eyebrow">El directorio</p>
+    <h2>Las 30 empresas</h2>
+    <p>Buscá por nombre, rubro, ciudad o stack; después filtrá por provincia o rubro. La búsqueda no distingue mayúsculas ni acentos.</p>
+  </div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input id="buscar" type="search" placeholder="Buscar en las 30 fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="filter-groups" aria-label="Filtros del directorio">
+    <div class="filter-group">
+      <span class="filter-label" id="filtro-provincia">Provincia</span>
+      <div class="chips" role="group" aria-labelledby="filtro-provincia">
+            <button class="chip" type="button" aria-pressed="true" data-f="prov" data-v="todas">Todas <span class="n">30</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="mendoza">Mendoza <span class="n">17</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="san-juan">San Juan <span class="n">8</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="san-luis">San Luis <span class="n">5</span></button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label" id="filtro-rubro">Rubro</span>
+      <div class="chips" role="group" aria-labelledby="filtro-rubro">
+            <button class="chip" type="button" aria-pressed="true" data-f="vert" data-v="todas">Todas <span class="n">30</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="software">Software <span class="n">9</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="saas">SaaS <span class="n">4</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="datos">Datos <span class="n">1</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="infraestructura">Infraestructura <span class="n">5</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="seguridad">Seguridad <span class="n">1</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="fintech">Fintech <span class="n">1</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="iot">IoT <span class="n">3</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="educacion">Educación <span class="n">1</span></button>
+            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="consultoria">Consultoría <span class="n">5</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="results-bar">
+    <p id="conteo" aria-live="polite"><b>30</b> empresas</p>
+    <span class="results-hint">El filtro queda guardado en la URL</span>
+  </div>
+  <div class="emp-grid" id="grilla">
+      <a class="emp-card" href="empresa/artori.html"
+         data-prov="mendoza" data-vert="software" data-buscar="artori tech implementa odoo, totvs y trilay; opera en argentina, brasil, chile y colombia. mendoza mendoza software odoo totvs erp">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:104" aria-hidden="true">A</span>
+          <div class="emp-title">
+            <h3>Artori Tech</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Implementa Odoo, TOTVS y Trilay; opera en Argentina, Brasil, Chile y Colombia.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">artori.com.ar</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/aureoinnova.html"
+         data-prov="mendoza" data-vert="datos" data-buscar="aureo innova inteligencia conversacional: asistentes virtuales y automatizacion de atencion al cliente. mendoza mendoza datos aureoinnova s.a.s. ia chatbots">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:185" aria-hidden="true">A</span>
+          <div class="emp-title">
+            <h3>Aureo Innova</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Datos</span>
+        </div>
+        <p>Inteligencia conversacional: asistentes virtuales y automatización de atención al cliente.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">aureoinnova.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/case.html"
+         data-prov="mendoza" data-vert="software" data-buscar="case sistemas integrados de gestion y tecnologia para empresas. mendoza mendoza software case s.a. erp">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:290" aria-hidden="true">C</span>
+          <div class="emp-title">
+            <h3>Case</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Sistemas integrados de gestión y tecnología para empresas.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">casesa.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/circli.html"
+         data-prov="mendoza" data-vert="saas" data-buscar="circli plataforma de eventos con registro qr, agenda y matchmaking por ia, sin app. mendoza mendoza saas circli servicios tech s.a.s. ia qr">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:25" aria-hidden="true">C</span>
+          <div class="emp-title">
+            <h3>Circli</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">SaaS</span>
+        </div>
+        <p>Plataforma de eventos con registro QR, agenda y matchmaking por IA, sin app.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">circli.app</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/electrosof.html"
+         data-prov="mendoza" data-vert="infraestructura" data-buscar="electrosof redes e insumos informaticos: mikrotik, lenovo, tp-link, servidores y componentes. mendoza mendoza infraestructura electrosof s.a. redes mikrotik">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:204" aria-hidden="true">E</span>
+          <div class="emp-title">
+            <h3>Electrosof</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Infraestructura</span>
+        </div>
+        <p>Redes e insumos informáticos: MikroTik, Lenovo, TP-Link, servidores y componentes.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">electrosof.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/gpower.html"
+         data-prov="mendoza" data-vert="iot" data-buscar="gpower inspeccion inteligente de ductos con tecnologia y herramientas propias para oil &amp; gas. mendoza mendoza iot gpower s.a. hardware sensores">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:69" aria-hidden="true">G</span>
+          <div class="emp-title">
+            <h3>GPower</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">IoT</span>
+        </div>
+        <p>Inspección inteligente de ductos con tecnología y herramientas propias para Oil &amp; Gas.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">gpowersa.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/globalis.html"
+         data-prov="mendoza" data-vert="software" data-buscar="globalis desarrollo de software a medida y equipos nearshore para clientes de ee. uu. mendoza mendoza software globalis s.a. dotnet react azure">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:200" aria-hidden="true">G</span>
+          <div class="emp-title">
+            <h3>Globalis</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Desarrollo de software a medida y equipos nearshore para clientes de EE. UU.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">globalis-sa.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/interbrain.html"
+         data-prov="mendoza" data-vert="software" data-buscar="interbrain simuladores de realidad virtual para entrenar operarios en tareas de riesgo. mendoza mendoza software interbrain s.a.s. vr 3d">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:62" aria-hidden="true">I</span>
+          <div class="emp-title">
+            <h3>Interbrain</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Simuladores de realidad virtual para entrenar operarios en tareas de riesgo.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">interbrainco.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/kafe.html"
+         data-prov="mendoza" data-vert="saas" data-buscar="kafe sistemas digitaliza expedientes y procesos documentales para gobiernos y organizaciones. mendoza mendoza saas kafe sistemas s.r.l. gestion-documental">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:12" aria-hidden="true">K</span>
+          <div class="emp-title">
+            <h3>Kafé Sistemas</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">SaaS</span>
+        </div>
+        <p>Digitaliza expedientes y procesos documentales para gobiernos y organizaciones.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">kafesistemas.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/linkup.html"
+         data-prov="mendoza" data-vert="consultoria" data-buscar="linkup consultoria y desarrollo para la transformacion digital de organizaciones; grupo con base en chile. mendoza mendoza consultoria linkup s.a.s.">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:341" aria-hidden="true">L</span>
+          <div class="emp-title">
+            <h3>LinkUp</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Consultoría</span>
+        </div>
+        <p>Consultoría y desarrollo para la transformación digital de organizaciones; grupo con base en Chile.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">linkupgroup.com.ar</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/mateware.html"
+         data-prov="mendoza" data-vert="iot" data-buscar="mateware hardware y firmware a medida; opera moti, plataforma iiot de monitoreo y telemetria. mendoza mendoza iot mateware s.a.s. electronica iiot firmware">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:206" aria-hidden="true">M</span>
+          <div class="emp-title">
+            <h3>Mateware</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">IoT</span>
+        </div>
+        <p>Hardware y firmware a medida; opera MoTI, plataforma IIoT de monitoreo y telemetría.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">mateware.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/midas.html"
+         data-prov="mendoza" data-vert="consultoria" data-buscar="midas consultores consultoria y desarrollo para digitalizar procesos de negocio. mendoza mendoza consultoria consultores midas s.a.">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:325" aria-hidden="true">M</span>
+          <div class="emp-title">
+            <h3>Midas Consultores</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Consultoría</span>
+        </div>
+        <p>Consultoría y desarrollo para digitalizar procesos de negocio.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">midasconsultores.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/omnitronic.html"
+         data-prov="mendoza" data-vert="iot" data-buscar="omnitronic proteccion catodica e integridad de activos para oil &amp; gas desde 1992, certificados ampp. mendoza mendoza iot omnitronic s.a. instrumentacion oil-gas">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:143" aria-hidden="true">O</span>
+          <div class="emp-title">
+            <h3>Omnitronic</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">IoT</span>
+        </div>
+        <p>Protección catódica e integridad de activos para Oil &amp; Gas desde 1992, certificados AMPP.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">omnitronic-sa.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/possumus.html"
+         data-prov="mendoza" data-vert="software" data-buscar="possumus ingenieria de software, datos y cloud sobre microsoft azure; partner de microsoft. mendoza mendoza software azure dotnet ia">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:125" aria-hidden="true">P</span>
+          <div class="emp-title">
+            <h3>Possumus</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Ingeniería de software, datos y cloud sobre Microsoft Azure; partner de Microsoft.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">possumus.tech</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/solus.html"
+         data-prov="mendoza" data-vert="software" data-buscar="solus ingenieria de software y productos informaticos para clientes de argentina y el exterior. mendoza mendoza software solus s.a. java erp">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:232" aria-hidden="true">S</span>
+          <div class="emp-title">
+            <h3>Solus</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Ingeniería de software y productos informáticos para clientes de Argentina y el exterior.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">solus.com.ar</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/tiemposoft.html"
+         data-prov="mendoza" data-vert="saas" data-buscar="tiemposoft sistemas de gestion y aplicaciones propias para empresas, con soporte y mantenimiento. mendoza mendoza saas tiemposoft s.a.">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:270" aria-hidden="true">T</span>
+          <div class="emp-title">
+            <h3>Tiemposoft</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">SaaS</span>
+        </div>
+        <p>Sistemas de gestión y aplicaciones propias para empresas, con soporte y mantenimiento.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">tiemposoft.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/underc0de.html"
+         data-prov="mendoza" data-vert="educacion" data-buscar="underc0de comunidad de informatica en espanol con cursos de programacion, testing y ciberseguridad. mendoza mendoza educacion underc0de s.a. cursos comunidad">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:258" aria-hidden="true">U</span>
+          <div class="emp-title">
+            <h3>Underc0de</h3>
+            <div class="emp-lugar">Mendoza · Mendoza</div>
+          </div>
+          <span class="tag">Educación</span>
+        </div>
+        <p>Comunidad de informática en español con cursos de programación, testing y ciberseguridad.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">underc0de.org</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/abstic.html"
+         data-prov="san-juan" data-vert="software" data-buscar="abstic tecnologia desarrollo de software a medida: e-commerce, salud digital, mineria y apps moviles. san juan san juan software ecommerce mobile ia">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:270" aria-hidden="true">A</span>
+          <div class="emp-title">
+            <h3>ABSTIC Tecnología</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Desarrollo de software a medida: e-commerce, salud digital, minería y apps móviles.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">abstictecnologia.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/asistel.html"
+         data-prov="san-juan" data-vert="infraestructura" data-buscar="asistel instalacion y monitoreo de alarmas, camaras y sistemas de seguridad electronica. san juan san juan infraestructura seguridad-electronica">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:132" aria-hidden="true">A</span>
+          <div class="emp-title">
+            <h3>Asistel</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Infraestructura</span>
+        </div>
+        <p>Instalación y monitoreo de alarmas, cámaras y sistemas de seguridad electrónica.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">asistel.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/emenube.html"
+         data-prov="san-juan" data-vert="saas" data-buscar="emenube software de gestion y mantenimiento de flotas; opera en argentina y uruguay. san juan san juan saas flotas mobile">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:30" aria-hidden="true">E</span>
+          <div class="emp-title">
+            <h3>Emenube</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">SaaS</span>
+        </div>
+        <p>Software de gestión y mantenimiento de flotas; opera en Argentina y Uruguay.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">emenube.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/globant.html"
+         data-prov="san-juan" data-vert="software" data-buscar="globant desarrollo de software y servicios digitales; centro de desarrollo en san juan. san juan san juan software">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:89" aria-hidden="true">G</span>
+          <div class="emp-title">
+            <h3>Globant</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Desarrollo de software y servicios digitales; centro de desarrollo en San Juan.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">globant.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/intersat.html"
+         data-prov="san-juan" data-vert="infraestructura" data-buscar="intersat conectividad y servicios de internet para empresas y hogares en san juan. san juan san juan infraestructura isp conectividad">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:120" aria-hidden="true">I</span>
+          <div class="emp-title">
+            <h3>InterSat</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Infraestructura</span>
+        </div>
+        <p>Conectividad y servicios de internet para empresas y hogares en San Juan.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">intersatargentina.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/onpower.html"
+         data-prov="san-juan" data-vert="infraestructura" data-buscar="onpower proveedor de internet por fibra optica y tv digital en san juan. san juan san juan infraestructura fibra isp">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:102" aria-hidden="true">O</span>
+          <div class="emp-title">
+            <h3>OnPower</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Infraestructura</span>
+        </div>
+        <p>Proveedor de internet por fibra óptica y TV digital en San Juan.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">onpower.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/promatix.html"
+         data-prov="san-juan" data-vert="infraestructura" data-buscar="promatix soluciones integrales de ingenieria y tecnologia para proyectos industriales. san juan san juan infraestructura">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:225" aria-hidden="true">P</span>
+          <div class="emp-title">
+            <h3>ProMatix</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Infraestructura</span>
+        </div>
+        <p>Soluciones integrales de ingeniería y tecnología para proyectos industriales.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">promatix.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/thorus.html"
+         data-prov="san-juan" data-vert="seguridad" data-buscar="thorus plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad. san juan san juan seguridad hardware iot govtech">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:196" aria-hidden="true">T</span>
+          <div class="emp-title">
+            <h3>Thorus</h3>
+            <div class="emp-lugar">San Juan · San Juan</div>
+          </div>
+          <span class="tag">Seguridad</span>
+        </div>
+        <p>Plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">thorus.com.ar</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/beclever.html"
+         data-prov="san-luis" data-vert="fintech" data-buscar="beclever plataforma fintech low-code para originar y gestionar credito. san luis san luis fintech low-code api">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:133" aria-hidden="true">B</span>
+          <div class="emp-title">
+            <h3>BeClever</h3>
+            <div class="emp-lugar">San Luis · San Luis</div>
+          </div>
+          <span class="tag">Fintech</span>
+        </div>
+        <p>Plataforma fintech low-code para originar y gestionar crédito.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">beclevercorp.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/gestioo.html"
+         data-prov="san-luis" data-vert="consultoria" data-buscar="gestioo consultoria y gestion integral de empresas, con foco en procesos y sistemas. san luis san luis consultoria sap">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:170" aria-hidden="true">G</span>
+          <div class="emp-title">
+            <h3>Gestioo</h3>
+            <div class="emp-lugar">San Luis · San Luis</div>
+          </div>
+          <span class="tag">Consultoría</span>
+        </div>
+        <p>Consultoría y gestión integral de empresas, con foco en procesos y sistemas.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">gestioo.com</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/inwork.html"
+         data-prov="san-luis" data-vert="consultoria" data-buscar="inwork consultores consultoria para pymes: sistemas, reclutamiento y mejora de procesos. san luis san luis consultoria">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:138" aria-hidden="true">I</span>
+          <div class="emp-title">
+            <h3>Inwork Consultores</h3>
+            <div class="emp-lugar">San Luis · San Luis</div>
+          </div>
+          <span class="tag">Consultoría</span>
+        </div>
+        <p>Consultoría para pymes: sistemas, reclutamiento y mejora de procesos.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">inwork.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/raona.html"
+         data-prov="san-luis" data-vert="consultoria" data-buscar="raona consultora de desarrollo de software y automatizacion de procesos, con base en barcelona. san luis san luis consultoria microsoft power-platform">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:94" aria-hidden="true">R</span>
+          <div class="emp-title">
+            <h3>Raona</h3>
+            <div class="emp-lugar">San Luis · San Luis</div>
+          </div>
+          <span class="tag">Consultoría</span>
+        </div>
+        <p>Consultora de desarrollo de software y automatización de procesos, con base en Barcelona.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">raona.com</span>
+          <span class="emp-foot-right">
+            <span class="tag tag-exp">Exporta</span>
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+      <a class="emp-card" href="empresa/runaid.html"
+         data-prov="san-luis" data-vert="software" data-buscar="runaid desarrollo de tecnologias de informacion y transformacion digital; mas de 20 anos. san luis san luis software dotnet cloud">
+        <div class="emp-top">
+          <span class="mono mono-sm" style="--mono-h:7" aria-hidden="true">R</span>
+          <div class="emp-title">
+            <h3>RunaID</h3>
+            <div class="emp-lugar">San Luis · San Luis</div>
+          </div>
+          <span class="tag">Software</span>
+        </div>
+        <p>Desarrollo de tecnologías de información y transformación digital; más de 20 años.</p>
+        <div class="emp-foot">
+          <span class="emp-dom">runaid.com.ar</span>
+          <span class="emp-foot-right">
+            
+            <span class="emp-more">Ver ficha →</span>
+          </span>
+        </div>
+      </a>
+  </div>
+  <p class="empty" id="vacio">No hay empresas con esa combinación de filtros.</p>
+</section>
+
+<section class="section cta" id="sumar">
+  <div class="cta-box">
+    <p class="eyebrow">Sumá tu empresa</p>
+    <h2>¿Falta una empresa tech de Cuyo en el directorio?</h2>
+    <p>Estamos preparando la casilla para recibir altas y correcciones. No hay alta automática ni pago: cada ficha se revisa a mano contra el sitio de la empresa. Si ya estás en la lista y algo cambió, también vas a poder avisarnos por ahí.</p>
+    <!-- PENDIENTE: casilla real antes de publicar -->
+    <span class="cta-pending">Canal de contacto: pendiente de publicación</span>
+    <p class="cta-note">Qué vamos a pedir: nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var estado = { prov: 'todas', vert: 'todas' };
+  var q = '';
+  var qTexto = '';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.emp-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var conteo = document.getElementById('conteo');
+  var vacio = document.getElementById('vacio');
+  var directorio = document.getElementById('directorio');
+  var inputs = [
+    document.getElementById('buscar-hero'),
+    document.getElementById('buscar')
+  ].filter(Boolean);
+
+  function normalizar(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function actualizarChips(campo) {
+    chips.forEach(function (c) {
+      if (c.dataset.f === campo) {
+        c.setAttribute('aria-pressed', String(c.dataset.v === estado[campo]));
+      }
+    });
+  }
+
+  function aplicar() {
+    var visibles = 0;
+    cards.forEach(function (c) {
+      var okFiltro = (estado.prov === 'todas' || c.dataset.prov === estado.prov)
+                  && (estado.vert === 'todas' || c.dataset.vert === estado.vert);
+      var okTexto = !q || c.dataset.buscar.indexOf(q) !== -1;
+      var ok = okFiltro && okTexto;
+      c.style.display = ok ? '' : 'none';
+      if (ok) visibles++;
+    });
+
+    if (conteo) {
+      conteo.innerHTML = visibles === cards.length
+        ? '<b>' + visibles + '</b> empresas'
+        : '<b>' + visibles + '</b> de ' + cards.length + ' empresas';
+    }
+    if (vacio) {
+      vacio.style.display = visibles ? 'none' : 'block';
+      vacio.textContent = qTexto.trim()
+        ? 'Ninguna empresa coincide con «' + qTexto.trim() + '».'
+        : 'No hay empresas con esa combinación de filtros.';
+    }
+
+    var params = [];
+    if (estado.prov !== 'todas') params.push('p=' + estado.prov);
+    if (estado.vert !== 'todas') params.push('v=' + estado.vert);
+    if (qTexto.trim()) params.push('q=' + encodeURIComponent(qTexto.trim()));
+    var url = params.length ? '?' + params.join('&') : location.pathname;
+    try {
+      history.replaceState(null, '', url);
+    } catch (err) {
+      /* file:// y algunos previews no permiten tocar el historial. */
+    }
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.dataset.f;
+      var v = c.dataset.v;
+      if (v !== 'todas' && estado[f] === v) v = 'todas';
+      estado[f] = v;
+      actualizarChips(f);
+      aplicar();
+    });
+  });
+
+  inputs.forEach(function (input) {
+    input.addEventListener('input', function () {
+      qTexto = input.value;
+      q = normalizar(qTexto.trim());
+      inputs.forEach(function (other) {
+        if (other !== input && other.value !== input.value) other.value = input.value;
+      });
+      aplicar();
+    });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (directorio) directorio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  var p = new URLSearchParams(location.search);
+  var provParam = p.get('p');
+  if (provParam) {
+    var chipProv = chips.filter(function (c) { return c.dataset.f === 'prov' && c.dataset.v === provParam; })[0];
+    if (chipProv) { estado.prov = provParam; actualizarChips('prov'); }
+  }
+  var vertParam = p.get('v');
+  if (vertParam) {
+    var chipVert = chips.filter(function (c) { return c.dataset.f === 'vert' && c.dataset.v === vertParam; })[0];
+    if (chipVert) { estado.vert = vertParam; actualizarChips('vert'); }
+  }
+  var qParam = p.get('q');
+  if (qParam) {
+    qTexto = qParam;
+    q = normalizar(qParam.trim());
+    inputs.forEach(function (i) { i.value = qParam; });
+  }
+
+  aplicar();
+
+  if ((provParam || vertParam || qParam) && !location.hash && directorio) {
+    setTimeout(function () {
+      directorio.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 60);
+  }
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-copy">
+      <p class="footer-brand"><strong>Directorio Tech Cuyo</strong> — Mendoza · San Juan · San Luis</p>
+      <p class="footer-note">Cada ficha se armó leyendo el sitio de la empresa. Los datos se revisan cada 12 meses y la fecha está en cada ficha. Si sos la empresa y querés corregir algo, el canal de contacto se publica en <a href="index.html#sumar">Sumá tu empresa</a>.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del pie">
+      <a href="index.html#directorio">Directorio</a>
+      <a href="ecosistema.html">Ecosistema</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
