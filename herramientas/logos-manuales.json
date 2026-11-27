@@ -1,0 +1,21 @@
+{
+  "nota": "Excepciones donde la home no expone el logo propio en un <img> con 'logo'. Valor string = URL del archivo. Valor objeto con 'render' = capturar un elemento del sitio (selector CSS) cuando el logo es tipografía.",
+  "logos": {
+    "possumus": "https://possumus.tech/images/logos/logoPossumus.svg",
+    "emenube": "https://www.emenube.com/gestion/public/assets/img/logos/logo_header_emenube_flotas.webp",
+    "circli": "https://circli.app/icon.svg",
+    "intersat": "https://intersatargentina.com/wp-content/uploads/2023/03/isologo-1.png",
+    "midas": "https://midasconsultores.com/wp-content/uploads/2022/11/logo-header.svg",
+    "raona": "https://raona.com/wp-content/uploads/2023/03/logo-raona-blanco.png",
+    "interbrain": "https://interbrainco.com/wp-content/uploads/2024/07/interbrain-logo-header.svg",
+    "mateware": "https://mateware.com.ar/assets/img/matelogo.png",
+    "omnitronic": "https://omnitronic-sa.com/wp-content/uploads/2023/05/footer-logo.png",
+    "aureoinnova": {
+      "render": "https://aureoinnova.com",
+      "selector": "header a[href=\"/\"] > span:nth-child(2)",
+      "nota": "El sitio no usa archivo de logo: AUREO/INNOVA es texto estilizado. Se captura el span y se le quita el fondo del header."
+    },
+    "thorus": "https://thorus.com.ar/assets/image/logo.png",
+    "linkup": "https://linkupgroup.com.ar/resources/brand.svg"
+  }
+}

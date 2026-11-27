@@ -471,6 +471,44 @@ button,input{font:inherit}
   border-radius:10px;
   font-size:17px;
 }
+/* Logo propio de la empresa: reemplaza al monograma cuando se consiguió el archivo.
+   La caja no es cuadrada a propósito: un wordmark 4:1 dentro de un cuadrado de 42px
+   queda ilegible. Fondo oscuro solo para los logos blancos (campo "fondo" del manifiesto). */
+.marca{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  min-width:42px;
+  /* El ancho sale de la relación de aspecto real del archivo: sin esto, un SVG sin
+     tamaño intrínseco dejaba la caja en el mínimo y el logo quedaba de 5 px de alto. */
+  width:min(88px, calc(42px * var(--ar, 1)));
+  padding:7px 8px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#ffffff;
+}
+.marca img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.marca-oscura{
+  background:#14181d;
+  border-color:#252d38;
+}
+.marca-lg{
+  height:clamp(56px,10vw,80px);
+  min-width:clamp(56px,10vw,80px);
+  width:min(260px, calc(clamp(56px,10vw,80px) * var(--ar, 1)));
+  padding:clamp(8px,1.6vw,12px);
+  border-radius:16px;
+}
+.emp-vert{color:var(--accent-foreground);font-weight:700}
 .emp-title{flex:1;min-width:0}
 .emp-title h3{
   margin:0;
@@ -481,7 +519,7 @@ button,input{font:inherit}
   overflow-wrap:anywhere;
 }
 .emp-lugar{
-  margin-top:2px;
+  margin-top:7px;
   font-size:12.5px;
   color:var(--muted-foreground);
 }
@@ -593,7 +631,7 @@ button,input{font:inherit}
   font-size:12.5px !important;
   line-height:1.55;
 }
-.cta-pending{
+.cta-mail{
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -602,9 +640,15 @@ button,input{font:inherit}
   border:1px dashed var(--border);
   border-radius:999px;
   background:var(--background);
-  color:var(--muted-foreground);
-  font-size:12px;
+  color:var(--foreground);
+  font-size:13px;
   font-weight:650;
+}
+.cta-mail a{
+  color:inherit;
+}
+.cta-mail a:hover{
+  text-decoration:underline;
 }
 
 /* Ficha */
@@ -921,6 +965,15 @@ button,input{font:inherit}
   margin:0;
   font-size:12.5px;
   line-height:1.55;
+}
+.footer-wind{
+  width:13px;
+  height:13px;
+  display:inline-block;
+  vertical-align:-2px;
+  margin:0 1px;
+  color:var(--primary);
+  overflow:visible;
 }
 .footer-note a{
   color:var(--primary);

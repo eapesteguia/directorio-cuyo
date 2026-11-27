@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build del Directorio Tech Cuyo.
+"""Build del Directorio Tech Cuyo (marca: Tech Cuyo).
 
 Lee datos/empresas.json y emite un sitio estático en site/:
   index.html            landing del directorio + listado con filtros
@@ -20,6 +20,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).parent
 DATOS = RAIZ / "datos" / "empresas.json"
+LOGOS_JSON = RAIZ / "datos" / "logos.json"
+DIR_LOGOS = RAIZ / "logos"
 PLANTILLAS = RAIZ / "plantillas"
 SITIO = RAIZ / "site"
 
@@ -31,6 +33,7 @@ VERTICALES = {
     "seguridad": "Seguridad",
     "fintech": "Fintech",
     "agtech": "Agtech",
+    "mineria": "Minería",
     "salud": "Salud",
     "iot": "IoT",
     "educacion": "Educación",
@@ -46,6 +49,9 @@ OFERTAS = {
     "hardware": "Hardware",
     "consultoria": "Consultoría",
 }
+
+# Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
+SITIO_URL = "https://techcuyo.ar"
 
 PROVINCIAS = ["Mendoza", "San Juan", "San Luis"]
 PROV_SLUG = {"Mendoza": "mendoza", "San Juan": "san-juan", "San Luis": "san-luis"}
@@ -72,6 +78,41 @@ def url_externa(u: str) -> str:
 def cargar() -> dict:
     with DATOS.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def cargar_logos() -> dict[str, dict]:
+    """Manifiesto de logos generado por herramientas/logos.py. Opcional: sin archivo, todo monograma."""
+    if not LOGOS_JSON.exists():
+        return {}
+    return json.loads(LOGOS_JSON.read_text(encoding="utf-8")).get("logos", {})
+
+
+LOGOS: dict[str, dict] = {}
+
+
+ANCHO_MAX_LOGO = 6.0  # relación de aspecto a partir de la cual la tarjeta no lo puede mostrar
+
+
+def marca(x: dict, root: str, tam: str = "sm") -> str:
+    """Logo propio si lo hay; si no, el monograma de siempre.
+
+    En la tarjeta el logo entra en 88x42: un wordmark de más de 6:1 quedaría de 6 px
+    de alto, ilegible. Ahí gana el monograma; la ficha (caja de 260 px) sí lo muestra.
+    """
+    lg = LOGOS.get(x["slug"])
+    if lg and tam != "lg" and lg["h"] and lg["w"] / lg["h"] > ANCHO_MAX_LOGO:
+        lg = None
+    if lg:
+        clases = "marca" + (" marca-oscura" if lg.get("fondo") == "oscuro" else "")
+        if tam == "lg":
+            clases += " marca-lg"
+        return (
+            f'<span class="{clases}" style="--ar:{lg["w"] / lg["h"]:.3f}"><img src="{root}logos/{e(lg["archivo"])}" '
+            f'alt="Logo de {e(x["nombre"])}" width="{lg["w"]}" height="{lg["h"]}" '
+            f'loading="lazy" decoding="async"></span>'
+        )
+    return (f'<span class="mono mono-{tam}" style="{mono_estilo(x["nombre"])}" '
+            f'aria-hidden="true">{e(inicial(x["nombre"]))}</span>')
 
 
 def validar(empresas: list[dict]) -> list[str]:
@@ -139,13 +180,12 @@ def card(x: dict, root: str) -> str:
     return f"""      <a class="emp-card" href="{root}empresa/{e(x['slug'])}.html"
          data-prov="{PROV_SLUG[x['provincia']]}" data-vert="{e(x['vertical'])}" data-buscar="{e(texto_busqueda(x))}">
         <div class="emp-top">
-          <span class="mono mono-sm" style="{mono_estilo(x['nombre'])}" aria-hidden="true">{e(inicial(x['nombre']))}</span>
+          {marca(x, root)}
           <div class="emp-title">
             <h3>{e(x['nombre'])}</h3>
-            <div class="emp-lugar">{e(x['ciudad'])} · {e(x['provincia'])}</div>
           </div>
-          <span class="tag">{e(VERTICALES[x['vertical']])}</span>
         </div>
+        <div class="emp-lugar"><span class="emp-vert">{e(VERTICALES[x['vertical']])}</span> · {e(x['ciudad'])} · {e(x['provincia'])}</div>
         <p>{e(x['descripcion'])}</p>
         <div class="emp-foot">
           <span class="emp-dom">{e(dominio)}</span>
@@ -238,7 +278,7 @@ JS_FILTRO = r"""
     if (estado.prov !== 'todas') params.push('p=' + estado.prov);
     if (estado.vert !== 'todas') params.push('v=' + estado.vert);
     if (qTexto.trim()) params.push('q=' + encodeURIComponent(qTexto.trim()));
-    var url = params.length ? '?' + params.join('&') : location.pathname;
+    var url = (params.length ? '?' + params.join('&') : location.pathname) + location.hash;
     try {
       history.replaceState(null, '', url);
     } catch (err) {
@@ -323,7 +363,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
   <div class="hero-copy">
     <p class="eyebrow">Directorio tech de Cuyo</p>
     <h1>La tecnología de Cuyo, empresa por empresa.</h1>
-    <p class="hero-lede">{total} empresas de Mendoza, San Juan y San Luis con el mismo formato de ficha: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas. Datos contrastados contra el sitio de cada empresa.</p>
+    <p class="hero-lede">{total} empresas de Mendoza, San Juan y San Luis con el mismo formato de ficha: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas. Datos verificados por <i>humanos en el loop</i>.</p>
     <div class="search" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       <input id="buscar-hero" type="search" placeholder="Buscá empresa, rubro, ciudad o stack" aria-label="Buscar empresas" autocomplete="off" spellcheck="false">
@@ -331,22 +371,21 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     </div>
     <p class="search-note">Los resultados se filtran en vivo en <a href="#directorio">el directorio</a>.</p>
   </div>
-  <aside class="hero-panel" aria-label="Resumen del directorio">
+  <aside class="hero-panel" aria-label="Mapa de las empresas del directorio">
     <div class="mono-grid" aria-hidden="true">
           {monogramas}
     </div>
     <div class="hero-panel-foot">
-      <span><strong>{total}</strong> fichas publicadas</span>
-      <span>{provincias_cubiertas} provincias · {rubros_cubiertos} rubros</span>
+      <span>Un mapa para conocernos mejor y conectar.</span>
     </div>
   </aside>
 </section>
 
 <section class="stats" aria-label="El directorio en números">
-  <div class="stat"><strong>{total}</strong><span>empresas publicadas</span></div>
-  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias cubiertas</span></div>
-  <div class="stat"><strong>{exportan}</strong><span>empresas que exportan</span></div>
-  <div class="stat"><strong>{rubros_cubiertos}</strong><span>rubros con empresas</span></div>
+  <div class="stat"><strong>{total}</strong><span>empresas</span></div>
+  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias</span></div>
+  <div class="stat"><strong>{exportan}</strong><span>exportadoras</span></div>
+  <div class="stat"><strong>{rubros_cubiertos}</strong><span>rubros</span></div>
 </section>
 
 <section class="section">
@@ -378,11 +417,11 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
   <div class="section-head">
     <p class="eyebrow">El directorio</p>
     <h2>Las {total} empresas</h2>
-    <p>Buscá por nombre, rubro, ciudad o stack; después filtrá por provincia o rubro. La búsqueda no distingue mayúsculas ni acentos.</p>
+    <p>Buscá por nombre, rubro, ciudad, stack; o podés filtrar por provincia o rubro.</p>
   </div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-    <input id="buscar" type="search" placeholder="Buscar en las 30 fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
+    <input id="buscar" type="search" placeholder="Buscar en las {total} fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
   </div>
   <div class="filter-groups" aria-label="Filtros del directorio">
     <div class="filter-group">
@@ -400,7 +439,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
   </div>
   <div class="results-bar">
     <p id="conteo" aria-live="polite"><b>{total}</b> empresas</p>
-    <span class="results-hint">El filtro queda guardado en la URL</span>
+    <span class="results-hint">El filtro queda guardado en la URL para compartirlo =)</span>
   </div>
   <div class="emp-grid" id="grilla">
 {tarjetas}
@@ -412,17 +451,16 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
   <div class="cta-box">
     <p class="eyebrow">Sumá tu empresa</p>
     <h2>¿Falta una empresa tech de Cuyo en el directorio?</h2>
-    <p>Estamos preparando la casilla para recibir altas y correcciones. No hay alta automática ni pago: cada ficha se revisa a mano contra el sitio de la empresa. Si ya estás en la lista y algo cambió, también vas a poder avisarnos por ahí.</p>
-    <!-- PENDIENTE: casilla real antes de publicar -->
-    <span class="cta-pending">Canal de contacto: pendiente de publicación</span>
-    <p class="cta-note">Qué vamos a pedir: nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
+    <p>Para dar de alta una empresa o corregir una ficha, escribinos por mail. No hay alta automática ni pago: cada ficha se revisa a mano contra el sitio de la empresa.</p>
+    <p class="cta-mail"><a href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha">techcuyo@gmail.com</a></p>
+    <p class="cta-note">Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido. Qué conviene mandar: nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
   </div>
 </section>
 {JS_FILTRO}"""
 
     return render_base(
         base,
-        titulo="Directorio Tech Cuyo — las empresas de tecnología de Mendoza, San Juan y San Luis",
+        titulo="Tech Cuyo — las empresas de tecnología de Mendoza, San Juan y San Luis",
         descripcion=f"Directorio de {total} empresas de tecnología de Cuyo: software, SaaS, datos, infraestructura, IoT y consultoría en Mendoza, San Juan y San Luis. Fichas comparables, buscador y filtros.",
         contenido=contenido,
         root="",
@@ -488,7 +526,7 @@ def pagina_ficha(x: dict, base: str) -> str:
     contenido = f"""<article class="ficha">
   <a class="back-link" href="../index.html#directorio">← Volver al directorio</a>
   <header class="ficha-head">
-    <span class="mono mono-lg" style="{mono_estilo(x['nombre'])}" aria-hidden="true">{e(inicial(x['nombre']))}</span>
+    {marca(x, "../", "lg")}
     <div class="ficha-head-text">
       <p class="eyebrow">{e(VERTICALES[x['vertical']])}</p>
       <h1>{e(x['nombre'])}</h1>
@@ -527,7 +565,7 @@ def pagina_ficha(x: dict, base: str) -> str:
 
     return render_base(
         base,
-        titulo=f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Directorio Tech Cuyo",
+        titulo=f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo",
         descripcion=x["descripcion"],
         contenido=contenido,
         root="../",
@@ -574,7 +612,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
     contenido = f"""<section class="eco-hero">
   <p class="eyebrow">El ecosistema</p>
   <h1>Las instituciones que sostienen el sector tech de Cuyo.</h1>
-  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Se listan aparte de las empresas a propósito: un padrón que mezcla una universidad con una software factory no sirve para buscar proveedores.</p>
+  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Las listamos aparte de las empresas a propósito ;)</p>
   <div class="eco-meta">
     <span class="tag">{len(inst)} instituciones</span>
     <span class="tag">{camaras} cámaras</span>
@@ -585,12 +623,33 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     return render_base(
         base,
-        titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Directorio Tech Cuyo",
+        titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Tech Cuyo",
         descripcion="Cámaras, consorcios, parques tecnológicos, programas y universidades del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",
     )
+
+
+def sitemap(publicadas: list[dict]) -> str:
+    """El directorio se descubre por Google: sin sitemap, las 31 fichas tardan meses."""
+    urls = [
+        (f"{SITIO_URL}/", max(x["ultima_revision"] for x in publicadas)),
+        (f"{SITIO_URL}/ecosistema.html", max(x["ultima_revision"] for x in publicadas)),
+    ]
+    urls += [(f"{SITIO_URL}/empresa/{x['slug']}.html", x["ultima_revision"]) for x in publicadas]
+    filas = "\n".join(
+        f"  <url><loc>{e(u)}</loc><lastmod>{e(f)}</lastmod></url>" for u, f in urls
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{filas}\n</urlset>\n"
+    )
+
+
+def robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITIO_URL}/sitemap.xml\n"
 
 
 def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str) -> str:
@@ -606,7 +665,9 @@ def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, roo
 
 
 def main() -> int:
+    global LOGOS
     data = cargar()
+    LOGOS = cargar_logos()
     todas = data["empresas"]
     publicadas = [x for x in todas if x.get("estado") == "publicada"]
     publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
@@ -625,10 +686,15 @@ def main() -> int:
     (SITIO / "empresa").mkdir(parents=True)
 
     (SITIO / "estilos.css").write_text((RAIZ / "estilos.css").read_text(encoding="utf-8"), encoding="utf-8")
+    if DIR_LOGOS.exists():
+        shutil.copytree(DIR_LOGOS, SITIO / "logos")
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
     for x in publicadas:
         (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, base), encoding="utf-8")
+
+    (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
+    (SITIO / "robots.txt").write_text(robots(), encoding="utf-8")
 
     pendientes = []
     for archivo in SITIO.rglob("*.html"):
@@ -638,13 +704,16 @@ def main() -> int:
         print("ERROR: placeholders sin reemplazar en:", ", ".join(pendientes))
         return 1
 
-    borradores = [x for x in todas if x.get("estado") != "publicada"]
-    print(f"OK · {len(publicadas)} fichas publicadas · {len(borradores)} en borrador")
+    borradores = [x for x in todas if x.get("estado") == "borrador"]
+    archivadas = [x for x in todas if x.get("estado") == "archivada"]
+    print(f"OK · {len(publicadas)} fichas publicadas · {len(borradores)} en borrador · {len(archivadas)} archivadas")
     for p in PROVINCIAS:
         print(f"   {p}: {sum(1 for x in publicadas if x['provincia'] == p)}")
     print(f"   exportan: {sum(1 for x in publicadas if x.get('exporta') == 'si')}")
     print(f"   rubros con empresas: {sum(1 for n in contar(publicadas, 'vertical', list(VERTICALES)).values() if n)}")
     print(f"   ecosistema: {len(data.get('instituciones', []))} instituciones")
+    print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
+    print(f"   páginas: {len(publicadas) + 2} html + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0
 
