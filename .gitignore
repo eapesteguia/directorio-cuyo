@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+
+# Documentación interna: vive sólo en el repo local, no se publica.
+README.md
+AGENTS.md
