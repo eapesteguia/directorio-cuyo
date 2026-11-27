@@ -17,10 +17,11 @@ plantillas/base.html     layout compartido (header, nav, footer)
 estilos.css              tokens --dc-*, sin dependencias externas
 build.py                 generador estático (Python, stdlib)
 herramientas/            pipeline de logos (necesita Pillow + Playwright, no corre en el deploy)
-site/                    SALIDA — 33 páginas + sitemap + robots (se commitea: es lo que se sirve)
+site/                    SALIDA — 34 páginas + sitemap + robots (se commitea: es lo que se sirve)
   index.html             landing del directorio + listado con filtros
   ecosistema.html        cámaras, parques, universidades
   empresa/<slug>.html    31 fichas individuales
+  404.html               se sirve para cualquier ruta inexistente
   estilos.css  logos/  sitemap.xml  robots.txt
 ```
 
@@ -43,6 +44,10 @@ python3 herramientas/verificar_logos.py    # mide el site/ generado
 
 **Root Directory = `site`**, framework "Other". No hace falta build step: el HTML ya
 está generado y commiteado.
+
+⚠️ **El proyecto está conectado a `main`: todo push a `main` publica en producción.** No
+hay staging. `main` sólo recibe artefactos verificados; cualquier cosa a medias va en
+branch hasta que `python3 build.py` y la verificación pasen.
 
 - El dominio previsto es `techcuyo.ar` (ADR-016) y `build.py` lo usa en `SITIO_URL`
   para el `sitemap.xml` y el `robots.txt`. Si el dominio cambia, se cambia ahí y se

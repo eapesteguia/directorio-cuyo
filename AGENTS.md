@@ -29,7 +29,10 @@ Sitio estático generado por `build.py`. Sin backend, sin base de datos, sin JS 
    el estado de los filtros va en la query (`?p=mendoza&v=software`).
 6. **`site/` se commitea.** Es el artefacto servido; Vercel no tiene build step. Después
    de tocar datos o plantillas: `python3 build.py` y commitear `site/` junto al cambio.
-7. **No deployar.** El deploy es del fundador (regla de compañía §2.1).
+7. **No deployar sin el fundador.** El deploy es suyo (regla de compañía §2.1). El proyecto
+   de Vercel está conectado a `main`: **todo push a `main` publica en producción**, sin staging.
+   Por eso `main` sólo recibe artefactos verificados (`python3 build.py` + verificación); lo que
+   está a medias va en branch.
 
 ## Logos
 

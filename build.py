@@ -652,6 +652,29 @@ def robots() -> str:
     return f"User-agent: *\nAllow: /\n\nSitemap: {SITIO_URL}/sitemap.xml\n"
 
 
+def pagina_404(base: str, total: int) -> str:
+    """Vercel sirve 404.html para cualquier ruta que no exista: usamos rutas absolutas."""
+    contenido = f"""<section class="section" style="padding-top:clamp(40px,8vw,96px)">
+  <div class="section-head">
+    <p class="eyebrow">Error 404</p>
+    <h2>Esta página no existe (o cambió de lugar).</h2>
+    <p>Las {total} fichas del directorio y el ecosistema siguen donde estaban.</p>
+  </div>
+  <p class="ficha-chips">
+    <a class="tag" href="/">Ir al directorio</a>
+    <a class="tag" href="/ecosistema.html">Ver el ecosistema</a>
+  </p>
+</section>"""
+    return render_base(
+        base,
+        titulo="Página no encontrada · Tech Cuyo",
+        descripcion="La página que buscás no existe. Volvé al directorio de empresas tech de Cuyo.",
+        contenido=contenido,
+        root="/",
+        activo="",
+    )
+
+
 def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str) -> str:
     return (
         base.replace("__TITULO__", e(titulo))
@@ -693,6 +716,7 @@ def main() -> int:
     for x in publicadas:
         (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, base), encoding="utf-8")
 
+    (SITIO / "404.html").write_text(pagina_404(base, len(publicadas)), encoding="utf-8")
     (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (SITIO / "robots.txt").write_text(robots(), encoding="utf-8")
 
@@ -713,7 +737,7 @@ def main() -> int:
     print(f"   rubros con empresas: {sum(1 for n in contar(publicadas, 'vertical', list(VERTICALES)).values() if n)}")
     print(f"   ecosistema: {len(data.get('instituciones', []))} instituciones")
     print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
-    print(f"   páginas: {len(publicadas) + 2} html + sitemap + robots")
+    print(f"   páginas: {len(publicadas) + 3} html (incluye 404) + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0
 
