@@ -364,7 +364,7 @@ button,input{font:inherit}
 }
 
 /* Directorio */
-.directory .search{max-width:none;margin-bottom:20px}
+.directory .search{max-width:600px;margin:0 auto 20px}
 .filter-groups{
   display:flex;
   flex-direction:column;
