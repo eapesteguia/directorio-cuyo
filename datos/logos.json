@@ -577,6 +577,25 @@
         0.02,
         0.1
       ]
+    },
+    "alfa-digital": {
+      "slug": "alfa-digital",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "alfa-digital.png",
+      "url": "original entregado por Eze (datos/Logos originales/AlfaDigital.png)",
+      "motivo": "manual",
+      "w": 642,
+      "h": 57,
+      "fmt": "png",
+      "puntos": 0,
+      "fondo": "claro",
+      "tinta": [
+        0.0,
+        0.0
+      ],
+      "nota": "Wordmark completo (símbolo + ALFA DIGITAL) del archivo original, recortado con transparencia. Símbolo #CAA621, texto #B5B395."
     }
   },
   "sin_logo": []

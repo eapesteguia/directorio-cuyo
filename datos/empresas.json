@@ -13,12 +13,31 @@
       "descripcion": "Desarrollo de software a medida y equipos nearshore para clientes de EE. UU.",
       "vertical": "software",
       "tipo_oferta": "servicios",
-      "stack": ["dotnet", "react", "azure"],
+      "stack": [
+        "dotnet",
+        "react",
+        "azure"
+      ],
       "exporta": "si",
-      "mercados": ["EE. UU."],
-      "contacto": { "email": "info@globalis-sa.com", "telefono": "+54 9 261 304-1418" },
-      "confianza": { "descripcion": "verificada", "exporta": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://globalis-sa.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "EE. UU."
+      ],
+      "contacto": {
+        "email": "info@globalis-sa.com",
+        "telefono": "+54 9 261 304-1418"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "exporta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://globalis-sa.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -33,10 +52,25 @@
       "descripcion": "Ingeniería de software, datos y cloud sobre Microsoft Azure; partner de Microsoft.",
       "vertical": "software",
       "tipo_oferta": "servicios",
-      "stack": ["azure", "dotnet", "ia"],
-      "contacto": { "formulario": "https://possumus.tech/contacto" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://possumus.tech", "fecha": "2026-11-27" }],
+      "stack": [
+        "azure",
+        "dotnet",
+        "ia"
+      ],
+      "contacto": {
+        "formulario": "https://possumus.tech/contacto"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://possumus.tech",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -52,12 +86,30 @@
       "descripcion": "Ingeniería de software y productos informáticos para clientes de Argentina y el exterior.",
       "vertical": "software",
       "tipo_oferta": "mixto",
-      "stack": ["java", "erp"],
+      "stack": [
+        "java",
+        "erp"
+      ],
       "exporta": "si",
-      "mercados": ["EE. UU.", "Argentina"],
-      "contacto": { "email": "informes@solus.com.ar", "telefono": "+54 11 4311 1294" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://solus.com.ar", "fecha": "2026-11-27" }],
+      "mercados": [
+        "EE. UU.",
+        "Argentina"
+      ],
+      "contacto": {
+        "email": "informes@solus.com.ar",
+        "telefono": "+54 11 4311 1294"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://solus.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -72,12 +124,29 @@
       "descripcion": "Desarrollo de software a medida: e-commerce, salud digital, minería y apps móviles.",
       "vertical": "software",
       "tipo_oferta": "servicios",
-      "stack": ["ecommerce", "mobile", "ia"],
+      "stack": [
+        "ecommerce",
+        "mobile",
+        "ia"
+      ],
       "exporta": "si",
-      "mercados": ["LATAM"],
-      "contacto": { "email": "gerencia@abstictecnologia.com" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://abstictecnologia.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "gerencia@abstictecnologia.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://abstictecnologia.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -94,12 +163,32 @@
       "tipo_oferta": "servicios",
       "anio_fundacion": 2004,
       "tamano": "6-20",
-      "contacto": { "email": "presupuesto@nitro2.com.ar", "telefono": "+54 9 264 661-1221" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada", "anio_fundacion": "declarada", "tamano": "declarada" },
+      "contacto": {
+        "email": "presupuesto@nitro2.com.ar",
+        "telefono": "+54 9 264 661-1221"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
       "fuentes": [
-        { "campo": "sitio", "url": "https://nitro2.com.ar/", "fecha": "2026-11-28" },
-        { "campo": "contacto", "url": "https://nitro2.com.ar/index.php", "fecha": "2026-11-28" },
-        { "campo": "anio_fundacion", "url": "https://connectamericas.com/es/company/nitro2", "fecha": "2026-11-28" }
+        {
+          "campo": "sitio",
+          "url": "https://nitro2.com.ar/",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://nitro2.com.ar/index.php",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://connectamericas.com/es/company/nitro2",
+          "fecha": "2026-11-28"
+        }
       ],
       "notas_internas": "Declara oficinas también en España y EE. UU. (ConnectAmericas) pero no publica domicilio ni caso de exportación en su sitio: exporta queda sin dato. También ofrece apps móviles y mantenimiento web.",
       "estado": "publicada",
@@ -116,10 +205,21 @@
       "descripcion": "Desarrollo de tecnologías de información y transformación digital; más de 20 años.",
       "vertical": "software",
       "tipo_oferta": "servicios",
-      "stack": ["dotnet", "cloud"],
+      "stack": [
+        "dotnet",
+        "cloud"
+      ],
       "contacto": {},
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://runaid.com.ar", "fecha": "2026-11-27" }],
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://runaid.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -135,10 +235,24 @@
       "descripcion": "Sistemas integrados de gestión y tecnología para empresas.",
       "vertical": "software",
       "tipo_oferta": "mixto",
-      "stack": ["erp"],
-      "contacto": { "email": "info@casesa.com.ar", "telefono": "+54 261 686-8141" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://casesa.com.ar", "fecha": "2026-11-27" }],
+      "stack": [
+        "erp"
+      ],
+      "contacto": {
+        "email": "info@casesa.com.ar",
+        "telefono": "+54 261 686-8141"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://casesa.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -155,18 +269,52 @@
       "descripcion": "Digitaliza la cadena de suministro industrial: plataforma CODIN con IA, catalogación de materiales y consultoría en compras.",
       "vertical": "saas",
       "tipo_oferta": "mixto",
-      "stack": ["ia", "machine-learning", "blockchain", "erp"],
+      "stack": [
+        "ia",
+        "machine-learning",
+        "blockchain",
+        "erp"
+      ],
       "anio_fundacion": 2018,
       "tamano": "21-50",
       "exporta": "si",
-      "mercados": ["México", "Chile", "Perú"],
-      "contacto": { "email": "info@minexus.net", "telefono": "+54 9 11 3892 9134", "formulario": "https://minexus.net/contacto" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada", "exporta": "declarada", "tamano": "declarada" },
+      "mercados": [
+        "México",
+        "Chile",
+        "Perú"
+      ],
+      "contacto": {
+        "email": "info@minexus.net",
+        "telefono": "+54 9 11 3892 9134",
+        "formulario": "https://minexus.net/contacto"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "exporta": "declarada",
+        "tamano": "declarada"
+      },
       "fuentes": [
-        { "campo": "sitio", "url": "https://minexus.net", "fecha": "2026-11-27" },
-        { "campo": "contacto", "url": "https://minexus.net/contacto", "fecha": "2026-11-27" },
-        { "campo": "exporta", "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=29", "fecha": "2026-11-27" },
-        { "campo": "tamano", "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/minexus", "fecha": "2026-11-27" }
+        {
+          "campo": "sitio",
+          "url": "https://minexus.net",
+          "fecha": "2026-11-27"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://minexus.net/contacto",
+          "fecha": "2026-11-27"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=29",
+          "fecha": "2026-11-27"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/minexus",
+          "fecha": "2026-11-27"
+        }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
@@ -184,10 +332,25 @@
       "descripcion": "Simuladores de realidad virtual para entrenar operarios en tareas de riesgo.",
       "vertical": "software",
       "tipo_oferta": "producto",
-      "stack": ["vr", "3d"],
-      "contacto": { "email": "hola@interbrainco.com", "telefono": "+54 9 261 711-3539" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://interbrainco.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "vr",
+        "3d"
+      ],
+      "contacto": {
+        "email": "hola@interbrainco.com",
+        "telefono": "+54 9 261 711-3539"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://interbrainco.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -203,10 +366,22 @@
       "descripcion": "Digitaliza expedientes y procesos documentales para gobiernos y organizaciones.",
       "vertical": "saas",
       "tipo_oferta": "producto",
-      "stack": ["gestion-documental"],
-      "contacto": { "formulario": "https://kafesistemas.com" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://kafesistemas.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "gestion-documental"
+      ],
+      "contacto": {
+        "formulario": "https://kafesistemas.com"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://kafesistemas.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -222,9 +397,20 @@
       "descripcion": "Sistemas de gestión y aplicaciones propias para empresas, con soporte y mantenimiento.",
       "vertical": "saas",
       "tipo_oferta": "producto",
-      "contacto": { "email": "info@tiemposoft.com.ar" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://tiemposoft.com.ar", "fecha": "2026-11-27" }],
+      "contacto": {
+        "email": "info@tiemposoft.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://tiemposoft.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -239,12 +425,31 @@
       "descripcion": "Software de gestión y mantenimiento de flotas; opera en Argentina y Uruguay.",
       "vertical": "saas",
       "tipo_oferta": "producto",
-      "stack": ["flotas", "mobile"],
+      "stack": [
+        "flotas",
+        "mobile"
+      ],
       "exporta": "si",
-      "mercados": ["Uruguay", "LATAM"],
-      "contacto": { "email": "ventas@emenube.com", "telefono": "+54 9 264 563-8750" },
-      "confianza": { "descripcion": "verificada", "exporta": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://www.emenube.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "Uruguay",
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "ventas@emenube.com",
+        "telefono": "+54 9 264 563-8750"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "exporta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.emenube.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -260,10 +465,24 @@
       "descripcion": "Plataforma de eventos con registro QR, agenda y matchmaking por IA, sin app.",
       "vertical": "saas",
       "tipo_oferta": "producto",
-      "stack": ["ia", "qr"],
-      "contacto": { "email": "info@circli.app" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://circli.app", "fecha": "2026-11-27" }],
+      "stack": [
+        "ia",
+        "qr"
+      ],
+      "contacto": {
+        "email": "info@circli.app"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://circli.app",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -279,10 +498,25 @@
       "descripcion": "Inteligencia conversacional: asistentes virtuales y automatización de atención al cliente.",
       "vertical": "datos",
       "tipo_oferta": "servicios",
-      "stack": ["ia", "chatbots"],
-      "contacto": { "email": "info@aureoinnova.com", "telefono": "+54 9 261 341-7687" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://aureoinnova.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "ia",
+        "chatbots"
+      ],
+      "contacto": {
+        "email": "info@aureoinnova.com",
+        "telefono": "+54 9 261 341-7687"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://aureoinnova.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -298,10 +532,23 @@
       "descripcion": "Inspección inteligente de ductos con tecnología y herramientas propias para Oil & Gas.",
       "vertical": "iot",
       "tipo_oferta": "mixto",
-      "stack": ["hardware", "sensores"],
-      "contacto": { "formulario": "https://www.gpowersa.com" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://www.gpowersa.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "hardware",
+        "sensores"
+      ],
+      "contacto": {
+        "formulario": "https://www.gpowersa.com"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.gpowersa.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -317,10 +564,26 @@
       "descripcion": "Hardware y firmware a medida; opera MoTI, plataforma IIoT de monitoreo y telemetría.",
       "vertical": "iot",
       "tipo_oferta": "mixto",
-      "stack": ["electronica", "iiot", "firmware"],
-      "contacto": { "email": "hola@mateware.com.ar", "telefono": "+54 9 11 6162-0841" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://mateware.com.ar", "fecha": "2026-11-27" }],
+      "stack": [
+        "electronica",
+        "iiot",
+        "firmware"
+      ],
+      "contacto": {
+        "email": "hola@mateware.com.ar",
+        "telefono": "+54 9 11 6162-0841"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://mateware.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -336,10 +599,25 @@
       "descripcion": "Protección catódica e integridad de activos para Oil & Gas desde 1992, certificados AMPP.",
       "vertical": "iot",
       "tipo_oferta": "servicios",
-      "stack": ["instrumentacion", "oil-gas"],
-      "contacto": { "email": "info@omnitronic-sa.com", "telefono": "+54 261 569-2767" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://omnitronic-sa.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "instrumentacion",
+        "oil-gas"
+      ],
+      "contacto": {
+        "email": "info@omnitronic-sa.com",
+        "telefono": "+54 261 569-2767"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://omnitronic-sa.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -354,12 +632,30 @@
       "descripcion": "Plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad.",
       "vertical": "seguridad",
       "tipo_oferta": "producto",
-      "stack": ["hardware", "iot", "govtech"],
+      "stack": [
+        "hardware",
+        "iot",
+        "govtech"
+      ],
       "exporta": "si",
-      "mercados": ["LATAM"],
-      "contacto": { "email": "contacto@thorus.com.ar", "telefono": "+54 264 557-0930" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://thorus.com.ar", "fecha": "2026-11-27" }],
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "contacto@thorus.com.ar",
+        "telefono": "+54 264 557-0930"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://thorus.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -374,12 +670,27 @@
       "descripcion": "Plataforma fintech low-code para originar y gestionar crédito.",
       "vertical": "fintech",
       "tipo_oferta": "producto",
-      "stack": ["low-code", "api"],
+      "stack": [
+        "low-code",
+        "api"
+      ],
       "exporta": "si",
-      "mercados": ["LATAM"],
-      "contacto": { "formulario": "https://beclevercorp.com" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://beclevercorp.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "formulario": "https://beclevercorp.com"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://beclevercorp.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -395,10 +706,23 @@
       "descripcion": "Comunidad de informática en español con cursos de programación, testing y ciberseguridad.",
       "vertical": "educacion",
       "tipo_oferta": "producto",
-      "stack": ["cursos", "comunidad"],
-      "contacto": { "formulario": "https://underc0de.org" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://underc0de.org", "fecha": "2026-11-27" }],
+      "stack": [
+        "cursos",
+        "comunidad"
+      ],
+      "contacto": {
+        "formulario": "https://underc0de.org"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://underc0de.org",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -414,10 +738,24 @@
       "descripcion": "Redes e insumos informáticos: MikroTik, Lenovo, TP-Link, servidores y componentes.",
       "vertical": "infraestructura",
       "tipo_oferta": "hardware",
-      "stack": ["redes", "mikrotik"],
-      "contacto": { "email": "info@electrosof.com.ar" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://electrosof.com.ar", "fecha": "2026-11-27" }],
+      "stack": [
+        "redes",
+        "mikrotik"
+      ],
+      "contacto": {
+        "email": "info@electrosof.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://electrosof.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -432,10 +770,23 @@
       "descripcion": "Proveedor de internet por fibra óptica y TV digital en San Juan.",
       "vertical": "infraestructura",
       "tipo_oferta": "servicios",
-      "stack": ["fibra", "isp"],
-      "contacto": { "formulario": "https://onpower.ar" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://onpower.ar", "fecha": "2026-11-27" }],
+      "stack": [
+        "fibra",
+        "isp"
+      ],
+      "contacto": {
+        "formulario": "https://onpower.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://onpower.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -450,10 +801,24 @@
       "descripcion": "Conectividad y servicios de internet para empresas y hogares en San Juan.",
       "vertical": "infraestructura",
       "tipo_oferta": "servicios",
-      "stack": ["isp", "conectividad"],
-      "contacto": { "email": "contacto@intersatargentina.com.ar" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://intersatargentina.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "isp",
+        "conectividad"
+      ],
+      "contacto": {
+        "email": "contacto@intersatargentina.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://intersatargentina.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -468,9 +833,20 @@
       "descripcion": "Soluciones integrales de ingeniería y tecnología para proyectos industriales.",
       "vertical": "infraestructura",
       "tipo_oferta": "servicios",
-      "contacto": { "telefono": "+54 264 504-6790" },
-      "confianza": { "descripcion": "inferida", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://promatix.com.ar", "fecha": "2026-11-27" }],
+      "contacto": {
+        "telefono": "+54 264 504-6790"
+      },
+      "confianza": {
+        "descripcion": "inferida",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://promatix.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -485,10 +861,23 @@
       "descripcion": "Instalación y monitoreo de alarmas, cámaras y sistemas de seguridad electrónica.",
       "vertical": "infraestructura",
       "tipo_oferta": "servicios",
-      "stack": ["seguridad-electronica"],
-      "contacto": { "telefono": "+54 264 581-1320" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://asistel.com.ar", "fecha": "2026-11-27" }],
+      "stack": [
+        "seguridad-electronica"
+      ],
+      "contacto": {
+        "telefono": "+54 264 581-1320"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://asistel.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -503,12 +892,31 @@
       "descripcion": "Implementa Odoo, TOTVS y Trilay; opera en Argentina, Brasil, Chile y Colombia.",
       "vertical": "software",
       "tipo_oferta": "servicios",
-      "stack": ["odoo", "totvs", "erp"],
+      "stack": [
+        "odoo",
+        "totvs",
+        "erp"
+      ],
       "exporta": "si",
-      "mercados": ["LATAM"],
-      "contacto": { "email": "info@artori.com.ar", "telefono": "+54 9 261 560-5686" },
-      "confianza": { "descripcion": "verificada", "exporta": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://artori.com.ar", "fecha": "2026-11-27" }],
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "info@artori.com.ar",
+        "telefono": "+54 9 261 560-5686"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "exporta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://artori.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -523,12 +931,28 @@
       "descripcion": "Consultora de desarrollo de software y automatización de procesos, con base en Barcelona.",
       "vertical": "consultoria",
       "tipo_oferta": "consultoria",
-      "stack": ["microsoft", "power-platform"],
+      "stack": [
+        "microsoft",
+        "power-platform"
+      ],
       "exporta": "si",
-      "mercados": ["Europa", "LATAM"],
-      "contacto": { "formulario": "https://raona.com" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://raona.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "Europa",
+        "LATAM"
+      ],
+      "contacto": {
+        "formulario": "https://raona.com"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://raona.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -545,10 +969,26 @@
       "vertical": "consultoria",
       "tipo_oferta": "consultoria",
       "exporta": "si",
-      "mercados": ["Chile", "LATAM"],
-      "contacto": { "email": "contacto@linkupgroup.com.ar", "telefono": "+54 9 261 552-3110" },
-      "confianza": { "descripcion": "verificada", "exporta": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://linkupgroup.com.ar", "fecha": "2026-11-27" }],
+      "mercados": [
+        "Chile",
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "contacto@linkupgroup.com.ar",
+        "telefono": "+54 9 261 552-3110"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "exporta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://linkupgroup.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -564,9 +1004,20 @@
       "descripcion": "Consultoría y desarrollo para digitalizar procesos de negocio.",
       "vertical": "consultoria",
       "tipo_oferta": "consultoria",
-      "contacto": { "email": "info@midasconsultores.com.ar" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://midasconsultores.com", "fecha": "2026-11-27" }],
+      "contacto": {
+        "email": "info@midasconsultores.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://midasconsultores.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -581,10 +1032,23 @@
       "descripcion": "Consultoría y gestión integral de empresas, con foco en procesos y sistemas.",
       "vertical": "consultoria",
       "tipo_oferta": "consultoria",
-      "stack": ["sap"],
-      "contacto": { "email": "informes@gestioo.com" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://gestioo.com", "fecha": "2026-11-27" }],
+      "stack": [
+        "sap"
+      ],
+      "contacto": {
+        "email": "informes@gestioo.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://gestioo.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -599,9 +1063,20 @@
       "descripcion": "Consultoría para pymes: sistemas, reclutamiento y mejora de procesos.",
       "vertical": "consultoria",
       "tipo_oferta": "consultoria",
-      "contacto": { "email": "info@inwork.com.ar" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://inwork.com.ar", "fecha": "2026-11-27" }],
+      "contacto": {
+        "email": "info@inwork.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://inwork.com.ar",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
@@ -631,17 +1106,43 @@
       "tipo_entidad": "empresa",
       "provincia": "San Juan",
       "ciudad": "San Juan",
-      "web": "moonvalleystudio.com",
-      "descripcion": "",
-      "vertical": "",
-      "tipo_oferta": "",
+      "web": "",
+      "descripcion": "Estudio de desarrollo de videojuegos de San Juan. Hace advergaming para empresas, videojuegos educativos y desarrollos con IA; entre sus productos está Dark Worlds, premiado en TRIC XI (IEEE / UTN San Nicolás). Impulsa además la Academia Power Up, academia local de videojuegos.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
       "contacto": {},
-      "confianza": {},
-      "fuentes": [],
+      "confianza": {
+        "descripcion": "verificada",
+        "tipo_oferta": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "descripcion",
+          "url": "https://sisanjuan.gob.ar/produccion-y-desarrollo-economico/2023-09-14/51542-desarrolladores-sanjuaninos-de-videojuegos-participan-en-un-importante-evento-en-buenos-aires",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.diariolaprovinciasj.com/sociedad/2024/11/2/dark-worlds-el-juego-sanjuanino-que-combina-crimen-con-ia-tuvo-premiacion-internacional-223836.html",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://www.perfil.com/noticias/sociedad/videojuegos-para-salvar-el-planeta.phtml",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "linkedin",
+          "url": "https://www.linkedin.com/in/jorge-luis-godoy",
+          "fecha": "2026-11-28"
+        }
+      ],
       "estado": "borrador",
-      "ultima_revision": "2026-11-27",
+      "ultima_revision": "2026-11-28",
       "fuente_alta": "camara",
-      "notas_internas": "El sitio responde pero no entrega título ni descripción."
+      "notas_internas": "2026-11-28: el dominio moonvalleystudio.com NO es de esta empresa (estudio de fotografía en Glen Ellen, California); se quitó. Lo mismo con linkedin.com/company/moon-valley-studio: es la page de esa fotógrafa y LinkedIn tiene mal asociados perfiles de Jorge Godoy y de un empleado sudafricano a ella. No hay company page propia del estudio sanjuanino; el link guardado es el perfil del CEO (Jorge Luis Godoy). Sin sitio web ni email/teléfono públicos: contacto pendiente, Eze está intentando llegar por LinkedIn. No publicar hasta tener respuesta/alta de contacto.",
+      "linkedin": "https://linkedin.com/in/jorge-luis-godoy",
+      "tamano": "1-5"
     },
     {
       "slug": "coradir",
@@ -667,17 +1168,55 @@
       "tipo_entidad": "empresa",
       "provincia": "San Juan",
       "ciudad": "San Juan",
-      "web": "",
-      "descripcion": "",
-      "vertical": "",
-      "tipo_oferta": "",
-      "contacto": {},
-      "confianza": {},
-      "fuentes": [],
-      "estado": "borrador",
-      "ultima_revision": "2026-11-27",
+      "web": "alfadigital.com.ar",
+      "descripcion": "Consultoría y provisión de infraestructura IT: redes, reparación de PC, cámaras de seguridad y venta de equipos.",
+      "vertical": "infraestructura",
+      "tipo_oferta": "mixto",
+      "contacto": {
+        "email": "info@alfadigital.com.ar",
+        "telefono": "+54 9 264 404-6078"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://alfadigital.com.ar/",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://alfadigital.com.ar/",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://casetic.com.ar/",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://alfadigital.com.ar/tienda",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://alfadigital.com.ar/tienda",
+          "fecha": "2026-11-28"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://alfadigital.com.ar/tienda",
+          "fecha": "2026-11-28"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-28",
       "fuente_alta": "camara",
-      "notas_internas": "El primer resultado de búsqueda es una empresa homónima de Ecuador. No se publica sin confirmar el dominio real."
+      "notas_internas": "2026-11-28: dominio confirmado (alfadigital.com.ar; tienda en /tienda sobre PrestaShop). Ojo: hay una \"Alfa Digital\" homónima en Ecuador y otra agencia ecommerce en México — no son esta. Domicilio del mapa embebido del sitio: Av. Rioja 905 Sur, 1er piso, GUN, J5402, San Juan. Contacto leído del footer de la tienda (confirmado por Eze 2026-11-28): info@alfadigital.com.ar; ventas 264 567-8820 y 264 404-6078; soporte 264 526-4521. Atención lun-vie 8:30-13 y 17-20. Se quitó el perfil de LinkedIn de Roberto Bueno (era un perfil personal, no de la empresa). Socio/dueño: Roberto Bueno (Alfa Consultora en Informática desde 2004; vicepresidente de CASETIC). Publicada 2026-11-28."
     },
     {
       "slug": "dams",
@@ -691,13 +1230,37 @@
       "descripcion": "Geofísica, agrimensura y topografía con drones para exploración minera: digitaliza el terreno de cada proyecto.",
       "vertical": "mineria",
       "tipo_oferta": "servicios",
-      "stack": ["drones", "robotica", "datos"],
-      "contacto": { "email": "info@dams.com.ar", "telefono": "+54 9 264 529-1833", "formulario": "https://dams.com.ar/contacto-dams/" },
-      "confianza": { "descripcion": "verificada", "contacto": "verificada", "stack": "verificada" },
+      "stack": [
+        "drones",
+        "robotica",
+        "datos"
+      ],
+      "contacto": {
+        "email": "info@dams.com.ar",
+        "telefono": "+54 9 264 529-1833",
+        "formulario": "https://dams.com.ar/contacto-dams/"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "stack": "verificada"
+      },
       "fuentes": [
-        { "campo": "sitio", "url": "https://dams.com.ar", "fecha": "2026-11-27" },
-        { "campo": "descripcion", "url": "https://dams.com.ar/nosotros/", "fecha": "2026-11-27" },
-        { "campo": "contacto", "url": "https://dams.com.ar/contacto-dams/", "fecha": "2026-11-27" }
+        {
+          "campo": "sitio",
+          "url": "https://dams.com.ar",
+          "fecha": "2026-11-27"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://dams.com.ar/nosotros/",
+          "fecha": "2026-11-27"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://dams.com.ar/contacto-dams/",
+          "fecha": "2026-11-27"
+        }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
@@ -734,10 +1297,24 @@
       "vertical": "software",
       "tipo_oferta": "servicios",
       "exporta": "si",
-      "mercados": ["EE. UU.", "Europa", "LATAM"],
-      "contacto": { "formulario": "https://www.globant.com/contact" },
-      "confianza": { "descripcion": "verificada" },
-      "fuentes": [{ "campo": "sitio", "url": "https://www.globant.com", "fecha": "2026-11-27" }],
+      "mercados": [
+        "EE. UU.",
+        "Europa",
+        "LATAM"
+      ],
+      "contacto": {
+        "formulario": "https://www.globant.com/contact"
+      },
+      "confianza": {
+        "descripcion": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.globant.com",
+          "fecha": "2026-11-27"
+        }
+      ],
       "estado": "archivada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara",
@@ -745,18 +1322,83 @@
     }
   ],
   "instituciones": [
-    { "nombre": "Polo TIC Mendoza", "tipo": "cámara", "web": "poloticmendoza.org", "detalle": "Tiene 143 socios listados." },
-    { "nombre": "CASETIC", "tipo": "cámara", "web": "casetic.com.ar", "detalle": "Cámara de Empresas TIC de San Juan. Tiene más de 40 socios" },
-    { "nombre": "CISTIC", "tipo": "cámara", "web": "cistic.com.ar", "detalle": "Cámara de la Industria del Software y la Comunicación de San Luis con 12 socios." },
-    { "nombre": "CONEMTEC", "tipo": "consorcio", "web": "conemtec.com", "detalle": "7 empresas tecnológicas de San Juan articuladas para proyectos mineros." },
-    { "nombre": "Parque de la Industria del Conocimiento (PIC)", "tipo": "parque", "web": "ulp.edu.ar", "detalle": "Ex Parque Informático La Punta. Radicación de empresas tech en San Luis." },
-    { "nombre": "Andén", "tipo": "ecosistema", "web": "investinmendoza.com", "detalle": "Programa de Mendoza para consolidar el polo tecnológico provincial." },
-    { "nombre": "Endeavor Cuyo", "tipo": "ecosistema", "web": "endeavor.org.ar", "detalle": "Red de emprendedores de alto impacto con capítulo en Cuyo." },
-    { "nombre": "Cuyo Tech Week", "tipo": "evento", "web": "", "detalle": "Semana de eventos tech de la región, organizada desde Mendoza." },
-    { "nombre": "Red Federal de Economía del Conocimiento", "tipo": "red", "web": "redfederal.org.ar", "detalle": "Nuclea clusters y polos tecnológicos de todo el país." },
-    { "nombre": "UNCuyo", "tipo": "universidad", "web": "uncuyo.edu.ar", "detalle": "Universidad Nacional de Cuyo (Mendoza)." },
-    { "nombre": "UNSJ", "tipo": "universidad", "web": "unsj.edu.ar", "detalle": "Universidad Nacional de San Juan." },
-    { "nombre": "UNSL", "tipo": "universidad", "web": "unsl.edu.ar", "detalle": "Universidad Nacional de San Luis." },
-    { "nombre": "Universidad de La Punta (ULP)", "tipo": "universidad", "web": "ulp.edu.ar", "detalle": "Universidad provincial de San Luis; impulsa el PIC." }
+    {
+      "nombre": "Polo TIC Mendoza",
+      "tipo": "cámara",
+      "web": "poloticmendoza.org",
+      "detalle": "Tiene 143 socios listados."
+    },
+    {
+      "nombre": "CASETIC",
+      "tipo": "cámara",
+      "web": "casetic.com.ar",
+      "detalle": "Cámara de Empresas TIC de San Juan. Tiene más de 40 socios"
+    },
+    {
+      "nombre": "CISTIC",
+      "tipo": "cámara",
+      "web": "cistic.com.ar",
+      "detalle": "Cámara de la Industria del Software y la Comunicación de San Luis con 12 socios."
+    },
+    {
+      "nombre": "CONEMTEC",
+      "tipo": "consorcio",
+      "web": "conemtec.com",
+      "detalle": "7 empresas tecnológicas de San Juan articuladas para proyectos mineros."
+    },
+    {
+      "nombre": "Parque de la Industria del Conocimiento (PIC)",
+      "tipo": "parque",
+      "web": "ulp.edu.ar",
+      "detalle": "Ex Parque Informático La Punta. Radicación de empresas tech en San Luis."
+    },
+    {
+      "nombre": "Andén",
+      "tipo": "ecosistema",
+      "web": "investinmendoza.com",
+      "detalle": "Programa de Mendoza para consolidar el polo tecnológico provincial."
+    },
+    {
+      "nombre": "Endeavor Cuyo",
+      "tipo": "ecosistema",
+      "web": "endeavor.org.ar",
+      "detalle": "Red de emprendedores de alto impacto con capítulo en Cuyo."
+    },
+    {
+      "nombre": "Cuyo Tech Week",
+      "tipo": "evento",
+      "web": "",
+      "detalle": "Semana de eventos tech de la región, organizada desde Mendoza."
+    },
+    {
+      "nombre": "Red Federal de Economía del Conocimiento",
+      "tipo": "red",
+      "web": "redfederal.org.ar",
+      "detalle": "Nuclea clusters y polos tecnológicos de todo el país."
+    },
+    {
+      "nombre": "UNCuyo",
+      "tipo": "universidad",
+      "web": "uncuyo.edu.ar",
+      "detalle": "Universidad Nacional de Cuyo (Mendoza)."
+    },
+    {
+      "nombre": "UNSJ",
+      "tipo": "universidad",
+      "web": "unsj.edu.ar",
+      "detalle": "Universidad Nacional de San Juan."
+    },
+    {
+      "nombre": "UNSL",
+      "tipo": "universidad",
+      "web": "unsl.edu.ar",
+      "detalle": "Universidad Nacional de San Luis."
+    },
+    {
+      "nombre": "Universidad de La Punta (ULP)",
+      "tipo": "universidad",
+      "web": "ulp.edu.ar",
+      "detalle": "Universidad provincial de San Luis; impulsa el PIC."
+    }
   ]
 }
