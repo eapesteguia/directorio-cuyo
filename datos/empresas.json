@@ -83,6 +83,30 @@
       "fuente_alta": "camara"
     },
     {
+      "slug": "nitro2",
+      "nombre": "NITRO2",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "nitro2.com.ar",
+      "descripcion": "Diseña sitios y tiendas online y gestiona SEO, redes sociales y campañas de pauta para pymes.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "anio_fundacion": 2004,
+      "tamano": "6-20",
+      "contacto": { "email": "presupuesto@nitro2.com.ar", "telefono": "+54 9 264 661-1221" },
+      "confianza": { "descripcion": "verificada", "contacto": "verificada", "anio_fundacion": "declarada", "tamano": "declarada" },
+      "fuentes": [
+        { "campo": "sitio", "url": "https://nitro2.com.ar/", "fecha": "2026-11-28" },
+        { "campo": "contacto", "url": "https://nitro2.com.ar/index.php", "fecha": "2026-11-28" },
+        { "campo": "anio_fundacion", "url": "https://connectamericas.com/es/company/nitro2", "fecha": "2026-11-28" }
+      ],
+      "notas_internas": "Declara oficinas también en España y EE. UU. (ConnectAmericas) pero no publica domicilio ni caso de exportación en su sitio: exporta queda sin dato. También ofrece apps móviles y mantenimiento web.",
+      "estado": "publicada",
+      "ultima_revision": "2026-11-28",
+      "fuente_alta": "referido"
+    },
+    {
       "slug": "runaid",
       "nombre": "RunaID",
       "tipo_entidad": "empresa",

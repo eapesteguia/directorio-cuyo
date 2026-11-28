@@ -38,6 +38,7 @@ VERTICALES = {
     "iot": "IoT",
     "educacion": "Educación",
     "ecommerce": "E-commerce",
+    "marketing": "Marketing",
     "consultoria": "Consultoría",
 }
 
@@ -235,7 +236,6 @@ JS_FILTRO = r"""
   var vacio = document.getElementById('vacio');
   var directorio = document.getElementById('directorio');
   var inputs = [
-    document.getElementById('buscar-hero'),
     document.getElementById('buscar')
   ].filter(Boolean);
 
@@ -352,71 +352,63 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     provincias_cubiertas = sum(1 for p in PROVINCIAS if c_prov.get(p))
     rubros_cubiertos = sum(1 for n in c_vert.values() if n)
     instituciones = len(data.get("instituciones", []))
+    tecnologias = len({
+        s.strip().lower()
+        for x in empresas
+        for s in (x.get("stack") or [])
+        if s and s.strip()
+    })
 
     tarjetas = "\n".join(card(x, "") for x in empresas)
-    monogramas = "\n          ".join(
-        f'<span class="mono" style="{mono_estilo(x["nombre"])}" aria-hidden="true">{e(inicial(x["nombre"]))}</span>'
-        for x in empresas[:9]
-    )
-
-    contenido = f"""<section class="hero">
+    contenido = f"""<section class="hero hero-centrado">
   <div class="hero-copy">
-    <p class="eyebrow">Directorio tech de Cuyo</p>
+    <p class="eyebrow">Directorio verificado · Mendoza · San Juan · San Luis</p>
     <h1>La tecnología de Cuyo, empresa por empresa.</h1>
-    <p class="hero-lede">{total} empresas de Mendoza, San Juan y San Luis con el mismo formato de ficha: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas. Datos verificados por <i>humanos en el loop</i>.</p>
-    <div class="search" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      <input id="buscar-hero" type="search" placeholder="Buscá empresa, rubro, ciudad o stack" aria-label="Buscar empresas" autocomplete="off" spellcheck="false">
-      <a class="search-go" href="#directorio">Ver</a>
+    <p class="hero-lede">Empresas de tecnología con ficha comparable: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas.</p>
+    <div class="hero-cta">
+      <a class="btn-hero" href="#directorio">Explorá el directorio</a>
     </div>
-    <p class="search-note">Los resultados se filtran en vivo en <a href="#directorio">el directorio</a>.</p>
   </div>
-  <aside class="hero-panel" aria-label="Mapa de las empresas del directorio">
-    <div class="mono-grid" aria-hidden="true">
-          {monogramas}
-    </div>
-    <div class="hero-panel-foot">
-      <span>Un mapa para conocernos mejor y conectar.</span>
-    </div>
-  </aside>
 </section>
 
 <section class="stats" aria-label="El directorio en números">
   <div class="stat"><strong>{total}</strong><span>empresas</span></div>
-  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias</span></div>
   <div class="stat"><strong>{exportan}</strong><span>exportadoras</span></div>
+  <div class="stat"><strong>{tecnologias}</strong><span>tecnologías</span></div>
   <div class="stat"><strong>{rubros_cubiertos}</strong><span>rubros</span></div>
+  <div class="stat"><strong>{instituciones}</strong><span>instituciones</span></div>
+  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias</span></div>
 </section>
 
 <section class="section">
-  <div class="section-head">
-    <p class="eyebrow">Por qué este formato</p>
-    <h2>Un listado de socios no alcanza para elegir proveedor.</h2>
-    <p>Estas son las tres cosas que agrega el directorio.</p>
+  <div class="section-head centrado">
+    <p class="eyebrow">Por qué este sitio</p>
+    <h2>Un listado de socios no alcanza para ver el ecosistema.</h2>
+    <p>Mendoza tiene su polo. San Juan tiene su consorcio. San Luis tiene su parque. Necesitábamos un mapa mejor para conocernos, conectar y hacer negocios.</p>
   </div>
   <div class="why-grid">
     <article class="why-card">
       <span class="why-num">01</span>
-      <h3>Fichas comparables</h3>
-      <p>Todas las empresas se muestran con los mismos campos: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
+      <h3>No son {total} islas</h3>
+      <p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
     </article>
     <article class="why-card">
       <span class="why-num">02</span>
       <h3>Datos que se pueden chequear</h3>
-      <p>La descripción y los datos de contacto se contrastan contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
+      <p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
     </article>
     <article class="why-card">
       <span class="why-num">03</span>
-      <h3>Filtros que un padrón no tiene</h3>
-      <p>Provincia, rubro y búsqueda libre por nombre, ciudad o stack. El filtro queda en la URL, así se puede compartir un resultado concreto.</p>
+      <h3>El filtro vive en la URL</h3>
+      <p>Provincia, rubro y búsqueda por nombre, ciudad o stack. El filtro queda en la URL, así se comparte un enlace concreto.</p>
     </article>
   </div>
 </section>
 
 <section class="section directory" id="directorio">
-  <div class="section-head">
-    <p class="eyebrow">El directorio</p>
-    <h2>Las {total} empresas</h2>
+  <div class="section-head centrado">
+    <!-- <p class="eyebrow">El directorio</p> -->
+    <h2>Directorio</h2>
     <p>Buscá por nombre, rubro, ciudad, stack; o podés filtrar por provincia o rubro.</p>
   </div>
   <div class="search" role="search">
@@ -448,12 +440,13 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
 </section>
 
 <section class="section cta" id="sumar">
-  <div class="cta-box">
+  <div class="cta-box centrado">
     <p class="eyebrow">Sumá tu empresa</p>
-    <h2>¿Falta una empresa tech de Cuyo en el directorio?</h2>
-    <p>Para dar de alta una empresa o corregir una ficha, escribinos por mail. No hay alta automática ni pago: cada ficha se revisa a mano contra el sitio de la empresa.</p>
+    <h2>¿Tu empresa está en el mapa?</h2>
+    <p>Si tu empresa es de Cuyo y trabaja en tecnología, tiene que estar acá. No hay alta automática y no se cobra por figurar: la revisamos a mano contra tu sitio, con fuente y fecha.</p>
     <p class="cta-mail"><a href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha">techcuyo@gmail.com</a></p>
-    <p class="cta-note">Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido. Qué conviene mandar: nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
+    <p class="cta-note"><strong>Qué mandar:</strong> nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
+    <p class="cta-note">Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido.</p>
   </div>
 </section>
 {JS_FILTRO}"""
@@ -557,7 +550,7 @@ def pagina_ficha(x: dict, base: str) -> str:
         <h2 id="confianza-titulo">Confianza</h2>
         {sello}
         <p class="review-date">Última revisión: {e(x['ultima_revision'])}</p>
-        <p class="ficha-note">{nota_confianza} La ficha se revisa cada 12 meses. ¿Sos parte de {e(x['nombre'])} y hay algo para corregir? Usá <a href="../index.html#sumar">Sumá tu empresa</a>.</p>
+        <p class="ficha-note">{nota_confianza} ¿Sos parte de {e(x['nombre'])} y hay algo para corregir? <a href="mailto:techcuyo@gmail.com?subject=Correcci%C3%B3n%20de%20ficha">Escribinos</a>.</p>
       </section>
     </aside>
   </div>
@@ -599,7 +592,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
             )
         bloques.append(
             f"""<section class="eco-group">
-  <div class="eco-head"><h2>{e(titulo)}</h2><span class="eco-count">{len(items)}</span></div>
+  <div class="eco-head"><h2><span class="eco-count">{len(items)}</span>{e(titulo)}</h2></div>
   <div class="eco-grid">
 {chr(10).join(tarjetas)}
   </div>
@@ -655,7 +648,7 @@ def robots() -> str:
 def pagina_404(base: str, total: int) -> str:
     """Vercel sirve 404.html para cualquier ruta que no exista: usamos rutas absolutas."""
     contenido = f"""<section class="section" style="padding-top:clamp(40px,8vw,96px)">
-  <div class="section-head">
+  <div class="section-head centrado">
     <p class="eyebrow">Error 404</p>
     <h2>Esta página no existe (o cambió de lugar).</h2>
     <p>Las {total} fichas del directorio y el ecosistema siguen donde estaban.</p>

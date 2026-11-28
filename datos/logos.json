@@ -559,6 +559,24 @@
         0.865,
         0.111
       ]
+    },
+    "nitro2": {
+      "slug": "nitro2",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "nitro2.png",
+      "url": "https://nitro2.com.ar/",
+      "motivo": "render",
+      "w": 645,
+      "h": 126,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.02,
+        0.1
+      ]
     }
   },
   "sin_logo": []
