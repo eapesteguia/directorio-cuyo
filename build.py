@@ -415,12 +415,12 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
   <div class="why-grid">
     <article class="why-card">
       <span class="why-num">01</span>
-      <h3>No son {total} islas</h3>
+      <h3>Fichas comparables</h3>
       <p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
     </article>
     <article class="why-card">
       <span class="why-num">02</span>
-      <h3>Datos que se pueden chequear</h3>
+      <h3>Datos chequeables</h3>
       <p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
     </article>
     <article class="why-card">
