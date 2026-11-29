@@ -484,6 +484,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
         contenido=contenido,
         root="",
         activo="inicio",
+        ruta="",
     )
 
 
@@ -589,6 +590,7 @@ def pagina_ficha(x: dict, base: str) -> str:
         contenido=contenido,
         root="../",
         activo="inicio",
+        ruta=f"empresa/{x['slug']}.html",
     )
 
 
@@ -647,6 +649,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         contenido=contenido,
         root="",
         activo="eco",
+        ruta="ecosistema.html",
     )
 
 
@@ -691,13 +694,30 @@ def pagina_404(base: str, total: int) -> str:
         contenido=contenido,
         root="/",
         activo="",
+        ruta=None,
     )
 
 
-def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str) -> str:
+def render_base(
+    base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str, ruta: str | None
+) -> str:
+    """`ruta` es el path público de la página ("", "ecosistema.html", "empresa/<slug>.html").
+
+    canonical y og:url tienen que ser la URL absoluta que responde 200 sin redirect: el apex,
+    que es el que Vercel sirve sin salto (`www` redirige 308 acá). `None` = página que no se
+    indexa (404): se omite la etiqueta en vez de declarar una canónica falsa.
+    """
+    url_canonica = f"{SITIO_URL}/{ruta}" if ruta is not None else ""
+    tags_url = (
+        f'<link rel="canonical" href="{e(url_canonica)}">\n'
+        f'<meta property="og:url" content="{e(url_canonica)}">'
+        if url_canonica
+        else ""
+    )
     return (
         base.replace("__TITULO__", e(titulo))
         .replace("__DESCRIPCION__", e(descripcion))
+        .replace("__TAGS_URL__\n", tags_url + "\n" if tags_url else "")
         .replace("__CSS__", root + "estilos.css")
         .replace("__ROOT__", root)
         .replace("__CONTENIDO__", contenido)
