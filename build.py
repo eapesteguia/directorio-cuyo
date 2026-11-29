@@ -54,6 +54,32 @@ OFERTAS = {
 # Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
 SITIO_URL = "https://techcuyo.ar"
 
+# Google Tag Manager. Excepción documentada a la regla 4 (cero recursos externos):
+# única dependencia remota del sitio, decidida para medir audiencia. Con GTM el
+# snippet es el único script en el HTML; la etiqueta de GA4 se configura dentro del
+# contenedor (no se hardcodea el G-...). Vacío = no se inyecta nada.
+GTM_ID = "GTM-5THZZXB4"
+
+if GTM_ID and not re.fullmatch(r"GTM-[A-Z0-9]{5,9}", GTM_ID):
+    raise SystemExit(f"GTM_ID inválido: {GTM_ID!r} (formato GTM-XXXXXXX)")
+
+GTM_HEAD = (
+    f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{GTM_ID}');</script>"""
+    if GTM_ID
+    else ""
+)
+
+GTM_BODY = (
+    f"""<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>"""
+    if GTM_ID
+    else ""
+)
+
 PROVINCIAS = ["Mendoza", "San Juan", "San Luis"]
 PROV_SLUG = {"Mendoza": "mendoza", "San Juan": "san-juan", "San Luis": "san-luis"}
 MAX_DESC = 140
@@ -675,6 +701,8 @@ def render_base(base: str, *, titulo: str, descripcion: str, contenido: str, roo
         .replace("__CSS__", root + "estilos.css")
         .replace("__ROOT__", root)
         .replace("__CONTENIDO__", contenido)
+        .replace("__GTM_HEAD__", GTM_HEAD)
+        .replace("__GTM_BODY__", GTM_BODY)
         .replace("__NAV_INICIO__", 'class="activo"' if activo == "inicio" else "")
         .replace("__NAV_ECO__", 'class="activo"' if activo == "eco" else "")
     )
