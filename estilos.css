@@ -2,7 +2,8 @@
    Cero recursos externos (regla 4 de AGENTS.md): pilas de fuentes del sistema e íconos SVG inline.
    Los colores son los de la propuesta aprobada (odd/referencia/propuesta-src/generar.py, CLARO y
    OSCURO), que trae la tabla de contraste: los pares texto/fondo pasan WCAG AA en los dos modos.
-   El modo oscuro sigue la preferencia del sistema (prefers-color-scheme): no hay selector manual. */
+   El modo oscuro sigue la preferencia del sistema (prefers-color-scheme) salvo que la persona elija
+   con el botón del header: eso fija data-tema="claro" u "oscuro" en <html> y queda guardado. */
 
 /* ---------- Tokens ---------- */
 :root{
@@ -39,8 +40,32 @@
   --r-1:6px;--r-2:10px;--r-3:16px;--r-pill:999px;
   --ancho:1200px;--cabecera:64px;
 }
+/* Oscuro elegido con el botón, o por el sistema cuando no hay elección. El bloque se repite
+   porque una media query y un selector no pueden compartir declaraciones. */
+:root[data-tema="oscuro"]{
+  color-scheme:dark;
+  --papel:#0e1215;
+  --superficie:#182024;
+  --superficie-2:#12181b;
+  --tinta:#ece8e1;
+  --tinta-2:#a9b0b8;
+  --linea:#283137;
+  --linea-fuerte:#6e777f;
+  --marca:#40b9aa;
+  --marca-hover:#5fcabd;
+  --marca-tinta:#93ddd3;
+  --marca-lavado:#13302d;
+  --sobre-marca:#05201d;
+  --ocre:#e48d61;
+  --ocre-lavado:#3b2318;
+  --placa:#ebe7df;
+  --placa-oscura:#0a0d0f;
+  --foco:#5fcabd;
+  --sombra-1:0 1px 2px rgb(0 0 0 / .45);
+  --sombra-2:0 18px 40px -18px rgb(0 0 0 / .75), 0 2px 6px -2px rgb(0 0 0 / .5);
+}
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-tema="claro"]){
     color-scheme:dark;
     --papel:#0e1215;
     --superficie:#182024;
@@ -110,6 +135,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav-principal a{display:block;padding:var(--e-2) var(--e-3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:500;text-decoration:none;color:var(--tinta-2);white-space:nowrap}
 .nav-principal a:hover,.nav-principal a[aria-current]{color:var(--tinta);background:var(--superficie-2)}
 .cabecera-acciones{margin-left:auto;display:flex;align-items:center;gap:var(--e-2)}
+/* Botón de tema: solo existe con JS (.solo-js), porque sin script no puede guardar la elección. */
+.tema-boton{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:var(--r-pill);border:1px solid var(--linea-fuerte);background:transparent;color:var(--tinta-2);cursor:pointer;transition:background-color .15s,color .15s}
+.tema-boton:hover{color:var(--tinta);background:var(--superficie-2)}
+.tema-boton svg{width:18px;height:18px}
 /* En mobile la cabecera deja de ser fija y la navegación baja a una segunda fila;
    "Sumá tu empresa" queda visible en la primera, al lado de la marca. */
 @media (max-width:719px){
@@ -347,7 +376,8 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .lista-check small{color:#a3abb3}
 .sumar-cerros{position:absolute;right:-2%;bottom:-1px;width:min(60%,560px);color:#1d252b;pointer-events:none}
 @media (max-width:819px){.sumar-caja{grid-template-columns:minmax(0,1fr);gap:var(--e-5)}}
-@media (prefers-color-scheme:dark){.sumar-caja{box-shadow:inset 0 0 0 1px var(--linea)}}
+:root[data-tema="oscuro"] .sumar-caja{box-shadow:inset 0 0 0 1px var(--linea)}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .sumar-caja{box-shadow:inset 0 0 0 1px var(--linea)}}
 
 /* ---------- Página de empresa ---------- */
 .ficha-pagina{padding-block:var(--e-5) var(--e-8)}
