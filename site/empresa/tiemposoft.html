@@ -13,6 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="canonical" href="https://techcuyo.ar/empresa/tiemposoft.html">
 <meta property="og:url" content="https://techcuyo.ar/empresa/tiemposoft.html">
 <meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
 <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.classList.replace('no-js','js')</script>
@@ -22,9 +23,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5THZZXB4"
 height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
 <header class="cabecera">
   <div class="envoltura cabecera-fila">
-    <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
     <nav class="nav-principal" aria-label="Principal">
       <ul>
         <li><a href="../index.html#directorio" aria-current="true">Empresas</a></li>
@@ -36,7 +40,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </div>
 </header>
-<main id="contenido" class="site-main">
+<main id="contenido">
 <div class="ficha-pagina">
   <div class="envoltura">
     <nav class="migas" aria-label="Migas de pan">
@@ -123,7 +127,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <footer class="pie">
   <div class="envoltura pie-grilla">
     <div>
-      <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
       <p class="pie-texto">Directorio independiente de empresas de tecnología de Mendoza, San Juan y San Luis. No se cobra por figurar: cada ficha se revisa a mano, con fuente y fecha.</p>
     </div>
     <nav aria-label="Enlaces del pie">
