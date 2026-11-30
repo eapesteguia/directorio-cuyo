@@ -222,9 +222,10 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 }
 
 /* ---------- Home: secciones ---------- */
-.seccion-cabecera{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--e-3) var(--e-5);margin-bottom:var(--e-6)}
+/* baseline: la bajada arranca en la primera línea del titular; con end quedaba colgando al fondo y se leía como un bloque suelto. */
+.seccion-cabecera{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--e-3) var(--e-5);margin-bottom:var(--e-6)}
 .seccion-cabecera h2{font-size:var(--t-3xl);max-width:22ch}
-.seccion-cabecera p{color:var(--tinta-2);max-width:46ch}
+.seccion-cabecera p{color:var(--tinta-2);max-width:46ch;text-wrap:pretty}
 
 .porque{padding-block:var(--e-8)}
 .porque-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e-6)}
