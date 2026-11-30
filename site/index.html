@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" class="no-js">
 <head>
 <meta charset="utf-8">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -12,833 +12,993 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Directorio de 33 empresas de tecnología de Cuyo: software, SaaS, datos, infraestructura, IoT y consultoría en Mendoza, San Juan y San Luis. Fichas comparables, buscador y filtros.">
 <link rel="canonical" href="https://techcuyo.ar/">
 <meta property="og:url" content="https://techcuyo.ar/">
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>document.documentElement.classList.replace('no-js','js')</script>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5THZZXB4"
 height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">TC</span>
-      <span class="brand-text">Tech Cuyo</span>
-    </a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html#directorio" class="activo">Empresas</a>
-      <a href="ecosistema.html" >Ecosistema</a>
-      <a class="nav-cta" href="index.html#sumar">Sumá tu empresa</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="index.html#directorio" aria-current="true">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+      </ul>
     </nav>
+    <div class="cabecera-acciones">
+      <a class="boton boton--chico" href="index.html#sumar">Sumá tu empresa</a>
+    </div>
   </div>
 </header>
-<main id="contenido" class="site-main">
-<section class="hero hero-centrado">
-  <div class="hero-copy">
-    <p class="eyebrow">Directorio verificado · Mendoza · San Juan · San Luis</p>
-    <h1>La tecnología de Cuyo, empresa por empresa.</h1>
-    <p class="hero-lede">Empresas de tecnología con ficha comparable: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas.</p>
-    <div class="hero-cta">
-      <a class="btn-hero" href="#directorio">Explorá el directorio</a>
+<main id="contenido">
+<section class="hero" aria-labelledby="titulo-hero">
+  <svg class="curvas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M919.9,420.0 L921.8,423.2 L922.9,426.5 L923.0,429.9 L921.7,433.2 L919.2,436.2 L915.6,438.9 L911.0,441.0 L905.9,442.6 L900.5,443.8 L895.3,444.7 L890.3,445.5 L885.8,446.3 L881.6,447.2 L877.5,448.3 L873.5,449.6 L869.3,450.9 L864.8,452.2 L860.0,453.2 L855.0,453.8 L849.8,454.0 L844.7,453.7 L839.7,452.9 L834.8,451.7 L830.2,450.3 L825.8,448.7 L821.6,447.0 L817.4,445.1 L813.4,443.0 L809.6,440.7 L806.3,438.2 L803.6,435.5 L801.8,432.5 L801.0,429.3 L801.2,426.1 L802.4,423.0 L804.3,420.0 L806.6,417.3 L809.1,414.7 L811.3,412.3 L813.1,410.0 L814.5,407.5 L815.5,404.9 L816.3,402.0 L817.3,398.9 L818.8,395.7 L821.0,392.6 L824.0,389.8 L828.0,387.4 L832.7,385.6 L838.0,384.4 L843.6,383.9 L849.2,384.0 L854.7,384.4 L860.0,385.2 L865.0,386.1 L869.9,387.0 L874.6,388.0 L879.2,389.0 L883.7,390.1 L888.0,391.4 L892.1,393.0 L895.9,394.9 L899.1,397.0 L901.9,399.3 L904.3,401.7 L906.4,404.2 L908.4,406.7 L910.4,409.2 L912.7,411.7 L915.1,414.3 L917.5,417.0Z"/><path d="M981.3,420.0 L982.9,426.3 L983.3,432.8 L982.1,439.2 L978.9,445.5 L973.7,451.2 L966.6,456.2 L957.9,460.3 L948.1,463.5 L938.0,465.9 L928.0,467.7 L918.6,469.2 L910.0,470.9 L902.0,473.0 L894.5,475.7 L886.8,478.9 L878.7,482.4 L869.8,486.0 L860.0,489.1 L849.4,491.3 L838.3,492.4 L827.2,492.1 L816.4,490.4 L806.5,487.5 L797.5,483.7 L789.6,479.2 L782.6,474.3 L776.3,469.2 L770.5,464.2 L765.2,459.1 L760.2,453.9 L755.8,448.6 L752.2,443.1 L749.6,437.4 L748.5,431.6 L748.6,425.7 L750.1,420.0 L752.6,414.5 L755.6,409.2 L758.8,404.0 L761.7,399.0 L764.2,393.7 L766.4,388.2 L768.5,382.3 L771.0,376.1 L774.5,369.7 L779.4,363.5 L786.0,357.8 L794.4,353.1 L804.3,349.8 L815.4,347.9 L827.0,347.5 L838.6,348.5 L849.7,350.5 L860.0,353.1 L869.5,355.8 L878.4,358.5 L887.0,360.7 L895.5,362.6 L904.2,364.3 L913.1,365.9 L922.2,367.8 L931.2,370.1 L939.8,373.1 L947.7,376.7 L954.6,381.1 L960.4,385.9 L965.3,391.1 L969.4,396.6 L973.0,402.2 L976.1,408.0 L979.0,413.9Z"/><path d="M1038.4,420.0 L1036.8,429.1 L1034.5,438.1 L1031.0,446.9 L1026.0,455.5 L1019.2,463.7 L1010.5,471.1 L1000.0,477.7 L988.0,483.2 L975.2,487.8 L962.1,491.6 L949.3,495.0 L937.0,498.5 L925.3,502.3 L913.7,506.8 L901.9,511.9 L889.2,517.5 L875.3,522.9 L860.0,527.8 L843.5,531.2 L826.2,532.8 L809.0,532.0 L792.6,528.9 L777.9,523.6 L765.3,516.5 L754.9,508.3 L746.6,499.5 L739.8,490.7 L733.8,482.3 L728.1,474.3 L722.2,466.8 L715.9,459.5 L709.4,452.2 L703.2,444.7 L697.8,436.8 L693.8,428.6 L691.6,420.0 L691.4,411.3 L692.9,402.7 L696.0,394.1 L700.1,385.8 L704.9,377.5 L710.2,369.1 L715.9,360.7 L722.4,352.1 L730.0,343.5 L739.2,335.3 L750.4,327.9 L763.6,321.8 L778.7,317.4 L795.1,315.1 L812.1,314.9 L829.0,316.6 L845.1,319.7 L860.0,323.8 L873.7,328.0 L886.4,331.9 L898.7,335.0 L911.2,337.2 L924.5,338.7 L938.7,339.8 L953.8,341.2 L969.5,343.2 L985.0,346.5 L999.5,351.2 L1012.2,357.3 L1022.5,364.8 L1030.2,373.3 L1035.3,382.5 L1038.2,391.9 L1039.3,401.4 L1039.3,410.8Z"/><path d="M1086.9,420.0 L1080.7,431.4 L1074.9,442.3 L1069.4,453.0 L1064.0,463.7 L1057.9,474.3 L1050.6,484.7 L1041.4,494.7 L1030.2,504.0 L1017.1,512.4 L1002.5,519.9 L986.8,526.5 L970.4,532.5 L953.7,538.3 L936.7,544.0 L919.2,549.9 L900.7,555.8 L881.0,561.3 L860.0,566.0 L837.8,569.0 L815.1,569.8 L792.7,567.8 L771.6,562.9 L752.8,555.3 L737.0,545.4 L724.4,533.9 L714.7,521.9 L707.2,509.9 L700.6,498.7 L694.0,488.4 L686.3,479.0 L677.1,470.2 L666.2,461.5 L654.5,452.4 L642.8,442.5 L632.4,431.7 L624.5,420.0 L620.1,407.7 L619.5,395.1 L622.8,382.6 L629.5,370.6 L638.8,359.3 L650.1,348.7 L662.6,338.7 L676.0,329.2 L690.2,320.1 L705.3,311.5 L721.6,303.7 L739.2,297.0 L758.3,291.7 L778.6,288.4 L799.5,287.1 L820.4,287.9 L840.7,290.4 L860.0,294.0 L878.1,298.1 L895.4,301.9 L912.3,305.1 L929.7,307.3 L948.2,308.8 L968.2,309.8 L989.6,311.1 L1011.9,313.5 L1034.1,317.6 L1054.9,323.8 L1072.8,332.4 L1086.8,343.0 L1096.1,355.2 L1100.8,368.5 L1101.1,382.0 L1098.1,395.3 L1093.0,408.0Z"/><path d="M1128.6,420.0 L1118.9,433.3 L1110.9,446.0 L1105.0,458.6 L1100.9,471.6 L1097.6,485.2 L1093.7,499.4 L1087.9,513.9 L1079.2,528.2 L1066.9,541.7 L1051.0,553.9 L1031.8,564.3 L1010.2,573.0 L986.8,580.0 L962.5,585.6 L937.5,590.2 L912.1,593.9 L886.3,596.9 L860.0,599.0 L833.3,599.7 L806.5,598.6 L780.2,595.2 L755.4,589.1 L732.8,580.4 L713.3,569.4 L697.2,556.8 L684.1,543.3 L673.5,529.7 L664.0,516.8 L654.3,504.7 L643.2,493.6 L629.8,483.1 L614.2,472.6 L596.9,461.5 L579.3,449.1 L563.3,435.3 L550.6,420.0 L543.1,403.7 L541.7,387.0 L546.7,370.6 L557.8,355.3 L573.7,341.5 L593.1,329.4 L614.5,318.9 L636.4,309.6 L658.2,301.3 L679.4,293.4 L700.3,285.8 L721.2,278.6 L742.6,271.9 L764.8,266.1 L787.9,261.7 L811.8,259.1 L835.9,258.2 L860.0,259.0 L883.6,261.0 L906.8,263.8 L929.8,266.7 L953.1,269.6 L977.1,272.3 L1002.3,275.0 L1028.7,278.3 L1055.7,282.8 L1082.2,289.3 L1106.8,298.2 L1127.8,309.7 L1143.7,323.6 L1153.7,339.4 L1157.3,356.3 L1155.2,373.5 L1148.6,390.1 L1139.1,405.6Z"/><path d="M1172.2,420.0 L1162.1,435.5 L1154.3,450.5 L1149.5,465.6 L1147.4,481.5 L1146.7,498.7 L1145.9,517.1 L1142.7,536.4 L1135.4,555.9 L1122.7,574.5 L1104.2,591.2 L1080.3,605.1 L1051.9,615.6 L1020.6,622.6 L987.7,626.4 L954.6,627.8 L922.1,627.3 L890.6,625.8 L860.0,623.8 L830.1,621.3 L800.6,618.1 L771.6,614.0 L743.4,608.4 L716.5,601.0 L691.6,591.6 L669.1,580.4 L649.3,567.7 L631.9,554.2 L616.1,540.4 L601.0,526.7 L585.3,513.3 L568.2,500.0 L549.5,486.5 L529.7,472.1 L509.9,456.3 L492.2,438.9 L478.6,420.0 L471.1,400.0 L471.2,379.7 L479.5,360.0 L495.6,342.0 L518.1,326.2 L545.2,313.1 L574.5,302.4 L604.0,293.7 L632.3,286.0 L658.4,278.7 L682.5,270.9 L705.1,262.2 L727.4,252.8 L750.5,243.0 L775.1,233.7 L801.7,225.5 L830.2,219.4 L860.0,215.8 L890.5,214.8 L921.0,216.3 L951.1,219.9 L980.6,225.0 L1009.6,231.2 L1038.4,238.3 L1066.9,246.2 L1095.1,255.2 L1122.3,265.7 L1147.5,278.1 L1169.1,292.7 L1185.9,309.3 L1196.8,327.6 L1201.3,346.9 L1199.6,366.5 L1193.0,385.5 L1183.2,403.4Z"/><path d="M1229.0,420.0 L1222.0,438.6 L1216.1,456.9 L1212.2,475.5 L1210.2,495.0 L1209.1,515.8 L1207.4,538.0 L1202.8,561.2 L1193.3,584.5 L1177.4,606.7 L1154.4,626.3 L1124.5,642.2 L1089.0,653.3 L1049.8,659.4 L1009.1,660.9 L968.7,658.7 L930.1,653.9 L893.9,648.0 L860.0,642.1 L827.7,637.0 L796.2,633.0 L764.5,629.7 L732.2,626.5 L699.5,622.5 L666.9,616.8 L635.2,608.9 L605.4,598.5 L578.2,585.8 L553.8,571.1 L532.1,555.1 L512.4,538.1 L493.9,520.4 L476.2,502.2 L459.0,483.2 L443.1,463.2 L429.4,442.2 L419.8,420.0 L415.9,397.1 L419.2,374.3 L430.6,352.3 L449.8,332.2 L475.8,314.6 L506.6,300.0 L539.9,288.2 L573.4,278.6 L605.2,270.1 L634.2,261.7 L660.3,252.3 L684.4,241.1 L707.8,228.0 L732.3,213.6 L759.3,198.9 L789.6,185.1 L823.4,173.8 L860.0,166.1 L898.2,162.8 L936.7,164.2 L973.9,169.9 L1009.0,179.2 L1041.5,191.1 L1071.5,204.5 L1099.3,218.9 L1125.5,233.8 L1150.4,249.2 L1173.7,265.2 L1194.9,282.0 L1213.1,300.1 L1227.3,319.3 L1236.6,339.4 L1240.7,360.0 L1240.0,380.6 L1235.6,400.7Z"/><path d="M1306.4,420.0 L1304.2,442.9 L1299.7,465.6 L1294.0,488.4 L1287.6,511.5 L1280.5,535.3 L1271.8,559.8 L1260.1,584.8 L1243.8,609.4 L1221.5,632.6 L1192.5,653.1 L1156.9,669.4 L1115.9,680.7 L1071.2,686.4 L1025.1,686.8 L979.7,682.9 L936.8,676.1 L896.9,668.2 L860.0,660.8 L825.0,655.2 L790.5,651.8 L755.0,650.5 L717.4,650.5 L677.4,650.4 L635.5,648.7 L593.2,644.1 L552.3,635.7 L514.5,623.2 L481.6,606.8 L454.4,587.1 L432.9,565.0 L416.6,541.6 L404.4,517.5 L395.3,493.2 L388.4,468.9 L383.7,444.5 L381.6,420.0 L382.9,395.4 L388.9,371.1 L400.7,347.6 L418.6,325.5 L442.3,305.4 L470.9,287.8 L502.5,272.8 L535.3,259.7 L567.6,248.0 L598.0,236.4 L626.5,223.8 L653.5,209.6 L680.3,193.4 L708.8,175.6 L740.4,157.4 L776.2,140.4 L816.3,126.3 L860.0,116.8 L905.6,113.2 L951.1,116.1 L994.3,125.1 L1033.7,139.3 L1068.2,157.4 L1097.9,177.6 L1123.6,198.5 L1146.7,219.0 L1168.5,238.5 L1190.1,257.1 L1211.9,275.0 L1233.8,293.0 L1254.7,311.7 L1273.4,331.5 L1288.6,352.5 L1299.2,374.4 L1305.0,397.1Z"/><path d="M1401.5,420.0 L1402.8,447.9 L1396.9,475.7 L1385.2,502.8 L1369.1,529.0 L1350.1,554.4 L1328.7,579.2 L1305.1,603.3 L1278.7,626.7 L1248.6,648.6 L1214.1,668.3 L1175.1,684.7 L1131.8,696.9 L1085.4,704.3 L1037.5,706.9 L990.0,705.4 L944.2,700.8 L900.9,694.8 L860.0,689.1 L820.6,684.9 L781.2,683.0 L740.0,683.5 L695.8,685.4 L648.2,687.2 L597.7,687.2 L546.1,683.7 L496.0,675.2 L450.1,661.1 L411.2,641.5 L381.1,617.3 L360.5,589.6 L349.0,560.2 L344.9,530.3 L346.1,501.0 L350.4,472.9 L355.7,446.0 L361.1,420.0 L366.4,394.6 L372.3,369.4 L380.2,344.4 L391.5,319.7 L407.2,295.8 L427.7,273.2 L452.9,252.3 L481.7,233.3 L512.9,215.8 L545.4,199.4 L578.3,183.4 L611.6,166.9 L645.7,149.7 L681.7,131.8 L720.7,114.2 L763.5,98.1 L810.2,85.1 L860.0,77.1 L911.3,75.2 L961.8,80.3 L1009.3,92.3 L1051.6,110.3 L1087.9,132.6 L1117.9,157.2 L1142.9,182.4 L1164.7,206.4 L1185.8,228.4 L1208.2,248.1 L1233.3,266.2 L1261.5,283.6 L1291.9,301.5 L1322.6,321.0 L1351.1,342.6 L1375.0,366.6 L1392.2,392.6Z"/><path d="M1500.4,420.0 L1501.7,453.0 L1491.0,485.4 L1469.8,516.1 L1440.9,544.4 L1407.0,570.0 L1370.7,593.4 L1333.8,615.1 L1297.0,635.7 L1260.1,655.4 L1222.6,674.2 L1183.3,691.6 L1141.6,706.9 L1097.3,719.3 L1050.7,728.3 L1002.8,733.5 L954.6,735.5 L906.9,735.1 L860.0,733.3 L813.7,731.5 L767.0,730.3 L718.8,730.0 L668.0,730.2 L614.4,729.9 L558.3,727.4 L501.6,721.0 L446.9,709.6 L397.4,692.1 L356.2,668.7 L325.6,640.1 L306.9,607.8 L299.7,573.7 L302.0,539.5 L311.0,506.5 L323.1,475.7 L335.0,447.0 L344.4,420.0 L350.1,393.8 L352.5,367.4 L353.2,340.1 L354.6,311.8 L359.3,282.7 L369.6,253.4 L386.8,225.1 L411.4,198.6 L442.7,174.5 L479.5,153.3 L520.3,134.6 L563.6,118.0 L608.7,103.0 L655.4,89.3 L703.6,76.7 L753.8,65.9 L806.1,57.7 L860.0,53.3 L914.4,54.0 L967.7,60.6 L1018.0,73.2 L1063.4,91.2 L1102.9,113.6 L1136.3,138.5 L1164.7,164.0 L1190.0,188.7 L1214.8,211.3 L1241.7,231.6 L1272.6,250.1 L1308.0,267.8 L1347.4,286.3 L1388.3,306.9 L1427.6,330.5 L1461.5,357.6 L1486.6,387.8Z"/><path d="M1583.2,420.0 L1581.1,457.1 L1563.9,493.0 L1533.5,526.1 L1493.0,555.5 L1446.7,580.9 L1398.3,602.8 L1351.1,622.3 L1307.0,640.6 L1266.5,659.1 L1228.7,678.5 L1191.9,698.8 L1154.1,719.7 L1113.5,739.8 L1069.2,758.1 L1020.8,773.1 L969.1,784.0 L915.1,790.7 L860.0,793.2 L804.6,792.5 L749.3,789.4 L693.9,784.6 L638.1,778.6 L581.7,771.1 L524.8,761.5 L468.5,748.9 L414.7,732.1 L366.1,710.6 L325.2,684.0 L294.5,652.9 L275.4,618.6 L267.7,582.5 L270.0,546.3 L279.2,511.5 L291.7,478.9 L303.5,448.6 L311.6,420.0 L314.3,391.9 L311.6,363.1 L305.2,332.6 L298.1,299.7 L294.2,264.8 L297.0,228.8 L309.5,193.2 L332.9,159.8 L367.3,130.2 L411.3,105.5 L462.6,86.1 L518.3,71.9 L576.1,61.9 L634.3,55.2 L691.7,50.6 L748.3,47.4 L804.3,45.5 L860.0,45.2 L915.4,47.4 L970.1,52.7 L1023.0,62.1 L1073.1,75.7 L1119.1,93.2 L1160.6,113.7 L1197.9,136.2 L1232.1,159.1 L1265.2,181.6 L1299.3,203.2 L1336.1,223.9 L1376.6,244.6 L1420.2,266.3 L1464.9,290.5 L1507.5,317.9 L1544.0,349.1 L1570.3,383.4Z"/><path d="M1633.7,420.0 L1627.4,459.5 L1606.2,497.4 L1571.5,532.1 L1526.5,562.7 L1475.2,588.7 L1422.0,610.9 L1370.9,630.4 L1324.3,649.2 L1283.2,668.9 L1246.5,691.0 L1212.2,715.9 L1177.3,743.3 L1138.8,771.7 L1094.7,799.3 L1043.9,823.6 L986.7,842.7 L924.7,855.0 L860.0,860.0 L794.9,857.9 L731.2,849.8 L670.0,837.1 L611.8,821.2 L556.2,803.3 L502.8,784.0 L451.3,763.3 L402.3,740.9 L356.7,716.1 L316.2,688.4 L282.7,657.8 L257.8,624.5 L242.0,589.5 L234.9,553.8 L234.8,518.5 L238.8,484.4 L243.7,451.7 L246.5,420.0 L245.5,388.4 L240.0,355.7 L231.6,320.9 L222.9,283.6 L217.9,243.9 L220.7,202.9 L234.6,162.4 L261.7,124.7 L302.3,91.9 L354.9,65.9 L416.6,47.5 L483.7,36.6 L552.6,32.2 L620.2,32.5 L684.8,35.4 L745.8,39.1 L803.8,42.1 L860.0,44.0 L915.8,45.0 L972.0,46.2 L1029.0,48.9 L1086.2,54.4 L1142.4,63.7 L1196.4,77.3 L1247.0,94.9 L1294.0,115.8 L1337.6,139.1 L1378.9,163.9 L1419.1,189.7 L1459.1,216.5 L1499.2,244.7 L1538.5,274.7 L1574.7,307.3 L1604.9,342.7 L1625.6,380.6Z"/><path d="M1648.7,420.0 L1641.4,460.2 L1622.5,499.1 L1592.5,535.5 L1553.1,568.4 L1507.1,597.5 L1458.2,623.1 L1409.8,646.5 L1364.5,669.0 L1323.5,692.7 L1286.3,718.9 L1250.8,748.3 L1214.1,780.8 L1173.0,814.8 L1124.8,848.0 L1068.5,877.7 L1004.1,900.9 L933.7,915.3 L860.0,919.8 L786.5,914.1 L716.3,899.4 L651.5,877.7 L593.0,851.5 L540.4,823.2 L492.2,794.7 L446.8,767.1 L402.7,740.6 L359.1,714.6 L316.2,688.4 L275.3,660.8 L238.2,631.2 L206.7,599.2 L182.1,565.1 L164.8,529.6 L154.2,493.2 L148.6,456.6 L145.9,420.0 L144.3,383.2 L142.6,345.6 L140.9,306.7 L140.9,266.0 L145.1,223.9 L156.7,181.1 L178.8,139.4 L213.3,100.8 L260.9,67.6 L320.3,41.7 L388.8,24.2 L462.7,15.2 L537.8,13.6 L610.9,17.4 L679.5,23.8 L743.2,30.3 L802.7,34.7 L860.0,35.8 L917.5,33.4 L977.3,28.8 L1040.5,23.8 L1107.0,20.8 L1175.5,22.1 L1243.6,29.1 L1308.8,43.0 L1368.7,63.4 L1421.7,89.6 L1467.4,120.2 L1506.3,153.8 L1539.6,189.2 L1568.7,225.6 L1594.3,262.8 L1616.4,300.8 L1634.2,339.7 L1645.7,379.6Z"/></g></svg>
+  <div class="envoltura">
+    <div class="hero-grilla">
+      <div class="hero-texto">
+        <p class="sobretitulo aparece" style="--i:0"><span class="pulso" aria-hidden="true"></span>Directorio verificado · Mendoza · San Juan · San Luis</p>
+        <h1 id="titulo-hero" class="aparece" style="--i:1">La tecnología de Cuyo, <em>empresa por empresa.</em></h1>
+        <p class="bajada aparece" style="--i:2">33 empresas de tecnología con ficha comparable: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas.</p>
+        <form class="buscador aparece solo-js" style="--i:3" id="hero-buscador" role="search" action="#directorio">
+          <label for="q-hero">Buscá por empresa, tecnología o rubro</label>
+          <div class="buscador-campo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-hero" name="q" type="search" placeholder="Ej.: .NET, IoT, minería, San Juan" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><button class="boton" type="submit">Buscar</button></div>
+        </form>
+        <p class="atajos aparece solo-js" style="--i:4"><span>Atajos:</span><a href="?v=software#directorio" data-atajo>Software</a><a href="?v=infraestructura#directorio" data-atajo>Infraestructura</a><a href="?v=consultoria#directorio" data-atajo>Consultoría</a><a href="?x=1#directorio" data-atajo>Exportadoras</a></p>
+      </div>
+      <figure class="cordillera aparece" style="--i:2"><svg viewBox="0 0 500 270" role="group" aria-label="Empresas publicadas por provincia"><circle class="sol" cx="448" cy="74" r="30"/><a class="cerro" href="?p=mendoza#directorio" data-atajo aria-label="Mendoza: 17 empresas. Ver en el directorio"><g class="cerro-cuerpo" style="--i:0"><polygon class="cerro-forma" points="132.0,262.0 197.0,167.9 223.0,140.5 246.4,81.7 262.0,66.0 288.0,105.2 306.2,124.8 333.5,173.8 392.0,262.0"/><polygon class="cerro-cara" points="262.0,66.0 288.0,105.2 306.2,124.8 333.5,173.8 392.0,262.0 281.5,262.0 268.5,154.2"/><polygon class="cerro-nieve" points="262.0,66.0 277.9,92.0 267.0,84.7 262.0,90.7 254.3,85.5 243.9,92.0"/></g><text class="cerro-n" x="262" y="36" text-anchor="middle">17</text><text class="cerro-nombre" x="262" y="54" text-anchor="middle">Mendoza</text></a><a class="cerro" href="?p=san-juan#directorio" data-atajo aria-label="San Juan: 11 empresas. Ver en el directorio"><g class="cerro-cuerpo" style="--i:1"><polygon class="cerro-forma" points="14.0,262.0 73.0,201.1 96.6,183.4 117.8,145.3 132.0,135.2 155.6,160.5 172.1,173.2 196.9,204.9 250.0,262.0"/><polygon class="cerro-cara" points="132.0,135.2 155.6,160.5 172.1,173.2 196.9,204.9 250.0,262.0 149.7,262.0 137.9,192.2"/><polygon class="cerro-nieve" points="132.0,135.2 153.7,160.5 138.8,153.4 132.0,159.3 123.4,154.2 111.2,160.5"/></g><text class="cerro-n" x="132" y="105" text-anchor="middle">11</text><text class="cerro-nombre" x="132" y="123" text-anchor="middle">San Juan</text></a><a class="cerro" href="?p=san-luis#directorio" data-atajo aria-label="San Luis: 5 empresas. Ver en el directorio"><g class="cerro-cuerpo" style="--i:2"><polygon class="cerro-forma" points="292.0,262.0 342.0,234.3 362.0,226.3 380.0,209.0 392.0,204.4 412.0,215.9 426.0,221.6 447.0,236.1 492.0,262.0"/><polygon class="cerro-cara" points="392.0,204.4 412.0,215.9 426.0,221.6 447.0,236.1 492.0,262.0 407.0,262.0 397.0,230.3"/><polygon class="cerro-nieve" points="392.0,204.4 410.4,215.9 397.8,212.7 392.0,215.3 384.7,213.0 374.3,215.9"/></g><text class="cerro-n" x="392" y="174" text-anchor="middle">5</text><text class="cerro-nombre" x="392" y="192" text-anchor="middle">San Luis</text></a><line class="cordillera-base" x1="0" y1="262" x2="500" y2="262"/></svg><figcaption><span>Empresas publicadas por provincia</span><span class="solo-js">Tocá un cerro para filtrar</span></figcaption></figure>
+    </div>
+    <dl class="registro aparece" style="--i:5"><div><dt>Empresas publicadas</dt><dd>33</dd></div><div><dt>Exportan</dt><dd>10</dd></div><div><dt>Rubros con empresas</dt><dd>11</dd></div><div><dt>Instituciones</dt><dd>14</dd></div><div><dt>Última revisión</dt><dd class="registro-fecha"><time datetime="2026-11-28">28 nov 2026</time></dd></div></dl>
+  </div>
+</section>
+
+<section class="porque" aria-labelledby="titulo-porque">
+  <div class="envoltura">
+    <div class="seccion-cabecera">
+      <h2 id="titulo-porque">Un listado de socios no alcanza para ver el ecosistema.</h2>
+      <p>Mendoza tiene su polo. San Juan tiene su consorcio. San Luis tiene su parque. Necesitábamos un mapa mejor para conocernos, conectar y hacer negocios.</p>
+    </div>
+    <div class="porque-grilla">
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">01</span><h3>Fichas comparables</h3><p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">02</span><h3>Datos chequeables</h3><p>Contrastamos contra el sitio de la empresa. Cada ficha muestra sus fuentes, la fecha de revisión y qué tan verificado está cada dato.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">03</span><h3>El filtro vive en la URL</h3><p>Provincia, rubro, tipo de oferta, exportación y búsqueda libre. El filtro queda en la URL, así se comparte un enlace concreto.</p></article>
     </div>
   </div>
 </section>
 
-<section class="stats" aria-label="El directorio en números">
-  <div class="stat"><strong>33</strong><span>empresas</span></div>
-  <div class="stat"><strong>10</strong><span>exportadoras</span></div>
-  <div class="stat"><strong>44</strong><span>tecnologías</span></div>
-  <div class="stat"><strong>11</strong><span>rubros</span></div>
-  <div class="stat"><strong>14</strong><span>instituciones</span></div>
-  <div class="stat"><strong>3</strong><span>provincias</span></div>
-</section>
-
-<section class="section">
-  <div class="section-head centrado">
-    <p class="eyebrow">Por qué este sitio</p>
-    <h2>Un listado de socios no alcanza para ver el ecosistema.</h2>
-    <p>Mendoza tiene su polo. San Juan tiene su consorcio. San Luis tiene su parque. Necesitábamos un mapa mejor para conocernos, conectar y hacer negocios.</p>
-  </div>
-  <div class="why-grid">
-    <article class="why-card">
-      <span class="why-num">01</span>
-      <h3>Fichas comparables</h3>
-      <p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
-    </article>
-    <article class="why-card">
-      <span class="why-num">02</span>
-      <h3>Datos chequeables</h3>
-      <p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
-    </article>
-    <article class="why-card">
-      <span class="why-num">03</span>
-      <h3>El filtro vive en la URL</h3>
-      <p>Provincia, rubro y búsqueda por nombre, ciudad o stack. El filtro queda en la URL, así se comparte un enlace concreto.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section directory" id="directorio">
-  <div class="section-head centrado">
-    <!-- <p class="eyebrow">El directorio</p> -->
-    <h2>Directorio</h2>
-    <p>Buscá por nombre, rubro, ciudad, stack; o podés filtrar por provincia o rubro.</p>
-  </div>
-  <div class="search" role="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-    <input id="buscar" type="search" placeholder="Buscar en las 33 fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
-  </div>
-  <div class="filter-groups" aria-label="Filtros del directorio">
-    <div class="filter-group">
-      <span class="filter-label" id="filtro-provincia">Provincia</span>
-      <div class="chips" role="group" aria-labelledby="filtro-provincia">
-            <button class="chip" type="button" aria-pressed="true" data-f="prov" data-v="todas">Todas <span class="n">33</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="mendoza">Mendoza <span class="n">17</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="san-juan">San Juan <span class="n">11</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="san-luis">San Luis <span class="n">5</span></button>
+<section class="directorio" id="directorio" aria-labelledby="titulo-directorio">
+  <div class="envoltura">
+    <div class="seccion-cabecera">
+      <h2 id="titulo-directorio">Directorio</h2>
+      <p>33 fichas ordenadas alfabéticamente. Todas revisadas a mano; la fecha de cada revisión está en la ficha.</p>
+    </div>
+    <div class="directorio-grilla">
+      <aside class="filtros solo-js" aria-label="Filtros">
+        <details id="filtros-panel">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros <span class="filtros-n" id="filtros-n" hidden>0</span></summary>
+          <div class="filtros-cuerpo">
+            <fieldset class="grupo"><legend>Provincia</legend><div class="opciones segmentado"><button type="button" class="opcion" data-filtro="p" data-valor="" aria-pressed="true"><span>Todas</span><span class="n">33</span></button><button type="button" class="opcion" data-filtro="p" data-valor="mendoza" aria-pressed="false"><span>Mendoza</span><span class="n">17</span></button><button type="button" class="opcion" data-filtro="p" data-valor="san-juan" aria-pressed="false"><span>San Juan</span><span class="n">11</span></button><button type="button" class="opcion" data-filtro="p" data-valor="san-luis" aria-pressed="false"><span>San Luis</span><span class="n">5</span></button></div></fieldset>
+            <fieldset class="grupo"><legend>Rubro</legend><div class="opciones opciones-lista"><button type="button" class="opcion" data-filtro="v" data-valor="" aria-pressed="true"><span>Todos</span><span class="n">33</span></button><button type="button" class="opcion" data-filtro="v" data-valor="software" aria-pressed="false"><span>Software</span><span class="n">8</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="infraestructura" aria-pressed="false"><span>Infraestructura</span><span class="n">6</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="consultoria" aria-pressed="false"><span>Consultoría</span><span class="n">5</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="saas" aria-pressed="false"><span>SaaS</span><span class="n">5</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="iot" aria-pressed="false"><span>IoT</span><span class="n">3</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="datos" aria-pressed="false"><span>Datos</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="educacion" aria-pressed="false"><span>Educación</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="fintech" aria-pressed="false"><span>Fintech</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="marketing" aria-pressed="false"><span>Marketing</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="mineria" aria-pressed="false"><span>Minería</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="v" data-valor="seguridad" aria-pressed="false"><span>Seguridad</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button></div></fieldset>
+            <fieldset class="grupo"><legend>Tipo de oferta</legend><div class="opciones opciones-lista"><button type="button" class="opcion" data-filtro="o" data-valor="" aria-pressed="true"><span>Todas</span><span class="n">33</span></button><button type="button" class="opcion" data-filtro="o" data-valor="servicios" aria-pressed="false"><span>Servicios a medida</span><span class="n">13</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="o" data-valor="producto" aria-pressed="false"><span>Producto propio</span><span class="n">8</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="o" data-valor="mixto" aria-pressed="false"><span>Servicios y producto</span><span class="n">6</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="o" data-valor="consultoria" aria-pressed="false"><span>Consultoría</span><span class="n">5</span><span class="barra" aria-hidden="true"><i></i></span></button><button type="button" class="opcion" data-filtro="o" data-valor="hardware" aria-pressed="false"><span>Hardware</span><span class="n">1</span><span class="barra" aria-hidden="true"><i></i></span></button></div></fieldset>
+            <fieldset class="grupo"><legend>Mercado</legend>
+              <button type="button" class="interruptor" role="switch" aria-checked="false" data-filtro="x" data-valor="1" data-etiqueta="Exportadoras"><span>Solo exportadoras<span class="n">10</span></span><span class="riel" aria-hidden="true"></span></button>
+            </fieldset>
+          </div>
+        </details>
+      </aside>
+      <div class="resultados">
+        <div class="resultados-barra solo-js">
+          <label class="buscar-dir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vo">Buscar en el directorio</span><input id="buscar" type="search" placeholder="Buscar en las 33 fichas" autocomplete="off" spellcheck="false"></label>
+          <div class="vista" role="group" aria-label="Vista del directorio">
+            <button type="button" data-vista="fichas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Fichas</button>
+            <button type="button" data-vista="tabla" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Tabla</button>
+          </div>
+        </div>
+        <div class="estado-filtros">
+          <p class="conteo" id="conteo" aria-live="polite"><strong>33</strong> empresas</p>
+          <div class="activos solo-js" id="activos"></div>
+          <button type="button" class="limpiar solo-js" id="limpiar" hidden>Limpiar filtros</button>
+        </div>
+        <ul class="fichas" id="lista-fichas" role="list">
+          <li class="ficha aparece" style="--i:0" data-slug="abstic" data-p="san-juan" data-v="software" data-o="servicios" data-x="1" data-q="abstic tecnologia desarrollo de software a medida: e-commerce, salud digital, mineria y apps moviles. san juan san juan software servicios a medida abstictecnologia.com ecommerce mobile ia e-commerce mobile ia latam">
+            <div class="placa" style="--w:41px"><img src="logos/abstic.png" alt="" width="388" height="517" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/abstic.html">ABSTIC Tecnología</a></h3>
+              <p class="ficha-desc">Desarrollo de software a medida: e-commerce, salud digital, minería y apps móviles.</p>
+              <ul class="stack" aria-label="Stack"><li>E-commerce</li><li>Mobile</li><li>IA</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">abstictecnologia.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:1" data-slug="alfa-digital" data-p="san-juan" data-v="infraestructura" data-o="mixto" data-x="" data-q="alfa digital consultoria y provision de infraestructura it: redes, reparacion de pc, camaras de seguridad y venta de equipos. san juan san juan infraestructura servicios y producto alfadigital.com.ar">
+            <div class="placa" style="--w:184px"><img src="logos/alfa-digital.png" alt="" width="642" height="57" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/alfa-digital.html">Alfa Digital</a></h3>
+              <p class="ficha-desc">Consultoría y provisión de infraestructura IT: redes, reparación de PC, cámaras de seguridad y venta de equipos.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">alfadigital.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:2" data-slug="artori" data-p="mendoza" data-v="software" data-o="servicios" data-x="1" data-q="artori tech implementa odoo, totvs y trilay; opera en argentina, brasil, chile y colombia. mendoza mendoza software servicios a medida artori.com.ar odoo totvs erp odoo totvs erp latam">
+            <div class="placa placa--oscura" style="--w:103px"><img src="logos/artori.png" alt="" width="912" height="256" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/artori.html">Artori Tech</a></h3>
+              <p class="ficha-desc">Implementa Odoo, TOTVS y Trilay; opera en Argentina, Brasil, Chile y Colombia.</p>
+              <ul class="stack" aria-label="Stack"><li>Odoo</li><li>TOTVS</li><li>ERP</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">artori.com.ar</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:3" data-slug="asistel" data-p="san-juan" data-v="infraestructura" data-o="servicios" data-x="" data-q="asistel instalacion y monitoreo de alarmas, camaras y sistemas de seguridad electronica. san juan san juan infraestructura servicios a medida asistel.com.ar seguridad-electronica seguridad electronica">
+            <div class="placa" style="--w:54px"><img src="logos/asistel.png" alt="" width="180" height="180" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/asistel.html">Asistel</a></h3>
+              <p class="ficha-desc">Instalación y monitoreo de alarmas, cámaras y sistemas de seguridad electrónica.</p>
+              <ul class="stack" aria-label="Stack"><li>Seguridad electrónica</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">asistel.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:4" data-slug="aureoinnova" data-p="mendoza" data-v="datos" data-o="servicios" data-x="" data-q="aureo innova aureoinnova s.a.s. inteligencia conversacional: asistentes virtuales y automatizacion de atencion al cliente. mendoza mendoza datos servicios a medida aureoinnova.com ia chatbots ia chatbots">
+            <div class="placa placa--oscura" style="--w:144px"><img src="logos/aureoinnova.png" alt="" width="747" height="108" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Datos</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/aureoinnova.html">Aureo Innova</a></h3>
+              <p class="ficha-desc">Inteligencia conversacional: asistentes virtuales y automatización de atención al cliente.</p>
+              <ul class="stack" aria-label="Stack"><li>IA</li><li>Chatbots</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">aureoinnova.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:5" data-slug="beclever" data-p="san-luis" data-v="fintech" data-o="producto" data-x="1" data-q="beclever plataforma fintech low-code para originar y gestionar credito. san luis san luis fintech producto propio beclevercorp.com low-code api low-code apis latam">
+            <div class="placa" style="--w:85px"><img src="logos/beclever.svg" alt="" width="263" height="110" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Fintech</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/beclever.html">BeClever</a></h3>
+              <p class="ficha-desc">Plataforma fintech low-code para originar y gestionar crédito.</p>
+              <ul class="stack" aria-label="Stack"><li>Low-code</li><li>APIs</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">beclevercorp.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:6" data-slug="case" data-p="mendoza" data-v="software" data-o="mixto" data-x="" data-q="case case s.a. sistemas integrados de gestion y tecnologia para empresas. mendoza mendoza software servicios y producto casesa.com.ar erp erp">
+            <div class="placa placa--oscura" style="--w:102px"><img src="logos/case.png" alt="" width="977" height="281" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/case.html">Case</a></h3>
+              <p class="ficha-desc">Sistemas integrados de gestión y tecnología para empresas.</p>
+              <ul class="stack" aria-label="Stack"><li>ERP</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">casesa.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:7" data-slug="circli" data-p="mendoza" data-v="saas" data-o="producto" data-x="" data-q="circli circli servicios tech s.a.s. plataforma de eventos con registro qr, agenda y matchmaking por ia, sin app. mendoza mendoza saas producto propio circli.app ia qr ia qr">
+            <div class="placa" style="--w:60px"><img src="logos/circli.svg" alt="" width="96" height="80" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">SaaS</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/circli.html">Circli</a></h3>
+              <p class="ficha-desc">Plataforma de eventos con registro QR, agenda y matchmaking por IA, sin app.</p>
+              <ul class="stack" aria-label="Stack"><li>IA</li><li>QR</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">circli.app</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:8" data-slug="dams" data-p="san-juan" data-v="mineria" data-o="servicios" data-x="" data-q="dams dams s.r.l. geofisica, agrimensura y topografia con drones para exploracion minera: digitaliza el terreno de cada proyecto. san juan san juan mineria servicios a medida dams.com.ar drones robotica datos drones robotica datos">
+            <div class="placa placa--oscura" style="--w:54px"><img src="logos/dams.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Minería</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/dams.html">DAMS</a></h3>
+              <p class="ficha-desc">Geofísica, agrimensura y topografía con drones para exploración minera: digitaliza el terreno de cada proyecto.</p>
+              <ul class="stack" aria-label="Stack"><li>Drones</li><li>Robótica</li><li>Datos</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">dams.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:9" data-slug="electrosof" data-p="mendoza" data-v="infraestructura" data-o="hardware" data-x="" data-q="electrosof electrosof s.a. redes e insumos informaticos: mikrotik, lenovo, tp-link, servidores y componentes. mendoza mendoza infraestructura hardware electrosof.com.ar redes mikrotik redes mikrotik">
+            <div class="placa" style="--w:95px"><img src="logos/electrosof.png" alt="" width="200" height="67" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/electrosof.html">Electrosof</a></h3>
+              <p class="ficha-desc">Redes e insumos informáticos: MikroTik, Lenovo, TP-Link, servidores y componentes.</p>
+              <ul class="stack" aria-label="Stack"><li>Redes</li><li>MikroTik</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">electrosof.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="emenube" data-p="san-juan" data-v="saas" data-o="producto" data-x="1" data-q="emenube software de gestion y mantenimiento de flotas; opera en argentina y uruguay. san juan san juan saas producto propio emenube.com flotas mobile gestion de flotas mobile uruguay latam">
+            <div class="placa" style="--w:62px"><img src="logos/emenube.png" alt="" width="192" height="150" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">SaaS</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/emenube.html">Emenube</a></h3>
+              <p class="ficha-desc">Software de gestión y mantenimiento de flotas; opera en Argentina y Uruguay.</p>
+              <ul class="stack" aria-label="Stack"><li>Gestión de flotas</li><li>Mobile</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">emenube.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="gestioo" data-p="san-luis" data-v="consultoria" data-o="consultoria" data-x="" data-q="gestioo consultoria y gestion integral de empresas, con foco en procesos y sistemas. san luis san luis consultoria consultoria gestioo.com sap sap">
+            <div class="placa placa--oscura" style="--w:124px"><img src="logos/gestioo.svg" alt="" width="557" height="109" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Consultoría</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/gestioo.html">Gestioo</a></h3>
+              <p class="ficha-desc">Consultoría y gestión integral de empresas, con foco en procesos y sistemas.</p>
+              <ul class="stack" aria-label="Stack"><li>SAP</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">gestioo.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="globalis" data-p="mendoza" data-v="software" data-o="servicios" data-x="1" data-q="globalis globalis s.a. desarrollo de software a medida y equipos nearshore para clientes de ee. uu. mendoza mendoza software servicios a medida globalis-sa.com dotnet react azure .net react azure ee. uu.">
+            <div class="placa placa--oscura" style="--w:129px"><img src="logos/globalis.png" alt="" width="624" height="113" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/globalis.html">Globalis</a></h3>
+              <p class="ficha-desc">Desarrollo de software a medida y equipos nearshore para clientes de EE. UU.</p>
+              <ul class="stack" aria-label="Stack"><li>.NET</li><li>React</li><li>Azure</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">globalis-sa.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="gpower" data-p="mendoza" data-v="iot" data-o="mixto" data-x="" data-q="gpower gpower s.a. inspeccion inteligente de ductos con tecnologia y herramientas propias para oil &amp; gas. mendoza mendoza iot servicios y producto gpowersa.com hardware sensores hardware sensores">
+            <div class="placa" style="--w:109px"><img src="logos/gpower.png" alt="" width="1401" height="356" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/gpower.html">GPower</a></h3>
+              <p class="ficha-desc">Inspección inteligente de ductos con tecnología y herramientas propias para Oil &amp; Gas.</p>
+              <ul class="stack" aria-label="Stack"><li>Hardware</li><li>Sensores</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">gpowersa.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="interbrain" data-p="mendoza" data-v="software" data-o="producto" data-x="" data-q="interbrain interbrain s.a.s. simuladores de realidad virtual para entrenar operarios en tareas de riesgo. mendoza mendoza software producto propio interbrainco.com vr 3d realidad virtual 3d">
+            <div class="placa placa--oscura" style="--w:123px"><img src="logos/interbrain.svg" alt="" width="231" height="46" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/interbrain.html">Interbrain</a></h3>
+              <p class="ficha-desc">Simuladores de realidad virtual para entrenar operarios en tareas de riesgo.</p>
+              <ul class="stack" aria-label="Stack"><li>Realidad virtual</li><li>3D</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">interbrainco.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="intersat" data-p="san-juan" data-v="infraestructura" data-o="servicios" data-x="" data-q="intersat conectividad y servicios de internet para empresas y hogares en san juan. san juan san juan infraestructura servicios a medida intersatargentina.com isp conectividad isp conectividad">
+            <div class="placa" style="--w:105px"><img src="logos/intersat.png" alt="" width="335" height="91" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/intersat.html">InterSat</a></h3>
+              <p class="ficha-desc">Conectividad y servicios de internet para empresas y hogares en San Juan.</p>
+              <ul class="stack" aria-label="Stack"><li>ISP</li><li>Conectividad</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">intersatargentina.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="inwork" data-p="san-luis" data-v="consultoria" data-o="consultoria" data-x="" data-q="inwork consultores consultoria para pymes: sistemas, reclutamiento y mejora de procesos. san luis san luis consultoria consultoria inwork.com.ar">
+            <div class="placa placa--oscura" style="--w:87px"><img src="logos/inwork.png" alt="" width="200" height="79" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Consultoría</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/inwork.html">Inwork Consultores</a></h3>
+              <p class="ficha-desc">Consultoría para pymes: sistemas, reclutamiento y mejora de procesos.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">inwork.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="kafe" data-p="mendoza" data-v="saas" data-o="producto" data-x="" data-q="kafe sistemas kafe sistemas s.r.l. digitaliza expedientes y procesos documentales para gobiernos y organizaciones. mendoza mendoza saas producto propio kafesistemas.com gestion-documental gestion documental">
+            <div class="placa" style="--w:90px"><img src="logos/kafe.png" alt="" width="2560" height="948" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">SaaS</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/kafe.html">Kafé Sistemas</a></h3>
+              <p class="ficha-desc">Digitaliza expedientes y procesos documentales para gobiernos y organizaciones.</p>
+              <ul class="stack" aria-label="Stack"><li>Gestión documental</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">kafesistemas.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="linkup" data-p="mendoza" data-v="consultoria" data-o="consultoria" data-x="1" data-q="linkup linkup s.a.s. consultoria y desarrollo para la transformacion digital de organizaciones; grupo con base en chile. mendoza mendoza consultoria consultoria linkupgroup.com.ar chile latam">
+            <div class="placa" style="--w:81px"><img src="logos/linkup.svg" alt="" width="178" height="82" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Consultoría</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/linkup.html">LinkUp</a></h3>
+              <p class="ficha-desc">Consultoría y desarrollo para la transformación digital de organizaciones; grupo con base en Chile.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">linkupgroup.com.ar</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="mateware" data-p="mendoza" data-v="iot" data-o="mixto" data-x="" data-q="mateware mateware s.a.s. hardware y firmware a medida; opera moti, plataforma iiot de monitoreo y telemetria. mendoza mendoza iot servicios y producto mateware.com.ar electronica iiot firmware electronica iiot firmware">
+            <div class="placa" style="--w:54px"><img src="logos/mateware.png" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/mateware.html">Mateware</a></h3>
+              <p class="ficha-desc">Hardware y firmware a medida; opera MoTI, plataforma IIoT de monitoreo y telemetría.</p>
+              <ul class="stack" aria-label="Stack"><li>Electrónica</li><li>IIoT</li><li>Firmware</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">mateware.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="midas" data-p="mendoza" data-v="consultoria" data-o="consultoria" data-x="" data-q="midas consultores consultores midas s.a. consultoria y desarrollo para digitalizar procesos de negocio. mendoza mendoza consultoria consultoria midasconsultores.com">
+            <div class="placa" style="--w:102px"><img src="logos/midas.svg" alt="" width="121" height="35" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Consultoría</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/midas.html">Midas Consultores</a></h3>
+              <p class="ficha-desc">Consultoría y desarrollo para digitalizar procesos de negocio.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">midasconsultores.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="minexus" data-p="san-juan" data-v="saas" data-o="mixto" data-x="1" data-q="minexus minexus s.a.s. digitaliza la cadena de suministro industrial: plataforma codin con ia, catalogacion de materiales y consultoria en compras. san juan san juan saas servicios y producto minexus.net ia machine-learning blockchain erp ia machine learning blockchain erp mexico chile peru">
+            <div class="placa" style="--w:54px"><img src="logos/minexus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">SaaS</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/minexus.html">Minexus</a></h3>
+              <p class="ficha-desc">Digitaliza la cadena de suministro industrial: plataforma CODIN con IA, catalogación de materiales y consultoría en compras.</p>
+              <ul class="stack" aria-label="Stack"><li>IA</li><li>Machine learning</li><li>Blockchain</li><li><span aria-hidden="true">+1</span><span class="vo">y 1 más</span></li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">minexus.net</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="nitro2" data-p="san-juan" data-v="marketing" data-o="servicios" data-x="" data-q="nitro2 disena sitios y tiendas online y gestiona seo, redes sociales y campanas de pauta para pymes. san juan san juan marketing servicios a medida nitro2.com.ar">
+            <div class="placa placa--oscura" style="--w:124px"><img src="logos/nitro2.png" alt="" width="645" height="126" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Marketing</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/nitro2.html">NITRO2</a></h3>
+              <p class="ficha-desc">Diseña sitios y tiendas online y gestiona SEO, redes sociales y campañas de pauta para pymes.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">nitro2.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="omnitronic" data-p="mendoza" data-v="iot" data-o="servicios" data-x="" data-q="omnitronic omnitronic s.a. proteccion catodica e integridad de activos para oil &amp; gas desde 1992, certificados ampp. mendoza mendoza iot servicios a medida omnitronic-sa.com instrumentacion oil-gas instrumentacion oil &amp; gas">
+            <div class="placa placa--oscura" style="--w:105px"><img src="logos/omnitronic.png" alt="" width="275" height="75" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/omnitronic.html">Omnitronic</a></h3>
+              <p class="ficha-desc">Protección catódica e integridad de activos para Oil &amp; Gas desde 1992, certificados AMPP.</p>
+              <ul class="stack" aria-label="Stack"><li>Instrumentación</li><li>Oil &amp; gas</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">omnitronic-sa.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="onpower" data-p="san-juan" data-v="infraestructura" data-o="servicios" data-x="" data-q="onpower proveedor de internet por fibra optica y tv digital en san juan. san juan san juan infraestructura servicios a medida onpower.ar fibra isp fibra optica isp">
+            <div class="placa" style="--w:97px"><img src="logos/onpower.png" alt="" width="380" height="122" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/onpower.html">OnPower</a></h3>
+              <p class="ficha-desc">Proveedor de internet por fibra óptica y TV digital en San Juan.</p>
+              <ul class="stack" aria-label="Stack"><li>Fibra óptica</li><li>ISP</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">onpower.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="possumus" data-p="mendoza" data-v="software" data-o="servicios" data-x="" data-q="possumus ingenieria de software, datos y cloud sobre microsoft azure; partner de microsoft. mendoza mendoza software servicios a medida possumus.tech azure dotnet ia azure .net ia">
+            <div class="placa" style="--w:130px"><img src="logos/possumus.svg" alt="" width="181" height="32" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/possumus.html">Possumus</a></h3>
+              <p class="ficha-desc">Ingeniería de software, datos y cloud sobre Microsoft Azure; partner de Microsoft.</p>
+              <ul class="stack" aria-label="Stack"><li>Azure</li><li>.NET</li><li>IA</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">possumus.tech</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="promatix" data-p="san-juan" data-v="infraestructura" data-o="servicios" data-x="" data-q="promatix soluciones integrales de ingenieria y tecnologia para proyectos industriales. san juan san juan infraestructura servicios a medida promatix.com.ar">
+            <div class="placa" style="--w:81px"><img src="logos/promatix.svg" alt="" width="298" height="136" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Infraestructura</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/promatix.html">ProMatix</a></h3>
+              <p class="ficha-desc">Soluciones integrales de ingeniería y tecnología para proyectos industriales.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">promatix.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="raona" data-p="san-luis" data-v="consultoria" data-o="consultoria" data-x="1" data-q="raona consultora de desarrollo de software y automatizacion de procesos, con base en barcelona. san luis san luis consultoria consultoria raona.com microsoft power-platform microsoft power platform europa latam">
+            <div class="placa placa--oscura" style="--w:73px"><img src="logos/raona.png" alt="" width="2560" height="1440" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Consultoría</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/raona.html">Raona</a></h3>
+              <p class="ficha-desc">Consultora de desarrollo de software y automatización de procesos, con base en Barcelona.</p>
+              <ul class="stack" aria-label="Stack"><li>Microsoft</li><li>Power Platform</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">raona.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="runaid" data-p="san-luis" data-v="software" data-o="servicios" data-x="" data-q="runaid desarrollo de tecnologias de informacion y transformacion digital; mas de 20 anos. san luis san luis software servicios a medida runaid.com.ar dotnet cloud .net cloud">
+            <div class="placa placa--oscura" style="--w:111px"><img src="logos/runaid.png" alt="" width="500" height="121" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/runaid.html">RunaID</a></h3>
+              <p class="ficha-desc">Desarrollo de tecnologías de información y transformación digital; más de 20 años.</p>
+              <ul class="stack" aria-label="Stack"><li>.NET</li><li>Cloud</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">runaid.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="solus" data-p="mendoza" data-v="software" data-o="mixto" data-x="1" data-q="solus solus s.a. ingenieria de software y productos informaticos para clientes de argentina y el exterior. mendoza mendoza software servicios y producto solus.com.ar java erp java erp ee. uu. argentina">
+            <div class="placa" style="--w:87px"><img src="logos/solus.svg" alt="" width="271" height="108" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/solus.html">Solus</a></h3>
+              <p class="ficha-desc">Ingeniería de software y productos informáticos para clientes de Argentina y el exterior.</p>
+              <ul class="stack" aria-label="Stack"><li>Java</li><li>ERP</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">solus.com.ar</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="thorus" data-p="san-juan" data-v="seguridad" data-o="producto" data-x="1" data-q="thorus plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad. san juan san juan seguridad producto propio thorus.com.ar hardware iot govtech hardware iot govtech latam">
+            <div class="placa" style="--w:59px"><img src="logos/thorus.png" alt="" width="90" height="78" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Seguridad</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/thorus.html">Thorus</a></h3>
+              <p class="ficha-desc">Plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad.</p>
+              <ul class="stack" aria-label="Stack"><li>Hardware</li><li>IoT</li><li>GovTech</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">thorus.com.ar</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="tiemposoft" data-p="mendoza" data-v="saas" data-o="producto" data-x="" data-q="tiemposoft tiemposoft s.a. sistemas de gestion y aplicaciones propias para empresas, con soporte y mantenimiento. mendoza mendoza saas producto propio tiemposoft.com.ar">
+            <div class="placa" style="--w:110px"><img src="logos/tiemposoft.png" alt="" width="200" height="50" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">SaaS</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/tiemposoft.html">Tiemposoft</a></h3>
+              <p class="ficha-desc">Sistemas de gestión y aplicaciones propias para empresas, con soporte y mantenimiento.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">tiemposoft.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:10" data-slug="underc0de" data-p="mendoza" data-v="educacion" data-o="producto" data-x="" data-q="underc0de underc0de s.a. comunidad de informatica en espanol con cursos de programacion, testing y ciberseguridad. mendoza mendoza educacion producto propio underc0de.org cursos comunidad cursos comunidad">
+            <div class="placa placa--oscura" style="--w:53px"><img src="logos/underc0de.png" alt="" width="4961" height="5079" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Educación</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/underc0de.html">Underc0de</a></h3>
+              <p class="ficha-desc">Comunidad de informática en español con cursos de programación, testing y ciberseguridad.</p>
+              <ul class="stack" aria-label="Stack"><li>Cursos</li><li>Comunidad</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">underc0de.org</span></div>
+          </li>
+        </ul>
+        <div class="tabla-envoltura" id="tabla" role="region" aria-label="Tabla de empresas" tabindex="0" hidden>
+          <table class="tabla">
+            <caption>Comparación rápida de las empresas filtradas</caption>
+            <thead><tr><th scope="col">Empresa</th><th scope="col">Rubro</th><th scope="col">Oferta</th><th scope="col">Provincia</th><th scope="col">Exporta</th><th scope="col">Stack</th></tr></thead>
+            <tbody>
+              <tr data-slug="abstic">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:41px"><img src="logos/abstic.png" alt="" width="388" height="517" loading="lazy" decoding="async"></span><a href="empresa/abstic.html">ABSTIC Tecnología</a></div></td>
+                <td>Software</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· LATAM</span></td>
+                <td class="t-dato">E-commerce, Mobile, IA</td>
+              </tr>
+              <tr data-slug="alfa-digital">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:184px"><img src="logos/alfa-digital.png" alt="" width="642" height="57" loading="lazy" decoding="async"></span><a href="empresa/alfa-digital.html">Alfa Digital</a></div></td>
+                <td>Infraestructura</td>
+                <td>Servicios y producto</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="artori">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:103px"><img src="logos/artori.png" alt="" width="912" height="256" loading="lazy" decoding="async"></span><a href="empresa/artori.html">Artori Tech</a></div></td>
+                <td>Software</td>
+                <td>Servicios a medida</td>
+                <td>Mendoza</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· LATAM</span></td>
+                <td class="t-dato">Odoo, TOTVS, ERP</td>
+              </tr>
+              <tr data-slug="asistel">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:54px"><img src="logos/asistel.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><a href="empresa/asistel.html">Asistel</a></div></td>
+                <td>Infraestructura</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Seguridad electrónica</td>
+              </tr>
+              <tr data-slug="aureoinnova">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:144px"><img src="logos/aureoinnova.png" alt="" width="747" height="108" loading="lazy" decoding="async"></span><a href="empresa/aureoinnova.html">Aureo Innova</a></div></td>
+                <td>Datos</td>
+                <td>Servicios a medida</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">IA, Chatbots</td>
+              </tr>
+              <tr data-slug="beclever">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:85px"><img src="logos/beclever.svg" alt="" width="263" height="110" loading="lazy" decoding="async"></span><a href="empresa/beclever.html">BeClever</a></div></td>
+                <td>Fintech</td>
+                <td>Producto propio</td>
+                <td>San Luis</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· LATAM</span></td>
+                <td class="t-dato">Low-code, APIs</td>
+              </tr>
+              <tr data-slug="case">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:102px"><img src="logos/case.png" alt="" width="977" height="281" loading="lazy" decoding="async"></span><a href="empresa/case.html">Case</a></div></td>
+                <td>Software</td>
+                <td>Servicios y producto</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">ERP</td>
+              </tr>
+              <tr data-slug="circli">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:60px"><img src="logos/circli.svg" alt="" width="96" height="80" loading="lazy" decoding="async"></span><a href="empresa/circli.html">Circli</a></div></td>
+                <td>SaaS</td>
+                <td>Producto propio</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">IA, QR</td>
+              </tr>
+              <tr data-slug="dams">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:54px"><img src="logos/dams.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span><a href="empresa/dams.html">DAMS</a></div></td>
+                <td>Minería</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Drones, Robótica, Datos</td>
+              </tr>
+              <tr data-slug="electrosof">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:95px"><img src="logos/electrosof.png" alt="" width="200" height="67" loading="lazy" decoding="async"></span><a href="empresa/electrosof.html">Electrosof</a></div></td>
+                <td>Infraestructura</td>
+                <td>Hardware</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Redes, MikroTik</td>
+              </tr>
+              <tr data-slug="emenube">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:62px"><img src="logos/emenube.png" alt="" width="192" height="150" loading="lazy" decoding="async"></span><a href="empresa/emenube.html">Emenube</a></div></td>
+                <td>SaaS</td>
+                <td>Producto propio</td>
+                <td>San Juan</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· Uruguay, LATAM</span></td>
+                <td class="t-dato">Gestión de flotas, Mobile</td>
+              </tr>
+              <tr data-slug="gestioo">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:124px"><img src="logos/gestioo.svg" alt="" width="557" height="109" loading="lazy" decoding="async"></span><a href="empresa/gestioo.html">Gestioo</a></div></td>
+                <td>Consultoría</td>
+                <td>Consultoría</td>
+                <td>San Luis</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">SAP</td>
+              </tr>
+              <tr data-slug="globalis">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:129px"><img src="logos/globalis.png" alt="" width="624" height="113" loading="lazy" decoding="async"></span><a href="empresa/globalis.html">Globalis</a></div></td>
+                <td>Software</td>
+                <td>Servicios a medida</td>
+                <td>Mendoza</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· EE. UU.</span></td>
+                <td class="t-dato">.NET, React, Azure</td>
+              </tr>
+              <tr data-slug="gpower">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:109px"><img src="logos/gpower.png" alt="" width="1401" height="356" loading="lazy" decoding="async"></span><a href="empresa/gpower.html">GPower</a></div></td>
+                <td>IoT</td>
+                <td>Servicios y producto</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Hardware, Sensores</td>
+              </tr>
+              <tr data-slug="interbrain">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:123px"><img src="logos/interbrain.svg" alt="" width="231" height="46" loading="lazy" decoding="async"></span><a href="empresa/interbrain.html">Interbrain</a></div></td>
+                <td>Software</td>
+                <td>Producto propio</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Realidad virtual, 3D</td>
+              </tr>
+              <tr data-slug="intersat">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:105px"><img src="logos/intersat.png" alt="" width="335" height="91" loading="lazy" decoding="async"></span><a href="empresa/intersat.html">InterSat</a></div></td>
+                <td>Infraestructura</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">ISP, Conectividad</td>
+              </tr>
+              <tr data-slug="inwork">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:87px"><img src="logos/inwork.png" alt="" width="200" height="79" loading="lazy" decoding="async"></span><a href="empresa/inwork.html">Inwork Consultores</a></div></td>
+                <td>Consultoría</td>
+                <td>Consultoría</td>
+                <td>San Luis</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="kafe">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:90px"><img src="logos/kafe.png" alt="" width="2560" height="948" loading="lazy" decoding="async"></span><a href="empresa/kafe.html">Kafé Sistemas</a></div></td>
+                <td>SaaS</td>
+                <td>Producto propio</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Gestión documental</td>
+              </tr>
+              <tr data-slug="linkup">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:81px"><img src="logos/linkup.svg" alt="" width="178" height="82" loading="lazy" decoding="async"></span><a href="empresa/linkup.html">LinkUp</a></div></td>
+                <td>Consultoría</td>
+                <td>Consultoría</td>
+                <td>Mendoza</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· Chile, LATAM</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="mateware">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:54px"><img src="logos/mateware.png" alt="" width="800" height="800" loading="lazy" decoding="async"></span><a href="empresa/mateware.html">Mateware</a></div></td>
+                <td>IoT</td>
+                <td>Servicios y producto</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Electrónica, IIoT, Firmware</td>
+              </tr>
+              <tr data-slug="midas">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:102px"><img src="logos/midas.svg" alt="" width="121" height="35" loading="lazy" decoding="async"></span><a href="empresa/midas.html">Midas Consultores</a></div></td>
+                <td>Consultoría</td>
+                <td>Consultoría</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="minexus">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:54px"><img src="logos/minexus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><a href="empresa/minexus.html">Minexus</a></div></td>
+                <td>SaaS</td>
+                <td>Servicios y producto</td>
+                <td>San Juan</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· México, Chile, Perú</span></td>
+                <td class="t-dato">IA, Machine learning, Blockchain, ERP</td>
+              </tr>
+              <tr data-slug="nitro2">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:124px"><img src="logos/nitro2.png" alt="" width="645" height="126" loading="lazy" decoding="async"></span><a href="empresa/nitro2.html">NITRO2</a></div></td>
+                <td>Marketing</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="omnitronic">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:105px"><img src="logos/omnitronic.png" alt="" width="275" height="75" loading="lazy" decoding="async"></span><a href="empresa/omnitronic.html">Omnitronic</a></div></td>
+                <td>IoT</td>
+                <td>Servicios a medida</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Instrumentación, Oil &amp; gas</td>
+              </tr>
+              <tr data-slug="onpower">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:97px"><img src="logos/onpower.png" alt="" width="380" height="122" loading="lazy" decoding="async"></span><a href="empresa/onpower.html">OnPower</a></div></td>
+                <td>Infraestructura</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Fibra óptica, ISP</td>
+              </tr>
+              <tr data-slug="possumus">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:130px"><img src="logos/possumus.svg" alt="" width="181" height="32" loading="lazy" decoding="async"></span><a href="empresa/possumus.html">Possumus</a></div></td>
+                <td>Software</td>
+                <td>Servicios a medida</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Azure, .NET, IA</td>
+              </tr>
+              <tr data-slug="promatix">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:81px"><img src="logos/promatix.svg" alt="" width="298" height="136" loading="lazy" decoding="async"></span><a href="empresa/promatix.html">ProMatix</a></div></td>
+                <td>Infraestructura</td>
+                <td>Servicios a medida</td>
+                <td>San Juan</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="raona">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:73px"><img src="logos/raona.png" alt="" width="2560" height="1440" loading="lazy" decoding="async"></span><a href="empresa/raona.html">Raona</a></div></td>
+                <td>Consultoría</td>
+                <td>Consultoría</td>
+                <td>San Luis</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· Europa, LATAM</span></td>
+                <td class="t-dato">Microsoft, Power Platform</td>
+              </tr>
+              <tr data-slug="runaid">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:111px"><img src="logos/runaid.png" alt="" width="500" height="121" loading="lazy" decoding="async"></span><a href="empresa/runaid.html">RunaID</a></div></td>
+                <td>Software</td>
+                <td>Servicios a medida</td>
+                <td>San Luis</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">.NET, Cloud</td>
+              </tr>
+              <tr data-slug="solus">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:87px"><img src="logos/solus.svg" alt="" width="271" height="108" loading="lazy" decoding="async"></span><a href="empresa/solus.html">Solus</a></div></td>
+                <td>Software</td>
+                <td>Servicios y producto</td>
+                <td>Mendoza</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· EE. UU., Argentina</span></td>
+                <td class="t-dato">Java, ERP</td>
+              </tr>
+              <tr data-slug="thorus">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:59px"><img src="logos/thorus.png" alt="" width="90" height="78" loading="lazy" decoding="async"></span><a href="empresa/thorus.html">Thorus</a></div></td>
+                <td>Seguridad</td>
+                <td>Producto propio</td>
+                <td>San Juan</td>
+                <td><span class="t-si">Sí</span> <span class="t-dato">· LATAM</span></td>
+                <td class="t-dato">Hardware, IoT, GovTech</td>
+              </tr>
+              <tr data-slug="tiemposoft">
+                <td><div class="t-empresa"><span class="mini-placa" style="--w:110px"><img src="logos/tiemposoft.png" alt="" width="200" height="50" loading="lazy" decoding="async"></span><a href="empresa/tiemposoft.html">Tiemposoft</a></div></td>
+                <td>SaaS</td>
+                <td>Producto propio</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">—</td>
+              </tr>
+              <tr data-slug="underc0de">
+                <td><div class="t-empresa"><span class="mini-placa placa--oscura" style="--w:53px"><img src="logos/underc0de.png" alt="" width="4961" height="5079" loading="lazy" decoding="async"></span><a href="empresa/underc0de.html">Underc0de</a></div></td>
+                <td>Educación</td>
+                <td>Producto propio</td>
+                <td>Mendoza</td>
+                <td><span class="t-dato">Sin declarar</span></td>
+                <td class="t-dato">Cursos, Comunidad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vacio" id="vacio" hidden>
+          <svg viewBox="0 0 80 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 50 22 18l10 15 7-9 17 26"/><circle cx="58" cy="22" r="10"/><path d="m65 29 9 9"/></svg>
+          <h3>No hay empresas con esos filtros</h3>
+          <p>Probá con menos filtros o con otra palabra. Si conocés una empresa que debería estar, avisanos.</p>
+          <div class="vacio-acciones"><button type="button" class="boton" id="vacio-limpiar">Limpiar filtros</button><a class="boton boton--fantasma" href="#sumar">Sumar una empresa</a></div>
+        </div>
       </div>
     </div>
-    <div class="filter-group">
-      <span class="filter-label" id="filtro-rubro">Rubro</span>
-      <div class="chips" role="group" aria-labelledby="filtro-rubro">
-            <button class="chip" type="button" aria-pressed="true" data-f="vert" data-v="todas">Todas <span class="n">33</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="software">Software <span class="n">8</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="saas">SaaS <span class="n">5</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="datos">Datos <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="infraestructura">Infraestructura <span class="n">6</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="seguridad">Seguridad <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="fintech">Fintech <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="mineria">Minería <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="iot">IoT <span class="n">3</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="educacion">Educación <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="marketing">Marketing <span class="n">1</span></button>
-            <button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="consultoria">Consultoría <span class="n">5</span></button>
-      </div>
-    </div>
   </div>
-  <div class="results-bar">
-    <p id="conteo" aria-live="polite"><b>33</b> empresas</p>
-    <span class="results-hint">El filtro queda guardado en la URL para compartirlo =)</span>
-  </div>
-  <div class="emp-grid" id="grilla">
-      <a class="emp-card" href="empresa/artori.html"
-         data-prov="mendoza" data-vert="software" data-buscar="artori tech implementa odoo, totvs y trilay; opera en argentina, brasil, chile y colombia. mendoza mendoza software odoo totvs erp">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:3.562"><img src="logos/artori.png" alt="Logo de Artori Tech" width="912" height="256" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Artori Tech</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Implementa Odoo, TOTVS y Trilay; opera en Argentina, Brasil, Chile y Colombia.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">artori.com.ar</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/aureoinnova.html"
-         data-prov="mendoza" data-vert="datos" data-buscar="aureo innova inteligencia conversacional: asistentes virtuales y automatizacion de atencion al cliente. mendoza mendoza datos aureoinnova s.a.s. ia chatbots">
-        <div class="emp-top">
-          <span class="mono mono-sm" style="--mono-h:185" aria-hidden="true">A</span>
-          <div class="emp-title">
-            <h3>Aureo Innova</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Datos</span> · Mendoza · Mendoza</div>
-        <p>Inteligencia conversacional: asistentes virtuales y automatización de atención al cliente.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">aureoinnova.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/case.html"
-         data-prov="mendoza" data-vert="software" data-buscar="case sistemas integrados de gestion y tecnologia para empresas. mendoza mendoza software case s.a. erp">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:3.477"><img src="logos/case.png" alt="Logo de Case" width="977" height="281" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Case</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Sistemas integrados de gestión y tecnología para empresas.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">casesa.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/circli.html"
-         data-prov="mendoza" data-vert="saas" data-buscar="circli plataforma de eventos con registro qr, agenda y matchmaking por ia, sin app. mendoza mendoza saas circli servicios tech s.a.s. ia qr">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.200"><img src="logos/circli.svg" alt="Logo de Circli" width="96" height="80" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Circli</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">SaaS</span> · Mendoza · Mendoza</div>
-        <p>Plataforma de eventos con registro QR, agenda y matchmaking por IA, sin app.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">circli.app</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/electrosof.html"
-         data-prov="mendoza" data-vert="infraestructura" data-buscar="electrosof redes e insumos informaticos: mikrotik, lenovo, tp-link, servidores y componentes. mendoza mendoza infraestructura electrosof s.a. redes mikrotik">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.985"><img src="logos/electrosof.png" alt="Logo de Electrosof" width="200" height="67" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Electrosof</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · Mendoza · Mendoza</div>
-        <p>Redes e insumos informáticos: MikroTik, Lenovo, TP-Link, servidores y componentes.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">electrosof.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/gpower.html"
-         data-prov="mendoza" data-vert="iot" data-buscar="gpower inspeccion inteligente de ductos con tecnologia y herramientas propias para oil &amp; gas. mendoza mendoza iot gpower s.a. hardware sensores">
-        <div class="emp-top">
-          <span class="marca" style="--ar:3.935"><img src="logos/gpower.png" alt="Logo de GPower" width="1401" height="356" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>GPower</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">IoT</span> · Mendoza · Mendoza</div>
-        <p>Inspección inteligente de ductos con tecnología y herramientas propias para Oil &amp; Gas.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">gpowersa.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/globalis.html"
-         data-prov="mendoza" data-vert="software" data-buscar="globalis desarrollo de software a medida y equipos nearshore para clientes de ee. uu. mendoza mendoza software globalis s.a. dotnet react azure">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:5.522"><img src="logos/globalis.png" alt="Logo de Globalis" width="624" height="113" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Globalis</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Desarrollo de software a medida y equipos nearshore para clientes de EE. UU.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">globalis-sa.com</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/interbrain.html"
-         data-prov="mendoza" data-vert="software" data-buscar="interbrain simuladores de realidad virtual para entrenar operarios en tareas de riesgo. mendoza mendoza software interbrain s.a.s. vr 3d">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:5.022"><img src="logos/interbrain.svg" alt="Logo de Interbrain" width="231" height="46" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Interbrain</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Simuladores de realidad virtual para entrenar operarios en tareas de riesgo.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">interbrainco.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/kafe.html"
-         data-prov="mendoza" data-vert="saas" data-buscar="kafe sistemas digitaliza expedientes y procesos documentales para gobiernos y organizaciones. mendoza mendoza saas kafe sistemas s.r.l. gestion-documental">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.700"><img src="logos/kafe.png" alt="Logo de Kafé Sistemas" width="2560" height="948" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Kafé Sistemas</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">SaaS</span> · Mendoza · Mendoza</div>
-        <p>Digitaliza expedientes y procesos documentales para gobiernos y organizaciones.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">kafesistemas.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/linkup.html"
-         data-prov="mendoza" data-vert="consultoria" data-buscar="linkup consultoria y desarrollo para la transformacion digital de organizaciones; grupo con base en chile. mendoza mendoza consultoria linkup s.a.s.">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.171"><img src="logos/linkup.svg" alt="Logo de LinkUp" width="178" height="82" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>LinkUp</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Consultoría</span> · Mendoza · Mendoza</div>
-        <p>Consultoría y desarrollo para la transformación digital de organizaciones; grupo con base en Chile.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">linkupgroup.com.ar</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/mateware.html"
-         data-prov="mendoza" data-vert="iot" data-buscar="mateware hardware y firmware a medida; opera moti, plataforma iiot de monitoreo y telemetria. mendoza mendoza iot mateware s.a.s. electronica iiot firmware">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.000"><img src="logos/mateware.png" alt="Logo de Mateware" width="800" height="800" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Mateware</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">IoT</span> · Mendoza · Mendoza</div>
-        <p>Hardware y firmware a medida; opera MoTI, plataforma IIoT de monitoreo y telemetría.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">mateware.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/midas.html"
-         data-prov="mendoza" data-vert="consultoria" data-buscar="midas consultores consultoria y desarrollo para digitalizar procesos de negocio. mendoza mendoza consultoria consultores midas s.a.">
-        <div class="emp-top">
-          <span class="marca" style="--ar:3.457"><img src="logos/midas.svg" alt="Logo de Midas Consultores" width="121" height="35" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Midas Consultores</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Consultoría</span> · Mendoza · Mendoza</div>
-        <p>Consultoría y desarrollo para digitalizar procesos de negocio.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">midasconsultores.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/omnitronic.html"
-         data-prov="mendoza" data-vert="iot" data-buscar="omnitronic proteccion catodica e integridad de activos para oil &amp; gas desde 1992, certificados ampp. mendoza mendoza iot omnitronic s.a. instrumentacion oil-gas">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:3.667"><img src="logos/omnitronic.png" alt="Logo de Omnitronic" width="275" height="75" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Omnitronic</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">IoT</span> · Mendoza · Mendoza</div>
-        <p>Protección catódica e integridad de activos para Oil &amp; Gas desde 1992, certificados AMPP.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">omnitronic-sa.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/possumus.html"
-         data-prov="mendoza" data-vert="software" data-buscar="possumus ingenieria de software, datos y cloud sobre microsoft azure; partner de microsoft. mendoza mendoza software azure dotnet ia">
-        <div class="emp-top">
-          <span class="marca" style="--ar:5.656"><img src="logos/possumus.svg" alt="Logo de Possumus" width="181" height="32" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Possumus</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Ingeniería de software, datos y cloud sobre Microsoft Azure; partner de Microsoft.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">possumus.tech</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/solus.html"
-         data-prov="mendoza" data-vert="software" data-buscar="solus ingenieria de software y productos informaticos para clientes de argentina y el exterior. mendoza mendoza software solus s.a. java erp">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.509"><img src="logos/solus.svg" alt="Logo de Solus" width="271" height="108" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Solus</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · Mendoza · Mendoza</div>
-        <p>Ingeniería de software y productos informáticos para clientes de Argentina y el exterior.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">solus.com.ar</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/tiemposoft.html"
-         data-prov="mendoza" data-vert="saas" data-buscar="tiemposoft sistemas de gestion y aplicaciones propias para empresas, con soporte y mantenimiento. mendoza mendoza saas tiemposoft s.a.">
-        <div class="emp-top">
-          <span class="marca" style="--ar:4.000"><img src="logos/tiemposoft.png" alt="Logo de Tiemposoft" width="200" height="50" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Tiemposoft</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">SaaS</span> · Mendoza · Mendoza</div>
-        <p>Sistemas de gestión y aplicaciones propias para empresas, con soporte y mantenimiento.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">tiemposoft.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/underc0de.html"
-         data-prov="mendoza" data-vert="educacion" data-buscar="underc0de comunidad de informatica en espanol con cursos de programacion, testing y ciberseguridad. mendoza mendoza educacion underc0de s.a. cursos comunidad">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:0.977"><img src="logos/underc0de.png" alt="Logo de Underc0de" width="4961" height="5079" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Underc0de</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Educación</span> · Mendoza · Mendoza</div>
-        <p>Comunidad de informática en español con cursos de programación, testing y ciberseguridad.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">underc0de.org</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/abstic.html"
-         data-prov="san-juan" data-vert="software" data-buscar="abstic tecnologia desarrollo de software a medida: e-commerce, salud digital, mineria y apps moviles. san juan san juan software ecommerce mobile ia">
-        <div class="emp-top">
-          <span class="marca" style="--ar:0.750"><img src="logos/abstic.png" alt="Logo de ABSTIC Tecnología" width="388" height="517" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>ABSTIC Tecnología</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · San Juan · San Juan</div>
-        <p>Desarrollo de software a medida: e-commerce, salud digital, minería y apps móviles.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">abstictecnologia.com</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/alfa-digital.html"
-         data-prov="san-juan" data-vert="infraestructura" data-buscar="alfa digital consultoria y provision de infraestructura it: redes, reparacion de pc, camaras de seguridad y venta de equipos. san juan san juan infraestructura">
-        <div class="emp-top">
-          <span class="mono mono-sm" style="--mono-h:10" aria-hidden="true">A</span>
-          <div class="emp-title">
-            <h3>Alfa Digital</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · San Juan · San Juan</div>
-        <p>Consultoría y provisión de infraestructura IT: redes, reparación de PC, cámaras de seguridad y venta de equipos.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">alfadigital.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/asistel.html"
-         data-prov="san-juan" data-vert="infraestructura" data-buscar="asistel instalacion y monitoreo de alarmas, camaras y sistemas de seguridad electronica. san juan san juan infraestructura seguridad-electronica">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.000"><img src="logos/asistel.png" alt="Logo de Asistel" width="180" height="180" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Asistel</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · San Juan · San Juan</div>
-        <p>Instalación y monitoreo de alarmas, cámaras y sistemas de seguridad electrónica.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">asistel.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/dams.html"
-         data-prov="san-juan" data-vert="mineria" data-buscar="dams geofisica, agrimensura y topografia con drones para exploracion minera: digitaliza el terreno de cada proyecto. san juan san juan mineria dams s.r.l. drones robotica datos">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.000"><img src="logos/dams.png" alt="Logo de DAMS" width="1080" height="1080" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>DAMS</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Minería</span> · San Juan · San Juan</div>
-        <p>Geofísica, agrimensura y topografía con drones para exploración minera: digitaliza el terreno de cada proyecto.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">dams.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/emenube.html"
-         data-prov="san-juan" data-vert="saas" data-buscar="emenube software de gestion y mantenimiento de flotas; opera en argentina y uruguay. san juan san juan saas flotas mobile">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.280"><img src="logos/emenube.png" alt="Logo de Emenube" width="192" height="150" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Emenube</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">SaaS</span> · San Juan · San Juan</div>
-        <p>Software de gestión y mantenimiento de flotas; opera en Argentina y Uruguay.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">emenube.com</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/intersat.html"
-         data-prov="san-juan" data-vert="infraestructura" data-buscar="intersat conectividad y servicios de internet para empresas y hogares en san juan. san juan san juan infraestructura isp conectividad">
-        <div class="emp-top">
-          <span class="marca" style="--ar:3.681"><img src="logos/intersat.png" alt="Logo de InterSat" width="335" height="91" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>InterSat</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · San Juan · San Juan</div>
-        <p>Conectividad y servicios de internet para empresas y hogares en San Juan.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">intersatargentina.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/minexus.html"
-         data-prov="san-juan" data-vert="saas" data-buscar="minexus digitaliza la cadena de suministro industrial: plataforma codin con ia, catalogacion de materiales y consultoria en compras. san juan san juan saas minexus s.a.s. ia machine-learning blockchain erp">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.000"><img src="logos/minexus.png" alt="Logo de Minexus" width="180" height="180" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Minexus</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">SaaS</span> · San Juan · San Juan</div>
-        <p>Digitaliza la cadena de suministro industrial: plataforma CODIN con IA, catalogación de materiales y consultoría en compras.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">minexus.net</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/nitro2.html"
-         data-prov="san-juan" data-vert="marketing" data-buscar="nitro2 disena sitios y tiendas online y gestiona seo, redes sociales y campanas de pauta para pymes. san juan san juan marketing">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:5.119"><img src="logos/nitro2.png" alt="Logo de NITRO2" width="645" height="126" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>NITRO2</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Marketing</span> · San Juan · San Juan</div>
-        <p>Diseña sitios y tiendas online y gestiona SEO, redes sociales y campañas de pauta para pymes.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">nitro2.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/onpower.html"
-         data-prov="san-juan" data-vert="infraestructura" data-buscar="onpower proveedor de internet por fibra optica y tv digital en san juan. san juan san juan infraestructura fibra isp">
-        <div class="emp-top">
-          <span class="marca" style="--ar:3.115"><img src="logos/onpower.png" alt="Logo de OnPower" width="380" height="122" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>OnPower</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · San Juan · San Juan</div>
-        <p>Proveedor de internet por fibra óptica y TV digital en San Juan.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">onpower.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/promatix.html"
-         data-prov="san-juan" data-vert="infraestructura" data-buscar="promatix soluciones integrales de ingenieria y tecnologia para proyectos industriales. san juan san juan infraestructura">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.191"><img src="logos/promatix.svg" alt="Logo de ProMatix" width="298" height="136" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>ProMatix</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Infraestructura</span> · San Juan · San Juan</div>
-        <p>Soluciones integrales de ingeniería y tecnología para proyectos industriales.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">promatix.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/thorus.html"
-         data-prov="san-juan" data-vert="seguridad" data-buscar="thorus plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad. san juan san juan seguridad hardware iot govtech">
-        <div class="emp-top">
-          <span class="marca" style="--ar:1.154"><img src="logos/thorus.png" alt="Logo de Thorus" width="90" height="78" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Thorus</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Seguridad</span> · San Juan · San Juan</div>
-        <p>Plataformas de seguridad, monitoreo y govtech: software electoral, tobilleras, ciberseguridad.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">thorus.com.ar</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/beclever.html"
-         data-prov="san-luis" data-vert="fintech" data-buscar="beclever plataforma fintech low-code para originar y gestionar credito. san luis san luis fintech low-code api">
-        <div class="emp-top">
-          <span class="marca" style="--ar:2.391"><img src="logos/beclever.svg" alt="Logo de BeClever" width="263" height="110" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>BeClever</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Fintech</span> · San Luis · San Luis</div>
-        <p>Plataforma fintech low-code para originar y gestionar crédito.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">beclevercorp.com</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/gestioo.html"
-         data-prov="san-luis" data-vert="consultoria" data-buscar="gestioo consultoria y gestion integral de empresas, con foco en procesos y sistemas. san luis san luis consultoria sap">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:5.110"><img src="logos/gestioo.svg" alt="Logo de Gestioo" width="557" height="109" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Gestioo</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Consultoría</span> · San Luis · San Luis</div>
-        <p>Consultoría y gestión integral de empresas, con foco en procesos y sistemas.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">gestioo.com</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/inwork.html"
-         data-prov="san-luis" data-vert="consultoria" data-buscar="inwork consultores consultoria para pymes: sistemas, reclutamiento y mejora de procesos. san luis san luis consultoria">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:2.532"><img src="logos/inwork.png" alt="Logo de Inwork Consultores" width="200" height="79" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Inwork Consultores</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Consultoría</span> · San Luis · San Luis</div>
-        <p>Consultoría para pymes: sistemas, reclutamiento y mejora de procesos.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">inwork.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/raona.html"
-         data-prov="san-luis" data-vert="consultoria" data-buscar="raona consultora de desarrollo de software y automatizacion de procesos, con base en barcelona. san luis san luis consultoria microsoft power-platform">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:1.778"><img src="logos/raona.png" alt="Logo de Raona" width="2560" height="1440" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>Raona</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Consultoría</span> · San Luis · San Luis</div>
-        <p>Consultora de desarrollo de software y automatización de procesos, con base en Barcelona.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">raona.com</span>
-          <span class="emp-foot-right">
-            <span class="tag tag-exp">Exporta</span>
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-      <a class="emp-card" href="empresa/runaid.html"
-         data-prov="san-luis" data-vert="software" data-buscar="runaid desarrollo de tecnologias de informacion y transformacion digital; mas de 20 anos. san luis san luis software dotnet cloud">
-        <div class="emp-top">
-          <span class="marca marca-oscura" style="--ar:4.132"><img src="logos/runaid.png" alt="Logo de RunaID" width="500" height="121" loading="lazy" decoding="async"></span>
-          <div class="emp-title">
-            <h3>RunaID</h3>
-          </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">Software</span> · San Luis · San Luis</div>
-        <p>Desarrollo de tecnologías de información y transformación digital; más de 20 años.</p>
-        <div class="emp-foot">
-          <span class="emp-dom">runaid.com.ar</span>
-          <span class="emp-foot-right">
-            
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>
-  </div>
-  <p class="empty" id="vacio">No hay empresas con esa combinación de filtros.</p>
 </section>
 
-<section class="section cta" id="sumar">
-  <div class="cta-box centrado">
-    <p class="eyebrow">Sumá tu empresa</p>
-    <h2>¿Tu empresa está en el mapa?</h2>
-    <p>Si tu empresa es de Cuyo y trabaja en tecnología, tiene que estar acá. No hay alta automática y no se cobra por figurar: la revisamos a mano contra tu sitio, con fuente y fecha.</p>
-    <p class="cta-mail"><a href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha">techcuyo@gmail.com</a></p>
-    <p class="cta-note"><strong>Qué mandar:</strong> nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
-    <p class="cta-note">Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido.</p>
+<section class="sumar" id="sumar" aria-labelledby="titulo-sumar">
+  <div class="envoltura">
+    <div class="sumar-caja">
+      <div>
+        <p class="sobretitulo">Sumá tu empresa</p>
+        <h2 id="titulo-sumar">¿Tu empresa está en el mapa?</h2>
+        <p>Si tu empresa es de Cuyo y trabaja en tecnología, tiene que estar acá. No hay alta automática y no se cobra por figurar: la revisamos a mano contra tu sitio, con fuente y fecha.</p>
+        <a class="boton" href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Escribinos a techcuyo@gmail.com</a>
+        <p class="nota">La fecha de revisión queda visible en la ficha. Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido.</p>
+      </div>
+      <div class="lista-check">
+        <h3>Qué mandar</h3>
+        <ul>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Nombre y sitio web</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Ciudad y provincia</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Rubro y tipo de oferta</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Una descripción de hasta 140 caracteres</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Stack, mercados y contacto público <small>(opcional)</small></span></li>
+        </ul>
+      </div>
+      <svg class="sumar-cerros" viewBox="0 0 560 120" aria-hidden="true" focusable="false"><path d="M0 120 110 40l50 38 70-70 90 80 50-30 70 52 60-28 60 38v0z" fill="currentColor"/></svg>
+    </div>
   </div>
 </section>
 
 <script>
+/* Directorio: facetas (p provincia, v rubro, o tipo de oferta, x exporta), búsqueda (q) y vista
+   (vista=tabla). El estado vive en la URL para compartirlo; un valor desconocido se ignora.
+   Sin JS esto no corre: el HTML ya trae todas las fichas y los controles quedan ocultos. */
 (function () {
-  var estado = { prov: 'todas', vert: 'todas' };
-  var q = '';
-  var qTexto = '';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.emp-card'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var conteo = document.getElementById('conteo');
-  var vacio = document.getElementById('vacio');
-  var directorio = document.getElementById('directorio');
-  var inputs = [
-    document.getElementById('buscar')
-  ].filter(Boolean);
+  'use strict';
+  var d = document;
+  var lista = d.getElementById('lista-fichas');
+  if (!lista) return;
+
+  var aArray = function (nodos) { return Array.prototype.slice.call(nodos); };
+  var fichas = aArray(lista.querySelectorAll('[data-slug]'));
+  var filas = {};
+  aArray(d.querySelectorAll('#tabla tbody tr[data-slug]')).forEach(function (tr) {
+    filas[tr.getAttribute('data-slug')] = tr;
+  });
+
+  var FACETAS = ['p', 'v', 'o', 'x'];
+  var estado = { p: '', v: '', o: '', x: '', q: '', vista: 'fichas' };
+  var palabras = [];
+
+  var controles = aArray(d.querySelectorAll('[data-filtro]'));
+  var botonesVista = aArray(d.querySelectorAll('[data-vista]'));
+  var buscar = d.getElementById('buscar');
+  var heroForm = d.getElementById('hero-buscador');
+  var heroInput = d.getElementById('q-hero');
+  var conteo = d.getElementById('conteo');
+  var activos = d.getElementById('activos');
+  var limpiar = d.getElementById('limpiar');
+  var vacio = d.getElementById('vacio');
+  var tabla = d.getElementById('tabla');
+  var insignia = d.getElementById('filtros-n');
+  var panel = d.getElementById('filtros-panel');
+  var directorio = d.getElementById('directorio');
 
   function normalizar(s) {
-    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   }
 
-  function actualizarChips(campo) {
-    chips.forEach(function (c) {
-      if (c.dataset.f === campo) {
-        c.setAttribute('aria-pressed', String(c.dataset.v === estado[campo]));
-      }
+  function control(k, v) {
+    return controles.filter(function (c) {
+      return c.getAttribute('data-filtro') === k && c.getAttribute('data-valor') === v;
+    })[0];
+  }
+
+  // Una ficha pasa si cumple las facetas activas (salvo `omitir`) y contiene cada palabra buscada.
+  function pasa(el, omitir) {
+    for (var i = 0; i < FACETAS.length; i++) {
+      var k = FACETAS[i];
+      if (k === omitir || !estado[k]) continue;
+      if (el.getAttribute('data-' + k) !== estado[k]) return false;
+    }
+    var texto = el.getAttribute('data-q');
+    for (var j = 0; j < palabras.length; j++) {
+      if (texto.indexOf(palabras[j]) === -1) return false;
+    }
+    return true;
+  }
+
+  function fijarBusqueda(texto) {
+    estado.q = texto.trim();
+    [buscar, heroInput].forEach(function (input) {
+      if (input && input.value !== texto) input.value = texto;
     });
   }
 
-  function aplicar() {
-    var visibles = 0;
-    cards.forEach(function (c) {
-      var okFiltro = (estado.prov === 'todas' || c.dataset.prov === estado.prov)
-                  && (estado.vert === 'todas' || c.dataset.vert === estado.vert);
-      var okTexto = !q || c.dataset.buscar.indexOf(q) !== -1;
-      var ok = okFiltro && okTexto;
-      c.style.display = ok ? '' : 'none';
-      if (ok) visibles++;
+  function chipActivo(texto, alQuitar) {
+    var b = d.createElement('button');
+    b.type = 'button';
+    b.className = 'activo';
+    b.setAttribute('aria-label', 'Quitar filtro: ' + texto);
+    var span = d.createElement('span');
+    span.textContent = texto;
+    b.appendChild(span);
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>');
+    b.addEventListener('click', function () {
+      alQuitar();
+      render();
+      buscar.focus();
     });
+    return b;
+  }
 
-    if (conteo) {
-      conteo.innerHTML = visibles === cards.length
-        ? '<b>' + visibles + '</b> empresas'
-        : '<b>' + visibles + '</b> de ' + cards.length + ' empresas';
-    }
-    if (vacio) {
-      vacio.style.display = visibles ? 'none' : 'block';
-      vacio.textContent = qTexto.trim()
-        ? 'Ninguna empresa coincide con «' + qTexto.trim() + '».'
-        : 'No hay empresas con esa combinación de filtros.';
-    }
-
-    var params = [];
-    if (estado.prov !== 'todas') params.push('p=' + estado.prov);
-    if (estado.vert !== 'todas') params.push('v=' + estado.vert);
-    if (qTexto.trim()) params.push('q=' + encodeURIComponent(qTexto.trim()));
-    var url = (params.length ? '?' + params.join('&') : location.pathname) + location.hash;
+  function guardarUrl() {
+    var ps = [];
+    FACETAS.forEach(function (k) { if (estado[k]) ps.push(k + '=' + encodeURIComponent(estado[k])); });
+    if (estado.q) ps.push('q=' + encodeURIComponent(estado.q));
+    if (estado.vista === 'tabla') ps.push('vista=tabla');
+    var query = ps.length ? '?' + ps.join('&') : '';
+    // Queda guardada para que la ficha de empresa pueda volver a estos mismos resultados.
+    try { sessionStorage.setItem('tc-directorio', query); } catch (err) { /* sin storage (modo privado) */ }
     try {
-      history.replaceState(null, '', url);
+      history.replaceState(null, '', (query || location.pathname) + location.hash);
     } catch (err) {
       /* file:// y algunos previews no permiten tocar el historial. */
     }
   }
 
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.dataset.f;
-      var v = c.dataset.v;
-      if (v !== 'todas' && estado[f] === v) v = 'todas';
-      estado[f] = v;
-      actualizarChips(f);
-      aplicar();
+  function render() {
+    palabras = estado.q ? normalizar(estado.q).split(/\s+/) : [];
+    var visibles = 0;
+    fichas.forEach(function (el) {
+      var ok = pasa(el, null);
+      el.hidden = !ok;
+      var fila = filas[el.getAttribute('data-slug')];
+      if (fila) fila.hidden = !ok;
+      if (ok) visibles++;
     });
-  });
 
-  inputs.forEach(function (input) {
-    input.addEventListener('input', function () {
-      qTexto = input.value;
-      q = normalizar(qTexto.trim());
-      inputs.forEach(function (other) {
-        if (other !== input && other.value !== input.value) other.value = input.value;
+    // Conteo facetado: cada opción cuenta lo que quedaría al elegirla, con los demás filtros puestos.
+    var grupos = {};
+    controles.forEach(function (c) {
+      var k = c.getAttribute('data-filtro');
+      var v = c.getAttribute('data-valor');
+      var n = 0;
+      fichas.forEach(function (el) {
+        if (pasa(el, k) && (v === '' || el.getAttribute('data-' + k) === v)) n++;
       });
-      aplicar();
+      (grupos[k] = grupos[k] || []).push({ control: c, valor: v, n: n });
     });
-    input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') {
-        ev.preventDefault();
-        if (directorio) directorio.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    Object.keys(grupos).forEach(function (k) {
+      var max = 0;
+      grupos[k].forEach(function (o) { if (o.valor !== '' && o.n > max) max = o.n; });
+      grupos[k].forEach(function (o) {
+        var activo = estado[k] === o.valor;
+        var attr = o.control.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+        o.control.setAttribute(attr, activo ? 'true' : 'false');
+        var num = o.control.querySelector('.n');
+        if (num) num.textContent = o.n;
+        var barra = o.control.querySelector('.barra i');
+        if (barra) barra.style.width = (max ? o.n / max * 100 : 0) + '%';
+        if (o.n === 0 && !activo) o.control.setAttribute('aria-disabled', 'true');
+        else o.control.removeAttribute('aria-disabled');
+      });
+    });
+
+    conteo.innerHTML = '<strong>' + visibles + '</strong> '
+      + (visibles === fichas.length ? 'empresas' : 'de ' + fichas.length + ' empresas');
+
+    activos.textContent = '';
+    FACETAS.forEach(function (k) {
+      if (!estado[k]) return;
+      var c = control(k, estado[k]);
+      var texto = c.getAttribute('data-etiqueta') || c.querySelector('span').textContent;
+      activos.appendChild(chipActivo(texto, function () { estado[k] = ''; }));
+    });
+    if (estado.q) {
+      activos.appendChild(chipActivo('“' + estado.q + '”', function () { fijarBusqueda(''); }));
+    }
+    var nFacetas = FACETAS.filter(function (k) { return !!estado[k]; }).length;
+    limpiar.hidden = nFacetas === 0 && !estado.q;
+    insignia.textContent = nFacetas;
+    insignia.hidden = nFacetas === 0;
+
+    var esTabla = estado.vista === 'tabla';
+    vacio.hidden = visibles > 0;
+    lista.hidden = esTabla || visibles === 0;
+    tabla.hidden = !esTabla || visibles === 0;
+    botonesVista.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-vista') === estado.vista ? 'true' : 'false');
+    });
+
+    guardarUrl();
+  }
+
+  function limpiarTodo() {
+    FACETAS.forEach(function (k) { estado[k] = ''; });
+    fijarBusqueda('');
+    render();
+    buscar.focus();
+  }
+
+  // Estado inicial desde la URL: solo se aceptan valores que tienen un control en la página.
+  var params = new URLSearchParams(location.search);
+  FACETAS.forEach(function (k) {
+    var v = params.get(k);
+    if (v && control(k, v)) estado[k] = v;
+  });
+  if (params.get('q')) fijarBusqueda(params.get('q').slice(0, 80));
+  if (params.get('vista') === 'tabla') estado.vista = 'tabla';
+  var conFiltros = estado.q || estado.vista === 'tabla' || FACETAS.some(function (k) { return !!estado[k]; });
+
+  controles.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.getAttribute('aria-disabled') === 'true') return;
+      var k = c.getAttribute('data-filtro');
+      var v = c.getAttribute('data-valor');
+      estado[k] = estado[k] === v ? '' : v;
+      render();
     });
   });
 
-  var p = new URLSearchParams(location.search);
-  var provParam = p.get('p');
-  if (provParam) {
-    var chipProv = chips.filter(function (c) { return c.dataset.f === 'prov' && c.dataset.v === provParam; })[0];
-    if (chipProv) { estado.prov = provParam; actualizarChips('prov'); }
-  }
-  var vertParam = p.get('v');
-  if (vertParam) {
-    var chipVert = chips.filter(function (c) { return c.dataset.f === 'vert' && c.dataset.v === vertParam; })[0];
-    if (chipVert) { estado.vert = vertParam; actualizarChips('vert'); }
-  }
-  var qParam = p.get('q');
-  if (qParam) {
-    qTexto = qParam;
-    q = normalizar(qParam.trim());
-    inputs.forEach(function (i) { i.value = qParam; });
+  buscar.addEventListener('input', function () {
+    fijarBusqueda(buscar.value);
+    render();
+  });
+
+  if (heroForm) {
+    heroForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      fijarBusqueda(heroInput.value);
+      render();
+      directorio.scrollIntoView();
+    });
   }
 
-  aplicar();
+  limpiar.addEventListener('click', limpiarTodo);
+  d.getElementById('vacio-limpiar').addEventListener('click', limpiarTodo);
 
-  if ((provParam || vertParam || qParam) && !location.hash && directorio) {
+  botonesVista.forEach(function (b) {
+    b.addEventListener('click', function () {
+      estado.vista = b.getAttribute('data-vista');
+      render();
+    });
+  });
+
+  // Atajos del hero (cerros y rubros): filtran en el lugar en vez de recargar la página.
+  aArray(d.querySelectorAll('[data-atajo]')).forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var u = new URLSearchParams((a.getAttribute('href') || '').split('#')[0].split('?')[1] || '');
+      ev.preventDefault();
+      FACETAS.forEach(function (k) {
+        var v = u.get(k);
+        estado[k] = v && control(k, v) ? v : '';
+      });
+      fijarBusqueda('');
+      render();
+      directorio.scrollIntoView();
+    });
+  });
+
+  // "/" lleva al buscador, como en la mayoría de los catálogos.
+  d.addEventListener('keydown', function (ev) {
+    if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var t = ev.target;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+    ev.preventDefault();
+    var enVista = heroInput && heroInput.getBoundingClientRect().bottom > 0;
+    (enVista ? heroInput : buscar).focus();
+  });
+
+  // Panel de filtros: siempre abierto en escritorio; en pantallas chicas se despliega a pedido.
+  var escritorio = window.matchMedia('(min-width: 960px)');
+  function sincronizarPanel() { if (escritorio.matches) panel.open = true; }
+  if (escritorio.addEventListener) escritorio.addEventListener('change', sincronizarPanel);
+  sincronizarPanel();
+
+  render();
+
+  // Un enlace compartido con filtros y sin #ancla abre directo en los resultados.
+  if (conFiltros && !location.hash) {
     setTimeout(function () {
       directorio.scrollIntoView({ behavior: 'auto', block: 'start' });
     }, 60);
@@ -847,18 +1007,21 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 </script>
 
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-copy">
-      <p class="footer-brand"><strong>Tech Cuyo</strong> — directorio de empresas de tecnología de Mendoza, San Juan y San Luis</p>
-      <p class="footer-note">Hecho con <span class="footer-wind-wrap" tabindex="0" role="img" aria-label="Viento Zonda"><svg class="footer-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza-980b8a34/" target="_blank" rel="noopener">Juanma</a>.</p>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio independiente de empresas de tecnología de Mendoza, San Juan y San Luis. No se cobra por figurar: cada ficha se revisa a mano, con fuente y fecha.</p>
     </div>
-    <nav class="footer-links" aria-label="Enlaces del pie">
-      <a href="index.html#directorio">Directorio</a>
-      <a href="ecosistema.html">Ecosistema</a>
-      <a href="index.html#sumar">Sumá tu empresa</a>
-      <a href="mailto:techcuyo@gmail.com">Contacto</a>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="index.html#directorio">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+        <li><a href="index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
     </nav>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza-980b8a34/" target="_blank" rel="noopener">Juanma</a>.</p>
   </div>
 </footer>
 </body>

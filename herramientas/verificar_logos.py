@@ -23,13 +23,13 @@ SITIO = RAIZ / "app" / "site"
 CHROMIUM = "/opt/playwright/chromium-1248/chrome-linux64/chrome"
 
 MEDIR = """() => {
-  const cajas = Array.from(document.querySelectorAll('.marca'));
+  const cajas = Array.from(document.querySelectorAll('.placa:has(img)'));
   const sx = window.scrollX, sy = window.scrollY;
   return cajas.map(caja => {
     const r = caja.getBoundingClientRect();
     r.x += sx; r.y += sy;
     const img = caja.querySelector('img');
-    const padre = caja.closest('.emp-card, .ficha-head') || caja.parentElement;
+    const padre = caja.closest('.ficha, .ficha-cabecera') || caja.parentElement;
     const rp = padre.getBoundingClientRect();
     const estilo = getComputedStyle(caja);
     return {
