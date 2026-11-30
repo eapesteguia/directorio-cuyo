@@ -1126,6 +1126,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         ("evento", "Eventos"),
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
+        ("plataforma", "Plataformas internacionales"),
     ]
     # Cada grupo es una fila del registro: título y cantidad a la izquierda, tarjetas a la derecha.
     bloques = []
@@ -1154,8 +1155,8 @@ def pagina_ecosistema(data: dict, base: str) -> str:
   {curvas()}
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">El ecosistema · Mendoza · San Juan · San Luis</p>
-    <h1 id="titulo-eco" class="aparece" style="--i:1">Las instituciones que sostienen <em>el sector tech de Cuyo.</em></h1>
-    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Las listamos aparte de las empresas a propósito ;)</p>
+    <h1 id="titulo-eco" class="aparece" style="--i:1">Las instituciones del <em>ecosistema tech de Cuyo.</em></h1>
+    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
@@ -1169,7 +1170,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
     return render_base(
         base,
         titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Tech Cuyo",
-        descripcion="Cámaras, consorcios, parques tecnológicos, programas y universidades del ecosistema tech de Mendoza, San Juan y San Luis.",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas, universidades y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",
