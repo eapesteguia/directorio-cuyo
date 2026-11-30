@@ -1540,6 +1540,32 @@
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
       "notas_internas": "Alta 2026-11-30 desde el socio CISTIC «ml», que el padrón no tenía. Centro de desarrollo en el PILP de La Punta desde 2007; LinkedIn declara la ubicación «La Punta, San Luis 5700» y hay ingenieros con base en San Luis hasta 2026. Sin contacto publicado a propósito: el sitio es el marketplace y no hay canal del centro verificable, así que la ficha muestra el panel de datos faltantes. Mismo criterio que CAT Technologies (sede operativa y dotación en Cuyo), distinto del de Globant, archivada por no tener sede local."
+    },
+    {
+      "slug": "unitech",
+      "nombre": "Unitech",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "San Luis",
+      "web": "unitech.com.ar",
+      "descripcion": "",
+      "vertical": "",
+      "tipo_oferta": "",
+      "contacto": {
+        "email": "comercial@unitech-corp.com"
+      },
+      "confianza": {},
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://unitech.com.ar/contactenos/",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "archivada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "notas_internas": "Archivada 2026-11-30: CISTIC la lista como socia (logo «unitecj»; el padrón la traía como «UNITEcj») pero su sitio declara sede en Suipacha 1.111, piso 18 (CABA) y oficina en Barcelona, sin sucursal ni dotación en San Luis. Mismo criterio que Globant. Si en el futuro abre oficina en la provincia, se revisa y se desarchiva."
     }
   ],
   "instituciones": [
