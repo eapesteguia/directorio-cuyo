@@ -604,6 +604,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         ("evento", "Eventos"),
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
+        ("plataforma", "Plataformas internacionales"),
     ]
     bloques = []
     for clave, titulo in grupos:
@@ -632,8 +633,8 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     contenido = f"""<section class="eco-hero">
   <p class="eyebrow">El ecosistema</p>
-  <h1>Las instituciones que sostienen el sector tech de Cuyo.</h1>
-  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Las listamos aparte de las empresas a propósito ;)</p>
+  <h1>Las instituciones del ecosistema tech de Cuyo.</h1>
+  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
   <div class="eco-meta">
     <span class="tag">{len(inst)} instituciones</span>
     <span class="tag">{camaras} cámaras</span>
@@ -645,7 +646,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
     return render_base(
         base,
         titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Tech Cuyo",
-        descripcion="Cámaras, consorcios, parques tecnológicos, programas y universidades del ecosistema tech de Mendoza, San Juan y San Luis.",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas, universidades y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",

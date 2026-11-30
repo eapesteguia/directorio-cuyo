@@ -1399,6 +1399,12 @@
       "tipo": "universidad",
       "web": "ulp.edu.ar",
       "detalle": "Universidad provincial de San Luis; impulsa el PIC."
+    },
+    {
+      "nombre": "ConnectAmericas",
+      "tipo": "plataforma",
+      "web": "connectamericas.com",
+      "detalle": "Plataforma de comercio del BID. Varias empresas del directorio ya tienen perfil ahí, con acceso a compras internacionales y ruedas de negocio."
     }
   ]
 }
