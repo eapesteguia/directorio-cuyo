@@ -1150,17 +1150,39 @@
       "tipo_entidad": "empresa",
       "provincia": "San Luis",
       "ciudad": "San Luis",
-      "web": "",
-      "descripcion": "",
-      "vertical": "",
-      "tipo_oferta": "",
-      "contacto": {},
-      "confianza": {},
-      "fuentes": [],
-      "estado": "borrador",
-      "ultima_revision": "2026-11-27",
+      "web": "coradir.com.ar",
+      "descripcion": "Fabrica en San Luis informática, iluminación LED y movilidad eléctrica, con desarrollo propio.",
+      "vertical": "iot",
+      "tipo_oferta": "hardware",
+      "stack": [
+        "electronica"
+      ],
+      "contacto": {
+        "email": "info@coradir.com.ar",
+        "telefono": "+54 266 445 8255"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://coradir.com.ar/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://coradir.com.ar/contacto/",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
-      "notas_internas": "El dominio verificado es la división inmobiliaria (Coradir Homes), no la tecnológica. Falta el dominio correcto."
+      "notas_internas": "Publicada 2026-11-30: el borrador estaba frenado porque el único dominio verificado era la división inmobiliaria (homes.coradir.com.ar). El sitio corporativo (coradir.com.ar) declara casa matriz y planta en San Luis Capital, Ruta 3 km 0,6 (Sur), y sucursal comercial en CABA. Hardware propio: notebooks, tablets, LED, decodificadores, movilidad eléctrica (TITO) y energía fotovoltaica."
     },
     {
       "slug": "alfa-digital",
@@ -1437,6 +1459,87 @@
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
       "notas_internas": "Alta 2026-11-30 desde el padrón CISTIC (la fila venía sin web ni ciudad). Villa Mercedes por el pie del sitio (Lamadrid 1138) y por LinkedIn. Exporta **inferido, no declarado**: el sitio está en inglés y nombra tres clientes globales por cantidad de plantas (+200, +40) sin dar geografía, así que no se cargaron mercados. Producto propio: Ops·Flow (aridoopsflow.com). Fundación 2007 según el fundador en el sitio; LinkedIn muestra la empresa desde enero de 2006. Razón social sin confirmar."
+    },
+    {
+      "slug": "gpf-soluciones",
+      "nombre": "GPF Soluciones",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "San Luis",
+      "web": "gpf-soluciones.com.ar",
+      "linkedin": "https://www.linkedin.com/company/gpf-soluciones",
+      "descripcion": "Consultoría en calidad y procesos para empresas de software: ISO 9001, ISO 27001 e ITIL, con formación de equipos.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "tamano": "1-10",
+      "contacto": {
+        "email": "info@gpf-soluciones.com.ar",
+        "telefono": "+54 9 2664 65-2833"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://gpf-soluciones.com.ar/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://gpf-soluciones.com.ar/la-empresa/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/gpf-soluciones",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-11-30 desde el socio CISTIC que el padrón traía como «GPD»: el logo de la cámara dice GPD y enlaza a gpf-soluciones.com.ar, cuyo nombre es Great People Framework. Ciudad inferida del teléfono (2664, San Luis capital) y de LinkedIn; el sitio no publica dirección postal. 30 años de experiencia; integrante de la comisión directiva de CESSI y CISTIC y del subcomité de IRATI/IRAM."
+    },
+    {
+      "slug": "mercadolibre",
+      "nombre": "MercadoLibre",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "La Punta",
+      "web": "mercadolibre.com.ar",
+      "linkedin": "https://www.linkedin.com/company/mercadolibre",
+      "descripcion": "Centro de desarrollo del marketplace en el Parque Informático de La Punta: ingeniería y producto.",
+      "vertical": "software",
+      "tipo_oferta": "producto",
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "exporta": "inferida",
+        "mercados": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.linkedin.com/company/mercadolibre",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://agenciasanluis.com/2012/05/18/16493-mercadolibre-destaca-el-desarrollo-tecnologico-de-san-luis/",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-11-30 desde el socio CISTIC «ml», que el padrón no tenía. Centro de desarrollo en el PILP de La Punta desde 2007; LinkedIn declara la ubicación «La Punta, San Luis 5700» y hay ingenieros con base en San Luis hasta 2026. Sin contacto publicado a propósito: el sitio es el marketplace y no hay canal del centro verificable, así que la ficha muestra el panel de datos faltantes. Mismo criterio que CAT Technologies (sede operativa y dotación en Cuyo), distinto del de Globant, archivada por no tener sede local."
     }
   ],
   "instituciones": [

@@ -633,6 +633,60 @@
         0.177,
         0.134
       ]
+    },
+    "gpf-soluciones": {
+      "slug": "gpf-soluciones",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "gpf-soluciones.png",
+      "url": "https://gpf-soluciones.com.ar/wp-content/uploads/2016/11/cropped-logo-web.png",
+      "motivo": "img-logo",
+      "w": 100,
+      "h": 48,
+      "fmt": "png",
+      "puntos": 71,
+      "fondo": "claro",
+      "tinta": [
+        0.157,
+        0.157
+      ]
+    },
+    "coradir": {
+      "slug": "coradir",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "coradir.png",
+      "url": "https://coradir.com.ar/design/home/logo-coradir.webp",
+      "motivo": "json-ld",
+      "w": 344,
+      "h": 69,
+      "fmt": "webp",
+      "puntos": 67,
+      "fondo": "oscuro",
+      "tinta": [
+        0.003,
+        0.067
+      ]
+    },
+    "mercadolibre": {
+      "slug": "mercadolibre",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "mercadolibre.png",
+      "url": "https://http2.mlstatic.com/static/org-img/homesnw/mercado-libre.png",
+      "motivo": "json-ld",
+      "w": 200,
+      "h": 200,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.262,
+        0.922
+      ]
     }
   },
   "sin_logo": []
