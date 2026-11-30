@@ -478,7 +478,7 @@ JS_DIRECTORIO = r"""
   var directorio = d.getElementById('directorio');
 
   function normalizar(s) {
-    return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   }
 
   function control(k, v) {
