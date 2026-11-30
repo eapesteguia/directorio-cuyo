@@ -1,142 +1,161 @@
+/* Tech Cuyo — sistema visual.
+   Cero recursos externos (regla 4 de AGENTS.md): pilas de fuentes del sistema e íconos SVG inline.
+   Los colores son los de la propuesta aprobada (odd/referencia/propuesta-src/generar.py, CLARO y
+   OSCURO), que trae la tabla de contraste: los pares texto/fondo pasan WCAG AA en los dos modos.
+   El modo oscuro sigue la preferencia del sistema (prefers-color-scheme): no hay selector manual. */
+
+/* ---------- Tokens ---------- */
 :root{
-  --radius: 12px;
-  --background: #ffffff;
-  --foreground: #0c1116;
-  --card: #ffffff;
-  --card-foreground: #0c1116;
-  --popover: #ffffff;
-  --popover-foreground: #0c1116;
-  --primary: #0f766e;
-  --primary-foreground: #ffffff;
-  --secondary: #f8f9fa;
-  --secondary-foreground: #0c1116;
-  --muted: #f5f6f7;
-  --muted-foreground: #4b5563;
-  --accent: #e6f4f2;
-  --accent-foreground: #0b4f4a;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --ring: #0f766e;
+  color-scheme:light;
+  --papel:#f8f6f1;
+  --superficie:#ffffff;
+  --superficie-2:#f2efe8;
+  --tinta:#13181d;
+  --tinta-2:#4a525e;
+  --linea:#e3ded4;
+  --linea-fuerte:#8a8377;
+  --marca:#0f766e;
+  --marca-hover:#0b5f58;
+  --marca-tinta:#0b4f4a;
+  --marca-lavado:#e1efeb;
+  --sobre-marca:#ffffff;
+  --ocre:#a6461d;
+  --ocre-lavado:#f7e8dd;
+  --placa:#f3f0ea;
+  --placa-oscura:#171b1f;
+  --foco:#0f766e;
+  --sombra-1:0 1px 2px rgb(19 24 29 / .06);
+  --sombra-2:0 18px 40px -20px rgb(19 24 29 / .30), 0 2px 6px -2px rgb(19 24 29 / .08);
+
+  /* Tipografía: display con serifa, texto sans y datos en monoespaciada, todas del sistema. */
+  --f-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+  --f-texto:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-datos:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  /* Escala en rem que cae en px enteros (12/14/16/18/22/28); solo los dos titulares grandes son fluidos. */
+  --t-xs:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--t-xl:1.375rem;--t-2xl:1.75rem;
+  --t-3xl:clamp(1.875rem,1.4rem + 1.9vw,2.75rem);
+  --t-4xl:clamp(2.5rem,1.7rem + 3.6vw,4.5rem);
+  --e-1:.25rem;--e-2:.5rem;--e-3:.75rem;--e-4:1rem;--e-5:1.5rem;--e-6:2rem;--e-7:3rem;--e-8:4.5rem;
+  --r-1:6px;--r-2:10px;--r-3:16px;--r-pill:999px;
+  --ancho:1200px;--cabecera:64px;
+
+  /* Alias del diseño anterior: los componentes que todavía no se rediseñaron leen estas
+     variables. Apuntan a los tokens nuevos, así heredan la paleta y el modo oscuro sin tocar
+     su markup. Se borran cuando el último componente viejo deje de usarlas. */
+  --radius:12px;
+  --background:var(--superficie);
+  --foreground:var(--tinta);
+  --card:var(--superficie);
+  --card-foreground:var(--tinta);
+  --popover:var(--superficie);
+  --popover-foreground:var(--tinta);
+  --primary:var(--marca);
+  --primary-foreground:var(--sobre-marca);
+  --secondary:var(--superficie-2);
+  --secondary-foreground:var(--tinta);
+  --muted:var(--superficie-2);
+  --muted-foreground:var(--tinta-2);
+  --accent:var(--marca-lavado);
+  --accent-foreground:var(--marca-tinta);
+  --border:var(--linea);
+  --input:var(--linea);
+  --ring:var(--foco);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --papel:#0e1215;
+    --superficie:#182024;
+    --superficie-2:#12181b;
+    --tinta:#ece8e1;
+    --tinta-2:#a9b0b8;
+    --linea:#283137;
+    --linea-fuerte:#6e777f;
+    --marca:#40b9aa;
+    --marca-hover:#5fcabd;
+    --marca-tinta:#93ddd3;
+    --marca-lavado:#13302d;
+    --sobre-marca:#05201d;
+    --ocre:#e48d61;
+    --ocre-lavado:#3b2318;
+    --placa:#ebe7df;
+    --placa-oscura:#0a0d0f;
+    --foco:#5fcabd;
+    --sombra-1:0 1px 2px rgb(0 0 0 / .45);
+    --sombra-2:0 18px 40px -18px rgb(0 0 0 / .75), 0 2px 6px -2px rgb(0 0 0 / .5);
+  }
 }
 
+/* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:84px;
-  -webkit-text-size-adjust:100%;
-}
-body{
-  margin:0;
-  background:var(--background);
-  color:var(--foreground);
-  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:16px;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-a{color:inherit}
-img,svg{max-width:100%}
-button,input{font:inherit}
-:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--cabecera) + var(--e-4))}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 var(--t-md)/1.6 var(--f-texto);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none!important}
+/* Foco visible en todo lo interactivo; los componentes con radio propio lo pisan más abajo. */
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:var(--r-1)}
+::selection{background:var(--marca-lavado);color:var(--tinta)}
 
-.skip-link{
-  position:absolute;
-  left:12px;
-  top:-60px;
-  z-index:100;
-  padding:9px 14px;
-  border-radius:8px;
-  background:var(--foreground);
-  color:var(--background);
-  font-size:13px;
-  text-decoration:none;
-}
-.skip-link:focus{top:12px}
+.envoltura{width:min(100% - 2.5rem, var(--ancho));margin-inline:auto}
+.vo{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:var(--e-4);top:-100px;z-index:50;background:var(--tinta);color:var(--papel);padding:var(--e-2) var(--e-4);border-radius:var(--r-1);text-decoration:none;font-weight:600}
+.saltar:focus{top:var(--e-3)}
 
-.wrap{
-  width:100%;
-  max-width:1120px;
-  margin:0 auto;
-  padding:0 clamp(16px,4vw,28px);
-}
+.sobretitulo{display:inline-flex;align-items:center;gap:var(--e-2);font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.pulso{width:8px;height:8px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px var(--marca-lavado);flex:none}
 
-/* Header */
-.site-header{
-  position:sticky;
-  top:0;
-  z-index:40;
-  border-bottom:1px solid var(--border);
-  background:color-mix(in srgb, var(--background) 88%, transparent);
-  -webkit-backdrop-filter:saturate(160%) blur(10px);
-  backdrop-filter:saturate(160%) blur(10px);
+/* ---------- Botones ---------- */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-5);border-radius:var(--r-pill);border:1px solid transparent;background:var(--marca);color:var(--sobre-marca);font-weight:600;font-size:var(--t-sm);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,transform .15s,border-color .15s}
+.boton:hover{background:var(--marca-hover)}
+.boton:active{transform:translateY(1px)}
+.boton svg{width:16px;height:16px}
+.boton--chico{min-height:38px;padding:0 var(--e-4)}
+.boton--fantasma{background:transparent;color:var(--tinta);border-color:var(--linea-fuerte)}
+.boton--fantasma:hover{background:var(--superficie-2)}
+
+/* ---------- Cabecera ---------- */
+.cabecera{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--papel) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linea)}
+.cabecera-fila{display:flex;align-items:center;gap:var(--e-5);min-height:var(--cabecera)}
+.marca-sitio{display:inline-flex;align-items:center;gap:var(--e-2);text-decoration:none;font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.marca-sitio svg{width:30px;height:30px;flex:none}
+.marca-sitio b{color:var(--marca);font-weight:600}
+.nav-principal ul{display:flex;gap:var(--e-1)}
+.nav-principal a{display:block;padding:var(--e-2) var(--e-3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:500;text-decoration:none;color:var(--tinta-2);white-space:nowrap}
+.nav-principal a:hover,.nav-principal a[aria-current]{color:var(--tinta);background:var(--superficie-2)}
+.cabecera-acciones{margin-left:auto;display:flex;align-items:center;gap:var(--e-2)}
+/* En mobile la cabecera deja de ser fija y la navegación baja a una segunda fila;
+   "Sumá tu empresa" queda visible en la primera, al lado de la marca. */
+@media (max-width:719px){
+  .cabecera{position:relative}
+  .cabecera-fila{flex-wrap:wrap;gap:0 var(--e-3);padding-top:var(--e-2)}
+  .nav-principal{order:3;width:100%;margin-inline:calc(var(--e-3) * -1)}
+  .nav-principal ul{overflow-x:auto;padding-bottom:var(--e-2)}
 }
-.header-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  min-height:64px;
-}
-.brand{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  min-width:0;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:750;
-  letter-spacing:-.02em;
-}
-.brand-mark{
-  display:grid;
-  place-items:center;
-  width:32px;
-  height:32px;
-  flex:none;
-  border-radius:9px;
-  background:var(--primary);
-  color:var(--primary-foreground);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.03em;
-}
-.brand-text{
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.site-nav{
-  display:flex;
-  align-items:center;
-  gap:clamp(10px,2.2vw,22px);
-  font-size:13.5px;
-  font-weight:550;
-}
-.site-nav a{
-  text-decoration:none;
-  color:var(--muted-foreground);
-  padding:4px 0;
-  border-bottom:2px solid transparent;
-  white-space:nowrap;
-}
-.site-nav a:hover{color:var(--foreground)}
-.site-nav a.activo{
-  color:var(--foreground);
-  border-bottom-color:var(--primary);
-}
-.site-nav .nav-cta{
-  display:none;
-  padding:7px 12px;
-  border:1px solid var(--primary);
-  border-radius:999px;
-  color:var(--primary);
-  font-weight:650;
-}
-.site-nav .nav-cta:hover{
-  background:var(--primary);
-  color:var(--primary-foreground);
-}
+@media (max-width:380px){.cabecera-acciones .boton{padding:0 var(--e-3)}}
+
+/* ---------- Pie ---------- */
+.pie{padding-block:var(--e-7) var(--e-6);border-top:1px solid var(--linea);font-size:var(--t-sm);color:var(--tinta-2)}
+.pie-grilla{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--e-5);align-items:flex-start}
+.pie .marca-sitio{font-size:var(--t-lg);color:var(--tinta)}
+.pie-texto{margin-top:var(--e-2);max-width:44ch}
+.pie nav ul{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-5)}
+.pie nav a{color:var(--tinta)}
+.pie nav a:hover{color:var(--marca-tinta)}
+/* La firma es texto corrido (no flex) para que los espacios alrededor de los enlaces no se pierdan.
+   El Zonda es un ícono con nombre accesible, no un control: no recibe foco. */
+.firma{width:100%;margin-top:var(--e-5);padding-top:var(--e-4);border-top:1px solid var(--linea);font-size:var(--t-xs)}
+.firma a{color:var(--tinta)}
+.zonda{display:inline-block;vertical-align:-5px;width:18px;height:18px;margin-inline:2px;color:var(--marca)}
+
+/* ---------- Componentes del diseño anterior ----------
+   Lo que sigue es el sistema viejo, todavía en uso por el home, la ficha, el ecosistema y el 404.
+   Lee los alias de color de arriba; cada página lo reemplaza cuando se rediseña. */
 
 /* Main + shared type */
 .site-main{padding-bottom:clamp(32px,6vw,64px)}
@@ -205,12 +224,11 @@ button,input{font:inherit}
   font-size:16px;
   font-weight:650;
   text-decoration:none;
-  box-shadow:0 1px 2px rgba(12,17,22,.06);
+  box-shadow:var(--sombra-1);
   transition:background .15s,transform .15s;
 }
 .btn-hero::after{content:"→";font-weight:400}
-.btn-hero:hover{background:color-mix(in srgb, var(--primary) 88%, #000);transform:translateY(-1px)}
-.btn-hero:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.btn-hero:hover{background:var(--marca-hover);transform:translateY(-1px)}
 .search{
   display:flex;
   align-items:center;
@@ -220,7 +238,7 @@ button,input{font:inherit}
   border:1px solid var(--border);
   border-radius:14px;
   background:var(--background);
-  box-shadow:0 1px 2px rgba(12,17,22,.04);
+  box-shadow:var(--sombra-1);
   transition:border-color .15s,box-shadow .15s;
 }
 .search:focus-within{
@@ -243,7 +261,7 @@ button,input{font:inherit}
   color:var(--foreground);
   font-size:16px;
 }
-.search input::placeholder{color:#6b7280}
+.search input::placeholder{color:var(--muted-foreground)}
 .search input::-webkit-search-cancel-button{cursor:pointer}
 .search-go{
   flex:none;
@@ -255,7 +273,7 @@ button,input{font:inherit}
   font-weight:650;
   text-decoration:none;
 }
-.search-go:hover{background:color-mix(in srgb, var(--primary) 88%, #000)}
+.search-go:hover{background:var(--marca-hover)}
 .search-note{
   margin:10px 0 0;
   font-size:12.5px;
@@ -296,12 +314,16 @@ button,input{font:inherit}
 .cta-box.centrado p{max-width:62ch;margin-left:auto;margin-right:auto}
 .cta-box.centrado .cta-mail{margin-top:18px}
 
-/* Stats */
+/* Stats
+   Las líneas entre cifras salen del fondo de la grilla asomando por el gap de 1px. Por eso el
+   ancho se limita con width y no con padding: el padding lateral dejaba ese fondo gris a los
+   costados, como dos bandas. */
 .stats{
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
   gap:1px;
-  margin:4px 0 clamp(40px,7vw,68px);
+  width:min(100% - 2.5rem, var(--ancho));
+  margin:4px auto clamp(40px,7vw,68px);
   border:1px solid var(--border);
   border-radius:var(--radius);
   overflow:hidden;
@@ -408,17 +430,20 @@ button,input{font:inherit}
   cursor:pointer;
   transition:background .12s,border-color .12s,color .12s;
 }
-.chip:hover{border-color:#cbd5e1}
+.chip:hover{border-color:var(--linea-fuerte)}
 .chip[aria-pressed="true"]{
   border-color:var(--primary);
   background:var(--primary);
   color:var(--primary-foreground);
 }
+/* El conteo usa un color con contraste AA en vez de opacidad: con .78 el blanco sobre el
+   chip activo bajaba de 4,5:1. */
 .chip .n{
   font-size:12px;
-  opacity:.78;
+  color:var(--muted-foreground);
   font-variant-numeric:tabular-nums;
 }
+.chip[aria-pressed="true"] .n{color:inherit}
 .results-bar{
   display:flex;
   align-items:baseline;
@@ -460,7 +485,7 @@ button,input{font:inherit}
 }
 .emp-card:hover{
   border-color:var(--primary);
-  box-shadow:0 14px 30px -22px rgba(12,17,22,.45);
+  box-shadow:var(--sombra-2);
   transform:translateY(-2px);
 }
 .emp-top{
@@ -468,6 +493,18 @@ button,input{font:inherit}
   align-items:flex-start;
   gap:11px;
   min-width:0;
+}
+/* Monograma (empresas sin logo). Faltaba esta regla base: build.py pasa el tono en --mono-h,
+   derivado del nombre, y el fondo queda en L=32% para que el texto blanco pase AA en cualquier
+   tono (peor caso, el amarillo: 5,1:1). */
+.mono{
+  display:grid;
+  place-items:center;
+  background:hsl(var(--mono-h,174) 38% 32%);
+  color:#fff;
+  font-family:var(--f-display);
+  font-weight:600;
+  line-height:1;
 }
 .mono-sm{
   width:42px;
@@ -492,7 +529,9 @@ button,input{font:inherit}
   padding:7px 8px;
   border:1px solid var(--border);
   border-radius:10px;
-  background:#ffffff;
+  /* La placa queda clara también en modo oscuro: los logos están pensados para fondo claro.
+     multiply funde el blanco de los PNG/JPG sin transparencia con el tono de la placa. */
+  background:var(--placa);
 }
 .marca img{
   display:block;
@@ -501,11 +540,13 @@ button,input{font:inherit}
   max-width:100%;
   max-height:100%;
   object-fit:contain;
+  mix-blend-mode:multiply;
 }
 .marca-oscura{
-  background:#14181d;
-  border-color:#252d38;
+  background:var(--placa-oscura);
+  border-color:var(--placa-oscura);
 }
+.marca-oscura img{mix-blend-mode:screen}
 .marca-lg{
   height:clamp(56px,10vw,80px);
   min-width:clamp(56px,10vw,80px);
@@ -660,9 +701,9 @@ button,input{font:inherit}
 .ficha{
   max-width:1040px;
   margin:0 auto;
-  /* .ficha no vive dentro de .wrap: sin padding inline el contenido tocaba el borde en
-     mobile (h1 en x=0). Mismo gutter que el header/footer. */
-  padding:clamp(24px,4vw,42px) clamp(16px,4vw,28px) 0;
+  /* .ficha no vive dentro de .envoltura: sin padding inline el contenido tocaba el borde en
+     mobile (h1 en x=0). Mismo gutter que la cabecera y el pie (1.25rem). */
+  padding:clamp(24px,4vw,42px) 1.25rem 0;
 }
 .back-link{
   display:inline-flex;
@@ -964,134 +1005,6 @@ button,input{font:inherit}
 }
 .eco-dom:hover{border-bottom-color:var(--primary)}
 
-/* Footer */
-.site-footer{
-  padding:28px 0 42px;
-  border-top:1px solid var(--border);
-  color:var(--muted-foreground);
-  font-size:13px;
-}
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  gap:22px;
-}
-.footer-copy{min-width:0;max-width:72ch}
-.footer-brand{margin:0 0 7px}
-.footer-brand strong{color:var(--foreground)}
-.footer-note{
-  margin:0;
-  font-size:12.5px;
-  line-height:1.55;
-}
-/* El tooltip vive en un <span> HTML: los pseudo-elementos ::before/::after
-   no se generan sobre elementos <svg> en Firefox/Safari, así que no los uso ahí. */
-.footer-wind-wrap{
-  position:relative;
-  display:inline-block;
-  vertical-align:-2px;
-  margin:0 1px;
-  line-height:0;
-  cursor:help;
-  outline:none;
-}
-.footer-wind{
-  width:13px;
-  height:13px;
-  display:block;
-  color:var(--primary);
-  overflow:visible;
-  transition:transform .18s ease;
-}
-.footer-wind-wrap:hover .footer-wind,
-.footer-wind-wrap:focus-visible .footer-wind{
-  transform:translateY(-1px) rotate(-6deg);
-}
-.footer-wind-wrap::after{
-  content:"Viento Zonda!";
-  position:absolute;
-  left:50%;
-  bottom:calc(100% + 7px);
-  transform:translateX(-50%) translateY(3px);
-  padding:3px 7px;
-  background:var(--foreground);
-  color:var(--card);
-  font-family:inherit;
-  font-size:10.5px;
-  font-weight:600;
-  line-height:1.3;
-  letter-spacing:.01em;
-  border-radius:5px;
-  white-space:nowrap;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity .16s ease, transform .16s ease, visibility .16s;
-  z-index:5;
-}
-.footer-wind-wrap::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:calc(100% + 2px);
-  transform:translateX(-50%) translateY(3px);
-  border:4px solid transparent;
-  border-top-color:var(--foreground);
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity .16s ease, transform .16s ease, visibility .16s;
-  z-index:5;
-}
-.footer-wind-wrap:hover::after,
-.footer-wind-wrap:hover::before,
-.footer-wind-wrap:focus-visible::after,
-.footer-wind-wrap:focus-visible::before{
-  opacity:1;
-  visibility:visible;
-  transform:translateX(-50%) translateY(0);
-}
-/* En pantallas táctiles no hay hover: el tap enfoca el span y muestra el tooltip. */
-@media (hover:none){
-  .footer-wind-wrap:focus::after,
-  .footer-wind-wrap:focus::before{
-    opacity:1;
-    visibility:visible;
-    transform:translateX(-50%) translateY(0);
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  .footer-wind,
-  .footer-wind-wrap::after,
-  .footer-wind-wrap::before{transition:none}
-  .footer-wind-wrap:hover .footer-wind,
-  .footer-wind-wrap:focus-visible .footer-wind{transform:none}
-}
-.footer-note a{
-  color:var(--primary);
-  font-weight:600;
-  text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb, var(--primary) 26%, transparent);
-}
-.footer-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  font-size:13px;
-}
-.footer-links a{
-  text-decoration:none;
-  color:var(--muted-foreground);
-  white-space:nowrap;
-}
-.footer-links a:hover{color:var(--foreground)}
-
-@media (min-width:900px){
-  .site-nav .nav-cta{display:inline-block}
-}
-
 @media (max-width:900px){
   .ficha-grid{grid-template-columns:minmax(0,1fr)}
   .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1111,17 +1024,10 @@ button,input{font:inherit}
 
 @media (max-width:600px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .brand-text{font-size:13px}
-  .site-nav{gap:10px;font-size:13px}
   .search{padding-left:12px}
   .search-go{padding:8px 10px}
   .ficha-head{gap:12px}
   .cta-box::after{right:-130px;top:-130px}
-}
-
-@media (max-width:400px){
-  .brand-text{display:none}
-  .site-nav .nav-cta{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1134,11 +1040,11 @@ button,input{font:inherit}
 
 /* FIX (revisión de Hermes): las secciones no tenían contenedor horizontal y el
    contenido quedaba pegado al borde (h1 en x=0 a 1280px). Se replica el ancho de
-   .wrap con padding-inline, sin tocar el fondo full-bleed de cada sección. */
+   .envoltura (el de la cabecera y el pie) con padding-inline, sin tocar el fondo
+   full-bleed de cada sección. .stats no va acá: limita su ancho con width (ver arriba). */
 .hero,
-.stats,
 .section,
 .eco-hero,
 .eco-group {
-  padding-inline: max(clamp(16px, 4vw, 28px), calc((100% - 1120px) / 2 + clamp(16px, 4vw, 28px)));
+  padding-inline: max(1.25rem, calc((100% - var(--ancho)) / 2));
 }

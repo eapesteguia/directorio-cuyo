@@ -723,8 +723,10 @@ def render_base(
         .replace("__CONTENIDO__", contenido)
         .replace("__GTM_HEAD__", GTM_HEAD)
         .replace("__GTM_BODY__", GTM_BODY)
-        .replace("__NAV_INICIO__", 'class="activo"' if activo == "inicio" else "")
-        .replace("__NAV_ECO__", 'class="activo"' if activo == "eco" else "")
+        # La sección activa se marca con aria-current (la cabecera lo usa también para el estilo):
+        # "page" cuando el enlace es la página misma, "true" cuando es la sección que la contiene.
+        .replace("__NAV_INICIO__", ' aria-current="true"' if activo == "inicio" else "")
+        .replace("__NAV_ECO__", ' aria-current="page"' if activo == "eco" else "")
     )
 
 
