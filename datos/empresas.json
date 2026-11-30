@@ -47,7 +47,7 @@
       "nombre": "Possumus",
       "tipo_entidad": "empresa",
       "provincia": "Mendoza",
-      "ciudad": "Mendoza",
+      "ciudad": "San Rafael",
       "web": "possumus.tech",
       "descripcion": "Ingeniería de software, datos y cloud sobre Microsoft Azure; partner de Microsoft.",
       "vertical": "software",
@@ -73,7 +73,8 @@
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "fuente_alta": "camara",
+      "notas_internas": "Ciudad corregida el 2026-11-30: LinkedIn declara «san rafael, mendoza» para Possumus SRL; la ficha decía sólo «Mendoza»."
     },
     {
       "slug": "solus",
@@ -527,7 +528,7 @@
       "razon_social": "GPower S.A.",
       "tipo_entidad": "empresa",
       "provincia": "Mendoza",
-      "ciudad": "Mendoza",
+      "ciudad": "Maipú",
       "web": "gpowersa.com",
       "descripcion": "Inspección inteligente de ductos con tecnología y herramientas propias para Oil & Gas.",
       "vertical": "iot",
@@ -551,7 +552,8 @@
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "fuente_alta": "camara",
+      "notas_internas": "Ciudad corregida el 2026-11-30: Coquimbito, Maipú (Mendoza) según el registro de proveedores de indumas.com y según un gerente de operaciones con base en Guaymallén. La ficha decía «Mendoza». Ojo: existe otra «GPower S.A.» en LinkedIn con sede en Buenos Aires, de otro rubro; no es esta."
     },
     {
       "slug": "mateware",
@@ -693,7 +695,8 @@
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "fuente_alta": "camara",
+      "notas_internas": "Ubicación con respaldo débil (registrado el 2026-11-30): su sitio no publica dirección en ninguna página y LinkedIn declara la sede en Acassuso, Buenos Aires. Lo que la ata a San Luis es la membresía de CISTIC y una nota propia de 2018 («En San Luis, hay equipo», beclevercorp.com/novedades). Se deja publicada como presencia comercial en Cuyo, pero si el criterio es sede principal, corresponde archivarla."
     },
     {
       "slug": "underc0de",
@@ -1027,7 +1030,7 @@
       "nombre": "Gestioo",
       "tipo_entidad": "empresa",
       "provincia": "San Luis",
-      "ciudad": "San Luis",
+      "ciudad": "La Punta",
       "web": "gestioo.com",
       "descripcion": "Consultoría y gestión integral de empresas, con foco en procesos y sistemas.",
       "vertical": "consultoria",
@@ -1047,11 +1050,17 @@
           "campo": "sitio",
           "url": "https://gestioo.com",
           "fecha": "2026-11-27"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://gestioo.com/contacto",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "fuente_alta": "camara",
+      "notas_internas": "Ciudad corregida el 2026-11-30: su página de contacto declara oficina en Av. Universitaria s/n, PILP II, Oficina 2103, La Punta (San Luis), con otras sedes en Panamá y Miami Beach. La ficha decía «San Luis»."
     },
     {
       "slug": "inwork",
@@ -1059,27 +1068,25 @@
       "tipo_entidad": "empresa",
       "provincia": "San Luis",
       "ciudad": "San Luis",
-      "web": "inwork.com.ar",
-      "descripcion": "Consultoría para pymes: sistemas, reclutamiento y mejora de procesos.",
-      "vertical": "consultoria",
-      "tipo_oferta": "consultoria",
-      "contacto": {
-        "email": "info@inwork.com.ar"
-      },
-      "confianza": {
-        "descripcion": "verificada",
-        "contacto": "verificada"
-      },
+      "web": "",
+      "descripcion": "",
+      "vertical": "",
+      "tipo_oferta": "",
+      "contacto": {},
+      "confianza": {},
       "fuentes": [
         {
           "campo": "sitio",
-          "url": "https://inwork.com.ar",
-          "fecha": "2026-11-27"
+          "url": "https://inwork.com.ar/",
+          "fecha": "2026-11-30"
         }
       ],
-      "estado": "publicada",
-      "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "estado": "archivada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "stack": [],
+      "exporta": "sin dato",
+      "notas_internas": "Archivada 2026-11-30 por error de identidad: la ficha se construyó sobre inwork.com.ar, pero ese dominio es de Inwork Consultores de Resistencia, Chaco (Roque Sáenz Peña 653, +54 9 362 422-1962), una empresa sin relación con San Luis. El socio de CISTIC que figura en el padrón como «Inwork» es en realidad Inworx: su logo dice inwork y enlaza a inworx.com, dominio que no responde. No hay evidencia de una Inwork radicada en Cuyo, así que se archiva en vez de corregir la ciudad. Si aparece la empresa real, se da de alta con slug nuevo."
     },
     {
       "slug": "grupo-oeste",
