@@ -91,7 +91,7 @@ ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 # del home ("Contrastamos contra el sitio de la empresa") y de cómo se cargaron los datos (lo
 # "declarado" cita lo que la empresa informa de sí misma en un padrón o perfil).
 LEYENDA_CONFIANZA = (
-    "<b>Verificada:</b> la contrastamos contra la fuente citada. "
+    "<b>Verificada:</b> la contrastamos contra el sitio de la empresa u otra fuente pública. "
     "<b>Declarada:</b> la informa la propia empresa. "
     "<b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. "
     "Sin fuente, un dato no se publica."
@@ -430,7 +430,7 @@ def fila(x: dict, root: str) -> str:
     elif x.get("exporta") == "no":
         exporta = "No"
     else:
-        exporta = '<span class="t-dato">No declarado</span>'
+        exporta = '<span class="t-dato">Sin declarar</span>'
     return f"""              <tr data-slug="{e(x['slug'])}">
                 <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a></div></td>
                 <td>{e(VERTICALES[x['vertical']])}</td>
@@ -786,7 +786,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     </div>
     <div class="porque-grilla">
       <article class="porque-item"><span class="porque-num" aria-hidden="true">01</span><h3>Fichas comparables</h3><p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p></article>
-      <article class="porque-item"><span class="porque-num" aria-hidden="true">02</span><h3>Datos chequeables</h3><p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">02</span><h3>Datos chequeables</h3><p>Contrastamos contra el sitio de la empresa. Cada ficha muestra sus fuentes, la fecha de revisión y qué tan verificado está cada dato.</p></article>
       <article class="porque-item"><span class="porque-num" aria-hidden="true">03</span><h3>El filtro vive en la URL</h3><p>Provincia, rubro, tipo de oferta, exportación y búsqueda libre. El filtro queda en la URL, así se comparte un enlace concreto.</p></article>
     </div>
   </div>
