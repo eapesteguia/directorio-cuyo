@@ -1099,6 +1099,23 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     )
 
 
+def institucion(i: dict) -> str:
+    """Tarjeta de institución: la misma .ficha de las empresas, sin placa (no hay logos de instituciones).
+
+    Con web, el nombre es el único enlace y su ::after estira el clic a toda la tarjeta, como en el
+    directorio; el dominio va al pie. Sin web no hay enlace ni pie, y la tarjeta no reacciona al hover.
+    """
+    if not i.get("web"):
+        return (f'<li class="ficha ficha--estatica"><div class="ficha-cuerpo"><h3 class="ficha-nombre">{e(i["nombre"])}</h3>'
+                f'<p class="ficha-desc">{e(i["detalle"])}</p></div></li>')
+    ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
+    return (f'<li class="ficha"><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
+            f'<a class="ficha-enlace" href="{e(url_externa(i["web"]))}" target="_blank" rel="noopener noreferrer">'
+            f'{e(i["nombre"])}<span class="vo"> (se abre en otra pestaña)</span></a></h3>'
+            f'<p class="ficha-desc">{e(i["detalle"])}</p></div>'
+            f'<div class="ficha-pie"><span class="dominio">{e(dominio(i["web"]))}</span>{ir}</div></li>')
+
+
 def pagina_ecosistema(data: dict, base: str) -> str:
     inst = data.get("instituciones", [])
     grupos = [
@@ -1110,42 +1127,44 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
     ]
+    # Cada grupo es una fila del registro: título y cantidad a la izquierda, tarjetas a la derecha.
     bloques = []
     for clave, titulo in grupos:
         items = [i for i in inst if i.get("tipo") == clave]
         if not items:
             continue
-        tarjetas = []
-        for i in items:
-            dom = ""
-            if i.get("web"):
-                dom = f'<a class="eco-dom" href="{e(url_externa(i["web"]))}" target="_blank" rel="noopener noreferrer">{e(i["web"])}</a>'
-            tarjetas.append(
-                f'        <article class="eco-card"><h3>{e(i["nombre"])}</h3><p>{e(i["detalle"])}</p>{dom}</article>'
-            )
+        ident = f"grupo-{normalizar(clave)}"
+        cantidad = f"{len(items)} institución" if len(items) == 1 else f"{len(items)} instituciones"
+        tarjetas = chr(10).join(f"        {institucion(i)}" for i in items)
         bloques.append(
-            f"""<section class="eco-group">
-  <div class="eco-head"><h2><span class="eco-count">{len(items)}</span>{e(titulo)}</h2></div>
-  <div class="eco-grid">
-{chr(10).join(tarjetas)}
-  </div>
-</section>"""
+            f"""    <section class="conjunto" aria-labelledby="{ident}">
+      <div class="conjunto-cabecera"><h2 id="{ident}">{e(titulo)}</h2><p class="conjunto-n">{cantidad}</p></div>
+      <ul class="fichas" role="list">
+{tarjetas}
+      </ul>
+    </section>"""
         )
 
     camaras = sum(1 for i in inst if i.get("tipo") == "cámara")
     universidades = sum(1 for i in inst if i.get("tipo") == "universidad")
+    registro = [("Instituciones", len(inst)), ("Cámaras", camaras), ("Universidades", universidades)]
+    registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
 
-    contenido = f"""<section class="eco-hero">
-  <p class="eyebrow">El ecosistema</p>
-  <h1>Las instituciones que sostienen el sector tech de Cuyo.</h1>
-  <p>Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Las listamos aparte de las empresas a propósito ;)</p>
-  <div class="eco-meta">
-    <span class="tag">{len(inst)} instituciones</span>
-    <span class="tag">{camaras} cámaras</span>
-    <span class="tag">{universidades} universidades</span>
+    contenido = f"""<section class="hero hero--pagina" aria-labelledby="titulo-eco">
+  {curvas()}
+  <div class="envoltura">
+    <p class="sobretitulo aparece" style="--i:0">El ecosistema · Mendoza · San Juan · San Luis</p>
+    <h1 id="titulo-eco" class="aparece" style="--i:1">Las instituciones que sostienen <em>el sector tech de Cuyo.</em></h1>
+    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. Las listamos aparte de las empresas a propósito ;)</p>
+    <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
-{chr(10).join(bloques)}"""
+
+<div class="ecosistema">
+  <div class="envoltura">
+{chr(10).join(bloques)}
+  </div>
+</div>"""
 
     return render_base(
         base,
@@ -1181,16 +1200,14 @@ def robots() -> str:
 
 def pagina_404(base: str, total: int) -> str:
     """Vercel sirve 404.html para cualquier ruta que no exista: usamos rutas absolutas."""
-    contenido = f"""<section class="section" style="padding-top:clamp(40px,8vw,96px)">
-  <div class="section-head centrado">
-    <p class="eyebrow">Error 404</p>
-    <h2>Esta página no existe (o cambió de lugar).</h2>
-    <p>Las {total} fichas del directorio y el ecosistema siguen donde estaban.</p>
+    contenido = f"""<section class="hero hero--pagina error" aria-labelledby="titulo-404">
+  {curvas()}
+  <div class="envoltura">
+    <p class="sobretitulo">Error 404</p>
+    <h1 id="titulo-404">Esta página no existe (o cambió de lugar).</h1>
+    <p class="bajada">Las {total} fichas del directorio y el ecosistema siguen donde estaban.</p>
+    <p class="error-acciones"><a class="boton" href="/">Ir al directorio</a><a class="boton boton--fantasma" href="/ecosistema.html">Ver el ecosistema</a></p>
   </div>
-  <p class="ficha-chips">
-    <a class="tag" href="/">Ir al directorio</a>
-    <a class="tag" href="/ecosistema.html">Ver el ecosistema</a>
-  </p>
 </section>"""
     return render_base(
         base,
@@ -1230,6 +1247,7 @@ def render_base(
         .replace("__GTM_BODY__", GTM_BODY)
         # La sección activa se marca con aria-current (la cabecera lo usa también para el estilo):
         # "page" cuando el enlace es la página misma, "true" cuando es la sección que la contiene.
+        # El valor trae su espacio inicial porque el marcador va pegado al href en base.html.
         .replace("__NAV_INICIO__", ' aria-current="true"' if activo == "inicio" else "")
         .replace("__NAV_ECO__", ' aria-current="page"' if activo == "eco" else "")
     )

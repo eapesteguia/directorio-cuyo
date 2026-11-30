@@ -38,28 +38,6 @@
   --e-1:.25rem;--e-2:.5rem;--e-3:.75rem;--e-4:1rem;--e-5:1.5rem;--e-6:2rem;--e-7:3rem;--e-8:4.5rem;
   --r-1:6px;--r-2:10px;--r-3:16px;--r-pill:999px;
   --ancho:1200px;--cabecera:64px;
-
-  /* Alias del diseño anterior: los componentes que todavía no se rediseñaron leen estas
-     variables. Apuntan a los tokens nuevos, así heredan la paleta y el modo oscuro sin tocar
-     su markup. Se borran cuando el último componente viejo deje de usarlas. */
-  --radius:12px;
-  --background:var(--superficie);
-  --foreground:var(--tinta);
-  --card:var(--superficie);
-  --card-foreground:var(--tinta);
-  --popover:var(--superficie);
-  --popover-foreground:var(--tinta);
-  --primary:var(--marca);
-  --primary-foreground:var(--sobre-marca);
-  --secondary:var(--superficie-2);
-  --secondary-foreground:var(--tinta);
-  --muted:var(--superficie-2);
-  --muted-foreground:var(--tinta-2);
-  --accent:var(--marca-lavado);
-  --accent-foreground:var(--marca-tinta);
-  --border:var(--linea);
-  --input:var(--linea);
-  --ring:var(--foco);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -104,6 +82,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 .envoltura{width:min(100% - 2.5rem, var(--ancho));margin-inline:auto}
 .vo{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Contenedor de los <symbol> que se reusan con <use> (ícono de la marca): no ocupa lugar. */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 .saltar{position:absolute;left:var(--e-4);top:-100px;z-index:50;background:var(--tinta);color:var(--papel);padding:var(--e-2) var(--e-4);border-radius:var(--r-1);text-decoration:none;font-weight:600}
 .saltar:focus{top:var(--e-3)}
 .no-js .solo-js{display:none!important}
@@ -316,6 +296,10 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .dominio{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sello{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 9px;border-radius:var(--r-pill);background:var(--ocre-lavado);color:var(--ocre);font:600 var(--t-xs)/1.6 var(--f-texto)}
 .sello svg{width:12px;height:12px}
+/* Ícono de "sale del sitio" al pie (tarjetas de instituciones). */
+.ficha-pie .ir{width:14px;height:14px;flex:none}
+/* Sin enlace no hay a dónde ir: la tarjeta no se levanta con el hover. */
+.ficha--estatica:hover{transform:none;box-shadow:var(--sombra-1);border-color:var(--linea)}
 
 /* ---------- Vista tabla ---------- */
 .tabla-envoltura{overflow-x:auto;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3)}
@@ -446,6 +430,42 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
   .ficha-lead{font-size:var(--t-xl);padding-block:var(--e-5)}
 }
 
+/* ---------- Páginas internas: cabecera (ecosistema y 404) ----------
+   El mismo lenguaje del hero de la home (sobretítulo en mono, titular con serifa, bajada y
+   curvas de nivel), en una sola columna y con margen inferior propio. */
+.hero--pagina{padding-bottom:var(--e-7)}
+/* Por encima de las curvas, que están posicionadas. */
+.hero--pagina .envoltura{position:relative}
+.hero--pagina h1{max-width:17ch}
+.hero--pagina .bajada{max-width:52ch}
+/* Registro en una línea: número con serifa y rótulo en mono, separados por filetes.
+   En el HTML el rótulo va primero (dt antes de dd); row-reverse pone el número adelante. */
+.registro-linea{display:flex;flex-wrap:wrap;row-gap:var(--e-2);margin:var(--e-6) 0 0}
+.registro-linea div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:var(--e-2);padding-inline:var(--e-4);border-left:1px solid var(--linea)}
+.registro-linea div:first-child{padding-left:0;border-left:0}
+.registro-linea dt{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.registro-linea dd{margin:0;font:600 var(--t-xl)/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums}
+/* En pantallas chicas la línea se parte: sin filetes, para que ningún renglón empiece con uno. */
+@media (max-width:599px){
+  .registro-linea{column-gap:var(--e-5)}
+  .registro-linea div{padding-inline:0;border-left:0}
+}
+
+/* ---------- Ecosistema ----------
+   Cada grupo es una fila: título y cantidad a la izquierda, tarjetas a la derecha. Las tarjetas
+   son la .ficha del directorio, sobre el mismo fondo que el directorio de la home. */
+.ecosistema{padding-block:var(--e-3) var(--e-8);background:var(--superficie-2)}
+.conjunto{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--e-4) var(--e-6);padding-block:var(--e-6);border-top:1px solid var(--linea)}
+.conjunto:first-child{border-top:0}
+.conjunto-cabecera h2{font-size:var(--t-2xl)}
+.conjunto-n{margin-top:var(--e-2);font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+@media (max-width:819px){.conjunto{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 404 ---------- */
+/* Sin borde inferior: la sección toca el pie, que ya trae su filete. */
+.error{display:grid;align-items:center;min-height:min(72vh,640px);border-bottom:0}
+.error-acciones{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-6)}
+
 /* ---------- Movimiento (solo si el sistema no pide reducirlo) ---------- */
 @media (prefers-reduced-motion:no-preference){
   .aparece{animation:subir .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
@@ -455,191 +475,7 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
   @keyframes crecer{from{transform:scaleY(0)}}
   @keyframes salir{from{opacity:0;transform:translateY(24px)}}
 }
-
-/* ---------- Componentes del diseño anterior ----------
-   Lo que sigue es el sistema viejo, todavía en uso por el ecosistema y el 404.
-   Lee los alias de color de arriba; cada página lo reemplaza cuando se rediseña. */
-
-/* Main + shared type */
-.site-main{padding-bottom:clamp(32px,6vw,64px)}
-.section{
-  padding:clamp(38px,6.5vw,68px) 0;
-  border-top:1px solid var(--border);
-}
-.eyebrow{
-  margin:0 0 10px;
-  font-size:12px;
-  line-height:1.2;
-  font-weight:750;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--primary);
-}
-.section-head{
-  max-width:760px;
-  margin:0 0 clamp(20px,4vw,34px);
-}
-.section-head h2,
-.section h1{
-  margin:0 0 12px;
-  font-size:clamp(26px,4.2vw,40px);
-  line-height:1.08;
-  font-weight:800;
-  letter-spacing:-.035em;
-  text-wrap:balance;
-}
-.section-head p{
-  margin:0;
-  max-width:64ch;
-  color:var(--muted-foreground);
-  font-size:15.5px;
-}
-/* Encabezado de sección centrado (404). */
-.section-head.centrado{
-  max-width:780px;
-  margin-left:auto;
-  margin-right:auto;
-  text-align:center;
-}
-.section-head.centrado p{
-  margin-left:auto;
-  margin-right:auto;
-}
-
-.tag{
-  display:inline-flex;
-  align-items:center;
-  max-width:100%;
-  padding:4px 9px;
-  border-radius:999px;
-  background:var(--accent);
-  color:var(--accent-foreground);
-  font-size:12px;
-  line-height:1.15;
-  font-weight:650;
-  letter-spacing:.01em;
-  white-space:normal;
-  overflow-wrap:anywhere;
-}
-
-/* Fila de enlaces del 404 (era de la ficha vieja). */
-.ficha-chips{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:0 0 22px;
-}
-
-/* Ecosistema */
-.eco-hero{
-  padding-top:clamp(22px,4.5vw,42px);
-  padding-bottom:clamp(30px,5vw,46px);
-  text-align:center;
-}
-.eco-hero .eyebrow{color:var(--primary)}
-.eco-hero h1{
-  max-width:20ch;
-  margin:0 auto 16px;
-  font-size:clamp(32px,5.4vw,54px);
-  line-height:1.05;
-  font-weight:800;
-  letter-spacing:-.04em;
-  text-wrap:balance;
-}
-.eco-hero p{
-  max-width:62ch;
-  margin:0 auto;
-  color:var(--muted-foreground);
-  font-size:clamp(16px,2vw,18px);
-  line-height:1.5;
-}
-.eco-meta{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  margin-top:22px;
-}
-.eco-group{
-  padding:clamp(30px,5vw,48px) 0 0;
-  margin-top:clamp(30px,5vw,48px);
-  border-top:1px solid var(--border);
-}
-.eco-group:first-of-type{margin-top:0}
-.eco-head{
-  display:flex;
-  align-items:baseline;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:18px;
-  text-align:center;
-}
-.eco-head h2{
-  margin:0;
-  font-size:clamp(21px,3vw,28px);
-  line-height:1.15;
-  font-weight:780;
-  letter-spacing:-.025em;
-}
-.eco-count{
-  margin-right:8px;
-  font-size:12px;
-  font-weight:650;
-  color:var(--muted-foreground);
-}
-.eco-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));
-  gap:12px;
-}
-.eco-card{
-  min-width:0;
-  padding:18px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--background);
-}
-.eco-card h3{
-  margin:0 0 4px;
-  font-size:15.5px;
-  line-height:1.3;
-  font-weight:720;
-  letter-spacing:-.012em;
-  overflow-wrap:anywhere;
-}
-.eco-card p{
-  margin:0;
-  color:var(--muted-foreground);
-  font-size:13.5px;
-  line-height:1.5;
-}
-.eco-dom{
-  display:inline-block;
-  margin-top:9px;
-  color:var(--primary);
-  font-size:12px;
-  font-weight:600;
-  text-decoration:none;
-  overflow-wrap:anywhere;
-  border-bottom:1px solid color-mix(in srgb, var(--primary) 26%, transparent);
-}
-.eco-dom:hover{border-bottom-color:var(--primary)}
-
+/* Con movimiento reducido, transiciones y animaciones terminan en el acto. */
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    transition-duration:.01ms !important;
-    animation-duration:.01ms !important;
-  }
-}
-
-/* FIX (revisión de Hermes): las secciones viejas no tenían contenedor horizontal y el
-   contenido quedaba pegado al borde (h1 en x=0 a 1280px). Se replica el ancho de
-   .envoltura (el de la cabecera y el pie) con padding-inline, sin tocar el fondo
-   full-bleed de cada sección. */
-.section,
-.eco-hero,
-.eco-group {
-  padding-inline: max(1.25rem, calc((100% - var(--ancho)) / 2));
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
