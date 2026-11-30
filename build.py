@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import shutil
 import unicodedata
@@ -50,6 +51,24 @@ OFERTAS = {
     "hardware": "Hardware",
     "consultoria": "Consultoría",
 }
+
+# Etiquetas del stack. Igual que las verticales: un slug que no está acá rompe el build, así
+# ninguna tarjeta muestra un slug crudo. Para sumar una tecnología nueva, se agrega acá primero.
+STACK = {
+    "3d": "3D", "api": "APIs", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
+    "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
+    "datos": "Datos", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
+    "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
+    "flotas": "Gestión de flotas", "gestion-documental": "Gestión documental", "govtech": "GovTech",
+    "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
+    "iot": "IoT", "isp": "ISP", "java": "Java", "low-code": "Low-code", "machine-learning": "Machine learning",
+    "microsoft": "Microsoft", "mikrotik": "MikroTik", "mobile": "Mobile", "odoo": "Odoo",
+    "oil-gas": "Oil & gas", "power-platform": "Power Platform", "qr": "QR", "react": "React",
+    "redes": "Redes", "robotica": "Robótica", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
+    "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
+}
+
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 # Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
 SITIO_URL = "https://techcuyo.ar"
@@ -117,18 +136,12 @@ def cargar_logos() -> dict[str, dict]:
 LOGOS: dict[str, dict] = {}
 
 
-ANCHO_MAX_LOGO = 6.0  # relación de aspecto a partir de la cual la tarjeta no lo puede mostrar
+def marca(x: dict, root: str, tam: str = "lg") -> str:
+    """Logo de la página de empresa (caja grande); sin logo, el monograma de siempre.
 
-
-def marca(x: dict, root: str, tam: str = "sm") -> str:
-    """Logo propio si lo hay; si no, el monograma de siempre.
-
-    En la tarjeta el logo entra en 88x42: un wordmark de más de 6:1 quedaría de 6 px
-    de alto, ilegible. Ahí gana el monograma; la ficha (caja de 260 px) sí lo muestra.
+    Las tarjetas del directorio no la usan: van con placa(), que tiene placa fija y ancho óptico.
     """
     lg = LOGOS.get(x["slug"])
-    if lg and tam != "lg" and lg["h"] and lg["w"] / lg["h"] > ANCHO_MAX_LOGO:
-        lg = None
     if lg:
         clases = "marca" + (" marca-oscura" if lg.get("fondo") == "oscuro" else "")
         if tam == "lg":
@@ -140,6 +153,41 @@ def marca(x: dict, root: str, tam: str = "sm") -> str:
         )
     return (f'<span class="mono mono-{tam}" style="{mono_estilo(x["nombre"])}" '
             f'aria-hidden="true">{e(inicial(x["nombre"]))}</span>')
+
+
+# Ancho óptico de los logos en la tarjeta: misma área de tinta para todos, no misma altura.
+# Con la misma altura, un wordmark 11:1 queda como una línea y un isotipo cuadrado, como un bloque.
+LOGO_AREA = 3000      # px² que ocupa cada logo
+LOGO_ALTO_MAX = 54    # tope para los logos altos (la placa mide 104 px)
+LOGO_ANCHO_MAX = 200  # tope para los wordmarks muy anchos
+
+
+def logo_de(x: dict) -> dict | None:
+    """Datos del logo de la tarjeta, con el ancho que le toca por área; None si no hay archivo."""
+    lg = LOGOS.get(x["slug"]) or {}
+    if not lg.get("archivo") or not (DIR_LOGOS / lg["archivo"]).exists():
+        return None
+    w, h = float(lg.get("w") or 300), float(lg.get("h") or 100)
+    aspecto = w / h
+    ancho = math.sqrt(LOGO_AREA * aspecto)
+    if ancho / aspecto > LOGO_ALTO_MAX:
+        ancho = LOGO_ALTO_MAX * aspecto
+    return {
+        "archivo": lg["archivo"], "w": round(w), "h": round(h),
+        "ancho": round(min(ancho, LOGO_ANCHO_MAX)), "oscura": lg.get("fondo") == "oscuro",
+    }
+
+
+def placa(x: dict, root: str, clase: str = "placa", etiqueta: str = "div") -> str:
+    """Placa de tamaño fijo con el logo (o la inicial). alt vacío: el nombre está al lado."""
+    lg = logo_de(x)
+    if not lg:
+        return (f'<{etiqueta} class="{clase}"><span class="monograma" aria-hidden="true">'
+                f'{e(inicial(x["nombre"]))}</span></{etiqueta}>')
+    oscura = " placa--oscura" if lg["oscura"] else ""
+    return (f'<{etiqueta} class="{clase}{oscura}" style="--w:{lg["ancho"]}px">'
+            f'<img src="{root}logos/{e(lg["archivo"])}" alt="" width="{lg["w"]}" height="{lg["h"]}" '
+            f'loading="lazy" decoding="async"></{etiqueta}>')
 
 
 def validar(empresas: list[dict]) -> list[str]:
@@ -164,6 +212,9 @@ def validar(empresas: list[dict]) -> list[str]:
             errores.append(f"{x.get('slug')}: vertical desconocida {x['vertical']}")
         if x.get("tipo_oferta") and x["tipo_oferta"] not in OFERTAS:
             errores.append(f"{x.get('slug')}: tipo_oferta desconocida {x['tipo_oferta']}")
+        for s in x.get("stack") or []:
+            if s not in STACK:
+                errores.append(f"{x.get('slug')}: stack desconocido {s!r} (agregá su etiqueta a STACK en build.py)")
         if x.get("provincia") not in PROVINCIAS:
             errores.append(f"{x.get('slug')}: provincia inválida")
     return errores
@@ -190,177 +241,458 @@ def mono_estilo(nombre: str) -> str:
     return f"--mono-h:{hue}"
 
 
+def fecha_corta(iso: str) -> str:
+    """'2026-11-28' → '28 nov 2026'."""
+    anio, mes, dia = iso[:10].split("-")
+    return f"{int(dia)} {MESES[int(mes) - 1]} {anio}"
+
+
+def dominio(web: str) -> str:
+    """Dominio legible: sin protocolo, sin www y sin barra final."""
+    w = re.sub(r"^https?://", "", (web or "").strip(), flags=re.I)
+    return re.sub(r"^www\.", "", w, flags=re.I).rstrip("/")
+
+
+def lugar(x: dict) -> str:
+    """La ciudad solo cuando agrega algo a la provincia ("San Juan, San Juan" no dice nada)."""
+    if normalizar(x["ciudad"]) == normalizar(x["provincia"]):
+        return x["provincia"]
+    return f"{x['ciudad']}, {x['provincia']}"
+
+
 def texto_busqueda(x: dict) -> str:
+    stack = list(x.get("stack") or [])
     return normalizar(" ".join([
         x["nombre"],
+        x.get("razon_social", ""),
         x["descripcion"],
         x["ciudad"],
         x["provincia"],
         VERTICALES[x["vertical"]],
-        x.get("razon_social", ""),
-    ] + list(x.get("stack") or [])))
+        OFERTAS[x["tipo_oferta"]],
+        dominio(x["web"]),
+    ] + stack + [STACK[s] for s in stack] + list(x.get("mercados") or [])))
 
 
-def card(x: dict, root: str) -> str:
-    exporta = '<span class="tag tag-exp">Exporta</span>' if x.get("exporta") == "si" else ""
-    dominio = x.get("web") or x.get("linkedin", "")
-    return f"""      <a class="emp-card" href="{root}empresa/{e(x['slug'])}.html"
-         data-prov="{PROV_SLUG[x['provincia']]}" data-vert="{e(x['vertical'])}" data-buscar="{e(texto_busqueda(x))}">
-        <div class="emp-top">
-          {marca(x, root)}
-          <div class="emp-title">
-            <h3>{e(x['nombre'])}</h3>
+def por_cantidad(cuenta: dict[str, int]) -> list[tuple[str, int]]:
+    """Valores con al menos una empresa, de más a menos (a igual cantidad, alfabético)."""
+    return sorted(((k, n) for k, n in cuenta.items() if n), key=lambda kv: (-kv[1], normalizar(kv[0])))
+
+
+# ---------- Íconos (SVG inline: cero recursos externos) ----------
+def svg(trazos: str, caja: str = "0 0 24 24", grosor: float = 1.8) -> str:
+    """Ícono decorativo: el texto que lo acompaña es el que lo nombra."""
+    return (f'<svg viewBox="{caja}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+            f'stroke-width="{grosor}" stroke-linecap="round" stroke-linejoin="round">{trazos}</svg>')
+
+
+ICONO = {
+    "lupa": svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', grosor=2),
+    "check": svg('<path d="m3.5 8.5 3 3 6-7"/>', "0 0 16 16", 2),
+    "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>'),
+    "fichas": svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>'
+                  '<rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
+    "tabla": svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+    "filtro": svg('<path d="M4 6h16M7 12h10M10 18h4"/>', grosor=2),
+    "exporta": svg('<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/>', "0 0 16 16", 1.5),
+}
+
+ILUSTRACION_VACIO = svg('<path d="M2 50 22 18l10 15 7-9 17 26"/><circle cx="58" cy="22" r="10"/><path d="m65 29 9 9"/>',
+                        "0 0 80 56", 2)
+
+
+def curvas(cx: int = 860, cy: int = 420, anillos: int = 13) -> str:
+    """Curvas de nivel decorativas detrás del hero. Se calculan acá: el sitio no carga imágenes de fondo."""
+    caminos = []
+    for k in range(1, anillos + 1):
+        r = 34 * k
+        puntos = []
+        for t in range(0, 360, 5):
+            a = math.radians(t)
+            ondula = 1 + 0.09 * math.sin(3 * a + k * 0.7) + 0.05 * math.sin(5 * a - k * 0.45)
+            puntos.append(f"{cx + r * 1.7 * ondula * math.cos(a):.1f},{cy + r * ondula * math.sin(a):.1f}")
+        caminos.append(f'<path d="M{" L".join(puntos)}Z"/>')
+    return ('<svg class="curvas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" '
+            f'focusable="false"><g fill="none" stroke="currentColor" stroke-width="1">{"".join(caminos)}</g></svg>')
+
+
+def cordillera(c_prov: dict[str, int]) -> str:
+    """Gráfico del hero: un cerro por provincia, con el alto proporcional a sus empresas publicadas.
+
+    Una sola serie sobre una base común, así comparar alturas es honesto. Cada cerro enlaza a
+    ?p=<provincia>: con JS filtra el directorio en el lugar; sin JS es un enlace común al listado.
+    """
+    base, alto_max = 262, 196
+    maximo = max(c_prov.values()) or 1
+    # (provincia, x del pico, media falda) dentro del viewBox de 500 x 270.
+    disposicion = [("Mendoza", 262, 130), ("San Juan", 132, 118), ("San Luis", 392, 100)]
+
+    def x_en(lado, y):
+        """x del borde de la falda a la altura y (para recortar la nieve contra la ladera)."""
+        for (x1, y1), (x2, y2) in zip(lado, lado[1:]):
+            if y1 <= y <= y2:
+                t = (y - y1) / (y2 - y1) if y2 != y1 else 0
+                return x1 + (x2 - x1) * t
+        return lado[-1][0]
+
+    def puntos(lista):
+        return " ".join(f"{px:.1f},{py:.1f}" for px, py in lista)
+
+    cerros = []
+    for i, (prov, x, media) in enumerate(d for d in disposicion if c_prov.get(d[0])):
+        n = c_prov[prov]
+        h = alto_max * n / maximo
+        cima = base - h
+        izq = [(x, cima), (x - media * .12, base - h * .92), (x - media * .3, base - h * .62),
+               (x - media * .5, base - h * .48), (x - media, base)]
+        der = [(x, cima), (x + media * .2, base - h * .8), (x + media * .34, base - h * .7),
+               (x + media * .55, base - h * .45), (x + media, base)]
+        forma = list(reversed(izq)) + der[1:]
+        cara = der + [(x + media * .15, base), (x + media * .05, base - h * .55)]
+        s = max(8, min(26, h * .2))
+
+        def en_ladera(lado, prof, f, x=x, cima=cima):
+            y = cima + prof
+            return (x + (x_en(lado, y) - x) * f, y)
+
+        nieve = [(x, cima), en_ladera(der, s, .92), en_ladera(der, s * .72, .4), (x, cima + s * .95),
+                 en_ladera(izq, s * .75, .45), en_ladera(izq, s, .92)]
+        etiqueta = f"{prov}: {n} empresa{'s' if n != 1 else ''}. Ver en el directorio"
+        cerros.append(
+            f'<a class="cerro" href="?p={PROV_SLUG[prov]}#directorio" data-atajo aria-label="{e(etiqueta)}">'
+            f'<g class="cerro-cuerpo" style="--i:{i}"><polygon class="cerro-forma" points="{puntos(forma)}"/>'
+            f'<polygon class="cerro-cara" points="{puntos(cara)}"/><polygon class="cerro-nieve" points="{puntos(nieve)}"/></g>'
+            f'<text class="cerro-n" x="{x}" y="{cima - 30:.0f}" text-anchor="middle">{n}</text>'
+            f'<text class="cerro-nombre" x="{x}" y="{cima - 12:.0f}" text-anchor="middle">{e(prov)}</text></a>'
+        )
+    return (f'<figure class="cordillera aparece" style="--i:2">'
+            f'<svg viewBox="0 0 500 270" role="group" aria-label="Empresas publicadas por provincia">'
+            f'<circle class="sol" cx="448" cy="74" r="30"/>{"".join(cerros)}'
+            f'<line class="cordillera-base" x1="0" y1="{base}" x2="500" y2="{base}"/></svg>'
+            f'<figcaption><span>Empresas publicadas por provincia</span><span class="solo-js">Tocá un cerro para filtrar</span></figcaption>'
+            f'</figure>')
+
+
+def tarjeta(x: dict, root: str, i: int = 0) -> str:
+    """Tarjeta del directorio. El único enlace es el nombre: su ::after estira el área de clic a toda la tarjeta."""
+    etiquetas = [STACK[s] for s in x.get("stack") or []]
+    items = "".join(f"<li>{e(t)}</li>" for t in etiquetas[:3])
+    resto = len(etiquetas) - 3
+    if resto > 0:
+        items += f'<li><span aria-hidden="true">+{resto}</span><span class="vo">y {resto} más</span></li>'
+    stack = f'<ul class="stack" aria-label="Stack">{items}</ul>' if items else ""
+    exporta = x.get("exporta") == "si"
+    sello = f'<span class="sello">{ICONO["exporta"]}Exporta</span>' if exporta else ""
+    return f"""          <li class="ficha aparece" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
+            {placa(x, root)}
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">{e(VERTICALES[x['vertical']])}</span><span aria-hidden="true">·</span><span>{e(lugar(x))}</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a></h3>
+              <p class="ficha-desc">{e(x['descripcion'])}</p>
+              {stack}
+            </div>
+            <div class="ficha-pie"><span class="dominio">{e(dominio(x['web']))}</span>{sello}</div>
+          </li>"""
+
+
+def fila(x: dict, root: str) -> str:
+    """Fila de la vista tabla: los mismos datos de la tarjeta, para comparar de un vistazo."""
+    etiquetas = [STACK[s] for s in x.get("stack") or []]
+    if x.get("exporta") == "si":
+        mercados = ", ".join(x.get("mercados") or [])
+        exporta = '<span class="t-si">Sí</span>' + (f' <span class="t-dato">· {e(mercados)}</span>' if mercados else "")
+    elif x.get("exporta") == "no":
+        exporta = "No"
+    else:
+        exporta = '<span class="t-dato">No declarado</span>'
+    return f"""              <tr data-slug="{e(x['slug'])}">
+                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a></div></td>
+                <td>{e(VERTICALES[x['vertical']])}</td>
+                <td>{e(OFERTAS[x['tipo_oferta']])}</td>
+                <td>{e(lugar(x))}</td>
+                <td>{exporta}</td>
+                <td class="t-dato">{e(", ".join(etiquetas[:4])) or "—"}</td>
+              </tr>"""
+
+
+def opcion(k: str, v: str, texto: str, n: int, barra: bool = False) -> str:
+    """Botón de una faceta. "Todas" (valor vacío) arranca activo; el JS recalcula el número."""
+    return (f'<button type="button" class="opcion" data-filtro="{k}" data-valor="{e(v)}" '
+            f'aria-pressed="{"false" if v else "true"}"><span>{e(texto)}</span><span class="n">{n}</span>'
+            + ('<span class="barra" aria-hidden="true"><i></i></span>' if barra else "") + "</button>")
+
+
+def filtros_html(c_prov: dict[str, int], c_vert: dict[str, int], c_ofer: dict[str, int], total: int, exportan: int) -> str:
+    prov = [opcion("p", "", "Todas", total)] + [opcion("p", PROV_SLUG[p], p, n) for p, n in por_cantidad(c_prov)]
+    vert = [opcion("v", "", "Todos", total)] + [opcion("v", k, VERTICALES[k], n, True) for k, n in por_cantidad(c_vert)]
+    ofer = [opcion("o", "", "Todas", total)] + [opcion("o", k, OFERTAS[k], n, True) for k, n in por_cantidad(c_ofer)]
+    return f"""<aside class="filtros solo-js" aria-label="Filtros">
+        <details id="filtros-panel">
+          <summary>{ICONO["filtro"]}Filtros <span class="filtros-n" id="filtros-n" hidden>0</span></summary>
+          <div class="filtros-cuerpo">
+            <fieldset class="grupo"><legend>Provincia</legend><div class="opciones segmentado">{"".join(prov)}</div></fieldset>
+            <fieldset class="grupo"><legend>Rubro</legend><div class="opciones opciones-lista">{"".join(vert)}</div></fieldset>
+            <fieldset class="grupo"><legend>Tipo de oferta</legend><div class="opciones opciones-lista">{"".join(ofer)}</div></fieldset>
+            <fieldset class="grupo"><legend>Mercado</legend>
+              <button type="button" class="interruptor" role="switch" aria-checked="false" data-filtro="x" data-valor="1" data-etiqueta="Exportadoras"><span>Solo exportadoras<span class="n">{exportan}</span></span><span class="riel" aria-hidden="true"></span></button>
+            </fieldset>
           </div>
-        </div>
-        <div class="emp-lugar"><span class="emp-vert">{e(VERTICALES[x['vertical']])}</span> · {e(x['ciudad'])} · {e(x['provincia'])}</div>
-        <p>{e(x['descripcion'])}</p>
-        <div class="emp-foot">
-          <span class="emp-dom">{e(dominio)}</span>
-          <span class="emp-foot-right">
-            {exporta}
-            <span class="emp-more">Ver ficha →</span>
-          </span>
-        </div>
-      </a>"""
+        </details>
+      </aside>"""
 
 
-def chips_provincia(cuenta: dict[str, int], total: int) -> str:
-    out = [f'<button class="chip" type="button" aria-pressed="true" data-f="prov" data-v="todas">Todas <span class="n">{total}</span></button>']
-    for p in PROVINCIAS:
-        n = cuenta.get(p, 0)
-        if not n:
-            continue
-        out.append(
-            f'<button class="chip" type="button" aria-pressed="false" data-f="prov" data-v="{PROV_SLUG[p]}">'
-            f'{e(p)} <span class="n">{n}</span></button>'
-        )
-    return "\n            ".join(out)
-
-
-def chips_vertical(cuenta: dict[str, int], total: int) -> str:
-    out = [f'<button class="chip" type="button" aria-pressed="true" data-f="vert" data-v="todas">Todas <span class="n">{total}</span></button>']
-    for k, etiqueta in VERTICALES.items():
-        n = cuenta.get(k, 0)
-        if not n:
-            continue
-        out.append(
-            f'<button class="chip" type="button" aria-pressed="false" data-f="vert" data-v="{k}">'
-            f'{e(etiqueta)} <span class="n">{n}</span></button>'
-        )
-    return "\n            ".join(out)
-
-
-JS_FILTRO = r"""
+JS_DIRECTORIO = r"""
 <script>
+/* Directorio: facetas (p provincia, v rubro, o tipo de oferta, x exporta), búsqueda (q) y vista
+   (vista=tabla). El estado vive en la URL para compartirlo; un valor desconocido se ignora.
+   Sin JS esto no corre: el HTML ya trae todas las fichas y los controles quedan ocultos. */
 (function () {
-  var estado = { prov: 'todas', vert: 'todas' };
-  var q = '';
-  var qTexto = '';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.emp-card'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var conteo = document.getElementById('conteo');
-  var vacio = document.getElementById('vacio');
-  var directorio = document.getElementById('directorio');
-  var inputs = [
-    document.getElementById('buscar')
-  ].filter(Boolean);
+  'use strict';
+  var d = document;
+  var lista = d.getElementById('lista-fichas');
+  if (!lista) return;
+
+  var aArray = function (nodos) { return Array.prototype.slice.call(nodos); };
+  var fichas = aArray(lista.querySelectorAll('[data-slug]'));
+  var filas = {};
+  aArray(d.querySelectorAll('#tabla tbody tr[data-slug]')).forEach(function (tr) {
+    filas[tr.getAttribute('data-slug')] = tr;
+  });
+
+  var FACETAS = ['p', 'v', 'o', 'x'];
+  var estado = { p: '', v: '', o: '', x: '', q: '', vista: 'fichas' };
+  var palabras = [];
+
+  var controles = aArray(d.querySelectorAll('[data-filtro]'));
+  var botonesVista = aArray(d.querySelectorAll('[data-vista]'));
+  var buscar = d.getElementById('buscar');
+  var heroForm = d.getElementById('hero-buscador');
+  var heroInput = d.getElementById('q-hero');
+  var conteo = d.getElementById('conteo');
+  var activos = d.getElementById('activos');
+  var limpiar = d.getElementById('limpiar');
+  var vacio = d.getElementById('vacio');
+  var tabla = d.getElementById('tabla');
+  var insignia = d.getElementById('filtros-n');
+  var panel = d.getElementById('filtros-panel');
+  var directorio = d.getElementById('directorio');
 
   function normalizar(s) {
-    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   }
 
-  function actualizarChips(campo) {
-    chips.forEach(function (c) {
-      if (c.dataset.f === campo) {
-        c.setAttribute('aria-pressed', String(c.dataset.v === estado[campo]));
-      }
+  function control(k, v) {
+    return controles.filter(function (c) {
+      return c.getAttribute('data-filtro') === k && c.getAttribute('data-valor') === v;
+    })[0];
+  }
+
+  // Una ficha pasa si cumple las facetas activas (salvo `omitir`) y contiene cada palabra buscada.
+  function pasa(el, omitir) {
+    for (var i = 0; i < FACETAS.length; i++) {
+      var k = FACETAS[i];
+      if (k === omitir || !estado[k]) continue;
+      if (el.getAttribute('data-' + k) !== estado[k]) return false;
+    }
+    var texto = el.getAttribute('data-q');
+    for (var j = 0; j < palabras.length; j++) {
+      if (texto.indexOf(palabras[j]) === -1) return false;
+    }
+    return true;
+  }
+
+  function fijarBusqueda(texto) {
+    estado.q = texto.trim();
+    [buscar, heroInput].forEach(function (input) {
+      if (input && input.value !== texto) input.value = texto;
     });
   }
 
-  function aplicar() {
-    var visibles = 0;
-    cards.forEach(function (c) {
-      var okFiltro = (estado.prov === 'todas' || c.dataset.prov === estado.prov)
-                  && (estado.vert === 'todas' || c.dataset.vert === estado.vert);
-      var okTexto = !q || c.dataset.buscar.indexOf(q) !== -1;
-      var ok = okFiltro && okTexto;
-      c.style.display = ok ? '' : 'none';
-      if (ok) visibles++;
+  function chipActivo(texto, alQuitar) {
+    var b = d.createElement('button');
+    b.type = 'button';
+    b.className = 'activo';
+    b.setAttribute('aria-label', 'Quitar filtro: ' + texto);
+    var span = d.createElement('span');
+    span.textContent = texto;
+    b.appendChild(span);
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>');
+    b.addEventListener('click', function () {
+      alQuitar();
+      render();
+      buscar.focus();
     });
+    return b;
+  }
 
-    if (conteo) {
-      conteo.innerHTML = visibles === cards.length
-        ? '<b>' + visibles + '</b> empresas'
-        : '<b>' + visibles + '</b> de ' + cards.length + ' empresas';
-    }
-    if (vacio) {
-      vacio.style.display = visibles ? 'none' : 'block';
-      vacio.textContent = qTexto.trim()
-        ? 'Ninguna empresa coincide con «' + qTexto.trim() + '».'
-        : 'No hay empresas con esa combinación de filtros.';
-    }
-
-    var params = [];
-    if (estado.prov !== 'todas') params.push('p=' + estado.prov);
-    if (estado.vert !== 'todas') params.push('v=' + estado.vert);
-    if (qTexto.trim()) params.push('q=' + encodeURIComponent(qTexto.trim()));
-    var url = (params.length ? '?' + params.join('&') : location.pathname) + location.hash;
+  function guardarUrl() {
+    var ps = [];
+    FACETAS.forEach(function (k) { if (estado[k]) ps.push(k + '=' + encodeURIComponent(estado[k])); });
+    if (estado.q) ps.push('q=' + encodeURIComponent(estado.q));
+    if (estado.vista === 'tabla') ps.push('vista=tabla');
+    var query = ps.length ? '?' + ps.join('&') : '';
+    // Queda guardada para que la ficha de empresa pueda volver a estos mismos resultados.
+    try { sessionStorage.setItem('tc-directorio', query); } catch (err) { /* sin storage (modo privado) */ }
     try {
-      history.replaceState(null, '', url);
+      history.replaceState(null, '', (query || location.pathname) + location.hash);
     } catch (err) {
       /* file:// y algunos previews no permiten tocar el historial. */
     }
   }
 
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.dataset.f;
-      var v = c.dataset.v;
-      if (v !== 'todas' && estado[f] === v) v = 'todas';
-      estado[f] = v;
-      actualizarChips(f);
-      aplicar();
+  function render() {
+    palabras = estado.q ? normalizar(estado.q).split(/\s+/) : [];
+    var visibles = 0;
+    fichas.forEach(function (el) {
+      var ok = pasa(el, null);
+      el.hidden = !ok;
+      var fila = filas[el.getAttribute('data-slug')];
+      if (fila) fila.hidden = !ok;
+      if (ok) visibles++;
     });
-  });
 
-  inputs.forEach(function (input) {
-    input.addEventListener('input', function () {
-      qTexto = input.value;
-      q = normalizar(qTexto.trim());
-      inputs.forEach(function (other) {
-        if (other !== input && other.value !== input.value) other.value = input.value;
+    // Conteo facetado: cada opción cuenta lo que quedaría al elegirla, con los demás filtros puestos.
+    var grupos = {};
+    controles.forEach(function (c) {
+      var k = c.getAttribute('data-filtro');
+      var v = c.getAttribute('data-valor');
+      var n = 0;
+      fichas.forEach(function (el) {
+        if (pasa(el, k) && (v === '' || el.getAttribute('data-' + k) === v)) n++;
       });
-      aplicar();
+      (grupos[k] = grupos[k] || []).push({ control: c, valor: v, n: n });
     });
-    input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') {
-        ev.preventDefault();
-        if (directorio) directorio.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    Object.keys(grupos).forEach(function (k) {
+      var max = 0;
+      grupos[k].forEach(function (o) { if (o.valor !== '' && o.n > max) max = o.n; });
+      grupos[k].forEach(function (o) {
+        var activo = estado[k] === o.valor;
+        var attr = o.control.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+        o.control.setAttribute(attr, activo ? 'true' : 'false');
+        var num = o.control.querySelector('.n');
+        if (num) num.textContent = o.n;
+        var barra = o.control.querySelector('.barra i');
+        if (barra) barra.style.width = (max ? o.n / max * 100 : 0) + '%';
+        if (o.n === 0 && !activo) o.control.setAttribute('aria-disabled', 'true');
+        else o.control.removeAttribute('aria-disabled');
+      });
+    });
+
+    conteo.innerHTML = '<strong>' + visibles + '</strong> '
+      + (visibles === fichas.length ? 'empresas' : 'de ' + fichas.length + ' empresas');
+
+    activos.textContent = '';
+    FACETAS.forEach(function (k) {
+      if (!estado[k]) return;
+      var c = control(k, estado[k]);
+      var texto = c.getAttribute('data-etiqueta') || c.querySelector('span').textContent;
+      activos.appendChild(chipActivo(texto, function () { estado[k] = ''; }));
+    });
+    if (estado.q) {
+      activos.appendChild(chipActivo('“' + estado.q + '”', function () { fijarBusqueda(''); }));
+    }
+    var nFacetas = FACETAS.filter(function (k) { return !!estado[k]; }).length;
+    limpiar.hidden = nFacetas === 0 && !estado.q;
+    insignia.textContent = nFacetas;
+    insignia.hidden = nFacetas === 0;
+
+    var esTabla = estado.vista === 'tabla';
+    vacio.hidden = visibles > 0;
+    lista.hidden = esTabla || visibles === 0;
+    tabla.hidden = !esTabla || visibles === 0;
+    botonesVista.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-vista') === estado.vista ? 'true' : 'false');
+    });
+
+    guardarUrl();
+  }
+
+  function limpiarTodo() {
+    FACETAS.forEach(function (k) { estado[k] = ''; });
+    fijarBusqueda('');
+    render();
+    buscar.focus();
+  }
+
+  // Estado inicial desde la URL: solo se aceptan valores que tienen un control en la página.
+  var params = new URLSearchParams(location.search);
+  FACETAS.forEach(function (k) {
+    var v = params.get(k);
+    if (v && control(k, v)) estado[k] = v;
+  });
+  if (params.get('q')) fijarBusqueda(params.get('q').slice(0, 80));
+  if (params.get('vista') === 'tabla') estado.vista = 'tabla';
+  var conFiltros = estado.q || estado.vista === 'tabla' || FACETAS.some(function (k) { return !!estado[k]; });
+
+  controles.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.getAttribute('aria-disabled') === 'true') return;
+      var k = c.getAttribute('data-filtro');
+      var v = c.getAttribute('data-valor');
+      estado[k] = estado[k] === v ? '' : v;
+      render();
     });
   });
 
-  var p = new URLSearchParams(location.search);
-  var provParam = p.get('p');
-  if (provParam) {
-    var chipProv = chips.filter(function (c) { return c.dataset.f === 'prov' && c.dataset.v === provParam; })[0];
-    if (chipProv) { estado.prov = provParam; actualizarChips('prov'); }
-  }
-  var vertParam = p.get('v');
-  if (vertParam) {
-    var chipVert = chips.filter(function (c) { return c.dataset.f === 'vert' && c.dataset.v === vertParam; })[0];
-    if (chipVert) { estado.vert = vertParam; actualizarChips('vert'); }
-  }
-  var qParam = p.get('q');
-  if (qParam) {
-    qTexto = qParam;
-    q = normalizar(qParam.trim());
-    inputs.forEach(function (i) { i.value = qParam; });
+  buscar.addEventListener('input', function () {
+    fijarBusqueda(buscar.value);
+    render();
+  });
+
+  if (heroForm) {
+    heroForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      fijarBusqueda(heroInput.value);
+      render();
+      directorio.scrollIntoView();
+    });
   }
 
-  aplicar();
+  limpiar.addEventListener('click', limpiarTodo);
+  d.getElementById('vacio-limpiar').addEventListener('click', limpiarTodo);
 
-  if ((provParam || vertParam || qParam) && !location.hash && directorio) {
+  botonesVista.forEach(function (b) {
+    b.addEventListener('click', function () {
+      estado.vista = b.getAttribute('data-vista');
+      render();
+    });
+  });
+
+  // Atajos del hero (cerros y rubros): filtran en el lugar en vez de recargar la página.
+  aArray(d.querySelectorAll('[data-atajo]')).forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var u = new URLSearchParams((a.getAttribute('href') || '').split('#')[0].split('?')[1] || '');
+      ev.preventDefault();
+      FACETAS.forEach(function (k) {
+        var v = u.get(k);
+        estado[k] = v && control(k, v) ? v : '';
+      });
+      fijarBusqueda('');
+      render();
+      directorio.scrollIntoView();
+    });
+  });
+
+  // "/" lleva al buscador, como en la mayoría de los catálogos.
+  d.addEventListener('keydown', function (ev) {
+    if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var t = ev.target;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+    ev.preventDefault();
+    var enVista = heroInput && heroInput.getBoundingClientRect().bottom > 0;
+    (enVista ? heroInput : buscar).focus();
+  });
+
+  // Panel de filtros: siempre abierto en escritorio; en pantallas chicas se despliega a pedido.
+  var escritorio = window.matchMedia('(min-width: 960px)');
+  function sincronizarPanel() { if (escritorio.matches) panel.open = true; }
+  if (escritorio.addEventListener) escritorio.addEventListener('change', sincronizarPanel);
+  sincronizarPanel();
+
+  render();
+
+  // Un enlace compartido con filtros y sin #ancla abre directo en los resultados.
+  if (conFiltros && !location.hash) {
     setTimeout(function () {
       directorio.scrollIntoView({ behavior: 'auto', block: 'start' });
     }, 60);
@@ -374,108 +706,135 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     total = len(empresas)
     c_prov = contar(empresas, "provincia", PROVINCIAS)
     c_vert = contar(empresas, "vertical", list(VERTICALES))
+    c_ofer = contar(empresas, "tipo_oferta", list(OFERTAS))
     exportan = sum(1 for x in empresas if x.get("exporta") == "si")
-    provincias_cubiertas = sum(1 for p in PROVINCIAS if c_prov.get(p))
     rubros_cubiertos = sum(1 for n in c_vert.values() if n)
     instituciones = len(data.get("instituciones", []))
-    tecnologias = len({
-        s.strip().lower()
-        for x in empresas
-        for s in (x.get("stack") or [])
-        if s and s.strip()
-    })
+    ultima = max(x["ultima_revision"] for x in empresas)
 
-    tarjetas = "\n".join(card(x, "") for x in empresas)
-    contenido = f"""<section class="hero hero-centrado">
-  <div class="hero-copy">
-    <p class="eyebrow">Directorio verificado · Mendoza · San Juan · San Luis</p>
-    <h1>La tecnología de Cuyo, empresa por empresa.</h1>
-    <p class="hero-lede">Empresas de tecnología con ficha comparable: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas.</p>
-    <div class="hero-cta">
-      <a class="btn-hero" href="#directorio">Explorá el directorio</a>
-    </div>
-  </div>
-</section>
+    # El directorio va en orden alfabético; el resto del sitio sigue ordenado por provincia.
+    orden = sorted(empresas, key=lambda x: normalizar(x["nombre"]))
+    tarjetas = "\n".join(tarjeta(x, "", i) for i, x in enumerate(orden))
+    filas = "\n".join(fila(x, "") for x in orden)
+    atajos = "".join(
+        f'<a href="?v={k}#directorio" data-atajo>{e(VERTICALES[k])}</a>' for k, _ in por_cantidad(c_vert)[:3]
+    ) + '<a href="?x=1#directorio" data-atajo>Exportadoras</a>'
 
-<section class="stats" aria-label="El directorio en números">
-  <div class="stat"><strong>{total}</strong><span>empresas</span></div>
-  <div class="stat"><strong>{exportan}</strong><span>exportadoras</span></div>
-  <div class="stat"><strong>{tecnologias}</strong><span>tecnologías</span></div>
-  <div class="stat"><strong>{rubros_cubiertos}</strong><span>rubros</span></div>
-  <div class="stat"><strong>{instituciones}</strong><span>instituciones</span></div>
-  <div class="stat"><strong>{provincias_cubiertas}</strong><span>provincias</span></div>
-</section>
+    # Solo cifras que el JSON sostiene: nada de "tecnologías" contadas a ojo ni provincias obvias.
+    registro = [
+        ("Empresas publicadas", total),
+        ("Exportan", exportan),
+        ("Rubros con empresas", rubros_cubiertos),
+        ("Instituciones", instituciones),
+    ]
+    registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
+    registro_html += (f'<div><dt>Última revisión</dt><dd class="registro-fecha">'
+                      f'<time datetime="{e(ultima)}">{fecha_corta(ultima)}</time></dd></div>')
+    check = ICONO["check"]
 
-<section class="section">
-  <div class="section-head centrado">
-    <p class="eyebrow">Por qué este sitio</p>
-    <h2>Un listado de socios no alcanza para ver el ecosistema.</h2>
-    <p>Mendoza tiene su polo. San Juan tiene su consorcio. San Luis tiene su parque. Necesitábamos un mapa mejor para conocernos, conectar y hacer negocios.</p>
-  </div>
-  <div class="why-grid">
-    <article class="why-card">
-      <span class="why-num">01</span>
-      <h3>Fichas comparables</h3>
-      <p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p>
-    </article>
-    <article class="why-card">
-      <span class="why-num">02</span>
-      <h3>Datos chequeables</h3>
-      <p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p>
-    </article>
-    <article class="why-card">
-      <span class="why-num">03</span>
-      <h3>El filtro vive en la URL</h3>
-      <p>Provincia, rubro y búsqueda por nombre, ciudad o stack. El filtro queda en la URL, así se comparte un enlace concreto.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section directory" id="directorio">
-  <div class="section-head centrado">
-    <!-- <p class="eyebrow">El directorio</p> -->
-    <h2>Directorio</h2>
-    <p>Buscá por nombre, rubro, ciudad, stack; o podés filtrar por provincia o rubro.</p>
-  </div>
-  <div class="search" role="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-    <input id="buscar" type="search" placeholder="Buscar en las {total} fichas" aria-label="Buscar empresas en el directorio" autocomplete="off" spellcheck="false">
-  </div>
-  <div class="filter-groups" aria-label="Filtros del directorio">
-    <div class="filter-group">
-      <span class="filter-label" id="filtro-provincia">Provincia</span>
-      <div class="chips" role="group" aria-labelledby="filtro-provincia">
-            {chips_provincia(c_prov, total)}
+    contenido = f"""<section class="hero" aria-labelledby="titulo-hero">
+  {curvas()}
+  <div class="envoltura">
+    <div class="hero-grilla">
+      <div class="hero-texto">
+        <p class="sobretitulo aparece" style="--i:0"><span class="pulso" aria-hidden="true"></span>Directorio verificado · Mendoza · San Juan · San Luis</p>
+        <h1 id="titulo-hero" class="aparece" style="--i:1">La tecnología de Cuyo, <em>empresa por empresa.</em></h1>
+        <p class="bajada aparece" style="--i:2">{total} empresas de tecnología con ficha comparable: qué hacen, con qué stack trabajan, a quién le venden y cómo contactarlas.</p>
+        <form class="buscador aparece solo-js" style="--i:3" id="hero-buscador" role="search" action="#directorio">
+          <label for="q-hero">Buscá por empresa, tecnología o rubro</label>
+          <div class="buscador-campo">{ICONO["lupa"]}<input id="q-hero" name="q" type="search" placeholder="Ej.: .NET, IoT, minería, San Juan" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><button class="boton" type="submit">Buscar</button></div>
+        </form>
+        <p class="atajos aparece solo-js" style="--i:4"><span>Atajos:</span>{atajos}</p>
       </div>
+      {cordillera(c_prov)}
     </div>
-    <div class="filter-group">
-      <span class="filter-label" id="filtro-rubro">Rubro</span>
-      <div class="chips" role="group" aria-labelledby="filtro-rubro">
-            {chips_vertical(c_vert, total)}
-      </div>
+    <dl class="registro aparece" style="--i:5">{registro_html}</dl>
+  </div>
+</section>
+
+<section class="porque" aria-labelledby="titulo-porque">
+  <div class="envoltura">
+    <div class="seccion-cabecera">
+      <h2 id="titulo-porque">Un listado de socios no alcanza para ver el ecosistema.</h2>
+      <p>Mendoza tiene su polo. San Juan tiene su consorcio. San Luis tiene su parque. Necesitábamos un mapa mejor para conocernos, conectar y hacer negocios.</p>
+    </div>
+    <div class="porque-grilla">
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">01</span><h3>Fichas comparables</h3><p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">02</span><h3>Datos chequeables</h3><p>Contrastamos contra el sitio de la empresa. Cada ficha dice cuándo fue la última revisión y si la descripción fue inferida.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">03</span><h3>El filtro vive en la URL</h3><p>Provincia, rubro, tipo de oferta, exportación y búsqueda libre. El filtro queda en la URL, así se comparte un enlace concreto.</p></article>
     </div>
   </div>
-  <div class="results-bar">
-    <p id="conteo" aria-live="polite"><b>{total}</b> empresas</p>
-    <span class="results-hint">El filtro queda guardado en la URL para compartirlo =)</span>
-  </div>
-  <div class="emp-grid" id="grilla">
+</section>
+
+<section class="directorio" id="directorio" aria-labelledby="titulo-directorio">
+  <div class="envoltura">
+    <div class="seccion-cabecera">
+      <h2 id="titulo-directorio">Directorio</h2>
+      <p>{total} fichas ordenadas alfabéticamente. Todas revisadas a mano; la fecha de cada revisión está en la ficha.</p>
+    </div>
+    <div class="directorio-grilla">
+      {filtros_html(c_prov, c_vert, c_ofer, total, exportan)}
+      <div class="resultados">
+        <div class="resultados-barra solo-js">
+          <label class="buscar-dir">{ICONO["lupa"]}<span class="vo">Buscar en el directorio</span><input id="buscar" type="search" placeholder="Buscar en las {total} fichas" autocomplete="off" spellcheck="false"></label>
+          <div class="vista" role="group" aria-label="Vista del directorio">
+            <button type="button" data-vista="fichas" aria-pressed="true">{ICONO["fichas"]}Fichas</button>
+            <button type="button" data-vista="tabla" aria-pressed="false">{ICONO["tabla"]}Tabla</button>
+          </div>
+        </div>
+        <div class="estado-filtros">
+          <p class="conteo" id="conteo" aria-live="polite"><strong>{total}</strong> empresas</p>
+          <div class="activos solo-js" id="activos"></div>
+          <button type="button" class="limpiar solo-js" id="limpiar" hidden>Limpiar filtros</button>
+        </div>
+        <ul class="fichas" id="lista-fichas" role="list">
 {tarjetas}
+        </ul>
+        <div class="tabla-envoltura" id="tabla" role="region" aria-label="Tabla de empresas" tabindex="0" hidden>
+          <table class="tabla">
+            <caption>Comparación rápida de las empresas filtradas</caption>
+            <thead><tr><th scope="col">Empresa</th><th scope="col">Rubro</th><th scope="col">Oferta</th><th scope="col">Provincia</th><th scope="col">Exporta</th><th scope="col">Stack</th></tr></thead>
+            <tbody>
+{filas}
+            </tbody>
+          </table>
+        </div>
+        <div class="vacio" id="vacio" hidden>
+          {ILUSTRACION_VACIO}
+          <h3>No hay empresas con esos filtros</h3>
+          <p>Probá con menos filtros o con otra palabra. Si conocés una empresa que debería estar, avisanos.</p>
+          <div class="vacio-acciones"><button type="button" class="boton" id="vacio-limpiar">Limpiar filtros</button><a class="boton boton--fantasma" href="#sumar">Sumar una empresa</a></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="empty" id="vacio">No hay empresas con esa combinación de filtros.</p>
 </section>
 
-<section class="section cta" id="sumar">
-  <div class="cta-box centrado">
-    <p class="eyebrow">Sumá tu empresa</p>
-    <h2>¿Tu empresa está en el mapa?</h2>
-    <p>Si tu empresa es de Cuyo y trabaja en tecnología, tiene que estar acá. No hay alta automática y no se cobra por figurar: la revisamos a mano contra tu sitio, con fuente y fecha.</p>
-    <p class="cta-mail"><a href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha">techcuyo@gmail.com</a></p>
-    <p class="cta-note"><strong>Qué mandar:</strong> nombre, sitio, ciudad, rubro, tipo de oferta y una descripción de hasta 140 caracteres. La fecha de revisión queda visible en la ficha.</p>
-    <p class="cta-note">Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido.</p>
+<section class="sumar" id="sumar" aria-labelledby="titulo-sumar">
+  <div class="envoltura">
+    <div class="sumar-caja">
+      <div>
+        <p class="sobretitulo">Sumá tu empresa</p>
+        <h2 id="titulo-sumar">¿Tu empresa está en el mapa?</h2>
+        <p>Si tu empresa es de Cuyo y trabaja en tecnología, tiene que estar acá. No hay alta automática y no se cobra por figurar: la revisamos a mano contra tu sitio, con fuente y fecha.</p>
+        <a class="boton" href="mailto:techcuyo@gmail.com?subject=Alta%20o%20correcci%C3%B3n%20de%20ficha">{ICONO["mail"]}Escribinos a techcuyo@gmail.com</a>
+        <p class="nota">La fecha de revisión queda visible en la ficha. Los logos son propiedad de cada empresa: se muestran para identificarla y se retiran a pedido.</p>
+      </div>
+      <div class="lista-check">
+        <h3>Qué mandar</h3>
+        <ul>
+          <li>{check}<span>Nombre y sitio web</span></li>
+          <li>{check}<span>Ciudad y provincia</span></li>
+          <li>{check}<span>Rubro y tipo de oferta</span></li>
+          <li>{check}<span>Una descripción de hasta {MAX_DESC} caracteres</span></li>
+          <li>{check}<span>Stack, mercados y contacto público <small>(opcional)</small></span></li>
+        </ul>
+      </div>
+      <svg class="sumar-cerros" viewBox="0 0 560 120" aria-hidden="true" focusable="false"><path d="M0 120 110 40l50 38 70-70 90 80 50-30 70 52 60-28 60 38v0z" fill="currentColor"/></svg>
+    </div>
   </div>
 </section>
-{JS_FILTRO}"""
+{JS_DIRECTORIO}"""
 
     return render_base(
         base,

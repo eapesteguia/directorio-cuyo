@@ -106,6 +106,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .vo{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:absolute;left:var(--e-4);top:-100px;z-index:50;background:var(--tinta);color:var(--papel);padding:var(--e-2) var(--e-4);border-radius:var(--r-1);text-decoration:none;font-weight:600}
 .saltar:focus{top:var(--e-3)}
+.no-js .solo-js{display:none!important}
 
 .sobretitulo{display:inline-flex;align-items:center;gap:var(--e-2);font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
 .pulso{width:8px;height:8px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px var(--marca-lavado);flex:none}
@@ -153,8 +154,230 @@ ul,ol{margin:0;padding:0;list-style:none}
 .firma a{color:var(--tinta)}
 .zonda{display:inline-block;vertical-align:-5px;width:18px;height:18px;margin-inline:2px;color:var(--marca)}
 
+/* ---------- Home: hero ---------- */
+.hero{position:relative;overflow:hidden;padding-block:var(--e-8) 0;border-bottom:1px solid var(--linea)}
+/* Curvas de nivel: decorado puro, se desvanecen hacia el texto para no competir con él. */
+.curvas{position:absolute;inset:0;width:100%;height:100%;color:var(--linea);pointer-events:none;-webkit-mask-image:linear-gradient(100deg,transparent 20%,#000 75%);mask-image:linear-gradient(100deg,transparent 20%,#000 75%)}
+.hero-grilla{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--e-7);align-items:end}
+.hero h1{font-size:var(--t-4xl);line-height:1.02;letter-spacing:-.028em;margin-block:var(--e-4) var(--e-5)}
+.hero h1 em{font-style:italic;color:var(--marca)}
+.bajada{font-size:var(--t-lg);color:var(--tinta-2);max-width:40ch}
+.buscador{margin-top:var(--e-6);max-width:560px}
+.buscador label{display:block;font-size:var(--t-sm);font-weight:600;margin-bottom:var(--e-2)}
+.buscador-campo{display:flex;align-items:center;gap:var(--e-2);padding:6px 6px 6px var(--e-4);background:var(--superficie);border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);box-shadow:var(--sombra-1);transition:border-color .15s,box-shadow .15s}
+.buscador-campo:focus-within{border-color:var(--marca);box-shadow:0 0 0 4px var(--marca-lavado)}
+.buscador-campo > svg{width:18px;height:18px;flex:none;color:var(--tinta-2)}
+/* El campo no dibuja su propio foco: lo marca el contenedor entero (:focus-within). */
+.buscador-campo input{flex:1;min-width:0;border:0;background:transparent;font-size:var(--t-md);padding:var(--e-2) 0;outline:none}
+input::placeholder{color:var(--tinta-2);opacity:.85}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var(--linea-fuerte);border-bottom-width:2px;border-radius:var(--r-1);color:var(--tinta-2);background:var(--superficie-2)}
+@media (hover:none){kbd{display:none}}
+.atajos{margin-top:var(--e-4);display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);font-size:var(--t-sm);color:var(--tinta-2)}
+.atajos a{padding:4px 12px;border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);text-decoration:none;color:var(--tinta);background:var(--superficie);transition:border-color .15s,color .15s}
+.atajos a:hover{border-color:var(--marca);color:var(--marca-tinta)}
+
+/* Cordillera: una sola serie (empresas por provincia), alturas proporcionales sobre una base común. */
+.cordillera{margin:0;position:relative}
+.cordillera svg{width:100%;height:auto;overflow:visible}
+.cerro{cursor:pointer}
+.cerro-forma{fill:var(--marca);stroke:var(--papel);stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.cerro-cara{fill:#000;opacity:.17;pointer-events:none}
+/* La nieve es clara en los dos modos (con --papel, de noche quedaba un pico negro). */
+.cerro-nieve{fill:var(--placa);opacity:.92;pointer-events:none}
+.cerro:hover .cerro-forma{fill:var(--marca-hover)}
+.cerro:focus{outline:none}
+.cerro:focus-visible .cerro-forma{stroke:var(--tinta);stroke-width:3}
+.cerro:hover .cerro-n,.cerro:focus-visible .cerro-n{text-decoration:underline}
+.cerro-n{font:600 30px var(--f-display);fill:var(--tinta)}
+.cerro-nombre{font:500 11px var(--f-datos);letter-spacing:.08em;text-transform:uppercase;fill:var(--tinta-2)}
+.cordillera-base{stroke:var(--tinta);stroke-width:1.5}
+.sol{fill:var(--ocre);opacity:.9}
+.cordillera figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--e-2) var(--e-4);padding-block:var(--e-3);font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
+
+/* Registro: las cifras del directorio, con el número arriba y el rótulo abajo. */
+.registro{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:var(--e-7) 0 0;border-top:1px solid var(--linea)}
+.registro div{display:flex;flex-direction:column-reverse;padding:var(--e-4) var(--e-4) var(--e-5);border-left:1px solid var(--linea)}
+.registro div:first-child{border-left:0;padding-left:0}
+.registro dt{font:500 var(--t-xs)/1.35 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.registro dd{margin:0 0 var(--e-1);font:600 var(--t-2xl)/1.1 var(--f-display);font-variant-numeric:lining-nums tabular-nums}
+.registro .registro-fecha{font-size:var(--t-xl)}
+@media (max-width:899px){
+  .hero{padding-top:var(--e-7)}
+  /* minmax(0,…): con 1fr la columna crecía hasta el ancho mínimo del buscador y se salía del margen. */
+  .hero-grilla{grid-template-columns:minmax(0,1fr);gap:var(--e-5)}
+  .cordillera{max-width:520px}
+  .registro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .registro div{border-left:0;border-top:1px solid var(--linea);padding-left:0}
+  .registro div:nth-child(-n+2){border-top:0}
+}
+
+/* ---------- Home: secciones ---------- */
+.seccion-cabecera{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--e-3) var(--e-5);margin-bottom:var(--e-6)}
+.seccion-cabecera h2{font-size:var(--t-3xl);max-width:22ch}
+.seccion-cabecera p{color:var(--tinta-2);max-width:46ch}
+
+.porque{padding-block:var(--e-8)}
+.porque-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e-6)}
+.porque-item{display:grid;grid-template-columns:auto 1fr;gap:var(--e-2) var(--e-4);align-items:baseline}
+.porque-num{grid-row:span 2;font:italic 600 var(--t-2xl)/1 var(--f-display);color:var(--ocre)}
+.porque-item h3{font-size:var(--t-xl)}
+.porque-item p{grid-column:2;color:var(--tinta-2);font-size:var(--t-sm)}
+@media (max-width:819px){.porque-grilla{grid-template-columns:minmax(0,1fr);gap:var(--e-5)}}
+
+/* ---------- Home: directorio ---------- */
+.directorio{padding-block:var(--e-8);background:var(--superficie-2);border-block:1px solid var(--linea)}
+.directorio-grilla{display:grid;grid-template-columns:250px minmax(0,1fr);gap:var(--e-6);align-items:start}
+/* Sin JS no hay columna de filtros: las fichas ocupan todo el ancho. */
+.no-js .directorio-grilla{grid-template-columns:minmax(0,1fr)}
+.filtros{position:sticky;top:calc(var(--cabecera) + var(--e-4));max-height:calc(100vh - var(--cabecera) - var(--e-6));overflow:auto;padding:2px var(--e-2) var(--e-4) 2px}
+.filtros summary{display:none}
+.grupo{border:0;margin:0 0 var(--e-5);padding:0;min-width:0}
+.grupo legend{padding:0;margin-bottom:var(--e-2);font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.opciones{display:grid;gap:2px}
+.opcion{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--e-2);width:100%;min-height:36px;padding:6px var(--e-3);border:1px solid transparent;border-radius:var(--r-1);background:transparent;text-align:left;font-size:var(--t-sm);cursor:pointer;overflow:hidden;isolation:isolate;transition:background-color .15s,color .15s}
+.opcion:hover{background:var(--superficie)}
+.opcion .n{font:500 var(--t-xs) var(--f-datos);color:var(--tinta-2);font-variant-numeric:tabular-nums}
+/* Barra: cuánto pesa cada opción frente a la mayor del grupo (la calcula el JS). */
+.opcion .barra{position:absolute;left:var(--e-3);right:var(--e-3);bottom:4px;height:2px;z-index:-1}
+.opcion .barra i{display:block;height:100%;width:0;border-radius:2px;background:var(--marca);opacity:.4;transition:width .35s ease}
+.opcion[aria-pressed="true"]{background:var(--marca);color:var(--sobre-marca);font-weight:600}
+.opcion[aria-pressed="true"] .n{color:var(--sobre-marca)}
+.opcion[aria-pressed="true"] .barra{display:none}
+.opcion[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.opcion[aria-disabled="true"]:hover{background:transparent}
+.segmentado{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.segmentado .opcion{border-color:var(--linea-fuerte);background:var(--superficie)}
+.segmentado .opcion[aria-pressed="true"]{border-color:var(--marca);background:var(--marca)}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);width:100%;min-height:44px;padding:var(--e-2) var(--e-3);border:1px solid var(--linea-fuerte);border-radius:var(--r-2);background:var(--superficie);cursor:pointer;font-size:var(--t-sm);text-align:left}
+.interruptor .n{margin-left:4px;font:500 var(--t-xs) var(--f-datos);color:var(--tinta-2)}
+.interruptor .riel{flex:none;width:38px;height:22px;border-radius:999px;background:var(--linea-fuerte);position:relative;transition:background-color .2s}
+.interruptor .riel::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25);transition:transform .2s}
+.interruptor[aria-checked="true"]{border-color:var(--marca)}
+.interruptor[aria-checked="true"] .riel{background:var(--marca)}
+.interruptor[aria-checked="true"] .riel::after{transform:translateX(16px)}
+.interruptor[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.filtros-n{display:inline-block;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--marca);color:var(--sobre-marca);font:600 var(--t-xs)/20px var(--f-datos);text-align:center}
+/* En pantallas chicas los filtros se pliegan detrás de un botón "Filtros" (con la cantidad activa). */
+@media (max-width:959px){
+  .directorio-grilla{grid-template-columns:minmax(0,1fr);gap:var(--e-4)}
+  .filtros{position:static;max-height:none;overflow:visible;padding:0}
+  .filtros summary{display:inline-flex;align-items:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-4);border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);background:var(--superficie);font-weight:600;font-size:var(--t-sm);cursor:pointer;list-style:none}
+  .filtros summary::-webkit-details-marker{display:none}
+  .filtros summary svg{width:16px;height:16px}
+  .filtros-cuerpo{padding:var(--e-4);margin-top:var(--e-3);background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3)}
+  .filtros-cuerpo .grupo:last-child{margin-bottom:0}
+  .opciones-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.resultados-barra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3);margin-bottom:var(--e-3)}
+.buscar-dir{flex:1 1 260px;display:flex;align-items:center;gap:var(--e-2);padding:0 var(--e-3);min-height:44px;background:var(--superficie);border:1px solid var(--linea-fuerte);border-radius:var(--r-2);transition:border-color .15s,box-shadow .15s}
+.buscar-dir:focus-within{border-color:var(--marca);box-shadow:0 0 0 3px var(--marca-lavado)}
+.buscar-dir svg{width:16px;height:16px;flex:none;color:var(--tinta-2)}
+.buscar-dir input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:var(--t-sm);padding:var(--e-2) 0}
+.vista{display:inline-flex;padding:3px;border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);background:var(--superficie)}
+.vista button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--e-3);border:0;border-radius:var(--r-pill);background:transparent;font-size:var(--t-sm);font-weight:500;cursor:pointer;color:var(--tinta-2)}
+.vista button[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.vista svg{width:16px;height:16px}
+.estado-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);min-height:36px;margin-bottom:var(--e-4)}
+.conteo{font-size:var(--t-sm);color:var(--tinta-2);margin-right:var(--e-2)}
+.conteo strong{color:var(--tinta);font:600 var(--t-xl)/1 var(--f-display);margin-right:2px}
+.activos{display:contents}
+.activo{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px 0 12px;border-radius:var(--r-pill);background:var(--marca-lavado);color:var(--marca-tinta);font-size:var(--t-sm);font-weight:500;border:0;cursor:pointer;transition:background-color .15s,color .15s}
+.activo svg{width:14px;height:14px}
+.activo:hover{background:var(--marca);color:var(--sobre-marca)}
+.limpiar{border:0;background:none;min-height:32px;padding:0 6px;font-size:var(--t-sm);color:var(--tinta-2);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.limpiar:hover{color:var(--tinta)}
+
+/* ---------- Tarjeta de empresa ----------
+   Va con .fichas > mientras la página de empresa use la clase .ficha en su <article>. */
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--e-4)}
+.fichas > .ficha{position:relative;display:flex;flex-direction:column;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3);overflow:hidden;box-shadow:var(--sombra-1);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+/* El único enlace es el nombre; su ::after cubre la tarjeta. El foco se ve igual que el hover. */
+.fichas > .ficha:hover,.fichas > .ficha:has(.ficha-enlace:focus-visible){transform:translateY(-3px);box-shadow:var(--sombra-2);border-color:var(--linea-fuerte)}
+.fichas > .ficha:has(.ficha-enlace:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.fichas > .ficha:hover .ficha-enlace,.ficha-enlace:focus-visible{text-decoration:underline;text-decoration-color:var(--marca)}
+.ficha-enlace{text-decoration:none}
+.ficha-enlace::after{content:"";position:absolute;inset:0;z-index:1}
+.ficha-enlace:focus-visible{outline:none}
+/* Placa fija: el logo entra con su ancho óptico (--w, calculado en build.py por área). */
+.placa{display:grid;place-items:center;height:104px;padding:var(--e-4);background:var(--placa);border-bottom:1px solid var(--linea)}
+.placa img{width:min(var(--w,120px),80%);height:auto;mix-blend-mode:multiply}
+.placa--oscura{background:var(--placa-oscura);border-bottom-color:var(--placa-oscura)}
+.placa--oscura img{mix-blend-mode:screen}
+.monograma{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-2);background:var(--marca-lavado);color:var(--marca-tinta);font:600 var(--t-2xl)/1 var(--f-display)}
+.ficha-cuerpo{display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4) var(--e-4) var(--e-3);flex:1}
+.ficha-meta{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-2);font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.ficha-meta .rubro{color:var(--marca-tinta);font-weight:600}
+.ficha-nombre{font-size:var(--t-xl);line-height:1.15}
+.ficha-desc{font-size:var(--t-sm);color:var(--tinta-2);line-height:1.55}
+.stack{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:var(--e-2)}
+.stack li{padding:1px 8px;border:1px solid var(--linea);border-radius:var(--r-1);font:500 var(--t-xs)/1.6 var(--f-datos);color:var(--tinta-2);background:var(--superficie)}
+.ficha-pie{display:flex;align-items:center;justify-content:space-between;gap:var(--e-2);min-height:44px;padding:var(--e-2) var(--e-4);border-top:1px dashed var(--linea);font:var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2)}
+.dominio{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sello{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 9px;border-radius:var(--r-pill);background:var(--ocre-lavado);color:var(--ocre);font:600 var(--t-xs)/1.6 var(--f-texto)}
+.sello svg{width:12px;height:12px}
+
+/* ---------- Vista tabla ---------- */
+.tabla-envoltura{overflow-x:auto;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3)}
+.tabla{width:100%;border-collapse:collapse;font-size:var(--t-sm);min-width:820px}
+.tabla caption{text-align:left;padding:var(--e-3) var(--e-4) 0;font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
+.tabla th{text-align:left;font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2);padding:var(--e-3) var(--e-4);border-bottom:1px solid var(--linea-fuerte);white-space:nowrap}
+.tabla td{padding:var(--e-3) var(--e-4);border-bottom:1px solid var(--linea);vertical-align:middle}
+.tabla tbody tr:last-child td{border-bottom:0}
+.tabla tbody tr:hover{background:var(--superficie-2)}
+.t-empresa{display:flex;align-items:center;gap:var(--e-3);font-weight:600;min-width:200px}
+.t-empresa a{text-decoration:none}
+.t-empresa a:hover{text-decoration:underline}
+.mini-placa{flex:none;width:60px;height:34px;display:grid;place-items:center;padding:4px;border-radius:var(--r-1);background:var(--placa);border:1px solid var(--linea)}
+.mini-placa img{width:min(calc(var(--w,120px) * .5),50px);height:auto;max-height:26px;object-fit:contain;mix-blend-mode:multiply}
+.mini-placa.placa--oscura{background:var(--placa-oscura);border-color:var(--placa-oscura)}
+.mini-placa.placa--oscura img{mix-blend-mode:screen}
+.mini-placa .monograma{width:26px;height:26px;font-size:var(--t-md)}
+.t-dato{font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
+.t-si{color:var(--ocre);font-weight:600}
+
+/* ---------- Sin resultados ---------- */
+.vacio{display:grid;justify-items:center;gap:var(--e-3);padding:var(--e-8) var(--e-4);text-align:center;border:1px dashed var(--linea-fuerte);border-radius:var(--r-3);background:var(--superficie)}
+.vacio svg{width:64px;height:auto;color:var(--linea-fuerte)}
+.vacio h3{font-size:var(--t-xl)}
+.vacio p{color:var(--tinta-2);max-width:44ch}
+.vacio-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e-2);margin-top:var(--e-2)}
+
+/* ---------- Sumá tu empresa ----------
+   Caja oscura fija en los dos modos (colores propios, no tokens): de noche se separa del
+   fondo con un borde. */
+.sumar{padding-block:var(--e-8)}
+.sumar-caja{--sobre:#f4f1ea;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--e-7);padding:clamp(1.75rem,4vw,3.5rem);border-radius:24px;background:#13181d;color:var(--sobre)}
+.sumar-caja h2{font-size:var(--t-3xl);margin-block:var(--e-3) var(--e-4)}
+.sumar-caja .sobretitulo{color:#b9c0c7}
+.sumar-caja p{color:#c9ced3;max-width:48ch}
+.sumar-caja .boton{margin-top:var(--e-5);background:#f4f1ea;color:#13181d;white-space:normal;text-align:left}
+.sumar-caja .boton:hover{background:#ffffff}
+.sumar-caja :focus-visible{outline-color:#5fcabd}
+.sumar-caja .nota{margin-top:var(--e-4);font-size:var(--t-xs);color:#a3abb3}
+.lista-check{position:relative;align-self:center;display:grid;gap:var(--e-3);padding:var(--e-5);border:1px solid #2c343b;border-radius:var(--r-3);background:rgb(255 255 255/.03)}
+.lista-check h3{font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:#b9c0c7;margin-bottom:var(--e-1)}
+.lista-check ul{display:grid;gap:var(--e-3)}
+.lista-check li{display:flex;gap:var(--e-3);align-items:flex-start;font-size:var(--t-sm);color:#e7e3db}
+.lista-check svg{width:18px;height:18px;flex:none;margin-top:2px;color:#5fcabd}
+.lista-check small{color:#a3abb3}
+.sumar-cerros{position:absolute;right:-2%;bottom:-1px;width:min(60%,560px);color:#1d252b;pointer-events:none}
+@media (max-width:819px){.sumar-caja{grid-template-columns:minmax(0,1fr);gap:var(--e-5)}}
+@media (prefers-color-scheme:dark){.sumar-caja{box-shadow:inset 0 0 0 1px var(--linea)}}
+
+/* ---------- Movimiento (solo si el sistema no pide reducirlo) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .aparece{animation:subir .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+  .cerro-cuerpo{transform-box:fill-box;transform-origin:50% 100%;animation:crecer 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(150ms + var(--i,0) * 140ms)}
+  .sol{animation:salir 1.4s ease-out both .1s}
+  @keyframes subir{from{opacity:0;transform:translateY(14px)}}
+  @keyframes crecer{from{transform:scaleY(0)}}
+  @keyframes salir{from{opacity:0;transform:translateY(24px)}}
+}
+
 /* ---------- Componentes del diseño anterior ----------
-   Lo que sigue es el sistema viejo, todavía en uso por el home, la ficha, el ecosistema y el 404.
+   Lo que sigue es el sistema viejo, todavía en uso por la ficha de empresa, el ecosistema y el 404.
    Lee los alias de color de arriba; cada página lo reemplaza cuando se rediseña. */
 
 /* Main + shared type */
@@ -191,117 +414,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   color:var(--muted-foreground);
   font-size:15.5px;
 }
-/* Hero */
-.hero{
-  position:relative;
-  padding:clamp(22px,4.5vw,42px) 0 clamp(34px,6vw,56px);
-  background:radial-gradient(ellipse at 82% 8%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 58%);
-}
-.hero h1{
-  margin:0 0 18px;
-  font-size:clamp(34px,6vw,62px);
-  line-height:1.02;
-  font-weight:820;
-  letter-spacing:-.045em;
-  text-wrap:balance;
-}
-.hero-lede{
-  margin:0 0 24px;
-  max-width:60ch;
-  color:var(--muted-foreground);
-  font-size:clamp(16px,2vw,18px);
-  line-height:1.5;
-}
-.hero-cta{margin-top:26px}
-.btn-hero{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:14px 26px;
-  border-radius:12px;
-  background:var(--primary);
-  color:var(--primary-foreground);
-  font-size:16px;
-  font-weight:650;
-  text-decoration:none;
-  box-shadow:var(--sombra-1);
-  transition:background .15s,transform .15s;
-}
-.btn-hero::after{content:"→";font-weight:400}
-.btn-hero:hover{background:var(--marca-hover);transform:translateY(-1px)}
-.search{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  width:100%;
-  padding:6px 6px 6px 14px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--background);
-  box-shadow:var(--sombra-1);
-  transition:border-color .15s,box-shadow .15s;
-}
-.search:focus-within{
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
-}
-.search svg{
-  width:19px;
-  height:19px;
-  flex:none;
-  color:var(--muted-foreground);
-}
-.search input{
-  flex:1;
-  min-width:0;
-  padding:10px 0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:var(--foreground);
-  font-size:16px;
-}
-.search input::placeholder{color:var(--muted-foreground)}
-.search input::-webkit-search-cancel-button{cursor:pointer}
-.search-go{
-  flex:none;
-  padding:8px 13px;
-  border-radius:9px;
-  background:var(--primary);
-  color:var(--primary-foreground);
-  font-size:13px;
-  font-weight:650;
-  text-decoration:none;
-}
-.search-go:hover{background:var(--marca-hover)}
-.search-note{
-  margin:10px 0 0;
-  font-size:12.5px;
-  color:var(--muted-foreground);
-}
-.search-note a{color:var(--primary);font-weight:600;text-decoration:none}
-.search-note a:hover{text-decoration:underline}
-
-/* Hero centrado: el contenido hace el trabajo, sin panel lateral */
-.hero-centrado{
-  grid-template-columns:minmax(0,1fr);
-  justify-items:center;
-  text-align:center;
-  padding-bottom:clamp(26px,5vw,44px);
-}
-.hero-centrado .hero-copy{max-width:min(100%,860px);display:flex;flex-direction:column;align-items:center}
-.hero-centrado h1{text-wrap:balance;max-width:min(100%,20ch)}
-.hero-centrado .hero-lede{max-width:60ch;margin-left:auto;margin-right:auto}
-.hero-centrado .hero-cta{margin-top:22px}
-@media(min-width:900px){
-  .hero-centrado h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.04em}
-}
-
-/* Encabezados de sección centrados.
-   `.centrado` los centra lejos del hero (directorio); `.centrado` en un `.cta-box`
-   centra el bloque completo. El hero no usa ninguno de los dos: ya es centrado. */
-.section-head.centrado,
-.cta-box.centrado{
+/* Encabezado de sección centrado (404). */
+.section-head.centrado{
   max-width:780px;
   margin-left:auto;
   margin-right:auto;
@@ -311,189 +425,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   margin-left:auto;
   margin-right:auto;
 }
-.cta-box.centrado p{max-width:62ch;margin-left:auto;margin-right:auto}
-.cta-box.centrado .cta-mail{margin-top:18px}
 
-/* Stats
-   Las líneas entre cifras salen del fondo de la grilla asomando por el gap de 1px. Por eso el
-   ancho se limita con width y no con padding: el padding lateral dejaba ese fondo gris a los
-   costados, como dos bandas. */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:1px;
-  width:min(100% - 2.5rem, var(--ancho));
-  margin:4px auto clamp(40px,7vw,68px);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:var(--border);
-}
-.stat{
-  min-width:0;
-  padding:clamp(16px,3vw,24px);
-  background:var(--background);
-}
-.stat strong{
-  display:block;
-  font-size:clamp(28px,4vw,40px);
-  line-height:1;
-  font-weight:800;
-  letter-spacing:-.04em;
-  font-variant-numeric:tabular-nums;
-}
-.stat span{
-  display:block;
-  margin-top:6px;
-  font-size:12.5px;
-  line-height:1.3;
-  color:var(--muted-foreground);
-}
-
-/* Why */
-.why-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.why-card{
-  min-width:0;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--secondary);
-}
-.why-num{
-  display:inline-block;
-  margin-bottom:14px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.12em;
-  color:var(--primary);
-}
-.why-card h3{
-  margin:0 0 8px;
-  font-size:18px;
-  line-height:1.25;
-  font-weight:750;
-  letter-spacing:-.02em;
-}
-.why-card p{
-  margin:0;
-  color:var(--muted-foreground);
-  font-size:14.5px;
-  line-height:1.55;
-}
-
-/* Directorio */
-.directory .search{max-width:none;margin-bottom:20px}
-.filter-groups{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  padding:18px 0 20px;
-  border-bottom:1px solid var(--border);
-}
-.filter-group{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:9px;
-  text-align:center;
-}
-.filter-label{
-  font-size:12px;
-  font-weight:750;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--muted-foreground);
-}
-.chips{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-}
-.chip{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  min-height:34px;
-  padding:6px 12px;
-  border:1px solid var(--border);
-  border-radius:999px;
-  background:var(--secondary);
-  color:var(--foreground);
-  font-size:13px;
-  line-height:1.1;
-  cursor:pointer;
-  transition:background .12s,border-color .12s,color .12s;
-}
-.chip:hover{border-color:var(--linea-fuerte)}
-.chip[aria-pressed="true"]{
-  border-color:var(--primary);
-  background:var(--primary);
-  color:var(--primary-foreground);
-}
-/* El conteo usa un color con contraste AA en vez de opacidad: con .78 el blanco sobre el
-   chip activo bajaba de 4,5:1. */
-.chip .n{
-  font-size:12px;
-  color:var(--muted-foreground);
-  font-variant-numeric:tabular-nums;
-}
-.chip[aria-pressed="true"] .n{color:inherit}
-.results-bar{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:16px 0 14px;
-}
-.results-bar p{margin:0}
-#conteo{
-  font-size:14px;
-  color:var(--muted-foreground);
-}
-#conteo b{
-  color:var(--foreground);
-  font-weight:750;
-}
-.results-hint{
-  font-size:12.5px;
-  color:var(--muted-foreground);
-}
-
-.emp-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
-  gap:14px;
-}
-.emp-card{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  min-width:0;
-  padding:18px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--background);
-  text-decoration:none;
-  transition:border-color .14s,box-shadow .14s,transform .14s;
-}
-.emp-card:hover{
-  border-color:var(--primary);
-  box-shadow:var(--sombra-2);
-  transform:translateY(-2px);
-}
-.emp-top{
-  display:flex;
-  align-items:flex-start;
-  gap:11px;
-  min-width:0;
-}
 /* Monograma (empresas sin logo). Faltaba esta regla base: build.py pasa el tono en --mono-h,
    derivado del nombre, y el fondo queda en L=32% para que el texto blanco pase AA en cualquier
    tono (peor caso, el amarillo: 5,1:1). */
@@ -506,16 +438,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-weight:600;
   line-height:1;
 }
-.mono-sm{
-  width:42px;
-  height:42px;
-  flex:none;
-  border-radius:10px;
-  font-size:17px;
-}
-/* Logo propio de la empresa: reemplaza al monograma cuando se consiguió el archivo.
-   La caja no es cuadrada a propósito: un wordmark 4:1 dentro de un cuadrado de 42px
-   queda ilegible. Fondo oscuro solo para los logos blancos (campo "fondo" del manifiesto). */
+/* Logo propio en la página de empresa (marca() en build.py). La caja no es cuadrada a propósito:
+   un wordmark 4:1 dentro de un cuadrado queda ilegible. Fondo oscuro solo para los logos blancos
+   (campo "fondo" del manifiesto). */
 .marca{
   flex:none;
   display:flex;
@@ -554,21 +479,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   padding:clamp(8px,1.6vw,12px);
   border-radius:16px;
 }
-.emp-vert{color:var(--accent-foreground);font-weight:700}
-.emp-title{flex:1;min-width:0}
-.emp-title h3{
-  margin:0;
-  font-size:16.5px;
-  line-height:1.25;
-  font-weight:750;
-  letter-spacing:-.015em;
-  overflow-wrap:anywhere;
-}
-.emp-lugar{
-  margin-top:7px;
-  font-size:12.5px;
-  color:var(--muted-foreground);
-}
 .tag{
   display:inline-flex;
   align-items:center;
@@ -589,116 +499,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   border:1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
   color:var(--primary);
 }
-.emp-card > p{
-  margin:0;
-  color:var(--foreground);
-  font-size:14px;
-  line-height:1.5;
-}
-.emp-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:auto;
-  padding-top:11px;
-  border-top:1px solid var(--border);
-}
-.emp-dom{
-  min-width:0;
-  font-size:12px;
-  color:var(--muted-foreground);
-  overflow-wrap:anywhere;
-}
-.emp-foot-right{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-left:auto;
-}
-.emp-more{
-  font-size:12px;
-  font-weight:700;
-  color:var(--primary);
-  white-space:nowrap;
-}
-.empty{
-  display:none;
-  padding:42px 16px;
-  text-align:center;
-  color:var(--muted-foreground);
-  font-size:15px;
-}
-
-/* CTA */
-.cta{padding-bottom:clamp(56px,8vw,92px)}
-.cta-box{
-  position:relative;
-  overflow:hidden;
-  padding:clamp(24px,5vw,48px);
-  border:1px solid var(--border);
-  border-radius:calc(var(--radius) + 8px);
-  background:var(--secondary);
-}
-.cta-box::after{
-  content:"";
-  position:absolute;
-  right:-90px;
-  top:-90px;
-  width:240px;
-  height:240px;
-  border-radius:50%;
-  background:color-mix(in srgb, var(--primary) 13%, transparent);
-  pointer-events:none;
-}
-.cta-box > *{position:relative;z-index:1}
-.cta-box h2{
-  max-width:760px;
-  margin:0 0 14px;
-  font-size:clamp(26px,4.2vw,40px);
-  line-height:1.08;
-  font-weight:800;
-  letter-spacing:-.035em;
-  text-wrap:balance;
-}
-.cta-box p{
-  max-width:68ch;
-  margin:0;
-  color:var(--muted-foreground);
-  font-size:15.5px;
-}
-.cta-note{
-  margin-top:18px !important;
-  padding-top:16px;
-  border-top:1px solid var(--border);
-  font-size:12.5px !important;
-  line-height:1.55;
-}
-.cta-mail{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:18px;
-  padding:6px 11px;
-  border:1px dashed var(--border);
-  border-radius:999px;
-  background:var(--background);
-  color:var(--foreground);
-  font-size:13px;
-  font-weight:650;
-}
-.cta-mail a{
-  color:inherit;
-}
-.cta-mail a:hover{
-  text-decoration:underline;
-}
 
 /* Ficha */
-.ficha{
+/* Con article: la tarjeta del directorio también se llama .ficha. */
+article.ficha{
   max-width:1040px;
   margin:0 auto;
   /* .ficha no vive dentro de .envoltura: sin padding inline el contenido tocaba el borde en
@@ -729,7 +533,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-size:clamp(25px,5vw,34px);
 }
 .ficha-head-text{min-width:0}
-.ficha h1{
+article.ficha h1{
   margin:0 0 6px;
   font-size:clamp(30px,5vw,52px);
   line-height:1.04;
@@ -864,7 +668,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   border-bottom:1px solid color-mix(in srgb, var(--primary) 28%, transparent);
 }
 .contact-item a:hover{border-bottom-color:var(--primary)}
-.sello{
+/* Sello de confianza de la página de empresa (la tarjeta tiene su propio .sello). */
+.ficha-panel .sello{
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -875,7 +680,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-size:12px;
   font-weight:700;
 }
-.sello::before{
+.ficha-panel .sello::before{
   content:"";
   width:6px;
   height:6px;
@@ -883,7 +688,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   border-radius:50%;
   background:currentColor;
 }
-.sello--inferida{
+.ficha-panel .sello--inferida{
   border:1px solid var(--border);
   background:var(--secondary);
   color:var(--muted-foreground);
@@ -1007,13 +812,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 @media (max-width:900px){
   .ficha-grid{grid-template-columns:minmax(0,1fr)}
-  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  /* 6 cifras: en tablet caen en dos filas de 3 en vez de apretarse en una sola. */
-  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media (max-width:720px){
-  .why-grid{grid-template-columns:minmax(0,1fr)}
   .data-list{grid-template-columns:minmax(0,1fr)}
   .data-list dt{
     padding:12px 0 3px;
@@ -1023,11 +824,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 @media (max-width:600px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .search{padding-left:12px}
-  .search-go{padding:8px 10px}
   .ficha-head{gap:12px}
-  .cta-box::after{right:-130px;top:-130px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1038,11 +835,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
 }
 
-/* FIX (revisión de Hermes): las secciones no tenían contenedor horizontal y el
+/* FIX (revisión de Hermes): las secciones viejas no tenían contenedor horizontal y el
    contenido quedaba pegado al borde (h1 en x=0 a 1280px). Se replica el ancho de
    .envoltura (el de la cabecera y el pie) con padding-inline, sin tocar el fondo
-   full-bleed de cada sección. .stats no va acá: limita su ancho con width (ver arriba). */
-.hero,
+   full-bleed de cada sección. */
 .section,
 .eco-hero,
 .eco-group {
