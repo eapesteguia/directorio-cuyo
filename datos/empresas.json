@@ -1376,6 +1376,67 @@
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
       "notas_internas": "Alta 2026-11-30 por padrón CISTIC (San Luis). Casa comercial en CABA (Perón 867) y oficinas en Miami y Madrid; el directorio la incluye por su centro de operaciones en el Parque Informático de La Punta (PILP), donde es una de las mayores empleadoras locales. Distinto del caso Globant (archivada): CAT tiene sede y dotación en Cuyo, no sólo la membresía de la cámara. Nombre comercial CAT Technologies; razón social a confirmar (un perfil de LinkedIn la asocia a ADVAL S.A.)."
+    },
+    {
+      "slug": "arido-software",
+      "nombre": "Árido Software",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "Villa Mercedes",
+      "web": "aridosoftware.com",
+      "linkedin": "https://www.linkedin.com/company/arido-software",
+      "descripcion": "Desarrolla soluciones MES para plantas industriales: reportes, apps móviles y datos de producción en tiempo real.",
+      "vertical": "software",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "datos",
+        "mobile"
+      ],
+      "anio_fundacion": 2007,
+      "tamano": "21-50",
+      "exporta": "si",
+      "contacto": {
+        "email": "info@aridosoftware.com",
+        "telefono": "+54 9 2657 392588"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "exporta": "inferida"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.aridosoftware.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.aridosoftware.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.aridosoftware.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.aridosoftware.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.aridosoftware.com/",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-11-30 desde el padrón CISTIC (la fila venía sin web ni ciudad). Villa Mercedes por el pie del sitio (Lamadrid 1138) y por LinkedIn. Exporta **inferido, no declarado**: el sitio está en inglés y nombra tres clientes globales por cantidad de plantas (+200, +40) sin dar geografía, así que no se cargaron mercados. Producto propio: Ops·Flow (aridoopsflow.com). Fundación 2007 según el fundador en el sitio; LinkedIn muestra la empresa desde enero de 2006. Razón social sin confirmar."
     }
   ],
   "instituciones": [

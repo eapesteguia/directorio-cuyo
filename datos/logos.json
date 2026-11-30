@@ -615,6 +615,24 @@
         0.021,
         0.065
       ]
+    },
+    "arido-software": {
+      "slug": "arido-software",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "arido-software.svg",
+      "url": "https://www.aridosoftware.com/assets/image/logo-primary.svg",
+      "motivo": "img-logo-svg",
+      "w": 196,
+      "h": 78,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.177,
+        0.134
+      ]
     }
   },
   "sin_logo": []
