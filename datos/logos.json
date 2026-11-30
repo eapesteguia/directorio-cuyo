@@ -554,7 +554,7 @@
       "h": 1080,
       "fmt": "png",
       "puntos": 74,
-      "fondo": "claro",
+      "fondo": "oscuro",
       "tinta": [
         0.865,
         0.111
