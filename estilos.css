@@ -289,14 +289,13 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .limpiar{border:0;background:none;min-height:32px;padding:0 6px;font-size:var(--t-sm);color:var(--tinta-2);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .limpiar:hover{color:var(--tinta)}
 
-/* ---------- Tarjeta de empresa ----------
-   Va con .fichas > mientras la página de empresa use la clase .ficha en su <article>. */
+/* ---------- Tarjeta de empresa ---------- */
 .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--e-4)}
-.fichas > .ficha{position:relative;display:flex;flex-direction:column;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3);overflow:hidden;box-shadow:var(--sombra-1);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.ficha{position:relative;display:flex;flex-direction:column;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3);overflow:hidden;box-shadow:var(--sombra-1);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
 /* El único enlace es el nombre; su ::after cubre la tarjeta. El foco se ve igual que el hover. */
-.fichas > .ficha:hover,.fichas > .ficha:has(.ficha-enlace:focus-visible){transform:translateY(-3px);box-shadow:var(--sombra-2);border-color:var(--linea-fuerte)}
-.fichas > .ficha:has(.ficha-enlace:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
-.fichas > .ficha:hover .ficha-enlace,.ficha-enlace:focus-visible{text-decoration:underline;text-decoration-color:var(--marca)}
+.ficha:hover,.ficha:has(.ficha-enlace:focus-visible){transform:translateY(-3px);box-shadow:var(--sombra-2);border-color:var(--linea-fuerte)}
+.ficha:has(.ficha-enlace:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.ficha:hover .ficha-enlace,.ficha-enlace:focus-visible{text-decoration:underline;text-decoration-color:var(--marca)}
 .ficha-enlace{text-decoration:none}
 .ficha-enlace::after{content:"";position:absolute;inset:0;z-index:1}
 .ficha-enlace:focus-visible{outline:none}
@@ -366,6 +365,87 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 @media (max-width:819px){.sumar-caja{grid-template-columns:minmax(0,1fr);gap:var(--e-5)}}
 @media (prefers-color-scheme:dark){.sumar-caja{box-shadow:inset 0 0 0 1px var(--linea)}}
 
+/* ---------- Página de empresa ---------- */
+.ficha-pagina{padding-block:var(--e-5) var(--e-8)}
+.migas ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);font:var(--t-xs)/1.4 var(--f-datos);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2)}
+.migas li+li::before{content:"/";margin-right:var(--e-2);color:var(--linea-fuerte)}
+.migas a{color:var(--tinta-2)}
+.migas a:hover{color:var(--tinta)}
+/* El href lo completa JS_VOLVER (build.py) con la última búsqueda del directorio. */
+.volver{display:inline-flex;align-items:center;gap:6px;margin-top:var(--e-4);font-size:var(--t-sm);font-weight:500;color:var(--tinta-2);text-decoration:none}
+.volver svg{width:16px;height:16px}
+.volver:hover{color:var(--tinta)}
+.ficha-cabecera{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e-5);align-items:center;padding-block:var(--e-5);border-bottom:1px solid var(--linea)}
+/* La placa grande es la misma .placa de la tarjeta, más grande y con borde completo. */
+.placa--grande{width:208px;height:124px;border:1px solid var(--linea);border-radius:var(--r-3)}
+.placa--grande img{width:min(calc(var(--w,120px) * 1.15),84%)}
+.placa--grande .monograma{width:72px;height:72px;font-size:var(--t-3xl)}
+.ficha-titulo{min-width:0}
+.ficha-titulo h1{font-size:var(--t-3xl);overflow-wrap:break-word}
+.razon{margin-top:var(--e-1);font:var(--t-sm)/1.5 var(--f-datos);color:var(--tinta-2)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-3)}
+.etiqueta{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);font-size:var(--t-sm);text-decoration:none;color:var(--tinta);background:var(--superficie)}
+.etiqueta svg{width:13px;height:13px}
+a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
+.etiqueta--marca{background:var(--marca-lavado);border-color:transparent;color:var(--marca-tinta);font-weight:600}
+.etiqueta--ocre{background:var(--ocre-lavado);border-color:transparent;color:var(--ocre);font-weight:600}
+.ficha-acciones{display:flex;flex-direction:column;gap:var(--e-2)}
+.ficha-lead{font-family:var(--f-display);font-size:var(--t-2xl);line-height:1.3;max-width:36ch;padding-block:var(--e-6);text-wrap:pretty}
+.ficha-grilla{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--e-5);align-items:start}
+.panel{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3);padding:var(--e-5)}
+.panel + .panel{margin-top:var(--e-4)}
+.panel h2{font-size:var(--t-xl);margin-bottom:var(--e-4)}
+/* Datos en dos columnas; cada fila existe solo si hay dato (build.py no escribe "No declarado"). */
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e-5);margin:0}
+.datos div{padding-block:var(--e-3);border-top:1px solid var(--linea)}
+.datos dt{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.datos dd{margin:var(--e-1) 0 0;font-weight:500;overflow-wrap:anywhere}
+.datos dd a{color:var(--marca-tinta)}
+.grupo-stack + .grupo-stack{margin-top:var(--e-4)}
+.grupo-stack h3{font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:var(--e-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:3px 10px;border-radius:var(--r-1);background:var(--superficie-2);border:1px solid var(--linea);font:500 var(--t-sm)/1.5 var(--f-datos)}
+/* Lo que la ficha no sabe va en un panel punteado: se nota que falta, no que está vacío. */
+.panel--faltante{background:transparent;border-style:dashed;border-color:var(--linea-fuerte)}
+.panel--faltante p{color:var(--tinta-2);margin-bottom:var(--e-4)}
+.panel--faltante .boton{white-space:normal;text-align:center;padding-block:var(--e-2);max-width:100%}
+.contactos li + li{border-top:1px solid var(--linea)}
+.contactos a{display:grid;grid-template-columns:20px minmax(0,1fr) 14px;align-items:center;gap:var(--e-3);padding:var(--e-3) 0;text-decoration:none}
+.contactos a:hover .valor{text-decoration:underline}
+.contactos svg{width:18px;height:18px;color:var(--marca)}
+.contactos .ir{width:14px;height:14px;color:var(--tinta-2)}
+.contactos .tipo{display:block;font:500 var(--t-xs)/1.3 var(--f-datos);text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2)}
+.contactos .valor{display:block;font-size:var(--t-sm);font-weight:500;overflow-wrap:anywhere}
+.confianza li{display:flex;justify-content:space-between;align-items:center;gap:var(--e-3);padding-block:var(--e-2);border-top:1px solid var(--linea);font-size:var(--t-sm)}
+.confianza li:first-child{border-top:0}
+.estado{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:var(--r-pill);font:600 var(--t-xs)/1.6 var(--f-texto);white-space:nowrap}
+.estado svg{width:12px;height:12px}
+.estado--verificada{background:var(--marca-lavado);color:var(--marca-tinta)}
+.estado--declarada{background:var(--superficie-2);color:var(--tinta-2);box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
+.estado--inferida{background:var(--ocre-lavado);color:var(--ocre)}
+.leyenda{margin-top:var(--e-3);font-size:var(--t-xs);color:var(--tinta-2);line-height:1.5}
+.leyenda b{color:var(--tinta);font-weight:600}
+.revision{margin-top:var(--e-4);padding-top:var(--e-3);border-top:1px solid var(--linea);font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
+.revision time{color:var(--tinta);font-weight:600}
+.fuentes-titulo{margin-top:var(--e-3);font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.fuentes{overflow-wrap:anywhere;margin-top:var(--e-1);display:grid;gap:4px;font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
+.fuentes a{color:var(--tinta)}
+.enlace-sutil{display:inline-block;margin-top:var(--e-4);font-size:var(--t-sm);color:var(--tinta-2)}
+.enlace-sutil:hover{color:var(--tinta)}
+.similares{margin-top:var(--e-8);padding-top:var(--e-6);border-top:1px solid var(--linea)}
+.similares h2{font-size:var(--t-2xl);margin-bottom:var(--e-5)}
+@media (max-width:899px){
+  .ficha-cabecera{grid-template-columns:auto minmax(0,1fr)}
+  .ficha-acciones{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .ficha-grilla{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:599px){
+  .ficha-cabecera{grid-template-columns:minmax(0,1fr)}
+  .placa--grande{width:100%;height:112px}
+  .datos{grid-template-columns:minmax(0,1fr)}
+  .ficha-lead{font-size:var(--t-xl);padding-block:var(--e-5)}
+}
+
 /* ---------- Movimiento (solo si el sistema no pide reducirlo) ---------- */
 @media (prefers-reduced-motion:no-preference){
   .aparece{animation:subir .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
@@ -377,7 +457,7 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 }
 
 /* ---------- Componentes del diseño anterior ----------
-   Lo que sigue es el sistema viejo, todavía en uso por la ficha de empresa, el ecosistema y el 404.
+   Lo que sigue es el sistema viejo, todavía en uso por el ecosistema y el 404.
    Lee los alias de color de arriba; cada página lo reemplaza cuando se rediseña. */
 
 /* Main + shared type */
@@ -426,59 +506,6 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
   margin-right:auto;
 }
 
-/* Monograma (empresas sin logo). Faltaba esta regla base: build.py pasa el tono en --mono-h,
-   derivado del nombre, y el fondo queda en L=32% para que el texto blanco pase AA en cualquier
-   tono (peor caso, el amarillo: 5,1:1). */
-.mono{
-  display:grid;
-  place-items:center;
-  background:hsl(var(--mono-h,174) 38% 32%);
-  color:#fff;
-  font-family:var(--f-display);
-  font-weight:600;
-  line-height:1;
-}
-/* Logo propio en la página de empresa (marca() en build.py). La caja no es cuadrada a propósito:
-   un wordmark 4:1 dentro de un cuadrado queda ilegible. Fondo oscuro solo para los logos blancos
-   (campo "fondo" del manifiesto). */
-.marca{
-  flex:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  height:42px;
-  min-width:42px;
-  /* El ancho sale de la relación de aspecto real del archivo: sin esto, un SVG sin
-     tamaño intrínseco dejaba la caja en el mínimo y el logo quedaba de 5 px de alto. */
-  width:min(88px, calc(42px * var(--ar, 1)));
-  padding:7px 8px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  /* La placa queda clara también en modo oscuro: los logos están pensados para fondo claro.
-     multiply funde el blanco de los PNG/JPG sin transparencia con el tono de la placa. */
-  background:var(--placa);
-}
-.marca img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  mix-blend-mode:multiply;
-}
-.marca-oscura{
-  background:var(--placa-oscura);
-  border-color:var(--placa-oscura);
-}
-.marca-oscura img{mix-blend-mode:screen}
-.marca-lg{
-  height:clamp(56px,10vw,80px);
-  min-width:clamp(56px,10vw,80px);
-  width:min(260px, calc(clamp(56px,10vw,80px) * var(--ar, 1)));
-  padding:clamp(8px,1.6vw,12px);
-  border-radius:16px;
-}
 .tag{
   display:inline-flex;
   align-items:center;
@@ -494,225 +521,14 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
   white-space:normal;
   overflow-wrap:anywhere;
 }
-.tag-exp{
-  background:var(--background);
-  border:1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
-  color:var(--primary);
-}
 
-/* Ficha */
-/* Con article: la tarjeta del directorio también se llama .ficha. */
-article.ficha{
-  max-width:1040px;
-  margin:0 auto;
-  /* .ficha no vive dentro de .envoltura: sin padding inline el contenido tocaba el borde en
-     mobile (h1 en x=0). Mismo gutter que la cabecera y el pie (1.25rem). */
-  padding:clamp(24px,4vw,42px) 1.25rem 0;
-}
-.back-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  margin-bottom:22px;
-  color:var(--muted-foreground);
-  font-size:13px;
-  text-decoration:none;
-}
-.back-link:hover{color:var(--foreground)}
-.ficha-head{
-  display:flex;
-  align-items:flex-start;
-  gap:clamp(14px,3vw,20px);
-  margin-bottom:18px;
-}
-.mono-lg{
-  width:clamp(56px,10vw,80px);
-  height:clamp(56px,10vw,80px);
-  flex:none;
-  border-radius:16px;
-  font-size:clamp(25px,5vw,34px);
-}
-.ficha-head-text{min-width:0}
-article.ficha h1{
-  margin:0 0 6px;
-  font-size:clamp(30px,5vw,52px);
-  line-height:1.04;
-  font-weight:800;
-  letter-spacing:-.04em;
-  overflow-wrap:anywhere;
-}
-/* En mobile el logo (min 56px + wordmark) no entra al lado del h1 de 30px: el flex lo
-   empujaba fuera del viewport y, sin overflow en .ficha, el texto quedaba recortado a la
-   izquierda (x=0). Se apilan y la marca se adapta al ancho disponible. */
-@media (max-width:600px){
-  .ficha-head{flex-wrap:wrap}
-  .ficha-head>.marca{flex:1 1 100%;width:auto;max-width:100%;height:48px;min-width:0}
-}
-.ficha-sub{
-  margin:0;
-  color:var(--muted-foreground);
-  font-size:15px;
-  overflow-wrap:anywhere;
-}
+/* Fila de enlaces del 404 (era de la ficha vieja). */
 .ficha-chips{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin:0 0 22px;
 }
-.ficha-lead{
-  max-width:68ch;
-  margin:0 0 30px;
-  font-size:clamp(17px,2.2vw,20px);
-  line-height:1.5;
-}
-.ficha-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1.5fr) minmax(0,.82fr);
-  gap:clamp(20px,4vw,34px);
-  align-items:start;
-}
-.ficha-main{min-width:0}
-.ficha-side{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  min-width:0;
-}
-.ficha-panel{
-  min-width:0;
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--background);
-}
-.ficha-panel > h2{
-  margin:0 0 12px;
-  font-size:12px;
-  font-weight:750;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--muted-foreground);
-}
-.data-list{
-  display:grid;
-  grid-template-columns:minmax(110px,150px) minmax(0,1fr);
-  gap:0;
-  margin:0;
-  border-top:1px solid var(--border);
-}
-.data-list dt{
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-  color:var(--muted-foreground);
-  font-size:13px;
-}
-.data-list dd{
-  margin:0;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-  font-size:14.5px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-.data-list a{
-  color:var(--primary);
-  text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-}
-.data-list a:hover{border-bottom-color:var(--primary)}
-.stack-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-.stack-list span{
-  padding:3px 8px;
-  border:1px solid var(--border);
-  border-radius:6px;
-  background:var(--secondary);
-  color:var(--muted-foreground);
-  font-size:12px;
-}
-.contact-list{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-.contact-item{
-  display:flex;
-  flex-direction:column;
-  gap:1px;
-  min-width:0;
-}
-.contact-empty{
-  margin:0;
-  color:var(--muted-foreground);
-  font-size:13px;
-  line-height:1.5;
-}
-.contact-item span{
-  color:var(--muted-foreground);
-  font-size:12px;
-}
-.contact-item a,
-.contact-item strong{
-  font-size:14.5px;
-  font-weight:600;
-  line-height:1.4;
-  overflow-wrap:anywhere;
-}
-.contact-item a{
-  color:var(--primary);
-  text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-}
-.contact-item a:hover{border-bottom-color:var(--primary)}
-/* Sello de confianza de la página de empresa (la tarjeta tiene su propio .sello). */
-.ficha-panel .sello{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:5px 10px;
-  border-radius:999px;
-  background:var(--accent);
-  color:var(--accent-foreground);
-  font-size:12px;
-  font-weight:700;
-}
-.ficha-panel .sello::before{
-  content:"";
-  width:6px;
-  height:6px;
-  flex:none;
-  border-radius:50%;
-  background:currentColor;
-}
-.ficha-panel .sello--inferida{
-  border:1px solid var(--border);
-  background:var(--secondary);
-  color:var(--muted-foreground);
-}
-.review-date{
-  margin:12px 0 0;
-  font-size:13px;
-  color:var(--muted-foreground);
-}
-.ficha-note{
-  margin:14px 0 0;
-  padding-top:14px;
-  border-top:1px solid var(--border);
-  color:var(--muted-foreground);
-  font-size:12.5px;
-  line-height:1.55;
-}
-.ficha-note a{
-  color:var(--primary);
-  font-weight:600;
-  text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-}
-.ficha-note a:hover{border-bottom-color:var(--primary)}
 
 /* Ecosistema */
 .eco-hero{
@@ -809,23 +625,6 @@ article.ficha h1{
   border-bottom:1px solid color-mix(in srgb, var(--primary) 26%, transparent);
 }
 .eco-dom:hover{border-bottom-color:var(--primary)}
-
-@media (max-width:900px){
-  .ficha-grid{grid-template-columns:minmax(0,1fr)}
-}
-
-@media (max-width:720px){
-  .data-list{grid-template-columns:minmax(0,1fr)}
-  .data-list dt{
-    padding:12px 0 3px;
-    border-bottom:0;
-  }
-  .data-list dd{padding:0 0 12px}
-}
-
-@media (max-width:600px){
-  .ficha-head{gap:12px}
-}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

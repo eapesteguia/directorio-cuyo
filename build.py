@@ -18,6 +18,7 @@ import re
 import shutil
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 RAIZ = Path(__file__).parent
 DATOS = RAIZ / "datos" / "empresas.json"
@@ -68,7 +69,35 @@ STACK = {
     "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
 }
 
-MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+# En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
+# ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
+TECNOLOGIAS = {"azure", "blockchain", "dotnet", "java", "low-code", "microsoft", "mikrotik", "odoo",
+               "power-platform", "react", "sap", "totvs", "cloud", "api", "firmware"}
+if TECNOLOGIAS - STACK.keys():
+    raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")
+
+# Campos que pueden llevar estado de confianza o fuente. Igual que STACK: uno que no está acá rompe
+# el build, así la ficha nunca muestra una clave cruda.
+CONFIANZA_CAMPOS = {
+    "descripcion": "Descripción", "contacto": "Contacto", "exporta": "Exportación",
+    "tipo_oferta": "Tipo de oferta", "vertical": "Rubro", "sitio": "Sitio", "stack": "Stack",
+    "mercados": "Mercados", "razon_social": "Razón social", "anio_fundacion": "Año de fundación",
+    "tamano": "Tamaño",
+}
+ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
+
+# Leyenda del panel Confianza. AGENTS.md no define los tres estados uno por uno: el texto sale de su
+# regla 2 ("Nunca inventar un dato... Si no hay fuente, la ficha queda en borrador"), del criterio
+# del home ("Contrastamos contra el sitio de la empresa") y de cómo se cargaron los datos (lo
+# "declarado" cita lo que la empresa informa de sí misma en un padrón o perfil).
+LEYENDA_CONFIANZA = (
+    "<b>Verificada:</b> la contrastamos contra la fuente citada. "
+    "<b>Declarada:</b> la informa la propia empresa. "
+    "<b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. "
+    "Sin fuente, un dato no se publica."
+)
+
+MESES =["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 # Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
 SITIO_URL = "https://techcuyo.ar"
@@ -136,25 +165,6 @@ def cargar_logos() -> dict[str, dict]:
 LOGOS: dict[str, dict] = {}
 
 
-def marca(x: dict, root: str, tam: str = "lg") -> str:
-    """Logo de la página de empresa (caja grande); sin logo, el monograma de siempre.
-
-    Las tarjetas del directorio no la usan: van con placa(), que tiene placa fija y ancho óptico.
-    """
-    lg = LOGOS.get(x["slug"])
-    if lg:
-        clases = "marca" + (" marca-oscura" if lg.get("fondo") == "oscuro" else "")
-        if tam == "lg":
-            clases += " marca-lg"
-        return (
-            f'<span class="{clases}" style="--ar:{lg["w"] / lg["h"]:.3f}"><img src="{root}logos/{e(lg["archivo"])}" '
-            f'alt="Logo de {e(x["nombre"])}" width="{lg["w"]}" height="{lg["h"]}" '
-            f'loading="lazy" decoding="async"></span>'
-        )
-    return (f'<span class="mono mono-{tam}" style="{mono_estilo(x["nombre"])}" '
-            f'aria-hidden="true">{e(inicial(x["nombre"]))}</span>')
-
-
 # Ancho óptico de los logos en la tarjeta: misma área de tinta para todos, no misma altura.
 # Con la misma altura, un wordmark 11:1 queda como una línea y un isotipo cuadrado, como un bloque.
 LOGO_AREA = 3000      # px² que ocupa cada logo
@@ -178,16 +188,21 @@ def logo_de(x: dict) -> dict | None:
     }
 
 
-def placa(x: dict, root: str, clase: str = "placa", etiqueta: str = "div") -> str:
-    """Placa de tamaño fijo con el logo (o la inicial). alt vacío: el nombre está al lado."""
+def placa(x: dict, root: str, clase: str = "placa", etiqueta: str = "div", perezoso: bool = True) -> str:
+    """Placa de tamaño fijo con el logo (o la inicial). alt vacío: el nombre está al lado.
+
+    `perezoso=False` para la placa grande de la página de empresa: está arriba de todo y no
+    tiene sentido demorarla.
+    """
     lg = logo_de(x)
     if not lg:
         return (f'<{etiqueta} class="{clase}"><span class="monograma" aria-hidden="true">'
                 f'{e(inicial(x["nombre"]))}</span></{etiqueta}>')
     oscura = " placa--oscura" if lg["oscura"] else ""
+    carga = ' loading="lazy"' if perezoso else ""
     return (f'<{etiqueta} class="{clase}{oscura}" style="--w:{lg["ancho"]}px">'
-            f'<img src="{root}logos/{e(lg["archivo"])}" alt="" width="{lg["w"]}" height="{lg["h"]}" '
-            f'loading="lazy" decoding="async"></{etiqueta}>')
+            f'<img src="{root}logos/{e(lg["archivo"])}" alt="" width="{lg["w"]}" height="{lg["h"]}"'
+            f'{carga} decoding="async"></{etiqueta}>')
 
 
 def validar(empresas: list[dict]) -> list[str]:
@@ -215,6 +230,14 @@ def validar(empresas: list[dict]) -> list[str]:
         for s in x.get("stack") or []:
             if s not in STACK:
                 errores.append(f"{x.get('slug')}: stack desconocido {s!r} (agregá su etiqueta a STACK en build.py)")
+        for campo, estado in (x.get("confianza") or {}).items():
+            if campo not in CONFIANZA_CAMPOS:
+                errores.append(f"{x.get('slug')}: confianza de un campo desconocido {campo!r} (agregalo a CONFIANZA_CAMPOS)")
+            if estado not in ESTADOS_CONFIANZA:
+                errores.append(f"{x.get('slug')}: confianza {campo}={estado!r} (usar {', '.join(ESTADOS_CONFIANZA)})")
+        for f in x.get("fuentes") or []:
+            if f.get("campo") not in CONFIANZA_CAMPOS:
+                errores.append(f"{x.get('slug')}: fuente de un campo desconocido {f.get('campo')!r} (agregalo a CONFIANZA_CAMPOS)")
         if x.get("provincia") not in PROVINCIAS:
             errores.append(f"{x.get('slug')}: provincia inválida")
     return errores
@@ -233,12 +256,6 @@ def inicial(nombre: str) -> str:
         if c.isalnum():
             return c.upper()
     return "·"
-
-
-def mono_estilo(nombre: str) -> str:
-    """Color estable derivado del nombre. Todos los tonos usan L=32% para que el texto blanco tenga contraste."""
-    hue = sum((i + 1) * ord(c) for i, c in enumerate(nombre)) % 360
-    return f"--mono-h:{hue}"
 
 
 def fecha_corta(iso: str) -> str:
@@ -295,7 +312,16 @@ ICONO = {
     "tabla": svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
     "filtro": svg('<path d="M4 6h16M7 12h10M10 18h4"/>', grosor=2),
     "exporta": svg('<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/>', "0 0 16 16", 1.5),
+    "externo": svg('<path d="M6 3h7v7M13 3 4 12"/>', "0 0 16 16", 1.7),
+    "telefono": svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+    "globo": svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+    "perfil": svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>'),
+    "formulario": svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+    "volver": svg('<path d="M19 12H5M11 18l-6-6 6-6"/>', grosor=2),
+    "declarada": svg('<path d="M3 3.5h10v6.5H7.5L4.5 13v-3H3z"/>', "0 0 16 16", 1.6),
+    "inferida": svg('<circle cx="8" cy="8" r="6"/><path d="M8 7.5v3.5M8 5v.01"/>', "0 0 16 16", 1.7),
 }
+ESTADO_ICONO = {"verificada": ICONO["check"], "declarada": ICONO["declarada"], "inferida": ICONO["inferida"]}
 
 ILUSTRACION_VACIO = svg('<path d="M2 50 22 18l10 15 7-9 17 26"/><circle cx="58" cy="22" r="10"/><path d="m65 29 9 9"/>',
                         "0 0 80 56", 2)
@@ -847,107 +873,227 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     )
 
 
-def pagina_ficha(x: dict, base: str) -> str:
-    filas = []
+# ---------- Página de empresa ----------
+# "Volver a los resultados": el directorio guarda su última búsqueda en sessionStorage (ver
+# guardarUrl() en JS_DIRECTORIO). Si no hay búsqueda o no hay storage, el enlace queda como vino:
+# el directorio sin filtros.
+JS_VOLVER = ("<script>(function(){var a=document.getElementById('volver');try{var q=sessionStorage.getItem('tc-directorio');"
+             "if(q&&q.charAt(0)==='?')a.href='../index.html'+q+'#directorio'}catch(e){}})()</script>")
+
+
+def asunto(texto: str) -> str:
+    """Asunto de un mailto, codificado: el nombre de la empresa puede traer acentos o '&'."""
+    return quote(texto, safe="")
+
+
+def tiene_contacto_directo(x: dict) -> bool:
+    """Un canal que no sea el sitio: email, teléfono, formulario o LinkedIn."""
+    c = x.get("contacto") or {}
+    return bool(c.get("email") or c.get("telefono") or c.get("formulario") or x.get("linkedin"))
+
+
+def etiquetas_empresa(x: dict, root: str) -> str:
+    """Una etiqueta por dato, cada una lleva al directorio filtrado por ese valor.
+
+    Rubro y oferta comparten una etiqueta ("Consultoría"): si dicen lo mismo, queda solo el rubro.
+    """
+    directorio = f"{root}index.html"
+    etiquetas = [
+        f'<li><a class="etiqueta etiqueta--marca" href="{directorio}?v={e(x["vertical"])}#directorio">{e(VERTICALES[x["vertical"]])}</a></li>',
+    ]
+    if OFERTAS[x["tipo_oferta"]] != VERTICALES[x["vertical"]]:
+        etiquetas.append(
+            f'<li><a class="etiqueta" href="{directorio}?o={e(x["tipo_oferta"])}#directorio">{e(OFERTAS[x["tipo_oferta"]])}</a></li>')
+    etiquetas.append(
+        f'<li><a class="etiqueta" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">{e(lugar(x))}</a></li>')
+    if x.get("exporta") == "si":
+        etiquetas.append(f'<li><span class="etiqueta etiqueta--ocre">{ICONO["exporta"]}Exporta</span></li>')
+    return "".join(etiquetas)
+
+
+def datos_empresa(x: dict, root: str) -> str:
+    """Filas de "Datos de la empresa": solo las que tienen dato, nada de "No declarado"."""
+    filas = [
+        ("Rubro", f'<a href="{root}index.html?v={e(x["vertical"])}#directorio">{e(VERTICALES[x["vertical"]])}</a>'),
+        ("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])),
+        ("Ubicación", e(lugar(x))),
+    ]
     razon = x.get("razon_social")
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         filas.append(("Razón social", e(razon)))
-    filas.append(("Rubro", e(VERTICALES[x["vertical"]])))
-    filas.append(("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])))
-    if x.get("stack"):
-        filas.append(("Stack", '<div class="stack-list">' + "".join(f"<span>{e(s)}</span>" for s in x["stack"]) + "</div>"))
-    else:
-        filas.append(("Stack", "No publicado"))
-
     if x.get("exporta") == "si":
         mercados = ", ".join(x.get("mercados") or [])
-        valor_exporta = "Sí" + (f" — {e(mercados)}" if mercados else "")
+        filas.append(("Exporta", "Sí" + (f" · {e(mercados)}" if mercados else "")))
     elif x.get("exporta") == "no":
-        valor_exporta = "No"
-    else:
-        valor_exporta = "No declarado"
-    filas.append(("Exporta", valor_exporta))
+        filas.append(("Exporta", "No"))
+    if x.get("anio_fundacion"):
+        filas.append(("Fundación", e(str(x["anio_fundacion"]))))
+    if x.get("tamano"):
+        filas.append(("Tamaño", e(str(x["tamano"]))))
+    return "".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for t, v in filas)
 
-    contactos = []
-    if x.get("web"):
-        contactos.append(("Sitio", f'<a href="{e(url_externa(x["web"]))}" target="_blank" rel="noopener noreferrer">{e(x["web"])}</a>'))
+
+def stack_empresa(x: dict) -> str:
+    """Stack en dos grupos: tecnologías concretas y capacidades o sectores. Sin stack, no hay panel."""
+    stack = x.get("stack") or []
+    grupos = [("Tecnologías", [s for s in stack if s in TECNOLOGIAS]),
+              ("Capacidades y sectores", [s for s in stack if s not in TECNOLOGIAS])]
+    bloques = "".join(
+        f'<div class="grupo-stack"><h3>{titulo}</h3><ul class="chips">{"".join(f"<li>{e(STACK[s])}</li>" for s in slugs)}</ul></div>'
+        for titulo, slugs in grupos if slugs
+    )
+    if not bloques:
+        return ""
+    return f'<section class="panel" aria-labelledby="t-stack"><h2 id="t-stack">Tecnologías y capacidades</h2>{bloques}</section>'
+
+
+def faltante_empresa(x: dict) -> str:
+    """Lo que la ficha todavía no sabe se dice y se pide; nunca se completa a ojo (regla 2)."""
+    faltan = []
+    if x.get("exporta") not in ("si", "no"):
+        faltan.append("si exporta")
+    if not x.get("stack"):
+        faltan.append("con qué stack trabaja")
+    if not tiene_contacto_directo(x):
+        faltan.append("un contacto directo")
+    if not faltan:
+        return ""
+    lista = faltan[0] if len(faltan) == 1 else ", ".join(faltan[:-1]) + " y " + faltan[-1]
+    return (f'<section class="panel panel--faltante" aria-labelledby="t-faltan"><h2 id="t-faltan">A esta ficha le faltan datos</h2>'
+            f'<p>Todavía no sabemos {e(lista)}. No lo inventamos: lo pedimos.</p>'
+            f'<a class="boton boton--fantasma" href="mailto:techcuyo@gmail.com?subject={asunto("Completar ficha: " + x["nombre"])}">'
+            f'¿Trabajás en {e(x["nombre"])}? Completá la ficha</a></section>')
+
+
+def contactos_empresa(x: dict) -> str:
+    """Cada contacto es una acción: sitio, mailto:, tel: (solo dígitos y + en el href), LinkedIn y formulario."""
+    c = x.get("contacto") or {}
+    items = [(ICONO["globo"], "Sitio web", dominio(x["web"]), url_externa(x["web"]), True)]
+    if c.get("email"):
+        items.append((ICONO["mail"], "Email", c["email"], "mailto:" + c["email"], False))
+    if c.get("telefono"):
+        items.append((ICONO["telefono"], "Teléfono", c["telefono"], "tel:" + re.sub(r"[^\d+]", "", c["telefono"]), False))
     if x.get("linkedin"):
-        contactos.append(("LinkedIn", f'<a href="{e(url_externa(x["linkedin"]))}" target="_blank" rel="noopener noreferrer">{e(x["linkedin"])}</a>'))
+        items.append((ICONO["perfil"], "LinkedIn", dominio(x["linkedin"]), url_externa(x["linkedin"]), True))
+    if c.get("formulario"):
+        items.append((ICONO["formulario"], "Formulario", dominio(c["formulario"]), url_externa(c["formulario"]), True))
+    ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
+    salida = []
+    for icono, tipo, valor, href, externo in items:
+        rel = ' rel="noopener"' if externo else ""
+        salida.append(f'<li><a href="{e(href)}"{rel}>{icono}<span><span class="tipo">{tipo}</span>'
+                      f'<span class="valor">{e(valor)}</span></span>{ir if externo else ""}</a></li>')
+    return "".join(salida)
 
-    cont = x.get("contacto") or {}
-    if cont.get("email"):
-        contactos.append(("Email", f'<a href="mailto:{e(cont["email"])}">{e(cont["email"])}</a>'))
-    if cont.get("telefono"):
-        contactos.append(("Teléfono", f'<strong>{e(cont["telefono"])}</strong>'))
-    if cont.get("formulario"):
-        contactos.append(("Formulario", f'<a href="{e(url_externa(cont["formulario"]))}" target="_blank" rel="noopener noreferrer">Formulario en el sitio</a>'))
 
-    if contactos:
-        contacto_html = "\n".join(
-            f'        <div class="contact-item"><span>{k}</span>{v}</div>'
-            for k, v in contactos
-        )
-    else:
-        contacto_html = '        <p class="contact-empty">No hay datos de contacto públicos. El sitio de la empresa es el canal disponible.</p>'
+def confianza_empresa(x: dict) -> str:
+    """Estado por campo, leyenda, fecha de revisión y fuentes. validar() ya garantizó claves y estados."""
+    filas = "".join(
+        f'<li><span>{e(CONFIANZA_CAMPOS[campo])}</span>'
+        f'<span class="estado estado--{estado}">{ESTADO_ICONO[estado]}{estado.capitalize()}</span></li>'
+        for campo, estado in (x.get("confianza") or {}).items()
+    )
+    vistas, fuentes = set(), []
+    for f in x.get("fuentes") or []:
+        destino = (f.get("url") or "").strip()
+        clave = (destino, f.get("campo"), f.get("fecha"))
+        if clave in vistas:  # la misma fuente cargada dos veces se lista una sola vez
+            continue
+        vistas.add(clave)
+        enlace = (f'<a href="{e(destino)}" rel="noopener">{e(dominio(destino))}</a>'
+                  if re.match(r"https?://", destino, re.I) else e(destino))
+        partes = [enlace, e(CONFIANZA_CAMPOS[f["campo"]].lower())]
+        if f.get("fecha"):
+            partes.append(f'<time datetime="{e(f["fecha"])}">{fecha_corta(f["fecha"])}</time>')
+        fuentes.append(f"<li>{' · '.join(p for p in partes if p)}</li>")
+    fuentes_html = (f'<h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes">{"".join(fuentes)}</ul>'
+                    if fuentes else "")
+    revision = x["ultima_revision"]
+    return f"""<section class="panel" aria-labelledby="t-confianza">
+          <h2 id="t-confianza">Confianza</h2>
+          <ul class="confianza">{filas}</ul>
+          <p class="leyenda">{LEYENDA_CONFIANZA}</p>
+          <p class="revision">Última revisión <time datetime="{e(revision)}">{fecha_corta(revision)}</time></p>
+          {fuentes_html}
+          <a class="enlace-sutil" href="mailto:techcuyo@gmail.com?subject={asunto("Corrección de ficha: " + x["nombre"])}">¿Ves un error? Avisanos</a>
+        </section>"""
 
-    conf = x.get("confianza") or {}
-    inferida = conf.get("descripcion") == "inferida"
-    if inferida:
-        sello = '<span class="sello sello--inferida">Descripción inferida del sitio</span>'
-        nota_confianza = "La descripción se infirió del sitio y puede estar incompleta."
-    else:
-        sello = '<span class="sello">Datos verificados en el sitio</span>'
-        nota_confianza = "La descripción y los datos de contacto se contrastaron contra el sitio de la empresa."
 
-    exporta_chip = '<span class="tag tag-exp">Exporta</span>' if x.get("exporta") == "si" else ""
-    filas_html = "\n".join(f"        <dt>{k}</dt><dd>{v}</dd>" for k, v in filas)
+def similares_empresa(x: dict, publicadas: list[dict], root: str) -> str:
+    """Hasta 3 del mismo rubro; si no alcanzan, se completa con empresas de la misma provincia."""
+    otras = sorted((y for y in publicadas if y["slug"] != x["slug"]), key=lambda y: normalizar(y["nombre"]))
+    similares = [y for y in otras if y["vertical"] == x["vertical"]][:3]
+    similares += [y for y in otras if y["provincia"] == x["provincia"] and y not in similares][:3 - len(similares)]
+    if not similares:
+        return ""
+    mismo_rubro = all(y["vertical"] == x["vertical"] for y in similares)
+    titulo = f"Más empresas de {VERTICALES[x['vertical']]}" if mismo_rubro else "Otras empresas que te pueden interesar"
+    tarjetas = "\n".join(tarjeta(y, root, i) for i, y in enumerate(similares))
+    return f"""<section class="similares" aria-labelledby="t-similares">
+      <h2 id="t-similares">{e(titulo)}</h2>
+      <ul class="fichas" role="list">
+{tarjetas}
+      </ul>
+    </section>"""
 
-    contenido = f"""<article class="ficha">
-  <a class="back-link" href="../index.html#directorio">← Volver al directorio</a>
-  <header class="ficha-head">
-    {marca(x, "../", "lg")}
-    <div class="ficha-head-text">
-      <p class="eyebrow">{e(VERTICALES[x['vertical']])}</p>
-      <h1>{e(x['nombre'])}</h1>
-      <p class="ficha-sub">{e(x['ciudad'])} · {e(x['provincia'])}</p>
+
+def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
+    root = "../"
+    contacto = x.get("contacto") or {}
+    razon = x.get("razon_social")
+    razon_html = (f'<p class="razon">{e(razon)}</p>'
+                  if razon and normalizar(razon) != normalizar(x["nombre"]) else "")
+    escribir = (f'<a class="boton boton--fantasma" href="mailto:{e(contacto["email"])}">{ICONO["mail"]}Escribir</a>'
+                if contacto.get("email") else "")
+
+    contenido = f"""<div class="ficha-pagina">
+  <div class="envoltura">
+    <nav class="migas" aria-label="Migas de pan">
+      <ol>
+        <li><a href="{root}index.html#directorio">Directorio</a></li>
+        <li><a href="{root}index.html?v={e(x['vertical'])}#directorio">{e(VERTICALES[x['vertical']])}</a></li>
+        <li aria-current="page">{e(x['nombre'])}</li>
+      </ol>
+    </nav>
+    <a class="volver" id="volver" href="{root}index.html#directorio">{ICONO["volver"]}Volver a los resultados</a>
+
+    <header class="ficha-cabecera">
+      {placa(x, root, "placa placa--grande", perezoso=False)}
+      <div class="ficha-titulo">
+        <h1>{e(x['nombre'])}</h1>
+        {razon_html}
+        <ul class="etiquetas">{etiquetas_empresa(x, root)}</ul>
+      </div>
+      <div class="ficha-acciones">
+        <a class="boton" href="{e(url_externa(x['web']))}" rel="noopener">Visitar sitio{ICONO["externo"]}</a>
+        {escribir}
+      </div>
+    </header>
+
+    <p class="ficha-lead">{e(x['descripcion'])}</p>
+
+    <div class="ficha-grilla">
+      <div class="ficha-principal">
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root)}</dl></section>
+        {stack_empresa(x)}
+        {faltante_empresa(x)}
+      </div>
+      <aside class="ficha-lateral" aria-label="Contacto y confianza">
+        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">Contacto</h2><ul class="contactos">{contactos_empresa(x)}</ul></section>
+        {confianza_empresa(x)}
+      </aside>
     </div>
-  </header>
-  <div class="ficha-chips">
-    <span class="tag">{e(VERTICALES[x['vertical']])}</span>
-    <span class="tag">{e(OFERTAS[x['tipo_oferta']])}</span>
-    {exporta_chip}
+    {similares_empresa(x, publicadas, root)}
   </div>
-  <p class="ficha-lead">{e(x['descripcion'])}</p>
-  <div class="ficha-grid">
-    <section class="ficha-panel ficha-main" aria-labelledby="datos-titulo">
-      <h2 id="datos-titulo">Datos de la empresa</h2>
-      <dl class="data-list">
-{filas_html}
-      </dl>
-    </section>
-    <aside class="ficha-side">
-      <section class="ficha-panel" aria-labelledby="contacto-titulo">
-        <h2 id="contacto-titulo">Contacto</h2>
-        <div class="contact-list">
-{contacto_html}
-        </div>
-      </section>
-      <section class="ficha-panel" aria-labelledby="confianza-titulo">
-        <h2 id="confianza-titulo">Confianza</h2>
-        {sello}
-        <p class="review-date">Última revisión: {e(x['ultima_revision'])}</p>
-        <p class="ficha-note">{nota_confianza} ¿Sos parte de {e(x['nombre'])} y hay algo para corregir? <a href="mailto:techcuyo@gmail.com?subject=Correcci%C3%B3n%20de%20ficha">Escribinos</a>.</p>
-      </section>
-    </aside>
-  </div>
-</article>"""
+</div>
+{JS_VOLVER}"""
 
     return render_base(
         base,
         titulo=f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo",
         descripcion=x["descripcion"],
         contenido=contenido,
-        root="../",
+        root=root,
         activo="inicio",
         ruta=f"empresa/{x['slug']}.html",
     )
@@ -1116,7 +1262,7 @@ def main() -> int:
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
     for x in publicadas:
-        (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, base), encoding="utf-8")
+        (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base), encoding="utf-8")
 
     (SITIO / "404.html").write_text(pagina_404(base, len(publicadas)), encoding="utf-8")
     (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
