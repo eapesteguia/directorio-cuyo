@@ -596,6 +596,25 @@
         0.0
       ],
       "nota": "Wordmark completo (símbolo + ALFA DIGITAL) del archivo original, recortado con transparencia. Símbolo #CAA621, texto #B5B395."
+    },
+    "cat-technologies": {
+      "slug": "cat-technologies",
+      "estado": "ok",
+      "cert_ok": true,
+      "intentos": [],
+      "claro": true,
+      "archivo": "cat-technologies.png",
+      "url": "https://cat-technologies.com/",
+      "motivo": "render",
+      "w": 531,
+      "h": 96,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.021,
+        0.065
+      ]
     }
   },
   "sin_logo": []

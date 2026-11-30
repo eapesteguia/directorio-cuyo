@@ -16,6 +16,11 @@
       "nota": "El sitio no usa archivo de logo: AUREO/INNOVA es texto estilizado. Se captura el span y se le quita el fondo del header."
     },
     "thorus": "https://thorus.com.ar/assets/image/logo.png",
-    "linkup": "https://linkupgroup.com.ar/resources/brand.svg"
+    "linkup": "https://linkupgroup.com.ar/resources/brand.svg",
+    "cat-technologies": {
+      "render": "https://cat-technologies.com/",
+      "selector": "svg[aria-label=\"CAT TECHNOLOGIES\"]",
+      "nota": "El logo del header es un SVG inline de Next.js (177x32, no hay archivo con nombre 'logo'): la home ademas expone los logos de partners (AmCham, Botmaker, Microsoft) como /images/brands/logoN.svg, que el puntaje elige por error."
+    }
   }
 }

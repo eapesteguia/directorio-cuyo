@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado": "2026-11-27",
+  "generado": "2026-11-30",
   "empresas": [
     {
       "slug": "globalis",
@@ -1319,6 +1319,63 @@
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara",
       "notas_internas": "Archivada 2026-11-27: no pasa el control de calidad del directorio. Empresa con casa central en CABA y sin sede ni dotación en San Juan; CASETIC la lista como socio, pero el directorio publica empresas radicadas en Cuyo. Se conserva el registro para no recargarla en el próximo barrido."
+    },
+    {
+      "slug": "cat-technologies",
+      "nombre": "CAT Technologies",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "La Punta",
+      "web": "cat-technologies.com",
+      "linkedin": "https://www.linkedin.com/company/cat-technologies",
+      "descripcion": "Opera centros de contacto y back office desde La Punta, con voice analytics y automatización de procesos.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "stack": [
+        "ia",
+        "datos"
+      ],
+      "exporta": "si",
+      "mercados": [
+        "EE. UU.",
+        "Europa",
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "info@cat-technologies.com",
+        "formulario": "https://cat-technologies.com/somos-cat/contacto/"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "mercados": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://cat-technologies.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://cat-technologies.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "mercados",
+          "url": "https://cat-technologies.com/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.linkedin.com/company/cat-technologies",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-11-30 por padrón CISTIC (San Luis). Casa comercial en CABA (Perón 867) y oficinas en Miami y Madrid; el directorio la incluye por su centro de operaciones en el Parque Informático de La Punta (PILP), donde es una de las mayores empleadoras locales. Distinto del caso Globant (archivada): CAT tiene sede y dotación en Cuyo, no sólo la membresía de la cámara. Nombre comercial CAT Technologies; razón social a confirmar (un perfil de LinkedIn la asocia a ADVAL S.A.)."
     }
   ],
   "instituciones": [
