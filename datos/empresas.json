@@ -1850,18 +1850,14 @@
       "ciudad": "San Juan",
       "web": "nodoshub.com",
       "linkedin": "https://www.linkedin.com/company/nodos-sas",
-      "descripcion": "Plataforma de gestión y comunicación escolar; también digitalización y cumplimiento para minería.",
-      "vertical": "educacion",
+      "descripcion": "Digitaliza y ordena el cumplimiento de empresas mineras; también una plataforma escolar de gestión y comunicación.",
+      "vertical": "mineria",
       "tipo_oferta": "producto",
       "tamano": "21-50",
       "anio_fundacion": 2021,
-      "contacto": {
-        "email": "hola@e-nodos.com",
-        "telefono": "+54 9 264 474-1049"
-      },
+      "contacto": {},
       "confianza": {
         "descripcion": "verificada",
-        "contacto": "verificada",
         "sitio": "verificada",
         "razon_social": "declarada",
         "tamano": "declarada",
@@ -1884,11 +1880,6 @@
           "fecha": "2026-12-01"
         },
         {
-          "campo": "contacto",
-          "url": "https://e-nodos.com.ar/",
-          "fecha": "2026-12-01"
-        },
-        {
           "campo": "razon_social",
           "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=33",
           "fecha": "2026-12-01"
@@ -1907,7 +1898,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Corrección 2026-12-01 (la marcó Eze): la empresa es NODOS S.A.S. de San Juan y su sitio institucional es nodoshub.com (NodosHub, digitalización y cumplimiento para minería, con LinkedIn nodos-sas); su producto EdTech es e-nodos.com.ar (plataforma de gestión y comunicación escolar, pie «Copyright 2023 Nodos Hub»). nodos.com.ar NO es de esta empresa: es GetNodos, la fábrica de software del grupo finlandés overlan.fi, con equipo en Buenos Aires y contacto info@overlan.fi — la ficha se había construido sobre ese sitio por error. Contacto tomado de e-nodos.com.ar (mail y teléfono 264). Socio CASETIC; padrón provincial ficha 33 (CUIT 30-716687240, Güemes Sur 283, Capital); CEO Carlos Cristian González, presidente de CASETIC."
+      "notas_internas": "Corrección 2026-12-01 (la marcó Eze): NODOS S.A.S. es primero una plataforma de digitalización y cumplimiento para minería —sitio nodoshub.com (NodosHub), con LinkedIn nodos-sas— y de forma secundaria una plataforma escolar, e-nodos.com.ar (pie «Copyright 2023 Nodos Hub»). nodos.com.ar NO es de esta empresa: es GetNodos, la fábrica de software del grupo finlandés overlan.fi, con equipo en Buenos Aires — la ficha se había construido sobre ese sitio por error y se le había cargado su stack. Contacto vacío a propósito: hola@e-nodos.com y el 264 474-1049 son del producto escolar, no de la empresa madre, y nodoshub.com no publica mail (sólo un link de WhatsApp). Vertical minería, no educación: el producto principal es el cumplimiento minero. Socio CASETIC; padrón provincial ficha 33 (CUIT 30-716687240, Güemes Sur 283, Capital); CEO Carlos Cristian González, presidente de CASETIC."
     },
     {
       "slug": "infocontrol",
@@ -1955,10 +1946,10 @@
           "fecha": "2026-12-01"
         }
       ],
-      "estado": "publicada",
+      "estado": "archivada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 27: CUIT 30-715832301, Arenales Oeste 1249, Capital), que el padrón de CASETIC no tenía. Su página de contacto publica «Urquiza 52 (Norte) - San Juan, Argentina» con líneas de Argentina y México; el LinkedIn de la marca declara casa central en Santiago de Chile, así que se publica por la oficina y el equipo en San Juan y la relación con la casa matriz no se escribe en la ficha. Teléfono de Argentina es un celular de CABA, no de San Juan. La dirección de San Juan sale de su propia página de contacto (infocontrolweb.com/contacto, revisada el 2026-12-01) y del padrón provincial; no la publica LinkedIn, que declara casa central en Santiago de Chile. Sin razón social cargada porque el sitio no la publica. Exporta sin cargar: la línea de México no es prueba de exportación desde Argentina. Adquirida en 2025 por Achilles Information, multinacional británica de gestión de riesgo de proveedores (Ámbito, 2025-04-16: https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340); la nota confirma que la fundaron dos emprendedores sanjuaninos en 2013 (Sebastián Lobo y Francisco Pontoriero). Si Eze prefiere el criterio de sede principal, la ficha se archiva."
+      "notas_internas": "Archivada 2026-12-01 con el mismo criterio que Globant: no se puede sostener una sede en San Juan. La dirección «Urquiza 52 (Norte) - San Juan» está dentro de un bloque HTML comentado en infocontrolweb.com/contacto —no se renderiza: el texto visible de la página no la incluye— así que la empresa dejó de publicarla; la otra dirección (Arenales Oeste 1249, Capital) sale de un formulario del padrón provincial, no de la empresa. El teléfono argentino es un celular de CABA y el LinkedIn de la marca declara casa central en Santiago de Chile. Además, Achilles Information (multinacional británica de gestión de riesgo de proveedores) la adquirió en 2025 (Ámbito, 2025-04-16; fundada en 2013 por Sebastián Lobo y Francisco Pontoriero, ambos sanjuaninos). Se conserva el registro para no recargarla en el próximo barrido y para el caso «nacida en Cuyo y adquirida»: si se decide mostrar esas fichas con sello, esta vuelve con el dato de la adquisición."
     },
     {
       "slug": "sammaweb",
