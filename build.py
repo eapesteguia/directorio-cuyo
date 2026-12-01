@@ -82,7 +82,7 @@ CONFIANZA_CAMPOS = {
     "descripcion": "Descripción", "contacto": "Contacto", "exporta": "Exportación",
     "tipo_oferta": "Tipo de oferta", "vertical": "Rubro", "sitio": "Sitio", "stack": "Stack",
     "mercados": "Mercados", "razon_social": "Razón social", "anio_fundacion": "Año de fundación",
-    "tamano": "Tamaño",
+    "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
@@ -409,6 +409,9 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
     stack = f'<ul class="stack" aria-label="Stack">{items}</ul>' if items else ""
     exporta = x.get("exporta") == "si"
     sello = f'<span class="sello">{ICONO["exporta"]}Exporta</span>' if exporta else ""
+    parque = x.get("radicada_en") == "PIC"
+    if parque:
+        sello += '<span class="sello sello--parque">PIC</span>'
     return f"""          <li class="ficha aparece" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
             {placa(x, root)}
             <div class="ficha-cuerpo">
@@ -432,7 +435,7 @@ def fila(x: dict, root: str) -> str:
     else:
         exporta = '<span class="t-dato">Sin declarar</span>'
     return f"""              <tr data-slug="{e(x['slug'])}">
-                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a></div></td>
+                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a>{'<span class="sello sello--parque">PIC</span>' if x.get("radicada_en") == "PIC" else ''}</div></td>
                 <td>{e(VERTICALES[x['vertical']])}</td>
                 <td>{e(OFERTAS[x['tipo_oferta']])}</td>
                 <td>{e(lugar(x))}</td>
@@ -906,6 +909,8 @@ def etiquetas_empresa(x: dict, root: str) -> str:
             f'<li><a class="etiqueta" href="{directorio}?o={e(x["tipo_oferta"])}#directorio">{e(OFERTAS[x["tipo_oferta"]])}</a></li>')
     etiquetas.append(
         f'<li><a class="etiqueta" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">{e(lugar(x))}</a></li>')
+    if x.get("radicada_en") == "PIC":
+        etiquetas.append('<li><span class="etiqueta">PIC</span></li>')
     if x.get("exporta") == "si":
         etiquetas.append(f'<li><span class="etiqueta etiqueta--ocre">{ICONO["exporta"]}Exporta</span></li>')
     return "".join(etiquetas)
@@ -921,6 +926,8 @@ def datos_empresa(x: dict, root: str) -> str:
     razon = x.get("razon_social")
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         filas.append(("Razón social", e(razon)))
+    if x.get("radicada_en") == "PIC":
+        filas.append(("Oficina en el PIC", '<a href="https://pic.ulp.edu.ar" rel="noopener">Parque de la Industria del Conocimiento</a>'))
     if x.get("exporta") == "si":
         mercados = ", ".join(x.get("mercados") or [])
         filas.append(("Exporta", "Sí" + (f" · {e(mercados)}" if mercados else "")))

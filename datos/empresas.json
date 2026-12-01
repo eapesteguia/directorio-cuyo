@@ -1055,12 +1055,18 @@
           "campo": "contacto",
           "url": "https://gestioo.com/contacto",
           "fecha": "2026-11-30"
+        },
+        {
+          "campo": "radicada_en",
+          "url": "https://gestioo.com/en/contacto",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara",
-      "notas_internas": "Ciudad corregida el 2026-11-30: su página de contacto declara oficina en Av. Universitaria s/n, PILP II, Oficina 2103, La Punta (San Luis), con otras sedes en Panamá y Miami Beach. La ficha decía «San Luis»."
+      "notas_internas": "Ciudad corregida el 2026-11-30: su página de contacto declara oficina en Av. Universitaria s/n, PILP II, Oficina 2103, La Punta (San Luis), con otras sedes en Panamá y Miami Beach. La ficha decía «San Luis».",
+      "radicada_en": "PIC"
     },
     {
       "slug": "inwork",
@@ -1399,12 +1405,18 @@
           "campo": "descripcion",
           "url": "https://www.linkedin.com/company/cat-technologies",
           "fecha": "2026-11-30"
+        },
+        {
+          "campo": "radicada_en",
+          "url": "https://agenciasanluis.com/2015/08/31/304231-cat-technologies-una-empresa-que-crece-en-el-parque-informatico/",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
-      "notas_internas": "Alta 2026-11-30 por padrón CISTIC (San Luis). Casa comercial en CABA (Perón 867) y oficinas en Miami y Madrid; el directorio la incluye por su centro de operaciones en el Parque Informático de La Punta (PILP), donde es una de las mayores empleadoras locales. Distinto del caso Globant (archivada): CAT tiene sede y dotación en Cuyo, no sólo la membresía de la cámara. Nombre comercial CAT Technologies; razón social a confirmar (un perfil de LinkedIn la asocia a ADVAL S.A.)."
+      "notas_internas": "Alta 2026-11-30 por padrón CISTIC (San Luis). Casa comercial en CABA (Perón 867) y oficinas en Miami y Madrid; el directorio la incluye por su centro de operaciones en el Parque Informático de La Punta (PILP), donde es una de las mayores empleadoras locales. Distinto del caso Globant (archivada): CAT tiene sede y dotación en Cuyo, no sólo la membresía de la cámara. Nombre comercial CAT Technologies; razón social a confirmar (un perfil de LinkedIn la asocia a ADVAL S.A.).",
+      "radicada_en": "PIC"
     },
     {
       "slug": "arido-software",
@@ -1541,12 +1553,18 @@
           "campo": "descripcion",
           "url": "https://agenciasanluis.com/2012/05/18/16493-mercadolibre-destaca-el-desarrollo-tecnologico-de-san-luis/",
           "fecha": "2026-11-30"
+        },
+        {
+          "campo": "radicada_en",
+          "url": "https://www.linkedin.com/company/mercadolibre",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
-      "notas_internas": "Alta 2026-11-30 desde el socio CISTIC «ml», que el padrón no tenía. Centro de desarrollo en el PILP de La Punta desde 2007; LinkedIn declara la ubicación «La Punta, San Luis 5700» y hay ingenieros con base en San Luis hasta 2026. Sin contacto publicado a propósito: el sitio es el marketplace y no hay canal del centro verificable, así que la ficha muestra el panel de datos faltantes. Mismo criterio que CAT Technologies (sede operativa y dotación en Cuyo), distinto del de Globant, archivada por no tener sede local."
+      "notas_internas": "Alta 2026-11-30 desde el socio CISTIC «ml», que el padrón no tenía. Centro de desarrollo en el PILP de La Punta desde 2007; LinkedIn declara la ubicación «La Punta, San Luis 5700» y hay ingenieros con base en San Luis hasta 2026. Sin contacto publicado a propósito: el sitio es el marketplace y no hay canal del centro verificable, así que la ficha muestra el panel de datos faltantes. Mismo criterio que CAT Technologies (sede operativa y dotación en Cuyo), distinto del de Globant, archivada por no tener sede local.",
+      "radicada_en": "PIC"
     },
     {
       "slug": "unitech",
@@ -1623,12 +1641,18 @@
           "campo": "tamano",
           "url": "https://www.linkedin.com/company/alantia",
           "fecha": "2026-11-30"
+        },
+        {
+          "campo": "radicada_en",
+          "url": "https://www.alantia.com.ar/en/",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-30",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-11-30 desde el relevamiento del Parque de la Industria del Conocimiento (11_parque-la-punta.md). Su propio sitio declara «5710 - PIC - Av. Universitaria S/N - La Punta - San Luis» y LinkedIn da la ubicación «La Punta»; se radicó en el PIC en mayo de 2024 y en 2025 entró al programa Argentina Exporta (ANSL). Sitio en español e inglés. No se cargaron mercados porque no los declara; el teléfono es un móvil de Buenos Aires y no hay fijo local."
+      "notas_internas": "Alta 2026-11-30 desde el relevamiento del Parque de la Industria del Conocimiento (11_parque-la-punta.md). Su propio sitio declara «5710 - PIC - Av. Universitaria S/N - La Punta - San Luis» y LinkedIn da la ubicación «La Punta»; se radicó en el PIC en mayo de 2024 y en 2025 entró al programa Argentina Exporta (ANSL). Sitio en español e inglés. No se cargaron mercados porque no los declara; el teléfono es un móvil de Buenos Aires y no hay fijo local.",
+      "radicada_en": "PIC"
     },
     {
       "slug": "srk-consulting",
@@ -1656,12 +1680,18 @@
           "campo": "descripcion",
           "url": "https://agenciasanluis.com/2024/05/09/939503-dos-empresas-se-radicaron",
           "fecha": "2026-11-30"
+        },
+        {
+          "campo": "radicada_en",
+          "url": "https://agenciasanluis.com/2024/05/09/939503-dos-empresas-se-radicaron-en-el-parque-de-la-industria-del-conocimiento/",
+          "fecha": "2026-11-30"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-11-30",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-11-30. Firma global de consultoría minera (ISO 9001:2015) que radicó una oficina en el Parque de la Industria del Conocimiento en mayo de 2024 (ANSL: «Dos empresas se radicaron en el PIC: Alantia SAS y SRK Consulting») y la reforzó en agosto de 2026 según su propio comunicado, que suma San Luis a sus sedes de Buenos Aires, Mendoza y Salta. Sin contacto cargado: la oficina local no publica mail ni teléfono propio. Segunda ficha de la vertical minería, después de DAMS."
+      "notas_internas": "Alta 2026-11-30. Firma global de consultoría minera (ISO 9001:2015) que radicó una oficina en el Parque de la Industria del Conocimiento en mayo de 2024 (ANSL: «Dos empresas se radicaron en el PIC: Alantia SAS y SRK Consulting») y la reforzó en agosto de 2026 según su propio comunicado, que suma San Luis a sus sedes de Buenos Aires, Mendoza y Salta. Sin contacto cargado: la oficina local no publica mail ni teléfono propio. Segunda ficha de la vertical minería, después de DAMS.",
+      "radicada_en": "PIC"
     },
     {
       "slug": "arni",
@@ -1685,7 +1715,8 @@
       "estado": "borrador",
       "ultima_revision": "2026-11-30",
       "fuente_alta": "propia",
-      "notas_internas": "Borrador 2026-11-30: firma de biotecnología agropecuaria de emprendedores mercedinos que se radicó en el PIC en agosto de 2024 (ANSL, con recorrido de Desarrollo Productivo y participación en un concurso nacional). Sin sitio propio ni LinkedIn detectable: el nombre colisiona con «ARNi» (ARN de interferencia) y no hay dominio que coincida. Se publica cuando la empresa o el parque den un contacto."
+      "notas_internas": "Borrador 2026-11-30: firma de biotecnología agropecuaria de emprendedores mercedinos que se radicó en el PIC en agosto de 2024 (ANSL, con recorrido de Desarrollo Productivo y participación en un concurso nacional). Sin sitio propio ni LinkedIn detectable: el nombre colisiona con «ARNi» (ARN de interferencia) y no hay dominio que coincida. Se publica cuando la empresa o el parque den un contacto.",
+      "radicada_en": "PIC"
     }
   ],
   "instituciones": [
