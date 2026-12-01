@@ -915,6 +915,168 @@
         0.0,
         0.166
       ]
+    },
+    "powersis": {
+      "slug": "powersis",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "powersis.png",
+      "url": "https://powersis.com.ar/wp-content/uploads/2019/12/Powersis-logo.png",
+      "motivo": "img-logo",
+      "w": 500,
+      "h": 79,
+      "fmt": "png",
+      "puntos": 92,
+      "fondo": "claro",
+      "tinta": [
+        0.098,
+        0.074
+      ]
+    },
+    "itc-soluciones": {
+      "slug": "itc-soluciones",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "itc-soluciones.png",
+      "url": "https://itcsoluciones.com.ar/assets/images/logo-icon.png",
+      "motivo": "manual",
+      "w": 284,
+      "h": 216,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.391,
+        0.361
+      ]
+    },
+    "cuencotech": {
+      "slug": "cuencotech",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "cuencotech.png",
+      "url": "https://cuencotech.com/assets/images/logo.png",
+      "motivo": "json-ld",
+      "w": 153,
+      "h": 69,
+      "fmt": "png",
+      "puntos": 53,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.124
+      ]
+    },
+    "cerebro-curioso": {
+      "slug": "cerebro-curioso",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "cerebro-curioso.png",
+      "url": "https://cerebrocurioso.com.ar/wp-content/uploads/2022/10/cerebro-curioso-logo-blanco.png",
+      "motivo": "img-logo",
+      "w": 501,
+      "h": 170,
+      "fmt": "png",
+      "puntos": 95,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.102
+      ]
+    },
+    "quienvino": {
+      "slug": "quienvino",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "quienvino.svg",
+      "url": "https://www.quienvino.com/wp-content/uploads/2024/03/QuienVino_QV_empresas_business_recursos-humanos_human-resources_brand-logo-iso.svg",
+      "motivo": "img-logo-svg",
+      "w": 260,
+      "h": 55,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "oscuro",
+      "tinta": [
+        0.05,
+        0.048
+      ]
+    },
+    "administranet": {
+      "slug": "administranet",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "administranet.svg",
+      "url": "https://administranet.com.ar/img/logo-administranet-negativo.svg",
+      "motivo": "img-logo-svg",
+      "w": 200,
+      "h": 40,
+      "fmt": "svg",
+      "puntos": 88,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.069
+      ]
+    },
+    "pxsol": {
+      "slug": "pxsol",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "pxsol.png",
+      "url": "https://www.pxsol.com/pxsol-logo-color.png",
+      "motivo": "json-ld",
+      "w": 378,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "claro",
+      "tinta": [
+        0.131,
+        0.042
+      ]
+    },
+    "asf": {
+      "slug": "asf",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "asf.png",
+      "url": "https://asf.ar/apple-touch-icon.png",
+      "motivo": "apple-touch",
+      "w": 180,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 46,
+      "fondo": "claro",
+      "tinta": [
+        0.922,
+        0.071
+      ]
+    },
+    "core-desarrollos": {
+      "slug": "core-desarrollos",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "core-desarrollos.png",
+      "url": "https://www.coredes.com.ar/public/assets/logo-isotipo.png",
+      "motivo": "manual",
+      "w": 290,
+      "h": 188,
+      "fmt": "png",
+      "puntos": 1006,
+      "fondo": "claro",
+      "tinta": [
+        0.312,
+        0.309
+      ]
     }
   },
   "sin_logo": []

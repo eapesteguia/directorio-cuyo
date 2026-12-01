@@ -57,9 +57,6 @@
         "dotnet",
         "ia"
       ],
-      "contacto": {
-        "formulario": "https://possumus.tech/contacto"
-      },
       "confianza": {
         "descripcion": "verificada",
         "contacto": "verificada"
@@ -286,8 +283,7 @@
       ],
       "contacto": {
         "email": "info@minexus.net",
-        "telefono": "+54 9 11 3892 9134",
-        "formulario": "https://minexus.net/contacto"
+        "telefono": "+54 9 11 3892 9134"
       },
       "confianza": {
         "descripcion": "verificada",
@@ -370,9 +366,6 @@
       "stack": [
         "gestion-documental"
       ],
-      "contacto": {
-        "formulario": "https://kafesistemas.com"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -537,9 +530,6 @@
         "hardware",
         "sensores"
       ],
-      "contacto": {
-        "formulario": "https://www.gpowersa.com"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -680,9 +670,6 @@
       "mercados": [
         "LATAM"
       ],
-      "contacto": {
-        "formulario": "https://beclevercorp.com"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -713,9 +700,6 @@
         "cursos",
         "comunidad"
       ],
-      "contacto": {
-        "formulario": "https://underc0de.org"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -777,9 +761,6 @@
         "fibra",
         "isp"
       ],
-      "contacto": {
-        "formulario": "https://onpower.ar"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -943,9 +924,6 @@
         "Europa",
         "LATAM"
       ],
-      "contacto": {
-        "formulario": "https://raona.com"
-      },
       "confianza": {
         "descripcion": "verificada"
       },
@@ -1272,8 +1250,7 @@
       ],
       "contacto": {
         "email": "info@dams.com.ar",
-        "telefono": "+54 9 264 529-1833",
-        "formulario": "https://dams.com.ar/contacto-dams/"
+        "telefono": "+54 9 264 529-1833"
       },
       "confianza": {
         "descripcion": "verificada",
@@ -1337,9 +1314,6 @@
         "Europa",
         "LATAM"
       ],
-      "contacto": {
-        "formulario": "https://www.globant.com/contact"
-      },
       "confianza": {
         "descripcion": "verificada",
         "sitio": "verificada",
@@ -1394,8 +1368,7 @@
         "LATAM"
       ],
       "contacto": {
-        "email": "info@cat-technologies.com",
-        "formulario": "https://cat-technologies.com/somos-cat/contacto/"
+        "email": "info@cat-technologies.com"
       },
       "confianza": {
         "descripcion": "verificada",
@@ -2136,9 +2109,6 @@
       "tamano": "51-200",
       "adquirida_por": "Bridgenext",
       "adquirida_en": 2024,
-      "contacto": {
-        "formulario": "https://www.bridgenext.com/contact/"
-      },
       "confianza": {
         "descripcion": "verificada",
         "sitio": "verificada",
@@ -2263,9 +2233,6 @@
       ],
       "adquirida_por": "Colegium",
       "adquirida_en": 2021,
-      "contacto": {
-        "formulario": "https://www.colegium.com.ar/contact/"
-      },
       "confianza": {
         "descripcion": "verificada",
         "sitio": "verificada",
@@ -2326,9 +2293,6 @@
       ],
       "adquirida_por": "IXC Soft",
       "adquirida_en": 2024,
-      "contacto": {
-        "formulario": "https://blog.wispro.co/contacto/"
-      },
       "confianza": {
         "descripcion": "verificada",
         "sitio": "verificada",
@@ -2370,6 +2334,384 @@
       "ultima_revision": "2026-12-01",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-01: SaaS de gestión para ISPs nacido en Mendoza (cofundadores Leonardo Salas Catania y Luciano Ruete, 2010; CB Insights dice 2011) y adquirido por la brasileña IXC Soft (Chapecó), operación cerrada en septiembre de 2024. El producto sigue activo con blog propio (notas de julio a septiembre de 2026) y ya integra IXC ACS; el CTO se presenta como «CPTO at Wispro, an IXC Soft company» y el cofundador es «Head de Expansión en IXC Soft Latam», con base en Gran Mendoza. **DIRECCIÓN A CONFIRMAR A MANO:** la empresa no publica domicilio; LinkedIn declara HQ «Mendoza, Mendoza 5500» y un clasificado de terceros da Av. Bartolomé Mitre 617, que no se puede tomar como dato de la empresa. Confirmar la dirección antes de cargarla."
+    },
+    {
+      "slug": "powersis",
+      "nombre": "Powersis",
+      "razon_social": "Powersis Tecnología S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "San Rafael",
+      "web": "powersis.com.ar",
+      "linkedin": "linkedin.com/company/powersis-tecnología",
+      "descripcion": "Transformación IT y contact center: soporte, help desk y atención al usuario para empresas.",
+      "vertical": "consultoria",
+      "tipo_oferta": "servicios",
+      "anio_fundacion": 1998,
+      "tamano": "51-200",
+      "contacto": {
+        "email": "info@powersis.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://powersis.com.ar",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://powersis.com.ar/contacto/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/powersis-tecnología",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "El sitio no publica domicilio ni teléfono: ciudad (San Rafael), año y dotación salen de LinkedIn. Es el socio más grande del padrón sin ficha."
+    },
+    {
+      "slug": "itc-soluciones",
+      "nombre": "ITC Soluciones",
+      "razon_social": "ITC Soluciones S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "itcsoluciones.com.ar",
+      "linkedin": "linkedin.com/company/itc-soluciones",
+      "descripcion": "Software para salud: Nuvalid, PuntoSalud, Doctra y Digilacca conectan médicos, pacientes y financiadores.",
+      "vertical": "salud",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "contacto@itcsoluciones.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://itcsoluciones.com.ar",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://itcsoluciones.com.ar",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Dirección publicada: Rafael Cubillos 2056, Parque TIC, Godoy Cruz. El padrón la lista dos veces (también como «INFORMATICA Y TELECOMUNICACIONES S A»): una sola ficha. Mails alternativos: comercial@ y soporte@itcsoluciones.com."
+    },
+    {
+      "slug": "core-desarrollos",
+      "nombre": "Core Desarrollos",
+      "razon_social": "Core Desarrollos S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Guaymallén",
+      "web": "www.coredes.com.ar",
+      "linkedin": "linkedin.com/company/core-desarrollos",
+      "descripcion": "Software a medida, consultoría IT y productos propios como ARAM, su plataforma de gestión operativa.",
+      "vertical": "software",
+      "tipo_oferta": "mixto",
+      "tamano": "1-10",
+      "contacto": {
+        "email": "info@coredes.com.ar",
+        "telefono": "+54 9 261 245-4144"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "tamano": "declarada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.coredes.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.coredes.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/core-desarrollos",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Sólo responde con www (el dominio sin www no conecta, por eso la web queda con www). Domicilio legal en Gobernador Videla 2299, San José, Guaymallén (Boletín Oficial). Producto propio ARAM: aram.com.ar."
+    },
+    {
+      "slug": "cuencotech",
+      "nombre": "CuencoTech",
+      "razon_social": "Cuenco Tech S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "cuencotech.com",
+      "linkedin": "linkedin.com/company/cuenco-tech-sa",
+      "descripcion": "Integra IoT, conectividad, ciberseguridad y movilidad para digitalizar empresas, gobiernos y barrios.",
+      "vertical": "iot",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "iot",
+        "conectividad"
+      ],
+      "contacto": {
+        "email": "contacto@cuencotech.com",
+        "telefono": "+54 9 261 758-3317"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "stack": "inferida",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://cuencotech.com",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://cuencotech.com",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "El sitio declara Godoy Cruz y el teléfono local. LinkedIn sin descripción."
+    },
+    {
+      "slug": "cerebro-curioso",
+      "nombre": "Cerebro Curioso",
+      "razon_social": "Cerebro Curioso S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "cerebrocurioso.com.ar",
+      "linkedin": "linkedin.com/company/cerebrocurioso",
+      "descripcion": "Talleres y experiencias de robótica educativa, programación e IA para niños y colegios de Mendoza.",
+      "vertical": "educacion",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "robotica",
+        "ia",
+        "cursos"
+      ],
+      "contacto": {
+        "telefono": "+54 261 257-4518"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "stack": "inferida",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://cerebrocurioso.com.ar",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://cerebrocurioso.com.ar/contacto/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "La home declara «Ciudad de Mendoza». El mail está ofuscado en el HTML ([email protected]): se pide por el sitio. Servicio educativo, no fábrica de software."
+    },
+    {
+      "slug": "quienvino",
+      "nombre": "QuienVino",
+      "razon_social": "QuienVino S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "quienvino.com",
+      "linkedin": "linkedin.com/company/quienvino",
+      "descripcion": "Gestión de personas: control de asistencia con reconocimiento facial y verificación de identidad.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "telefono": "+54 9 261 746-5779"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.quienvino.com",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.quienvino.com",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "El sitio no publica ciudad: la radicación mendocina se apoya en el padrón y en testimonios del sector público provincial (Registro Civil). Sin mail ni teléfono de contacto directo."
+    },
+    {
+      "slug": "administranet",
+      "nombre": "AdministraNET",
+      "razon_social": "AdministraNET S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "administranet.com.ar",
+      "linkedin": "linkedin.com/company/administranet-gestión",
+      "descripcion": "ERP de gestión para mayoristas y preventistas, con facturación electrónica e implementación de Odoo.",
+      "vertical": "saas",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "erp",
+        "odoo"
+      ],
+      "contacto": {
+        "telefono": "+54 9 261 559-5573"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "stack": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://administranet.com.ar",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://administranet.com.ar",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Descarga gratuita del ERP + servicios de implementación de Odoo: por eso mixto y no producto puro. El sitio declara Godoy Cruz y menciona San Rafael y Luján."
+    },
+    {
+      "slug": "pxsol",
+      "nombre": "PXSOL",
+      "razon_social": "PXSOL S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Guaymallén",
+      "web": "pxsol.com",
+      "descripcion": "PMS y motor de reservas para hoteles y alquiler temporario, con channel manager, CRM y pagos.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "exporta": "si",
+      "mercados": [
+        "Perú"
+      ],
+      "contacto": {
+        "email": "info@pxsol.com",
+        "telefono": "+54 9 261 213-0380"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "exporta": "verificada",
+        "mercados": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.pxsol.com",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.pxsol.com",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.pxsol.com",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "mercados",
+          "url": "https://www.pxsol.com",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Dirección publicada: … 4, Guaymallén (el número llega truncado en el footer). El sitio publica selector de país (AR, CL, CO, MX, PE, UY, PY) y testimonios de clientes de Perú y Chile; mercados cargados solo con el caso peruano verificado."
+    },
+    {
+      "slug": "asf",
+      "nombre": "Aconcagua Software Factory",
+      "razon_social": "Aconcagua Software Factory S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "asf.ar",
+      "linkedin": "linkedin.com/company/asoftwarefirm",
+      "descripcion": "Software a medida guiado por ingeniería de requisitos y agentes de IA, de la especificación a producción.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia"
+      ],
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://asf.ar",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "El dominio del padrón (asfsoftware.com) está en venta: el sitio vigente es asf.ar, al que redirige aconcaguasf.com. Declara industrias: campo, minería, oil & gas, banca y salud. Sin mail ni teléfono: el contacto es el sitio."
     }
   ],
   "instituciones": [

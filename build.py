@@ -265,6 +265,12 @@ def fecha_corta(iso: str) -> str:
     return f"{int(dia)} {MESES[int(mes) - 1]} {anio}"
 
 
+def fecha_mes(iso: str) -> str:
+    """'2026-12-01' → 'dic 2026'. En el hero no hace falta el día: la revisión es un corte, no un evento."""
+    anio, mes = iso[:10].split("-")[:2]
+    return f"{MESES[int(mes) - 1]} {anio}"
+
+
 def dominio(web: str) -> str:
     """Dominio legible: sin protocolo, sin www y sin barra final."""
     w = re.sub(r"^https?://", "", (web or "").strip(), flags=re.I)
@@ -762,7 +768,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     ]
     registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
     registro_html += (f'<div><dt>Última revisión</dt><dd class="registro-fecha">'
-                      f'<time datetime="{e(ultima)}">{fecha_corta(ultima)}</time></dd></div>')
+                      f'<time datetime="{e(ultima)}">{fecha_mes(ultima)}</time></dd></div>')
     check = ICONO["check"]
 
     contenido = f"""<section class="hero" aria-labelledby="titulo-hero">

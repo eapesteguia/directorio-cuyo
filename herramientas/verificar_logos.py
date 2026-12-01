@@ -72,8 +72,13 @@ def revisar(pagina, ancho: int) -> list[dict]:
     pagina.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
     pagina.wait_for_timeout(400)
     pagina.evaluate("() => window.scrollTo(0, 0)")
-    pagina.evaluate("() => Promise.all(Array.from(document.images).map("
-                    "i => i.complete && i.naturalWidth ? 0 : new Promise(r => { i.onload = i.onerror = r; })))")
+    # Las imágenes lazy que quedan fuera del viewport no disparan onload ni onerror: sin el timeout,
+    # este Promise.all no resuelve nunca y el verificador se cuelga sin imprimir nada.
+    pagina.evaluate("() => Promise.race(["
+                    " Promise.all(Array.from(document.images).map("
+                    "  i => i.complete && i.naturalWidth ? 0 : new Promise(r => { i.onload = i.onerror = r; }))),"
+                    " new Promise(r => setTimeout(r, 4000))"
+                    "])")
     pagina.wait_for_timeout(250)
     cajas = pagina.evaluate(MEDIR)
     png = pagina.screenshot(full_page=True)
@@ -87,6 +92,7 @@ def revisar(pagina, ancho: int) -> list[dict]:
 
 def main() -> int:
     problemas = []
+    n_index = 0
     with sync_playwright() as pw:
         nav = pw.chromium.launch(executable_path=CHROMIUM, args=["--no-sandbox"])
         pagina = nav.new_page()
@@ -94,6 +100,7 @@ def main() -> int:
             pagina.goto((SITIO / "index.html").as_uri())
             pagina.wait_for_load_state("load")
             filas = revisar(pagina, ancho)
+            n_index += len(filas)
             invisibles = [f for f in filas if not f["cargada"] or f["tinta"] < 0.02]
             fuera = [f for f in filas if not f["dentro"]]
             scroll = [f for f in filas if not f["scroll_ok"]]
@@ -127,7 +134,8 @@ def main() -> int:
         for p in problemas:
             print("  ✗", p)
         return 1
-    print("\nTodo verificado: los 31 logos cargan con tinta visible, sin desbordes ni scroll horizontal.")
+    print(f"\nTodo verificado: {n_index} logos en el listado (2 anchos) y {total} en las fichas cargan "
+          "con tinta visible, sin desbordes ni scroll horizontal.")
     return 0
 
 
