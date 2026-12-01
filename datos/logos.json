@@ -849,6 +849,24 @@
         0.273,
         0.267
       ]
+    },
+    "folcode": {
+      "slug": "folcode",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "folcode.svg",
+      "url": "https://resources.bridgenext.com/wp-content/uploads/2026/02/Bridgenext-with-tagline.svg",
+      "motivo": "img-logo-svg",
+      "w": 5625,
+      "h": 1250,
+      "fmt": "svg",
+      "puntos": 99,
+      "fondo": "claro",
+      "tinta": [
+        0.078,
+        0.026
+      ]
     }
   },
   "sin_logo": []

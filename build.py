@@ -83,6 +83,7 @@ CONFIANZA_CAMPOS = {
     "tipo_oferta": "Tipo de oferta", "vertical": "Rubro", "sitio": "Sitio", "stack": "Stack",
     "mercados": "Mercados", "razon_social": "Razón social", "anio_fundacion": "Año de fundación",
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
+    "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
@@ -311,6 +312,7 @@ ICONO = {
                   '<rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
     "tabla": svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
     "filtro": svg('<path d="M4 6h16M7 12h10M10 18h4"/>', grosor=2),
+    "adquirida": svg('<path d="M4 21V6a2 2 0 0 1 2-2h5v17M13 21V11h4a2 2 0 0 1 2 2v8M6.5 8h2M6.5 12h2M6.5 16h2"/>', "0 0 24 24", 1.8),
     "exporta": svg('<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/>', "0 0 16 16", 1.5),
     "externo": svg('<path d="M6 3h7v7M13 3 4 12"/>', "0 0 16 16", 1.7),
     "telefono": svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
@@ -412,6 +414,8 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
     parque = x.get("radicada_en") == "PIC"
     if parque:
         sello += '<span class="sello sello--parque">PIC</span>'
+    if x.get("adquirida_por"):
+        sello += f'<span class="sello sello--adquirida" title="Adquirida por {e(x["adquirida_por"])}">{ICONO["adquirida"]}Adquirida</span>'
     return f"""          <li class="ficha aparece" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
             {placa(x, root)}
             <div class="ficha-cuerpo">
@@ -435,7 +439,7 @@ def fila(x: dict, root: str) -> str:
     else:
         exporta = '<span class="t-dato">Sin declarar</span>'
     return f"""              <tr data-slug="{e(x['slug'])}">
-                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a>{'<span class="sello sello--parque">PIC</span>' if x.get("radicada_en") == "PIC" else ''}</div></td>
+                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a>{'<span class="sello sello--parque">PIC</span>' if x.get("radicada_en") == "PIC" else ''}{'<span class="sello sello--adquirida" title="Adquirida por ' + e(x["adquirida_por"]) + '">Adquirida</span>' if x.get("adquirida_por") else ''}</div></td>
                 <td>{e(VERTICALES[x['vertical']])}</td>
                 <td>{e(OFERTAS[x['tipo_oferta']])}</td>
                 <td>{e(lugar(x))}</td>
@@ -911,6 +915,8 @@ def etiquetas_empresa(x: dict, root: str) -> str:
         f'<li><a class="etiqueta" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">{e(lugar(x))}</a></li>')
     if x.get("radicada_en") == "PIC":
         etiquetas.append('<li><span class="etiqueta">PIC</span></li>')
+    if x.get("adquirida_por"):
+        etiquetas.append(f'<li><span class="etiqueta etiqueta--adquirida">Adquirida por {e(x["adquirida_por"])}</span></li>')
     if x.get("exporta") == "si":
         etiquetas.append(f'<li><span class="etiqueta etiqueta--ocre">{ICONO["exporta"]}Exporta</span></li>')
     return "".join(etiquetas)
@@ -928,6 +934,9 @@ def datos_empresa(x: dict, root: str) -> str:
         filas.append(("Razón social", e(razon)))
     if x.get("radicada_en") == "PIC":
         filas.append(("Oficina en el PIC", '<a href="https://pic.ulp.edu.ar" rel="noopener">Parque de la Industria del Conocimiento</a>'))
+    if x.get("adquirida_por"):
+        anio = x.get("adquirida_en")
+        filas.append(("Adquirida por", e(x["adquirida_por"]) + (f" ({anio})" if anio else "")))
     if x.get("exporta") == "si":
         mercados = ", ".join(x.get("mercados") or [])
         filas.append(("Exporta", "Sí" + (f" · {e(mercados)}" if mercados else "")))

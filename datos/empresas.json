@@ -1922,7 +1922,9 @@
         "descripcion": "verificada",
         "contacto": "verificada",
         "sitio": "verificada",
-        "stack": "verificada"
+        "stack": "verificada",
+        "adquirida_por": "verificada",
+        "adquirida_en": "verificada"
       },
       "fuentes": [
         {
@@ -1944,12 +1946,24 @@
           "campo": "vertical",
           "url": "https://www.infocontrolweb.com/",
           "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_por",
+          "url": "https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_en",
+          "url": "https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340",
+          "fecha": "2026-12-01"
         }
       ],
       "estado": "archivada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Archivada 2026-12-01 con el mismo criterio que Globant: no se puede sostener una sede en San Juan. La dirección «Urquiza 52 (Norte) - San Juan» está dentro de un bloque HTML comentado en infocontrolweb.com/contacto —no se renderiza: el texto visible de la página no la incluye— así que la empresa dejó de publicarla; la otra dirección (Arenales Oeste 1249, Capital) sale de un formulario del padrón provincial, no de la empresa. El teléfono argentino es un celular de CABA y el LinkedIn de la marca declara casa central en Santiago de Chile. Además, Achilles Information (multinacional británica de gestión de riesgo de proveedores) la adquirió en 2025 (Ámbito, 2025-04-16; fundada en 2013 por Sebastián Lobo y Francisco Pontoriero, ambos sanjuaninos). Se conserva el registro para no recargarla en el próximo barrido y para el caso «nacida en Cuyo y adquirida»: si se decide mostrar esas fichas con sello, esta vuelve con el dato de la adquisición."
+      "notas_internas": "Archivada 2026-12-01 con el mismo criterio que Globant: no se puede sostener una sede en San Juan. La dirección «Urquiza 52 (Norte) - San Juan» está dentro de un bloque HTML comentado en infocontrolweb.com/contacto —no se renderiza: el texto visible de la página no la incluye— así que la empresa dejó de publicarla; la otra dirección (Arenales Oeste 1249, Capital) sale de un formulario del padrón provincial, no de la empresa. El teléfono argentino es un celular de CABA y el LinkedIn de la marca declara casa central en Santiago de Chile. Además, Achilles Information (multinacional británica de gestión de riesgo de proveedores) la adquirió en 2025 (Ámbito, 2025-04-16; fundada en 2013 por Sebastián Lobo y Francisco Pontoriero, ambos sanjuaninos). Se conserva el registro para no recargarla en el próximo barrido y para el caso «nacida en Cuyo y adquirida»: si se decide mostrar esas fichas con sello, esta vuelve con el dato de la adquisición.",
+      "adquirida_por": "Achilles Information",
+      "adquirida_en": 2025
     },
     {
       "slug": "sammaweb",
@@ -2086,6 +2100,83 @@
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
       "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 165: CUIT 30-704467423, Capital), que el padrón de CASETIC no tenía. El sitio vende fibra para hogares (500/700/1000 Mb) y empresas con soporte local en San Juan; el padrón agrega conectividad GPON y satelital, internet mayorista y L2L. ISP de nicho: entra a la misma vertical que OnPower e InterSat."
+    },
+    {
+      "slug": "folcode",
+      "nombre": "Folcode",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "bridgenext.com",
+      "descripcion": "Consultora de productos digitales nacida en San Juan; desde 2024 pertenece a Bridgenext y mantiene la oficina local.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "exporta": "si",
+      "mercados": [
+        "EE. UU."
+      ],
+      "tamano": "51-200",
+      "adquirida_por": "Bridgenext",
+      "adquirida_en": 2024,
+      "contacto": {
+        "formulario": "https://www.bridgenext.com/contact/"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "exporta": "inferida",
+        "mercados": "inferida",
+        "tamano": "declarada",
+        "adquirida_por": "verificada",
+        "adquirida_en": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.bridgenext.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.bridgenext.com/contact/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://beccarvarela.com/novedades/beccar-varela-y-dla-piper-argentina-asesoran-en-la-adquisicion-de-folcode-por-parte-de-bridgenext/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.ahorasanjuan.com/para-un-inversor-de-eeuu-san-juan-puede-ser-un-centro-de-desarrollo-de-software",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_por",
+          "url": "https://beccarvarela.com/novedades/beccar-varela-y-dla-piper-argentina-asesoran-en-la-adquisicion-de-folcode-por-parte-de-bridgenext/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_en",
+          "url": "https://beccarvarela.com/novedades/beccar-varela-y-dla-piper-argentina-asesoran-en-la-adquisicion-de-folcode-por-parte-de-bridgenext/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://beccarvarela.com/novedades/beccar-varela-y-dla-piper-argentina-asesoran-en-la-adquisicion-de-folcode-por-parte-de-bridgenext/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/folcode",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-01. Empresa sanjuanina de servicios digitales que Bridgenext (consultora global de TI, propiedad del fondo estadounidense Kelso & Company) compró al 100% el 15 de febrero de 2024 (Beccar Varela, asesor del comprador, 2024-03-06). La oficina sigue en San Juan y crece: el CEO John Castleman la visitó en octubre de 2025 y anunció un 50% más de contratación para 2026 (+40 profesionales) y traer ingenieros de India por un año (Ahora San Juan, 2025-10-19). Por eso se publica y no se archiva: hay operación local propia. La web de la marca vieja (folcode.com) ya no sirve; el sitio vigente es bridgenext.com, que es global y no menciona Argentina, así que el dato local se apoya en prensa provincial y en el LinkedIn de Folcode («Bridgenext (formerly Folcode)», San Juan, 51-200). Año de fundación sin cargar: las fuentes no coinciden (LinkedIn 2016, Beccar Varela «más de 15 años», la prensa local dice que la crearon tres sanjuaninos durante la pandemia). Exportación inferida: la compra fue explícitamente para tener equipos de delivery nearshore para clientes de EE. UU."
     }
   ],
   "instituciones": [
