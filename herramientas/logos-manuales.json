@@ -21,6 +21,7 @@
       "render": "https://cat-technologies.com/",
       "selector": "svg[aria-label=\"CAT TECHNOLOGIES\"]",
       "nota": "El logo del header es un SVG inline de Next.js (177x32, no hay archivo con nombre 'logo'): la home ademas expone los logos de partners (AmCham, Botmaker, Microsoft) como /images/brands/logoN.svg, que el puntaje elige por error."
-    }
+    },
+    "alantia": "https://www.alantia.com.ar/en/assets/images/logo.png"
   }
 }

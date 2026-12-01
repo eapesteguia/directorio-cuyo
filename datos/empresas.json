@@ -1573,6 +1573,119 @@
       "ultima_revision": "2026-11-30",
       "fuente_alta": "camara",
       "notas_internas": "Archivada 2026-11-30: CISTIC la lista como socia (logo «unitecj»; el padrón la traía como «UNITEcj») pero su sitio declara sede en Suipacha 1.111, piso 18 (CABA) y oficina en Barcelona, sin sucursal ni dotación en San Luis. Mismo criterio que Globant. Si en el futuro abre oficina en la provincia, se revisa y se desarchiva."
+    },
+    {
+      "slug": "alantia",
+      "nombre": "Alantia",
+      "razon_social": "Alantia S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "La Punta",
+      "web": "alantia.com.ar",
+      "linkedin": "https://www.linkedin.com/company/alantia",
+      "descripcion": "Ingeniería de datos, BI e IA generativa: desarrolla y conecta los datos de la empresa para decidir mejor.",
+      "vertical": "datos",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "datos",
+        "ia"
+      ],
+      "tamano": "1-10",
+      "exporta": "si",
+      "contacto": {
+        "email": "info@alantia.com.ar",
+        "telefono": "+54 9 11 3806-3024"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "exporta": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.alantia.com.ar/en/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.alantia.com.ar/en/",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://agenciasanluis.com/2025/09/01/1090281-alantia-una-empresa-del-",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/alantia",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-11-30 desde el relevamiento del Parque de la Industria del Conocimiento (11_parque-la-punta.md). Su propio sitio declara «5710 - PIC - Av. Universitaria S/N - La Punta - San Luis» y LinkedIn da la ubicación «La Punta»; se radicó en el PIC en mayo de 2024 y en 2025 entró al programa Argentina Exporta (ANSL). Sitio en español e inglés. No se cargaron mercados porque no los declara; el teléfono es un móvil de Buenos Aires y no hay fijo local."
+    },
+    {
+      "slug": "srk-consulting",
+      "nombre": "SRK Consulting",
+      "razon_social": "SRK Consulting (Argentina) S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "La Punta",
+      "web": "srk.com",
+      "descripcion": "Consultoría minera: geología, recursos, geotecnia y evaluación de proyectos para la industria extractiva.",
+      "vertical": "mineria",
+      "tipo_oferta": "consultoria",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.srk.com/en/contact-us/argentina",
+          "fecha": "2026-11-30"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://agenciasanluis.com/2024/05/09/939503-dos-empresas-se-radicaron",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-11-30. Firma global de consultoría minera (ISO 9001:2015) que radicó una oficina en el Parque de la Industria del Conocimiento en mayo de 2024 (ANSL: «Dos empresas se radicaron en el PIC: Alantia SAS y SRK Consulting») y la reforzó en agosto de 2026 según su propio comunicado, que suma San Luis a sus sedes de Buenos Aires, Mendoza y Salta. Sin contacto cargado: la oficina local no publica mail ni teléfono propio. Segunda ficha de la vertical minería, después de DAMS."
+    },
+    {
+      "slug": "arni",
+      "nombre": "ARNI",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "La Punta",
+      "web": "",
+      "descripcion": "",
+      "vertical": "agtech",
+      "tipo_oferta": "",
+      "contacto": {},
+      "confianza": {},
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://agenciasanluis.com/2024/08/16/968869-siempre-es-motivo-de-fest",
+          "fecha": "2026-11-30"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-11-30",
+      "fuente_alta": "propia",
+      "notas_internas": "Borrador 2026-11-30: firma de biotecnología agropecuaria de emprendedores mercedinos que se radicó en el PIC en agosto de 2024 (ANSL, con recorrido de Desarrollo Productivo y participación en un concurso nacional). Sin sitio propio ni LinkedIn detectable: el nombre colisiona con «ARNi» (ARN de interferencia) y no hay dominio que coincida. Se publica cuando la empresa o el parque den un contacto."
     }
   ],
   "instituciones": [

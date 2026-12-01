@@ -687,6 +687,42 @@
         0.262,
         0.922
       ]
+    },
+    "alantia": {
+      "slug": "alantia",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "alantia.png",
+      "url": "https://www.alantia.com.ar/en/assets/images/logo.png",
+      "motivo": "manual",
+      "w": 2359,
+      "h": 1119,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "oscuro",
+      "tinta": [
+        0.002,
+        0.112
+      ]
+    },
+    "srk-consulting": {
+      "slug": "srk-consulting",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "srk-consulting.png",
+      "url": "https://cdn-web-content.srk.com/upload/custompageimages/logos/SRK-Logo-trademark-mobile.webp",
+      "motivo": "img-logo",
+      "w": 410,
+      "h": 114,
+      "fmt": "webp",
+      "puntos": 81,
+      "fondo": "claro",
+      "tinta": [
+        0.104,
+        0.105
+      ]
     }
   },
   "sin_logo": []
