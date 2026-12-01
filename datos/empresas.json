@@ -1717,6 +1717,378 @@
       "fuente_alta": "propia",
       "notas_internas": "Borrador 2026-11-30: firma de biotecnología agropecuaria de emprendedores mercedinos que se radicó en el PIC en agosto de 2024 (ANSL, con recorrido de Desarrollo Productivo y participación en un concurso nacional). Sin sitio propio ni LinkedIn detectable: el nombre colisiona con «ARNi» (ARN de interferencia) y no hay dominio que coincida. Se publica cuando la empresa o el parque den un contacto.",
       "radicada_en": "PIC"
+    },
+    {
+      "slug": "gmo-solutions",
+      "nombre": "GMO Solutions",
+      "razon_social": "GMO Solutions S.R.L.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "gmosolutions.com.ar",
+      "descripcion": "Digitaliza y ordena procesos de minería, salud e industria: relevamiento, automatización y monitoreo.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "exporta": "sin dato",
+      "contacto": {
+        "email": "info@gmosolutions.com.ar",
+        "telefono": "+54 9 264 410-2596"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "razon_social": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://gmosolutions.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://gmosolutions.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://gmosolutions.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://gmosolutions.com.ar/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable de San Juan (ficha 163: CUIT 30-717091333, Capital), que el padrón de CASETIC no tenía. Consultora de procesos y tecnología con oficinas en San Juan (264 410-2596) y Mendoza (261 773-0786); el sitio declara ambos teléfonos y encuadra el trabajo en minería, salud e industria. Vertical consultoría y no datos porque el servicio vendido es el relevamiento y el rediseño de procesos, no un producto de analytics."
+    },
+    {
+      "slug": "wes",
+      "nombre": "WES",
+      "razon_social": "WES S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "wes-it.com",
+      "descripcion": "Selecciona y gestiona talento IT y desarrolla software, RPA y BI para clientes de Argentina y EE. UU.",
+      "vertical": "software",
+      "tipo_oferta": "staff_aug",
+      "stack": [],
+      "exporta": "si",
+      "mercados": [
+        "EE. UU."
+      ],
+      "anio_fundacion": 2011,
+      "tamano": "51-200",
+      "contacto": {
+        "email": "contact@wes-it.com",
+        "telefono": "+54 9 264 662-7171"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "exporta": "verificada",
+        "mercados": "declarada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "razon_social": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.wes-it.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.wes-it.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.wes-it.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "mercados",
+          "url": "https://www.wes-it.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.wes-it.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/wessocial",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=75",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01. Socio CASETIC que el barrido había dejado sin sitio: el padrón provincial Oferta Exportable lo lista como WES S.A.S. (ficha 75, CUIT 33-712090389, Capital) con web wes-it.com. Fundada en 2011, el sitio declara «based in the province of San Juan» con oficinas en Av. Libertador O. 582 (San Juan) y Coral Gables (EE. UU.), y equipos con gente de distintos países: exportación verificada por oficina propia en EE. UU., mercado declarado. Tipo de oferta staff augmentation porque el servicio principal que declara es búsqueda, selección y gestión de talento IT; también corre proyectos de software factory, RPA y BI. Stack sin cargar: el sitio no nombra tecnologías concretas."
+    },
+    {
+      "slug": "nodos",
+      "nombre": "Nodos",
+      "razon_social": "NODOS S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "nodos.com.ar",
+      "linkedin": "https://www.linkedin.com/company/nodos-sas",
+      "descripcion": "Desarrolla APIs, bots y sistemas con IA, y su plataforma educativa de gestión y comunicación para colegios.",
+      "vertical": "educacion",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "api",
+        "ia",
+        "chatbots",
+        "react",
+        "datos"
+      ],
+      "tamano": "21-50",
+      "anio_fundacion": 2021,
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "stack": "verificada",
+        "razon_social": "declarada",
+        "tamano": "declarada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://nodos.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "stack",
+          "url": "https://nodos.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=33",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/nodos-sas",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/nodos-sas",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01. Socio CASETIC que el padrón traía sin web: el padrón provincial (ficha 33, CUIT 30-716687240, Güemes Sur 283, Capital) y el LinkedIn Nodos Hub confirman la radicación en San Juan; CEO Carlos Cristian González, presidente de CASETIC. El sitio que figura en el padrón (nodoshub.com) está caído y responde «en mantenimiento»: la web vigente es nodos.com.ar, marca GetNodos, que corre dentro del grupo tecnológico overlan.fi. Contacto vacío a propósito: el sitio no publica mail ni teléfono propio (el único mail visible, info@overlan.fi, es del grupo y no de la empresa). Vertical educación por la plataforma escolar (e-nodos.com.ar) que es su producto principal; el resto es desarrollo a medida."
+    },
+    {
+      "slug": "infocontrol",
+      "nombre": "Infocontrol",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "infocontrolweb.com",
+      "descripcion": "Plataforma web para controlar la documentación laboral y previsional de contratistas y personal tercerizado.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "cloud"
+      ],
+      "contacto": {
+        "email": "contacto@infocontrol.io",
+        "telefono": "+54 9 11 56476864"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "stack": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.infocontrolweb.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.infocontrolweb.com/contacto",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "stack",
+          "url": "https://www.infocontrolweb.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://www.infocontrolweb.com/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 27: CUIT 30-715832301, Arenales Oeste 1249, Capital), que el padrón de CASETIC no tenía. Su página de contacto publica «Urquiza 52 (Norte) - San Juan, Argentina» con líneas de Argentina y México; el LinkedIn de la marca declara casa central en Santiago de Chile, así que se publica por la oficina y el equipo en San Juan y la relación con la casa matriz no se escribe en la ficha. Teléfono de Argentina es un celular de CABA, no de San Juan. Sin razón social cargada porque el sitio no la publica. Exporta sin cargar: la línea de México no es prueba de exportación desde Argentina."
+    },
+    {
+      "slug": "sammaweb",
+      "nombre": "Sammaweb",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "sammaweb.com",
+      "descripcion": "Diseña webs, SEO y pauta para empresas B2B, industriales y proveedores mineros de San Juan.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "contacto": {
+        "email": "hola@sammaweb.com",
+        "telefono": "+54 264 464 0085"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://sammaweb.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://sammaweb.com/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 39: CUIT 23-936393209, Bº Los Aromos, Capital). Agencia de diseño web, SEO, visibilidad en IA, Google Ads y Meta Ads; declara «San Juan, Argentina», casi 20 años de trayectoria, +250 proyectos y +80 webs para minería. El padrón dice «Sammaweb», el sitio firma Sammaweb: mismo nombre. Vertical marketing por la misma razón que NITRO2."
+    },
+    {
+      "slug": "yoca-tech",
+      "nombre": "Yoca Tech",
+      "razon_social": "YOCATECH",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "Rawson",
+      "web": "yocatech.com",
+      "descripcion": "Desarrollo de software a medida, e-commerce y automatizaciones con IA y chatbots.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia",
+        "chatbots",
+        "ecommerce"
+      ],
+      "contacto": {
+        "email": "consultas@yocatech.com",
+        "telefono": "+54 264 6228008"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "stack": "verificada",
+        "razon_social": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://yocatech.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://yocatech.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "stack",
+          "url": "https://yocatech.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://ofertaexportable.sanjuan.gob.ar/detalle_empresa.php?empresa=46",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 46: CUIT 23-234487884, Bº Portal Esperanza, Rawson; contacto Guillermo Yornet). El sitio se presenta como «San Juan, Argentina» con teléfono 264; la ciudad fina (Rawson) sale del padrón, que da el domicilio y el departamento. Descripción sin los adjetivos del sitio («empresa líder»)."
+    },
+    {
+      "slug": "io-conexion-total",
+      "nombre": "IO Conexión Total",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "ioconexiontotal.com",
+      "descripcion": "ISP de fibra óptica en San Juan para hogares y empresas, con planes de hasta 1000 Mb y soporte local.",
+      "vertical": "infraestructura",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "fibra",
+        "isp",
+        "conectividad"
+      ],
+      "contacto": {
+        "email": "contacto@ioconexiontotal.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "sitio": "verificada",
+        "stack": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://ioconexiontotal.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://ioconexiontotal.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "stack",
+          "url": "https://ioconexiontotal.com/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "camara",
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 165: CUIT 30-704467423, Capital), que el padrón de CASETIC no tenía. El sitio vende fibra para hogares (500/700/1000 Mb) y empresas con soporte local en San Juan; el padrón agrega conectividad GPON y satelital, internet mayorista y L2L. ISP de nicho: entra a la misma vertical que OnPower e InterSat."
     }
   ],
   "instituciones": [

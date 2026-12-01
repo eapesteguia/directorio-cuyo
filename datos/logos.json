@@ -723,6 +723,132 @@
         0.104,
         0.105
       ]
+    },
+    "gmo-solutions": {
+      "slug": "gmo-solutions",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "gmo-solutions.png",
+      "url": "https://gmosolutions.com.ar/img/logo-gmo.png",
+      "motivo": "json-ld",
+      "w": 1598,
+      "h": 219,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.055,
+        0.059
+      ]
+    },
+    "wes": {
+      "slug": "wes",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "wes.png",
+      "url": "https://www.wes-it.com/logo.png",
+      "motivo": "img-logo",
+      "w": 1024,
+      "h": 304,
+      "fmt": "png",
+      "puntos": 85,
+      "fondo": "claro",
+      "tinta": [
+        0.168,
+        0.159
+      ]
+    },
+    "nodos": {
+      "slug": "nodos",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "nodos.png",
+      "url": "https://nodos.com.ar/assets/img/logo.png",
+      "motivo": "img-logo",
+      "w": 2214,
+      "h": 435,
+      "fmt": "png",
+      "puntos": 99,
+      "fondo": "oscuro",
+      "tinta": [
+        0.03,
+        0.09
+      ]
+    },
+    "infocontrol": {
+      "slug": "infocontrol",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "infocontrol.png",
+      "url": "https://www.infocontrolweb.com/static/img/infocontrol.png",
+      "motivo": "img-logo",
+      "w": 2299,
+      "h": 531,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.048
+      ]
+    },
+    "sammaweb": {
+      "slug": "sammaweb",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "sammaweb.png",
+      "url": "https://sammaweb.com/wp-content/plugins/sammaweb-home/sitio/assets/img/logo-sammaweb-blanco.png.webp",
+      "motivo": "img-logo",
+      "w": 914,
+      "h": 207,
+      "fmt": "webp",
+      "puntos": 99,
+      "fondo": "oscuro",
+      "tinta": [
+        0.004,
+        0.091
+      ]
+    },
+    "yoca-tech": {
+      "slug": "yoca-tech",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "yoca-tech.png",
+      "url": "https://yocatech.com/images/yocatech.png",
+      "motivo": "img-logo",
+      "w": 1600,
+      "h": 473,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "claro",
+      "tinta": [
+        0.112,
+        0.253
+      ]
+    },
+    "io-conexion-total": {
+      "slug": "io-conexion-total",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "io-conexion-total.svg",
+      "url": "https://ioconexiontotal.com/wp-content/uploads/2024/11/Asset-4.svg",
+      "motivo": "json-ld",
+      "w": 926,
+      "h": 702,
+      "fmt": "svg",
+      "puntos": 64,
+      "fondo": "claro",
+      "tinta": [
+        0.273,
+        0.267
+      ]
     }
   },
   "sin_logo": []
