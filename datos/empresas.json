@@ -1848,25 +1848,21 @@
       "tipo_entidad": "empresa",
       "provincia": "San Juan",
       "ciudad": "San Juan",
-      "web": "nodos.com.ar",
+      "web": "nodoshub.com",
       "linkedin": "https://www.linkedin.com/company/nodos-sas",
-      "descripcion": "Desarrolla APIs, bots y sistemas con IA, y su plataforma educativa de gestión y comunicación para colegios.",
+      "descripcion": "Plataforma de gestión y comunicación escolar; también digitalización y cumplimiento para minería.",
       "vertical": "educacion",
-      "tipo_oferta": "mixto",
-      "stack": [
-        "api",
-        "ia",
-        "chatbots",
-        "react",
-        "datos"
-      ],
+      "tipo_oferta": "producto",
       "tamano": "21-50",
       "anio_fundacion": 2021,
-      "contacto": {},
+      "contacto": {
+        "email": "hola@e-nodos.com",
+        "telefono": "+54 9 264 474-1049"
+      },
       "confianza": {
         "descripcion": "verificada",
+        "contacto": "verificada",
         "sitio": "verificada",
-        "stack": "verificada",
         "razon_social": "declarada",
         "tamano": "declarada",
         "anio_fundacion": "declarada"
@@ -1874,12 +1870,22 @@
       "fuentes": [
         {
           "campo": "sitio",
-          "url": "https://nodos.com.ar/",
+          "url": "https://nodoshub.com/",
           "fecha": "2026-12-01"
         },
         {
-          "campo": "stack",
-          "url": "https://nodos.com.ar/",
+          "campo": "descripcion",
+          "url": "https://nodoshub.com/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://e-nodos.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://e-nodos.com.ar/",
           "fecha": "2026-12-01"
         },
         {
@@ -1901,7 +1907,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Alta 2026-12-01. Socio CASETIC que el padrón traía sin web: el padrón provincial (ficha 33, CUIT 30-716687240, Güemes Sur 283, Capital) y el LinkedIn Nodos Hub confirman la radicación en San Juan; CEO Carlos Cristian González, presidente de CASETIC. El sitio que figura en el padrón (nodoshub.com) está caído y responde «en mantenimiento»: la web vigente es nodos.com.ar, marca GetNodos, que corre dentro del grupo tecnológico overlan.fi. Contacto vacío a propósito: el sitio no publica mail ni teléfono propio (el único mail visible, info@overlan.fi, es del grupo y no de la empresa). Vertical educación por la plataforma escolar (e-nodos.com.ar) que es su producto principal; el resto es desarrollo a medida."
+      "notas_internas": "Corrección 2026-12-01 (la marcó Eze): la empresa es NODOS S.A.S. de San Juan y su sitio institucional es nodoshub.com (NodosHub, digitalización y cumplimiento para minería, con LinkedIn nodos-sas); su producto EdTech es e-nodos.com.ar (plataforma de gestión y comunicación escolar, pie «Copyright 2023 Nodos Hub»). nodos.com.ar NO es de esta empresa: es GetNodos, la fábrica de software del grupo finlandés overlan.fi, con equipo en Buenos Aires y contacto info@overlan.fi — la ficha se había construido sobre ese sitio por error. Contacto tomado de e-nodos.com.ar (mail y teléfono 264). Socio CASETIC; padrón provincial ficha 33 (CUIT 30-716687240, Güemes Sur 283, Capital); CEO Carlos Cristian González, presidente de CASETIC."
     },
     {
       "slug": "infocontrol",
@@ -1952,7 +1958,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 27: CUIT 30-715832301, Arenales Oeste 1249, Capital), que el padrón de CASETIC no tenía. Su página de contacto publica «Urquiza 52 (Norte) - San Juan, Argentina» con líneas de Argentina y México; el LinkedIn de la marca declara casa central en Santiago de Chile, así que se publica por la oficina y el equipo en San Juan y la relación con la casa matriz no se escribe en la ficha. Teléfono de Argentina es un celular de CABA, no de San Juan. Sin razón social cargada porque el sitio no la publica. Exporta sin cargar: la línea de México no es prueba de exportación desde Argentina."
+      "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 27: CUIT 30-715832301, Arenales Oeste 1249, Capital), que el padrón de CASETIC no tenía. Su página de contacto publica «Urquiza 52 (Norte) - San Juan, Argentina» con líneas de Argentina y México; el LinkedIn de la marca declara casa central en Santiago de Chile, así que se publica por la oficina y el equipo en San Juan y la relación con la casa matriz no se escribe en la ficha. Teléfono de Argentina es un celular de CABA, no de San Juan. La dirección de San Juan sale de su propia página de contacto (infocontrolweb.com/contacto, revisada el 2026-12-01) y del padrón provincial; no la publica LinkedIn, que declara casa central en Santiago de Chile. Sin razón social cargada porque el sitio no la publica. Exporta sin cargar: la línea de México no es prueba de exportación desde Argentina. Adquirida en 2025 por Achilles Information, multinacional británica de gestión de riesgo de proveedores (Ámbito, 2025-04-16: https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340); la nota confirma que la fundaron dos emprendedores sanjuaninos en 2013 (Sebastián Lobo y Francisco Pontoriero). Si Eze prefiere el criterio de sede principal, la ficha se archiva."
     },
     {
       "slug": "sammaweb",

@@ -764,18 +764,18 @@
       "slug": "nodos",
       "estado": "ok",
       "cert_ok": true,
-      "claro": true,
+      "claro": false,
       "archivo": "nodos.png",
-      "url": "https://nodos.com.ar/assets/img/logo.png",
-      "motivo": "img-logo",
-      "w": 2214,
-      "h": 435,
+      "url": "https://nodoshub.com/assets/logo%20secundario-08-BL6dglAl.png",
+      "motivo": "manual",
+      "w": 2021,
+      "h": 432,
       "fmt": "png",
-      "puntos": 99,
+      "puntos": 1010,
       "fondo": "oscuro",
       "tinta": [
-        0.03,
-        0.09
+        0.034,
+        0.087
       ]
     },
     "infocontrol": {
