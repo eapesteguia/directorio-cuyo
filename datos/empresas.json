@@ -1325,10 +1325,10 @@
       "slug": "globant",
       "nombre": "Globant",
       "tipo_entidad": "empresa",
-      "provincia": "San Juan",
-      "ciudad": "San Juan",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
       "web": "globant.com",
-      "descripcion": "Desarrollo de software y servicios digitales; centro de desarrollo en San Juan.",
+      "descripcion": "Desarrollo de software y servicios digitales; su oficina de Mendoza nació con la compra de Belatrix en 2019.",
       "vertical": "software",
       "tipo_oferta": "servicios",
       "exporta": "si",
@@ -1341,19 +1341,36 @@
         "formulario": "https://www.globant.com/contact"
       },
       "confianza": {
-        "descripcion": "verificada"
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "exporta": "declarada"
       },
       "fuentes": [
         {
           "campo": "sitio",
-          "url": "https://www.globant.com",
-          "fecha": "2026-11-27"
+          "url": "https://www.globant.com/es/contact/offices",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.losandes.com.ar/economia/globant-confirmo-el-cierre-dos-oficinas-el-pais-que-pasara-mendoza-y-que-dijo-la-empresa-n5951853",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "sitio",
+          "url": "https://globalgamejam.org/jam-sites/2026/global-game-jam-mendoza-globant",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.globant.com/es/contact/offices",
+          "fecha": "2026-12-01"
         }
       ],
-      "estado": "archivada",
-      "ultima_revision": "2026-11-27",
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Archivada 2026-11-27: no pasa el control de calidad del directorio. Empresa con casa central en CABA y sin sede ni dotación en San Juan; CASETIC la lista como socio, pero el directorio publica empresas radicadas en Cuyo. Se conserva el registro para no recargarla en el próximo barrido."
+      "notas_internas": "Republicada el 2026-12-01 en Mendoza: estaba archivada por San Juan (casa central en CABA, sin sede ni dotación ahí). La oficina de Mendoza existe y está activa: figura en el listado oficial de Globant (Gutiérrez 50, 1° piso, +54 261 524-4844), la Global Game Jam 2026 se hizo en ese edificio y hay vacantes con sede «Mendoza, Argentina» (SAP Consultant, Game Artist, Front End Senior). Los ~220 puestos locales son de la nota de Los Andes sobre cómo se trabaja en esa oficina. En junio de 2025 hubo versiones de cierre de la sede mendocina: la empresa confirmó sólo Ushuaia y Resistencia y desmintió las demás (Los Andes, 14/06/2025; MDZ, 13/06/2025). La oficina nació con la compra de Belatrix en 2019 y por eso no lleva sello de adquisición: Globant es el comprador, no la comprada. El listado de oficinas bloquea el acceso automatizado desde el sandbox (Incapsula): la dirección se verificó por el índice de búsqueda y por las páginas del evento y de empleo."
     },
     {
       "slug": "cat-technologies",
@@ -2108,6 +2125,7 @@
       "provincia": "San Juan",
       "ciudad": "San Juan",
       "web": "bridgenext.com",
+      "linkedin": "https://www.linkedin.com/company/folcode",
       "descripcion": "Consultora de productos digitales nacida en San Juan; desde 2024 pertenece a Bridgenext y mantiene la oficina local.",
       "vertical": "software",
       "tipo_oferta": "servicios",
@@ -2177,6 +2195,181 @@
       "ultima_revision": "2026-12-01",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-01. Empresa sanjuanina de servicios digitales que Bridgenext (consultora global de TI, propiedad del fondo estadounidense Kelso & Company) compró al 100% el 15 de febrero de 2024 (Beccar Varela, asesor del comprador, 2024-03-06). La oficina sigue en San Juan y crece: el CEO John Castleman la visitó en octubre de 2025 y anunció un 50% más de contratación para 2026 (+40 profesionales) y traer ingenieros de India por un año (Ahora San Juan, 2025-10-19). Por eso se publica y no se archiva: hay operación local propia. La web de la marca vieja (folcode.com) ya no sirve; el sitio vigente es bridgenext.com, que es global y no menciona Argentina, así que el dato local se apoya en prensa provincial y en el LinkedIn de Folcode («Bridgenext (formerly Folcode)», San Juan, 51-200). Año de fundación sin cargar: las fuentes no coinciden (LinkedIn 2016, Beccar Varela «más de 15 años», la prensa local dice que la crearon tres sanjuaninos durante la pandemia). Exportación inferida: la compra fue explícitamente para tener equipos de delivery nearshore para clientes de EE. UU."
+    },
+    {
+      "slug": "belatrix",
+      "nombre": "Belatrix Software",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "",
+      "descripcion": "Fábrica de software mendocina fundada en 2002; Globant la compró en 2019 y la integró a su operación.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "exporta": "si",
+      "mercados": [
+        "EE. UU."
+      ],
+      "adquirida_por": "Globant",
+      "adquirida_en": 2019,
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "adquirida_por": "verificada",
+        "adquirida_en": "verificada",
+        "exporta": "inferida",
+        "mercados": "inferida"
+      },
+      "fuentes": [
+        {
+          "campo": "descripcion",
+          "url": "https://www.iprofesional.com/tecnologia/297703-empresa-bases-de-datos-big-data-batacazo-unicornio-globant-compro-a-la-mendocina-belatrix",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_por",
+          "url": "https://techma.bakertilly.es/globant-empresa-it-argentina-compra-belatrix/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_en",
+          "url": "https://techma.bakertilly.es/globant-empresa-it-argentina-compra-belatrix/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.mdzol.com/dinero/2023/5/18/luis-robbio-no-todos-deben-ser-programadores-pero-si-saber-algo-de-computacion-345406.html",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "archivada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-01 y archivada en el mismo acto: no se publica ficha porque **la reemplaza Globant (Mendoza)**, que ocupa el mismo domicilio (Gutiérrez 50) y la misma operación desde la integración de 2019. Se conserva el registro para no volver a cargarla en un barrido y para el caso «nacida en Cuyo y adquirida». Fundada en 2002 por Luis Robbio, la primera de Mendoza en exportar servicios de software; al momento de la compra tenía ~1.200 personas y sucursal en Silicon Valley, y la operación se anunció en agosto de 2019 por USD 65 M. `web` vacío a propósito: belatrix.com responde hoy con un challenge de Cloudflare («Just a moment…») y no hay contenido verificable; el sitio del comprador es globant.com."
+    },
+    {
+      "slug": "goschool",
+      "nombre": "GoSchool",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "colegium.com.ar",
+      "descripcion": "Plataforma de gestión escolar y aula virtual para colegios; desde 2022 opera dentro de Colegium.",
+      "vertical": "educacion",
+      "tipo_oferta": "producto",
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "adquirida_por": "Colegium",
+      "adquirida_en": 2021,
+      "contacto": {
+        "formulario": "https://www.colegium.com.ar/contact/"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "adquirida_por": "verificada",
+        "adquirida_en": "verificada",
+        "exporta": "inferida",
+        "mercados": "inferida"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.colegium.com.ar/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://mendoza.puntoapunto.com.ar/la-chilena-colegium-adquirio-la-empresa-mendocina-de-teconologia-educativa-goschool/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_por",
+          "url": "https://mendoza.puntoapunto.com.ar/la-chilena-colegium-adquirio-la-empresa-mendocina-de-teconologia-educativa-goschool/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_en",
+          "url": "https://mendoza.puntoapunto.com.ar/la-chilena-colegium-adquirio-la-empresa-mendocina-de-teconologia-educativa-goschool/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.colegium.com.ar/contact/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-01: plataforma EdTech nacida en Mendoza en julio de 2010 (fundador Ezequiel Prieto) y comprada por la chilena Colegium en diciembre de 2021 (Punto a Punto Mendoza 14/12/2021; Diario Financiero 07/12/2021); al momento de la venta llegaba a ~100 colegios de Argentina, México y Colombia. `web` es colegium.com.ar porque goschool.com.ar hoy redirige a Colegium y la marca GoSchool ya no se publica; el sitio de Colegium AR declara 14 países y +2 millones de usuarios. **DIRECCIÓN A CONFIRMAR A MANO:** Pedro Molina 433 (Mendoza) es la que declara el LinkedIn de GoSchool, no Colegium; Colegium publica oficina argentina en Av. Libertador 5975 (CABA) con teléfono 11 y no menciona Mendoza. Hay equipo local verificable (ejecutivo comercial desde 07/2025, subgerencia de ventas desde 03/2025, analista de producto 2026), pero sin dirección publicada la sede no se da por buena: queda pendiente confirmarla con la empresa antes de sumarla a la ficha."
+    },
+    {
+      "slug": "wispro",
+      "nombre": "Wispro",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "wispro.co",
+      "descripcion": "Software de gestión para proveedores de internet en Latinoamérica; desde 2024 pertenece a IXC Soft.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "isp"
+      ],
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "adquirida_por": "IXC Soft",
+      "adquirida_en": 2024,
+      "contacto": {
+        "formulario": "https://blog.wispro.co/contacto/"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "stack": "verificada",
+        "adquirida_por": "verificada",
+        "adquirida_en": "verificada",
+        "exporta": "inferida",
+        "mercados": "inferida"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.wispro.co/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.wispro.co/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_por",
+          "url": "https://tiinside.com.br/en/10/09/2024/ixc-soft-conclui-aquisicao-da-wispro/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "adquirida_en",
+          "url": "https://tiinside.com.br/en/10/09/2024/ixc-soft-conclui-aquisicao-da-wispro/",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://blog.wispro.co/contacto/",
+          "fecha": "2026-12-01"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-01",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-01: SaaS de gestión para ISPs nacido en Mendoza (cofundadores Leonardo Salas Catania y Luciano Ruete, 2010; CB Insights dice 2011) y adquirido por la brasileña IXC Soft (Chapecó), operación cerrada en septiembre de 2024. El producto sigue activo con blog propio (notas de julio a septiembre de 2026) y ya integra IXC ACS; el CTO se presenta como «CPTO at Wispro, an IXC Soft company» y el cofundador es «Head de Expansión en IXC Soft Latam», con base en Gran Mendoza. **DIRECCIÓN A CONFIRMAR A MANO:** la empresa no publica domicilio; LinkedIn declara HQ «Mendoza, Mendoza 5500» y un clasificado de terceros da Av. Bartolomé Mitre 617, que no se puede tomar como dato de la empresa. Confirmar la dirección antes de cargarla."
     }
   ],
   "instituciones": [
@@ -2263,6 +2456,12 @@
       "tipo": "plataforma",
       "web": "connectamericas.com",
       "detalle": "Plataforma de comercio del BID. Varias empresas del directorio ya tienen perfil ahí, con acceso a compras internacionales y ruedas de negocio."
+    },
+    {
+      "nombre": "Embarca",
+      "tipo": "ecosistema",
+      "web": "embarca.tech",
+      "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork. Más de 20 compañías invertidas."
     }
   ]
 }

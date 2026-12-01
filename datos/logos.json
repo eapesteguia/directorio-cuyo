@@ -867,6 +867,54 @@
         0.078,
         0.026
       ]
+    },
+    "wispro": {
+      "slug": "wispro",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "wispro.png",
+      "url": "https://www.wispro.co/wp-content/uploads/2026/04/wispro-by-ixc-soft.webp",
+      "motivo": "json-ld",
+      "w": 401,
+      "h": 130,
+      "fmt": "webp",
+      "puntos": 70,
+      "fondo": "oscuro",
+      "tinta": [
+        0.039,
+        0.065
+      ]
+    },
+    "globant": {
+      "slug": "globant",
+      "estado": "ok",
+      "archivo": "globant.svg",
+      "url": "https://stayrelevant.globant.com/wp-content/uploads/2022/03/logo-globant.svg",
+      "w": 249,
+      "h": 49,
+      "fmt": "svg",
+      "motivo": "manual",
+      "fondo": "claro",
+      "tinta": [
+        0.084,
+        0.052
+      ]
+    },
+    "goschool": {
+      "slug": "goschool",
+      "estado": "ok",
+      "archivo": "goschool.svg",
+      "url": "https://www.colegium.com.ar/wp-content/uploads/sites/2/2024/02/logo_colegium_white-no_slogan.svg",
+      "w": 209,
+      "h": 96,
+      "fmt": "svg",
+      "motivo": "manual",
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.166
+      ]
     }
   },
   "sin_logo": []
