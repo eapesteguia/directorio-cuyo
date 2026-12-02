@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Ícono de la marca: el mismo símbolo #marca-icono de base.html, con la paleta en valores
+       literales (un favicon no hereda los tokens de estilos.css). Los colores van como atributos
+       y el modo oscuro como regla aparte: si el cliente ignora el <style>, igual se ve el claro. -->
+  <style>@media (prefers-color-scheme: dark){#f{fill:#0e1215}#m{fill:#40b9aa}#s{fill:#e48d61}#n{fill:#0e1215}}</style>
+  <rect id="f" width="32" height="32" fill="#f8f6f1"/>
+  <circle id="s" cx="23" cy="10" r="4.5" fill="#a6461d"/>
+  <path id="m" d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" fill="#0f766e"/>
+  <path id="n" d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" fill="#f8f6f1"/>
+</svg>

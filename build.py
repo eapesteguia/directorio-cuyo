@@ -151,6 +151,35 @@ def url_externa(u: str) -> str:
     return "https://" + u
 
 
+# Todo enlace que saca al visitante del directorio se marca con ?ref=techcuyo.ar: es el dato que
+# el sitio de destino ve en su analítica (y en sus logs) cuando le derivamos tráfico. Va por
+# parámetro y no por UTM: el UTM pisa el canal del destino y ensucia la URL si alguien la copia.
+REF = "ref=techcuyo.ar"
+
+# target + rel de los enlaces salientes. Sin `noreferrer` a propósito: el Referer (sólo el origen,
+# por la política strict-origin-when-cross-origin del navegador) es la vía pasiva por la que el
+# destino también se entera; `noopener` alcanza para que la ventana nueva no toque la nuestra.
+ATRIBUTOS_EXTERNO = ' target="_blank" rel="noopener"'
+
+# Aviso para lectores de pantalla, como en las tarjetas del ecosistema: .vo queda oculto a la vista.
+VO = '<span class="vo"> (se abre en otra pestaña)</span>'
+
+
+def url_con_ref(u: str) -> str:
+    """Agrega ?ref=techcuyo.ar sin tocar query ni fragmento que el destino ya traiga."""
+    url = (u or "").strip()
+    if not url or re.match(r"^(mailto:|tel:|/|#|\?)", url, re.I):
+        return url
+    url = url_externa(url)
+    if not re.match(r"https?://", url, re.I):
+        return url
+    base, _, fragmento = url.partition("#")
+    if re.search(r"[?&]ref=", base):
+        return url
+    separador = "&" if "?" in base else "?"
+    return f"{base}{separador}{REF}" + (f"#{fragmento}" if fragmento else "")
+
+
 def cargar() -> dict:
     with DATOS.open(encoding="utf-8") as f:
         return json.load(f)
@@ -939,7 +968,7 @@ def datos_empresa(x: dict, root: str) -> str:
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         filas.append(("Razón social", e(razon)))
     if x.get("radicada_en") == "PIC":
-        filas.append(("Oficina en el PIC", '<a href="https://pic.ulp.edu.ar" rel="noopener">Parque de la Industria del Conocimiento</a>'))
+        filas.append(("Oficina en el PIC", f'<a href="{e(url_con_ref("https://pic.ulp.edu.ar"))}"{ATRIBUTOS_EXTERNO}>Parque de la Industria del Conocimiento</a>'))
     if x.get("adquirida_por"):
         anio = x.get("adquirida_en")
         filas.append(("Adquirida por", e(x["adquirida_por"]) + (f" ({anio})" if anio else "")))
@@ -990,21 +1019,21 @@ def faltante_empresa(x: dict) -> str:
 def contactos_empresa(x: dict) -> str:
     """Cada contacto es una acción: sitio, mailto:, tel: (solo dígitos y + en el href), LinkedIn y formulario."""
     c = x.get("contacto") or {}
-    items = [(ICONO["globo"], "Sitio web", dominio(x["web"]), url_externa(x["web"]), True)]
+    items = [(ICONO["globo"], "Sitio web", dominio(x["web"]), url_con_ref(x["web"]), True)]
     if c.get("email"):
         items.append((ICONO["mail"], "Email", c["email"], "mailto:" + c["email"], False))
     if c.get("telefono"):
         items.append((ICONO["telefono"], "Teléfono", c["telefono"], "tel:" + re.sub(r"[^\d+]", "", c["telefono"]), False))
     if x.get("linkedin"):
-        items.append((ICONO["perfil"], "LinkedIn", dominio(x["linkedin"]), url_externa(x["linkedin"]), True))
+        items.append((ICONO["perfil"], "LinkedIn", dominio(x["linkedin"]), url_con_ref(x["linkedin"]), True))
     if c.get("formulario"):
-        items.append((ICONO["formulario"], "Formulario", dominio(c["formulario"]), url_externa(c["formulario"]), True))
+        items.append((ICONO["formulario"], "Formulario", dominio(c["formulario"]), url_con_ref(c["formulario"]), True))
     ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
     salida = []
     for icono, tipo, valor, href, externo in items:
-        rel = ' rel="noopener"' if externo else ""
-        salida.append(f'<li><a href="{e(href)}"{rel}>{icono}<span><span class="tipo">{tipo}</span>'
-                      f'<span class="valor">{e(valor)}</span></span>{ir if externo else ""}</a></li>')
+        atributos = ATRIBUTOS_EXTERNO if externo else ""
+        salida.append(f'<li><a href="{e(href)}"{atributos}>{icono}<span><span class="tipo">{tipo}</span>'
+                      f'<span class="valor">{e(valor)}</span></span>{ir + VO if externo else ""}</a></li>')
     return "".join(salida)
 
 
@@ -1022,7 +1051,7 @@ def confianza_empresa(x: dict) -> str:
         if clave in vistas:  # la misma fuente cargada dos veces se lista una sola vez
             continue
         vistas.add(clave)
-        enlace = (f'<a href="{e(destino)}" rel="noopener">{e(dominio(destino))}</a>'
+        enlace = (f'<a href="{e(url_con_ref(destino))}"{ATRIBUTOS_EXTERNO}>{e(dominio(destino))}</a>'
                   if re.match(r"https?://", destino, re.I) else e(destino))
         partes = [enlace, e(CONFIANZA_CAMPOS[f["campo"]].lower())]
         if f.get("fecha"):
@@ -1087,7 +1116,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
         <ul class="etiquetas">{etiquetas_empresa(x, root)}</ul>
       </div>
       <div class="ficha-acciones">
-        <a class="boton" href="{e(url_externa(x['web']))}" rel="noopener">Visitar sitio{ICONO["externo"]}</a>
+        <a class="boton" href="{e(url_con_ref(x['web']))}"{ATRIBUTOS_EXTERNO}>Visitar sitio{ICONO["externo"]}{VO}</a>
         {escribir}
       </div>
     </header>
@@ -1132,8 +1161,8 @@ def institucion(i: dict) -> str:
                 f'<p class="ficha-desc">{e(i["detalle"])}</p></div></li>')
     ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
     return (f'<li class="ficha"><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
-            f'<a class="ficha-enlace" href="{e(url_externa(i["web"]))}" target="_blank" rel="noopener noreferrer">'
-            f'{e(i["nombre"])}<span class="vo"> (se abre en otra pestaña)</span></a></h3>'
+            f'<a class="ficha-enlace" href="{e(url_con_ref(i["web"]))}"{ATRIBUTOS_EXTERNO}>'
+            f'{e(i["nombre"])}{VO}</a></h3>'
             f'<p class="ficha-desc">{e(i["detalle"])}</p></div>'
             f'<div class="ficha-pie"><span class="dominio">{e(dominio(i["web"]))}</span>{ir}</div></li>')
 
@@ -1298,6 +1327,8 @@ def main() -> int:
     (SITIO / "empresa").mkdir(parents=True)
 
     (SITIO / "estilos.css").write_text((RAIZ / "estilos.css").read_text(encoding="utf-8"), encoding="utf-8")
+    # Los íconos de la marca viven en app/marca/ y se copian tal cual: el favicon no pasa por el template.
+    shutil.copytree(RAIZ / "marca", SITIO, dirs_exist_ok=True)
     if DIR_LOGOS.exists():
         shutil.copytree(DIR_LOGOS, SITIO / "logos")
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
