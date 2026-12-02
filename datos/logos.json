@@ -1077,6 +1077,24 @@
         0.312,
         0.309
       ]
+    },
+    "on-blocks": {
+      "slug": "on-blocks",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "on-blocks.svg",
+      "url": "https://www.on-blocks.com/assets/logo-oscuro.svg",
+      "motivo": "img-logo-svg",
+      "w": 448,
+      "h": 128,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.075,
+        0.085
+      ]
     }
   },
   "sin_logo": []

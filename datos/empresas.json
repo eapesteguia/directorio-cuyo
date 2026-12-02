@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado": "2026-11-30",
+  "generado": "2026-12-02",
   "empresas": [
     {
       "slug": "globalis",
@@ -2712,6 +2712,54 @@
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
       "notas_internas": "El dominio del padrón (asfsoftware.com) está en venta: el sitio vigente es asf.ar, al que redirige aconcaguasf.com. Declara industrias: campo, minería, oil & gas, banca y salud. Sin mail ni teléfono: el contacto es el sitio."
+    },
+    {
+      "slug": "on-blocks",
+      "nombre": "On Blocks",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "on-blocks.com",
+      "linkedin": "linkedin.com/company/on-blocks",
+      "descripcion": "Ordena los datos y procesos de la pyme y suma agentes de IA que operan dentro de su sistema.",
+      "vertical": "consultoria",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "ia",
+        "chatbots"
+      ],
+      "tamano": "1-5",
+      "contacto": {
+        "email": "onblocksconsultora@gmail.com",
+        "telefono": "+54 9 261 699-7779"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.on-blocks.com/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.on-blocks.com/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.on-blocks.com/equipo",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta por referido: el fundador (Emiliano Gruini) escribió por Twitter. Vende diagnóstico, suscripción mensual a su sistema (Infra, USD 200/mes) y proyectos a medida (Fábrica): tipo_oferta mixto, vertical consultoría por el método antes que por el software. El sitio declara «cuatro personas» y el LinkedIn de la empresa dice 1-10 empleados; sin año de fundación publicado. WhatsApp +54 9 261 (Mendoza) y mail de Gmail en el pie: sin dominio propio de correo."
     }
   ],
   "instituciones": [
