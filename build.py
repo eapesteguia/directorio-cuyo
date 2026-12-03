@@ -23,6 +23,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).parent
 DATOS = RAIZ / "datos" / "empresas.json"
 LOGOS_JSON = RAIZ / "datos" / "logos.json"
+AMIGOS_JSON = RAIZ / "datos" / "sitios-amigos.json"
 DIR_LOGOS = RAIZ / "logos"
 PLANTILLAS = RAIZ / "plantillas"
 SITIO = RAIZ / "site"
@@ -193,7 +194,48 @@ def cargar_logos() -> dict[str, dict]:
     return json.loads(LOGOS_JSON.read_text(encoding="utf-8")).get("logos", {})
 
 
+def cargar_sitios_amigos() -> list[dict]:
+    """Sitios amigos del pie: directorios o mapas regionales hermanos, no empresas ni auspiciantes.
+
+    Las reglas editoriales viven acá, no en un checklist (regla 3): nombre acotado, URL https de un
+    dominio ajeno, sin repetidos y con tope. Un archivo sin la clave `sitios` es un error de tipeo,
+    no un pie vacío silencioso.
+    """
+    if not AMIGOS_JSON.exists():
+        return []
+    crudo = json.loads(AMIGOS_JSON.read_text(encoding="utf-8"))
+    if "sitios" not in crudo:
+        raise SystemExit("ERROR: datos/sitios-amigos.json no tiene la clave 'sitios'.")
+    sitios = crudo["sitios"]
+    errores: list[str] = []
+    if len(sitios) > MAX_AMIGOS:
+        errores.append(f"hay {len(sitios)} sitios y el máximo es {MAX_AMIGOS}")
+    vistos: set[str] = set()
+    for i, s in enumerate(sitios, 1):
+        nombre = (s.get("nombre") or "").strip()
+        url = (s.get("url") or "").strip()
+        if not 0 < len(nombre) <= 40:
+            errores.append(f"sitio {i}: 'nombre' vacío o de más de 40 caracteres")
+        if not re.fullmatch(r"https://[\w-]+(\.[\w-]+)+(/\S*)?", url):
+            errores.append(f"sitio {i} ({nombre}): 'url' tiene que ser https:// y un dominio con punto")
+        elif "techcuyo.ar" in url:
+            errores.append(f"sitio {i} ({nombre}): techcuyo.ar no puede ser su propio sitio amigo")
+        elif url.split("?")[0].rstrip("/") in vistos:
+            errores.append(f"sitio {i} ({nombre}): URL repetida")
+        else:
+            vistos.add(url.split("?")[0].rstrip("/"))
+    if errores:
+        raise SystemExit("ERRORES EN datos/sitios-amigos.json:\n" + "\n".join(f"  ✗ {err}" for err in errores))
+    return sitios
+
+
 LOGOS: dict[str, dict] = {}
+
+# Sitios amigos del pie: directorios regionales hermanos, curados a mano. Igual que los logos, se
+# cargan en main() y el pie no se emite si no hay ninguno. El tope es editorial: el pie del sitio
+# no es un directorio de directorios.
+AMIGOS: list[dict] = []
+MAX_AMIGOS = 6
 
 
 # Ancho óptico de los logos en la tarjeta: misma área de tinta para todos, no misma altura.
@@ -1273,6 +1315,23 @@ def pagina_404(base: str, total: int) -> str:
     )
 
 
+def bloque_sitios_amigos() -> str:
+    """Sección del pie con los mapas amigos. Sin sitios no se emite: el pie no muestra un título vacío."""
+    if not AMIGOS:
+        return ""
+    ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
+    items = "\n".join(
+        f'        <li><a href="{e(url_con_ref(s["url"]))}"{ATRIBUTOS_EXTERNO}>{e(s["nombre"])}{ir}{VO}</a></li>'
+        for s in AMIGOS
+    )
+    return f"""<section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Mapas amigos</h2>
+      <ul>
+{items}
+      </ul>
+    </section>"""
+
+
 def render_base(
     base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str, ruta: str | None
 ) -> str:
@@ -1296,6 +1355,7 @@ def render_base(
         .replace("__CSS__", root + "estilos.css")
         .replace("__ROOT__", root)
         .replace("__CONTENIDO__", contenido)
+        .replace("__AMIGOS__", bloque_sitios_amigos())
         .replace("__GTM_HEAD__", GTM_HEAD)
         .replace("__GTM_BODY__", GTM_BODY)
         # La sección activa se marca con aria-current (la cabecera lo usa también para el estilo):
@@ -1307,9 +1367,10 @@ def render_base(
 
 
 def main() -> int:
-    global LOGOS
+    global LOGOS, AMIGOS
     data = cargar()
     LOGOS = cargar_logos()
+    AMIGOS = cargar_sitios_amigos()
     todas = data["empresas"]
     publicadas = [x for x in todas if x.get("estado") == "publicada"]
     publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
@@ -1358,6 +1419,7 @@ def main() -> int:
     print(f"   rubros con empresas: {sum(1 for n in contar(publicadas, 'vertical', list(VERTICALES)).values() if n)}")
     print(f"   ecosistema: {len(data.get('instituciones', []))} instituciones")
     print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
+    print(f"   sitios amigos: {len(AMIGOS)}")
     print(f"   páginas: {len(publicadas) + 3} html (incluye 404) + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0

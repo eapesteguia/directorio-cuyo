@@ -19,7 +19,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
-SITIO = RAIZ / "app" / "site"
+SITIO = RAIZ / "site"
 CHROMIUM = "/opt/playwright/chromium-1248/chrome-linux64/chrome"
 
 MEDIR = """() => {

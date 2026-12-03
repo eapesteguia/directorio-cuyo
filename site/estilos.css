@@ -162,6 +162,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .firma{width:100%;margin-top:var(--e-5);padding-top:var(--e-4);border-top:1px solid var(--linea);font-size:var(--t-xs)}
 .firma a{color:var(--tinta)}
 .zonda{display:inline-block;vertical-align:-5px;width:18px;height:18px;margin-inline:2px;color:var(--marca)}
+/* Mapas amigos: directorios o mapas regionales hermanos, no empresas ni auspiciantes. Sin logos
+   ajenos: hotlinkear uno ata el pie a un sitio que puede cambiar (regla 4). */
+.pie-amigos{max-width:34ch}
+.pie-amigos h2{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.pie-amigos ul{margin-top:var(--e-3);display:grid;gap:var(--e-2)}
+.pie-amigos a{display:inline-flex;align-items:center;gap:4px;color:var(--tinta)}
+.pie-amigos a:hover{color:var(--marca-tinta)}
+.pie-amigos .ir{width:12px;height:12px;flex:none;color:var(--tinta-2)}
 
 /* ---------- Home: hero ---------- */
 .hero{position:relative;overflow:hidden;padding-block:var(--e-8) 0;border-bottom:1px solid var(--linea)}

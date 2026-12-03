@@ -28,6 +28,7 @@ remota es el contenedor de Google Tag Manager, que sólo agrega medición.
 |---|---|
 | `datos/empresas.json` | **Fuente de verdad única.** Empresas e instituciones, con estado (`publicada`, `borrador`, `archivada`) y confianza por dato |
 | `datos/logos.json` | Manifiesto de logos: archivo, fondo medido (claro/oscuro) y origen |
+| `datos/sitios-amigos.json` | Mapas amigos del pie: directorios regionales hermanos, curados a mano |
 | `plantillas/` | Layout compartido y plantillas de página |
 | `estilos.css` | Sistema visual: tokens (`--dc-*`), claro y oscuro por `prefers-color-scheme` |
 | `build.py` | Generador estático (Python, stdlib). Valida los datos y escribe `site/` |
