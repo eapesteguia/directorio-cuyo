@@ -2760,6 +2760,405 @@
       "ultima_revision": "2026-12-02",
       "fuente_alta": "referido",
       "notas_internas": "Alta por referido: el fundador (Emiliano Gruini) escribió por Twitter. Vende diagnóstico, suscripción mensual a su sistema (Infra, USD 200/mes) y proyectos a medida (Fábrica): tipo_oferta mixto, vertical consultoría por el método antes que por el software. El sitio declara «cuatro personas» y el LinkedIn de la empresa dice 1-10 empleados; sin año de fundación publicado. WhatsApp +54 9 261 (Mendoza) y mail de Gmail en el pie: sin dominio propio de correo."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "exporta": "verificada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "code-first-lab",
+      "nombre": "Code First Lab",
+      "razon_social": "Code First Solutions S.A.S.",
+      "ciudad": "Luján de Cuyo",
+      "web": "www.codefirstlab.com",
+      "linkedin": "linkedin.com/company/code-first-lab",
+      "descripcion": "Desarrolla software a medida y soluciones de IA generativa, con equipos nearshore para clientes de EE. UU.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia",
+        "cloud",
+        "iot"
+      ],
+      "anio_fundacion": 2025,
+      "tamano": "1-5",
+      "exporta": "si",
+      "mercados": [
+        "EE. UU."
+      ],
+      "contacto": {
+        "email": "info@codefirstlab.com"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.codefirstlab.com/en/contact",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.codefirstlab.com/en/contact",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/code-first-lab",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "El dominio sin www no abre desde el sandbox (ERR_CONNECTION_REFUSED) pero www.codefirstlab.com responde 200: el `web` va con www para que el enlace de la ficha funcione. La home se presenta como «Experienced Software Company in the US» y la página de contacto publica dos direcciones: 3330 Buford Hwy, Brookhaven, Georgia (legal) y «Operational headquarters: Jacaranda 7512, Mendoza» — la operación es local y la firma estadounidense es la cara comercial. En Cancillería el teléfono argentino llega enmascarado (+54 9 …-1238) y el de EE. UU. no es canal local: la ficha publica sólo el mail, sin inventar un número."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "scubalight-studios",
+      "nombre": "Scubalight Studios",
+      "ciudad": "Mendoza",
+      "web": "scubalightstudios.com",
+      "descripcion": "Estudio de videojuegos: desarrollo full-cycle, arte y animación 2D/3D y diseño de mundos para terceros.",
+      "vertical": "videojuegos",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "3d"
+      ],
+      "anio_fundacion": 2017,
+      "contacto": {
+        "email": "info@scubalightstudios.com"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://scubalightstudios.com/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://scubalightstudios.com/#contacto",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Se autodefine «Latin American Creative Tech hub since 2017» y su portafolio incluye un juego propio (Don't Kill Rumble, en Steam) además de ingeniería full stack, arte y animación por encargo. Va a la vertical `videojuegos` (nueva el 2026-12-02): el negocio es el juego y la animación, no el sistema de un cliente. El ecosistema la sostiene: Mendoza Game Hub agrupa a los estudios de la provincia y hay dos candidatas más a ficha (Mimic Games en Mendoza y Tartas Studio en Santa Lucía, San Juan)."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "exporta": "verificada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "sequre",
+      "nombre": "Sequre",
+      "razon_social": "Sequre S.A.",
+      "ciudad": "Mendoza",
+      "web": "sequre.com.ar",
+      "linkedin": "linkedin.com/company/sequre",
+      "descripcion": "Soporte técnico IT, infraestructura, telefonía IP y seguridad para empresas; también fábrica de software.",
+      "vertical": "infraestructura",
+      "tipo_oferta": "servicios",
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "telefono": "+54 261 259-0436"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://sequre.com.ar/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://sequre.com.ar/contact_us.html",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://sequre.com.ar/about.html",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Reserva de la tanda 2 resuelta: el sitio abre con «¿Cansado de problemas de IT? Brindamos soporte técnico integral y corporativo» y la fábrica de software es una línea más, así que la vertical es `infraestructura`, no `software`. Domicilio publicado: Mitre 617, 7º Oeste, Mendoza. Su página «La empresa» dice que exportaron productos a Santa Fe, San Juan, La Pampa y Buenos Aires y que se expandieron a Latinoamérica (Ecuador): lo primero es doméstico, lo segundo sostiene `exporta: si` con mercado LATAM. Sitio sin actualizar desde 2012 (copyright), WhatsApp vigente."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "exporta": "verificada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "holos",
+      "nombre": "Holos",
+      "razon_social": "Holos Argentina S.A.",
+      "ciudad": "Mendoza",
+      "web": "holos-consulting.com",
+      "descripcion": "Consultora de negocio y producto con oficina en Mendoza; casa matriz en Chile y equipo en Bogotá.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "exporta": "si",
+      "contacto": {
+        "email": "contacto@holosglobal.com",
+        "telefono": "+54 9 261 654-1397"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://holos-consulting.com/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://holos-consulting.com/",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Casa matriz en Santiago y Antofagasta (Chile) y oficinas en Mendoza y Bogotá: se publica por la oficina local, con dirección y teléfono propios —Montevideo 251, piso 1, y +54 9 261 654-1397—, no por la sede legal. Declara clientes en más de 25 países (exporta sí, sin geografía publicada). El mail es del dominio global (holosglobal.com), no de un dominio argentino."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "corpora",
+      "nombre": "Corpora",
+      "razon_social": "Grupo Folcrum S.A.S.",
+      "ciudad": "Mendoza",
+      "web": "somoscorpora.com",
+      "linkedin": "linkedin.com/company/somoscorpora",
+      "descripcion": "Desarrolla productos de IA propios: una plataforma conversacional, un ERP con IA y un bot de WhatsApp.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "erp"
+      ],
+      "contacto": {
+        "email": "hello@somoscorpora.com"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.somoscorpora.com/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.somoscorpora.com/contact",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Reserva de ciudad resuelta: la home dice «Accessible technology for the world, from Mendoza». El pie publica «© Grupo Folcrum S.A.S.» y el padrón la lista como CORPORA S.A.S.: se guarda la razón social que declara el sitio y queda anotado el nombre del padrón. Productos propios (KAI, Corvus, Corpi) → `saas` + oferta de producto; el sitio está en inglés y no publica dirección ni teléfono, así que la ciudad es la que declara el texto."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "exporta": "verificada"
+      },
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "slug": "acaciasec",
+      "nombre": "AcaciaSec",
+      "razon_social": "Acacia Security S.A.S.",
+      "ciudad": "Mendoza",
+      "web": "acaciasec.io",
+      "linkedin": "linkedin.com/company/acaciasecurity",
+      "descripcion": "Hace pentesting y auditoría de intrusión, con investigación de vulnerabilidades propia, desde Mendoza.",
+      "vertical": "seguridad",
+      "tipo_oferta": "servicios",
+      "exporta": "si",
+      "contacto": {
+        "email": "info@acaciasec.io"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.acaciasec.io/contact",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.acaciasec.io/contact",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Reserva resuelta y no hay homónimo: son dos sedes de la misma empresa. La página de contacto publica «Palmares Valley, Edificio Avatar, Oficina 1, Piso 3, Mendoza, Argentina» y el sitio dice «based in Mendoza, Argentina, we operate across more than 20 countries»; el LinkedIn de la empresa declara Pembroke Pines (Florida) y el teléfono del sitio es +1. La dotación local está en LinkedIn (coordinador de operaciones, consultor de seguridad ofensiva y recepción en Mendoza). El teléfono de EE. UU. no se publica en la ficha; queda el mail."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "estado": "publicada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "slug": "agp-rod",
+      "nombre": "AGP & ROD Servicios TI",
+      "razon_social": "Solutions Hub Argentina S.A.S.",
+      "ciudad": "Mendoza",
+      "web": "solutionshub.com.ar",
+      "linkedin": "linkedin.com/company/agp-rod-servicios",
+      "descripcion": "Implementa y da soporte a SAP (SuccessFactors, S/4HANA y BTP) desde Mendoza, con presencia en Chile.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "stack": [
+        "sap"
+      ],
+      "anio_fundacion": 2024,
+      "tamano": "6-20",
+      "contacto": {
+        "telefono": "+54 9 261 501-8054"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.solutionshub.com.ar/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.solutionshub.com.ar/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://cancilleria.gob.ar/en/new-technologies/next-from-argentina-en/agp-rod-servicios",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "stack",
+          "url": "https://www.agprodservicios.com/",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Reserva resuelta: tiene dos sitios. `solutionshub.com.ar` («AGP — Gestión y Servicios TI», WhatsApp 261) es el corporativo y coincide con el dominio del mail de la empresa en Cancillería; `agprodservicios.com` (Wix) es la cara de SAP y va como fuente. El padrón la lista como «AGP & ROD Solutions Hub» y Cancillería da la razón social SOLUTIONS HUB ARGENTINA S.A.S., Mendoza Capital, 8 personas, 2024 y SAP Partner; la empresa nació en Chile y declara presencia internacional ahí. La nota de Los Andes era la única evidencia antes de encontrar el sitio."
+    },
+    {
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "estado": "archivada",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "slug": "equilybrio",
+      "nombre": "Equilybrio Group",
+      "razon_social": "Equilybrio Group S.A.S.",
+      "ciudad": "Mendoza",
+      "web": "equilybrio.ar",
+      "linkedin": "linkedin.com/company/equilybriogroup",
+      "descripcion": "Da soporte técnico y consultoría en infraestructura, redes y desarrollo para empresas y organismos.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "contacto": {
+        "email": "info@equilybrio.com.ar"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.equilybrio.ar/",
+          "fecha": "2026-12-02"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.equilybrio.ar/contacto",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "notas_internas": "Archivada el 2026-12-02 por radicación no sostenida (criterio Globant), a pedido de Eze tras revisar la evidencia: el pie del sitio publica «Contacto — Buenos Aires, Argentina, info@equilybrio.com.ar, +54 911 6681-8191» y su vínculo con Cuyo es de membresía —«Socios de: Estamos en el Polo Tecnológico de Escobar / Fly Tech – Polo TIC Mendoza»—, no una oficina. El Polo TIC Mendoza es una red de asociados (el mismo padrón de 143 socios), no un parque con oficinas; el parque con edificios es el Parque TIC de Godoy Cruz y no aparece en su sitio. El LinkedIn de la empresa también declara sede en Buenos Aires (2018, 1-10 empleados). El equipo mendocino que aparece en LinkedIn (coordinador de soporte de TI, desarrolladores, analista de redes; proyecto en la Bolsa de Comercio) no alcanza para sostener sede: sin dirección local ni oficio propio, es el mismo caso que Zonecta y Globant. Se conserva el registro porque la empresa existe y el padrón la lista; se publica de nuevo si aparece una oficina mendocina con dirección. Se descartó la alternativa de un sello «Polo TIC»: marcaría pago de cuota en ~40 socios y contradice la regla de `02_ficha.md` §2.2 (la membresía de cámara no prueba operación)."
+    },
+    {
+      "slug": "lila",
+      "nombre": "Lila Software Studio",
+      "razon_social": "Lila Solutions S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Luján de Cuyo",
+      "linkedin": "linkedin.com/company/lila-software",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "confianza": {},
+      "fuentes": [
+        {
+          "campo": "linkedin",
+          "url": "https://www.linkedin.com/company/lila-software",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "notas_internas": "Dominio muerto: lila.com.ar redirige a lilastudio.com.ar, que no abre (ERR_CONNECTION_REFUSED), así que no hay `web` y no puede publicarse. La empresa sigue activa en LinkedIn: dos páginas de la misma marca (`lila-software`, Godoy Cruz, 2020, 11-50 empleados, 4.652 seguidores; `lila-solutions`, Carrodilla-Luján de Cuyo, 2020, 11-50) y perfil en F6S con lila.com.ar. Se publica el día que tenga un sitio vivo; el dato que falta es el dominio vigente, no la descripción."
+    },
+    {
+      "slug": "cega",
+      "nombre": "Electrónica Cega",
+      "razon_social": "Electrónica Cega S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "linkedin": "linkedin.com/company/cega-electronica",
+      "vertical": "iot",
+      "tipo_oferta": "hardware",
+      "confianza": {},
+      "fuentes": [
+        {
+          "campo": "linkedin",
+          "url": "https://www.linkedin.com/company/cega-electronica",
+          "fecha": "2026-12-02"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-12-02",
+      "fuente_alta": "camara",
+      "notas_internas": "No tiene sitio propio: el padrón y la prensa la llaman Electrónica Cega y en LinkedIn es «CEGA Smart Cities» (computers and electronics manufacturing, Godoy Cruz, fundada 2003). Ninguno de los dominios que aparecen por nombre es suyo: cega.com.ar es el Consejo Escolar de General Alvarado y cegagrupo.com un fabricante metalúrgico. Sin `web` no se publica; el canal es el LinkedIn de la empresa."
     }
   ],
   "instituciones": [
@@ -2792,6 +3191,12 @@
       "tipo": "parque",
       "web": "pic.ulp.edu.ar",
       "detalle": "Ex Parque Informático La Punta. Radicación de empresas tech en San Luis."
+    },
+    {
+      "nombre": "Parque TIC Mendoza (Godoy Cruz)",
+      "tipo": "parque",
+      "web": "https://www.godoycruz.gob.ar/parque-tic/",
+      "detalle": "Parque tecnológico municipal en Godoy Cruz: alberga empresas de software, hardware e informática desde 2017. Sin sitio propio y sin padrón público de empresas radicadas."
     },
     {
       "nombre": "Andén",
@@ -2851,7 +3256,7 @@
       "nombre": "Embarca",
       "tipo": "ecosistema",
       "web": "embarca.tech",
-      "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork. Más de 20 compañías invertidas."
+      "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork."
     }
   ]
 }

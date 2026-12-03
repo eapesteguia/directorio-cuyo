@@ -1095,6 +1095,150 @@
         0.075,
         0.085
       ]
+    },
+    "code-first-lab": {
+      "slug": "code-first-lab",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "code-first-lab.png",
+      "url": "https://www.codefirstlab.com/favicon.ico",
+      "motivo": "icon",
+      "w": 256,
+      "h": 256,
+      "fmt": "ico",
+      "puntos": 40,
+      "fondo": "claro",
+      "tinta": [
+        0.435,
+        0.479
+      ]
+    },
+    "scubalight-studios": {
+      "slug": "scubalight-studios",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "scubalight-studios.png",
+      "url": "https://firebasestorage.googleapis.com/v0/b/studio-4821949847-ebaa4.firebasestorage.app/o/Public%2FLogoScuba_01.png?alt=media",
+      "motivo": "img-logo",
+      "w": 962,
+      "h": 267,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.104
+      ]
+    },
+    "sequre": {
+      "slug": "sequre",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "sequre.png",
+      "url": "https://sequre.com.ar/images/logo.png",
+      "motivo": "img-logo",
+      "w": 224,
+      "h": 70,
+      "fmt": "png",
+      "puntos": 53,
+      "fondo": "claro",
+      "tinta": [
+        0.11,
+        0.095
+      ]
+    },
+    "holos": {
+      "slug": "holos",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "holos.svg",
+      "url": "https://holos-consulting.com/wp-content/uploads/2023/08/holos-consulting-2023.svg",
+      "motivo": "img-logo-svg",
+      "w": 992,
+      "h": 295,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.086,
+        0.07
+      ]
+    },
+    "corpora": {
+      "slug": "corpora",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "corpora.png",
+      "url": "https://www.somoscorpora.com/favicon.ico",
+      "motivo": "icon",
+      "w": 59,
+      "h": 59,
+      "fmt": "png",
+      "puntos": 16,
+      "fondo": "claro",
+      "tinta": [
+        0.348,
+        0.337
+      ]
+    },
+    "acaciasec": {
+      "slug": "acaciasec",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "acaciasec.png",
+      "url": "https://acaciasec.io/acaciasec-logoprincipal.png",
+      "motivo": "json-ld",
+      "w": 3585,
+      "h": 582,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "oscuro",
+      "tinta": [
+        0.018,
+        0.086
+      ]
+    },
+    "agp-rod": {
+      "slug": "agp-rod",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "agp-rod.png",
+      "url": "https://solutionshub.com.ar/website/images/logoAgp2.png",
+      "motivo": "img-logo",
+      "w": 484,
+      "h": 197,
+      "fmt": "png",
+      "puntos": 85,
+      "fondo": "claro",
+      "tinta": [
+        0.128,
+        0.082
+      ]
+    },
+    "equilybrio": {
+      "slug": "equilybrio",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "equilybrio.png",
+      "url": "https://www.equilybrio.ar/eqg-plateado.webp?v=mw54w2t1",
+      "motivo": "img-logo",
+      "w": 480,
+      "h": 119,
+      "fmt": "webp",
+      "puntos": 95,
+      "fondo": "claro",
+      "tinta": [
+        0.072,
+        0.09
+      ]
     }
   },
   "sin_logo": []
