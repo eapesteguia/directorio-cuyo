@@ -3246,6 +3246,422 @@
       "ultima_revision": "2026-12-03",
       "fuente_alta": "referido",
       "notas_internas": "Confirmado por el fundador el 2026-12-03 (respondió a Eze por X): Encalle es un producto de OnPower, no una empresa aparte, y lo sostiene el equipo de tecnología de OnPower. OnPower opera como persona física —el ASN AS267833 figura a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER)—, así que no hay razón social ni CUIT que cargar. La ficha se mantiene porque el producto tiene marca, sitio y precios propios: SaaS por técnico en la calle, con planes de $25.000 y $50.000/mes. El sitio lo respalda: «Encalle nació en ONPOWER» y las cuadrillas de OnPower lo usan a diario. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto."
+    },
+    {
+      "slug": "mimic-games",
+      "nombre": "Mimic Games",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "mimicgames.com",
+      "linkedin": "https://www.linkedin.com/company/mimicgames",
+      "descripcion": "Desarrolla juegos propios para móvil y juegos por encargo para terceros, incluidos títulos educativos para plataformas de aprendizaje.",
+      "vertical": "videojuegos",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "mobile"
+      ],
+      "anio_fundacion": 2012,
+      "tamano": "1-5",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://mimicgames.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://mimicgames.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://mimicgames.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "stack",
+          "url": "https://mimicgames.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/mimicgames",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/mimicgames",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "notas_internas": "Estudio mendocino con juegos propios en Google Play y App Store (Not So Dead, Cavern Tap, Kotoba Master, GLUG) y trabajos por encargo, incluidos juegos para la plataforma educativa Legends of Learning. El sitio es una one-page vieja (Adobe Muse) y su meta description se presenta literalmente como «a video game company located in Mendoza, Argentina… create our own games as well as games for third parties», de ahí el tipo_oferta mixto. No publica mail ni teléfono: el panel pide contacto. LinkedIn de la empresa: fundada en 2012, 5 empleados, domicilio España 1485, Mendoza (declarado, no publicado en el sitio). Stack: sólo `mobile`, por los enlaces a las tiendas en su propio sitio; LinkedIn declara Unity, C# y Blender, que no se cargan porque el sitio no los publica."
+    },
+    {
+      "slug": "tartas-studio",
+      "nombre": "Tartas Studio",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "Santa Lucía",
+      "web": "",
+      "descripcion": "Desarrolla videojuegos y, como grupo multifuncional, también aplicaciones, web, modelado 3D, diseño gráfico y música.",
+      "vertical": "videojuegos",
+      "tipo_oferta": "mixto",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "declarada",
+        "tipo_oferta": "declarada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "descripcion",
+          "url": "https://www.linkedin.com/company/tartas-studio",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://www.linkedin.com/company/tartas-studio",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/tartas-studio",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/tartas-studio",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "anio_fundacion": 2016,
+      "tamano": "1-5",
+      "notas_internas": "2026-12-03: sin sitio propio. La única fuente es la página de LinkedIn de la empresa (fundada 2016, 1-10 empleados, Santa Lucía, San Juan), cuyo «About» declara videojuegos como línea principal y, por ser «grupo multifuncional», aplicaciones, web, modelado 3D, diseño gráfico y música. Se probaron tartasstudio.com, tartas.studio, tartasgames.com/.com.ar/.net, tartas-studio.com, tartasstudio.com.ar y tartasgame.com: ninguno resuelve. `tasutasud.com` (que aparecía en un perfil asociado) hoy es un sitio vietnamita de apuestas: no es de ellos y no se usa. LinkedIn lista como web una página de Facebook (facebook.com/tartas.games) que no se pudo verificar (400/login) y que además choca con «Tarta Games», el estudio chino de Spot Zero. Queda en borrador: sin web ni canal propio no se publica. Canal para contacto directo: la página de LinkedIn."
+    },
+    {
+      "slug": "plataforma-ras",
+      "nombre": "Plataforma RAS",
+      "razon_social": "Rent A Soft S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "plataforma-ras.com",
+      "linkedin": "https://www.linkedin.com/company/ras-rent-a-soft-sa",
+      "descripcion": "Software de gestión para salud ambulatoria: RAS Salud (turnos, historia clínica y facturación), MrTurno y la app para profesionales.",
+      "vertical": "salud",
+      "tipo_oferta": "producto",
+      "anio_fundacion": 2008,
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "tipo_oferta": "verificada",
+        "vertical": "verificada",
+        "razon_social": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://plataforma-ras.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "sitio",
+          "url": "https://rentasoft.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://plataforma-ras.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://plataforma-ras.com/nosotros",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://plataforma-ras.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://plataforma-ras.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/ras-rent-a-soft-sa",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "Sale del padrón Polo TIC Mendoza como «RENT A SOFT S.A.» y el dominio del nombre no lleva a su sitio: `rentasoft.com.ar` responde 200 con un aviso de migración a `plataforma-ras.com`, que es la marca vigente. El pie del sitio publica la razón social completa con domicilio —«Rent A Soft S.A. · Polo TIC · Rafael Cubillos 2056, Of. 220 · Godoy Cruz, Mendoza»—, así que la identidad no queda en duda por el cambio de dominio. Productos: RAS Salud (la operativa de la institución: turnos, atención, administración, historia clínica y facturación), MrTurno (turnos para el paciente) y App RAS Profesionales. Declara +200 instituciones activas y ~400.000 turnos por mes, y 18 años en salud ambulatoria (LinkedIn: fundada 2008, 6 empleados —la banda 1-10 cruza `1-5` y `6-20`, por eso `tamano` queda vacío—). Vertical `salud` antes que `saas`: el negocio es la gestión de instituciones de salud y el rubro del directorio incluye historia clínica. `contacto` va vacío a propósito: el sitio no publica mail ni teléfono, sólo un botón de WhatsApp alojado en propulsar.net (un tercero), y el mail `info@rentasoft.com.ar` que lista LinkedIn no está publicado por la empresa — queda anotado, no cargado."
+    },
+    {
+      "slug": "virtus-cloud",
+      "nombre": "Virtus Cloud",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "",
+      "web": "",
+      "descripcion": "Desarrolla Virtusway: software de gestión para entidades financieras, comercio exterior, almacenes y paquetería.",
+      "vertical": "fintech",
+      "tipo_oferta": "producto",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "declarada",
+        "tipo_oferta": "declarada",
+        "vertical": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "descripcion",
+          "url": "https://www.mendoza.gov.ar/wp-content/uploads/sites/23/2020/05/Cat%C3%A1logo-Depurado-SOLUCIONES-TEC-MENDOZA-V1.pdf",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://www.mendoza.gov.ar/wp-content/uploads/sites/23/2020/05/Cat%C3%A1logo-Depurado-SOLUCIONES-TEC-MENDOZA-V1.pdf",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://www.mendoza.gov.ar/wp-content/uploads/sites/23/2020/05/Cat%C3%A1logo-Depurado-SOLUCIONES-TEC-MENDOZA-V1.pdf",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "2026-12-03: homónimo resuelto, pero sin sitio vigente. El Catálogo de Soluciones Tecnológicas de Mendoza (2020, pág. 62) la lista como **Virtus Cloud SA** con la solución **Virtusway** —software para gestión de entidades financieras, comercio exterior, almacenes y paquetería— y contacto `info@virtusway.com` / 261 595-7280 / `virtusway.com`. Hoy `virtusway.com` sirve un sitio de coaching de una persona física («VirtusWay — Coaching para líderes»), no la solución del catálogo: el dominio se recicló y no hay página que acredite a la empresa. No se publica sin `web`; tampoco se carga el contacto de 2020, que ya no corresponde. Si aparece un sitio vivo (o el CUIT en un sitio), vuelve con esos datos."
+    },
+    {
+      "slug": "nomade-soft",
+      "nombre": "Nomade Soft",
+      "razon_social": "Nomade Soft S.R.L.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Luján de Cuyo",
+      "web": "site.nomadesoft.com.ar",
+      "descripcion": "Implementa modelos de gestión pública por resultados y desarrolla el software que los sostiene, con más de 30 años en el Estado.",
+      "vertical": "consultoria",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "govtech"
+      ],
+      "contacto": {
+        "email": "contacto@nomadesoft.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://site.nomadesoft.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://site.nomadesoft.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://site.nomadesoft.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://site.nomadesoft.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "El sitio estaba vacío cuando se relevó el padrón (WordPress con la página «Sample Page»): hoy tiene contenido y el pie publica «Luján de Cuyo – Mendoza» y `contacto@nomadesoft.com.ar`. Vive en el subdominio `site.nomadesoft.com.ar`; el apex `nomadesoft.com.ar` hace un 302 a sí mismo en https y no entrega la página, así que el `web` de la ficha es el subdominio. Se presenta como aliado de organismos públicos: gestión por resultados, soluciones tecnológicas y diseño de software, más de 30 años. El pie dice «Nomade By Dev Freelance»: el sitio lo hizo un tercero, no es la agencia. Sin año de fundación publicado (los 30 años son antigüedad declarada, no fecha)."
+    },
+    {
+      "slug": "biobox",
+      "nombre": "BioBox",
+      "razon_social": "BioBox S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "biobox.com.ar",
+      "descripcion": "Gestiona estudios médicos y de diagnóstico por imagen: entrega de resultados online para más de 100 instituciones de Latinoamérica.",
+      "vertical": "salud",
+      "tipo_oferta": "producto",
+      "stack": [
+        "saas"
+      ],
+      "contacto": {
+        "email": "mariacelina.iberra@bioboxmed.com.ar",
+        "telefono": "+54 9 2616 80-4783"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://biobox.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://biobox.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://biobox.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "El sitio corporativo volvió: `biobox.com.ar` responde 200 con el pie «Videla 1852 – Godoy Cruz – Mendoza – AR – MDZ 5502», mail de administración y un teléfono 261. Antes del 2026-12-03 el dominio estaba caído y el subdominio Odoo (`odoo.biobox.com.ar`) no respondía; el visor de estudios (`v.bioboxcloud.com`, token por estudio) es el producto, no la web. Declara más de 15 años en gestión de diagnóstico por imagen y +100 instituciones en Latinoamérica. F6S lista «BioBox Medicina online, Mendoza, founded 2014»: no se cargó `anio_fundacion` porque el sitio no lo publica y las dos fuentes no coinciden (15 años vs. 2014). El WhatsApp del botón de demo tiene código 343 (Entre Ríos) y no se carga; el teléfono de la ficha es el del pie."
+    },
+    {
+      "slug": "acp-sistemas",
+      "nombre": "ACP Ingeniería en Sistemas",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "acpsistemas.com.ar",
+      "linkedin": "https://www.linkedin.com/company/acpsistemas",
+      "descripcion": "Desarrolla software a medida con GeneXus para empresas y organismos públicos: el sistema contable SIDICO y la plataforma escolar Petra.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "genexus",
+        "govtech"
+      ],
+      "anio_fundacion": 2000,
+      "contacto": {
+        "email": "info@acpsistemas.com.ar",
+        "telefono": "+54 261 429-6686"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "stack": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.acpsistemas.com.ar/SitioACP/servlet/empresa",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.acpsistemas.com.ar/SitioACP/servlet/empresa",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.acpsistemas.com.ar/SitioACP/servlet/contacto",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/acpsistemas",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "stack",
+          "url": "https://www.acpsistemas.com.ar/SitioACP/servlet/empresa",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "Sitio propio en un servlet Java viejo (`/SitioACP/servlet/...`) pero vivo y completo: «Somos una empresa especialista en desarrollo de software a medida… con sede en la provincia de Mendoza, trabajamos hace más de 20 años», oficina en **Av. España 943 PB Of. 1**, teléfonos (261) 429-6686 / 438-0447 y tres casillas del dominio. Productos públicos: el sistema contable **SIDICO** de la Provincia de Mendoza (app «SIDICO Bienes de uso» en Google Play, 100+ descargas) y **Petra**, plataforma escolar de transporte (Catálogo de Soluciones Tecnológicas 2020). Es el proveedor del Estado que el padron citaba sin web. `genexus` se agregó al STACK cerrado porque el sitio lo declara en su propia página de tecnologías. LinkedIn: fundada 2000, 11-50 empleados, Mendoza."
+    },
+    {
+      "slug": "col-sa",
+      "nombre": "COL S.A.",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "colsa.com.ar",
+      "linkedin": "https://www.linkedin.com/company/colsa-cs",
+      "descripcion": "Opera una plataforma de control y logística satelital de móviles y cargas, con custodia y recupero de cargas robadas.",
+      "vertical": "iot",
+      "tipo_oferta": "mixto",
+      "anio_fundacion": 2003,
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "inferida",
+        "tipo_oferta": "inferida",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://colsa.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://colsa.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "sitio",
+          "url": "https://www.linkedin.com/company/colsa-cs",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/colsa-cs",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "notas_internas": "La identidad del dominio se cierra en el pie: «Todos los derechos reservados © COL S.A.», y el rubro coincide con la solución «Colsa» del Catálogo de Soluciones Tecnológicas de Mendoza (2020): control satelital de cargas y móviles. LinkedIn: empresa mendocina fundada en 2003 por el Ing. Aníbal Marchetti, 50 empleados, sede en Mendoza y presencia en EE. UU.; el catálogo provincial le da domicilio en Perito Moreno 70, 1º piso, of. 10, Godoy Cruz (dato de 2015, no publicado hoy por la empresa). El sitio es una SPA de React que no publica dirección, mail ni teléfono (sólo un botón flotante de WhatsApp sin número en el HTML y dos videos), así que `contacto` va vacío y el panel pide el dato. `vertical: iot` es inferida por la telemetría de flota; la empresa se define como «servicios telemáticos», que no tiene vertical propia en la taxonomía. "
     }
   ],
   "instituciones": [

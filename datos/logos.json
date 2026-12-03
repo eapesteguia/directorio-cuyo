@@ -1257,6 +1257,114 @@
         0.398,
         0.0
       ]
+    },
+    "mimic-games": {
+      "slug": "mimic-games",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "mimic-games.png",
+      "url": "https://mimicgames.com/images/brand.png?crc=4062201039",
+      "motivo": "manual",
+      "w": 172,
+      "h": 65,
+      "fmt": "png",
+      "puntos": 1003,
+      "fondo": "claro",
+      "tinta": [
+        0.197,
+        0.212
+      ]
+    },
+    "plataforma-ras": {
+      "slug": "plataforma-ras",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "plataforma-ras.png",
+      "url": "https://plataforma-ras.com/wp-content/themes/plataforma-ras-2026/assets/img/ras-logo-blanco.png",
+      "motivo": "manual",
+      "w": 512,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.084,
+        0.206
+      ]
+    },
+    "nomade-soft": {
+      "slug": "nomade-soft",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "nomade-soft.svg",
+      "url": "https://site.nomadesoft.com.ar/wp-content/uploads/2024/06/Logo-Nomade.svg",
+      "motivo": "img-logo-svg",
+      "w": 482,
+      "h": 306,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.171,
+        0.192
+      ]
+    },
+    "biobox": {
+      "slug": "biobox",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "biobox.png",
+      "url": "https://bioboxmed.com/site/wp-content/uploads/2024/08/BioboxMed-centrado-sombra.png",
+      "motivo": "manual",
+      "w": 512,
+      "h": 403,
+      "fmt": "png",
+      "puntos": 0,
+      "fondo": "claro",
+      "tinta": [
+        0.252,
+        0.23
+      ]
+    },
+    "col-sa": {
+      "slug": "col-sa",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "col-sa.png",
+      "url": "https://colsa.com.ar/logo192.png",
+      "motivo": "apple-touch",
+      "w": 192,
+      "h": 192,
+      "fmt": "png",
+      "puntos": 46,
+      "fondo": "claro",
+      "tinta": [
+        0.368,
+        0.379
+      ]
+    },
+    "acp-sistemas": {
+      "slug": "acp-sistemas",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "acp-sistemas.png",
+      "url": "https://www.acpsistemas.com.ar/SitioACP/static/Resources/acp_logo_blanco.png",
+      "motivo": "manual",
+      "w": 512,
+      "h": 238,
+      "fmt": "png",
+      "puntos": 0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.096,
+        0.133
+      ]
     }
   },
   "sin_logo": []

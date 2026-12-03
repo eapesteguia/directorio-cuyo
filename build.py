@@ -62,18 +62,18 @@ STACK = {
     "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
     "datos": "Datos", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
     "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
-    "flotas": "Gestión de flotas", "gestion-documental": "Gestión documental", "govtech": "GovTech",
+    "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "govtech": "GovTech",
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
     "iot": "IoT", "isp": "ISP", "java": "Java", "low-code": "Low-code", "machine-learning": "Machine learning",
     "microsoft": "Microsoft", "mikrotik": "MikroTik", "mobile": "Mobile", "odoo": "Odoo",
     "oil-gas": "Oil & gas", "power-platform": "Power Platform", "qr": "QR", "react": "React",
-    "redes": "Redes", "robotica": "Robótica", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
+    "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
     "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
 }
 
 # En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
 # ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
-TECNOLOGIAS = {"azure", "blockchain", "dotnet", "java", "low-code", "microsoft", "mikrotik", "odoo",
+TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "odoo",
                "power-platform", "react", "sap", "totvs", "cloud", "api", "firmware"}
 if TECNOLOGIAS - STACK.keys():
     raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")
