@@ -754,26 +754,59 @@
       "provincia": "San Juan",
       "ciudad": "San Juan",
       "web": "onpower.ar",
-      "descripcion": "Proveedor de internet por fibra óptica y TV digital en San Juan.",
+      "descripcion": "Opera una red de fibra óptica simétrica en San Juan; suma TV digital, cámaras con monitoreo 24/7 e internet dedicado para empresas.",
       "vertical": "infraestructura",
       "tipo_oferta": "servicios",
       "stack": [
         "fibra",
-        "isp"
+        "isp",
+        "redes",
+        "seguridad-electronica"
       ],
       "confianza": {
-        "descripcion": "verificada"
+        "descripcion": "verificada",
+        "contacto": "verificada",
+        "stack": "verificada",
+        "anio_fundacion": "declarada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada"
       },
       "fuentes": [
         {
           "campo": "sitio",
           "url": "https://onpower.ar",
-          "fecha": "2026-11-27"
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://onpower.ar",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "stack",
+          "url": "https://onpower.ar/empresas/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://wa.me/+5492645854228",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/in/facundocaselles",
+          "fecha": "2026-12-03"
         }
       ],
       "estado": "publicada",
-      "ultima_revision": "2026-11-27",
-      "fuente_alta": "camara"
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "camara",
+      "contacto": {
+        "telefono": "+54 9 264 585-4228"
+      },
+      "anio_fundacion": 2017,
+      "notas_internas": "Relevada 2026-12-03: ISP de fibra simétrica en San Juan (Capital, CP 5400 según LinkedIn). El sitio publica teléfono 0800 345 2545 y WhatsApp 264 585 4228: se cargó el WhatsApp en `contacto.telefono`, que es donde responden, y la línea 0800 queda anotada acá. No publica mail, razón social ni CUIT; el ASN AS267833 figura a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER), así que opera como persona física y no como sociedad — Encalle —el SaaS de visitas técnicas— es un producto de OnPower, no una sociedad aparte: lo confirmó el fundador el 2026-12-03. Fundador y CEO: Facundo Caselles (LinkedIn, «CEO&Founder» desde enero de 2017): de ahí sale el `anio_fundacion` declarado, que coincide con el «+9 años en San Juan» del sitio. LinkedIn declara 11-50 empleados, que cruza dos bandas del esquema, así que `tamano` queda vacío."
     },
     {
       "slug": "intersat",
@@ -3167,7 +3200,7 @@
       "provincia": "San Juan",
       "ciudad": "San Juan",
       "web": "encalle.com",
-      "descripcion": "Desarrolla software para repartir visitas técnicas entre cuadrillas, armar rutas y cerrarlas con formulario y fotos.",
+      "descripcion": "SaaS de OnPower para repartir visitas técnicas entre cuadrillas, armar rutas y cerrarlas con formulario y fotos.",
       "vertical": "saas",
       "tipo_oferta": "producto",
       "stack": [
@@ -3212,7 +3245,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-03",
       "fuente_alta": "referido",
-      "notas_internas": "Alta por referido (2026-12-03): el fundador de OnPower contactó a Eze por X para sumar el spin-off. Encalle nació dentro de OnPower (ISP de San Juan) para ordenar sus cuadrillas —instalaciones de fibra, reparaciones, retiros y guardias, propias y contratistas— y hoy se vende como SaaS por técnico en la calle; el sitio declara «Hecho en San Juan» y el sistema de gestión de OnPower le carga las tareas por API. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto. Tampoco publica razón social ni CUIT, así que la relación societaria con OnPower queda a confirmar con el fundador."
+      "notas_internas": "Confirmado por el fundador el 2026-12-03 (respondió a Eze por X): Encalle es un producto de OnPower, no una empresa aparte, y lo sostiene el equipo de tecnología de OnPower. OnPower opera como persona física —el ASN AS267833 figura a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER)—, así que no hay razón social ni CUIT que cargar. La ficha se mantiene porque el producto tiene marca, sitio y precios propios: SaaS por técnico en la calle, con planes de $25.000 y $50.000/mes. El sitio lo respalda: «Encalle nació en ONPOWER» y las cuadrillas de OnPower lo usan a diario. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto."
     }
   ],
   "instituciones": [
