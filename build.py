@@ -115,11 +115,21 @@ if GTM_ID and not re.fullmatch(r"GTM-[A-Z0-9]{5,9}", GTM_ID):
     raise SystemExit(f"GTM_ID inválido: {GTM_ID!r} (formato GTM-XXXXXXX)")
 
 GTM_HEAD = (
-    f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+    # Tráfico interno: el navegador de Eze no cuenta. Se marca una sola vez por navegador con
+    # https://techcuyo.ar/?interno=1 y se desmarca con ?interno=0. La marca vive en localStorage
+    # (sobrevive a los cambios de IP, que es lo que rompe una regla por IP en GA4) y con el
+    # navegador marcado el loader no se carga: no sale ningún hit a Google. Por eso la exclusión
+    # no depende de configurar nada en el contenedor ni de activar el filtro de GA4.
+    """<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script>"""
+    + f"""<script>if(!window.__tcInterno){{(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-}})(window,document,'script','dataLayer','{GTM_ID}');</script>"""
+}})(window,document,'script','dataLayer','{GTM_ID}');}}</script>"""
     if GTM_ID
     else ""
 )
