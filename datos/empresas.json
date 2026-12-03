@@ -3159,6 +3159,60 @@
       "ultima_revision": "2026-12-02",
       "fuente_alta": "camara",
       "notas_internas": "No tiene sitio propio: el padrón y la prensa la llaman Electrónica Cega y en LinkedIn es «CEGA Smart Cities» (computers and electronics manufacturing, Godoy Cruz, fundada 2003). Ninguno de los dominios que aparecen por nombre es suyo: cega.com.ar es el Consejo Escolar de General Alvarado y cegagrupo.com un fabricante metalúrgico. Sin `web` no se publica; el canal es el LinkedIn de la empresa."
+    },
+    {
+      "slug": "encalle",
+      "nombre": "Encalle",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "encalle.com",
+      "descripcion": "Desarrolla software para repartir visitas técnicas entre cuadrillas, armar rutas y cerrarlas con formulario y fotos.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "api",
+        "mobile",
+        "flotas"
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://encalle.com",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://encalle.com",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://encalle.com",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://encalle.com/#planes",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "stack",
+          "url": "https://encalle.com/#red",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta por referido (2026-12-03): el fundador de OnPower contactó a Eze por X para sumar el spin-off. Encalle nació dentro de OnPower (ISP de San Juan) para ordenar sus cuadrillas —instalaciones de fibra, reparaciones, retiros y guardias, propias y contratistas— y hoy se vende como SaaS por técnico en la calle; el sitio declara «Hecho en San Juan» y el sistema de gestión de OnPower le carga las tareas por API. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto. Tampoco publica razón social ni CUIT, así que la relación societaria con OnPower queda a confirmar con el fundador."
     }
   ],
   "instituciones": [

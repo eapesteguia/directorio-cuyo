@@ -1239,6 +1239,24 @@
         0.072,
         0.09
       ]
+    },
+    "encalle": {
+      "slug": "encalle",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "encalle.svg",
+      "url": "https://encalle.com/assets/img/logo-encalle-oscuro.svg",
+      "motivo": "img-logo-svg",
+      "w": 200,
+      "h": 204,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.398,
+        0.0
+      ]
     }
   },
   "sin_logo": []
