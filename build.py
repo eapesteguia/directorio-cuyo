@@ -845,7 +845,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     # Solo cifras que el JSON sostiene: nada de "tecnologías" contadas a ojo ni provincias obvias.
     registro = [
         ("Empresas publicadas", total),
-        ("Exportan", exportan),
+        ("Exportadoras", exportan),
         ("Rubros con empresas", rubros_cubiertos),
         ("ORGs del ecosistema", instituciones),
     ]
