@@ -3662,6 +3662,814 @@
       "ultima_revision": "2026-12-03",
       "fuente_alta": "camara",
       "notas_internas": "La identidad del dominio se cierra en el pie: «Todos los derechos reservados © COL S.A.», y el rubro coincide con la solución «Colsa» del Catálogo de Soluciones Tecnológicas de Mendoza (2020): control satelital de cargas y móviles. LinkedIn: empresa mendocina fundada en 2003 por el Ing. Aníbal Marchetti, 50 empleados, sede en Mendoza y presencia en EE. UU.; el catálogo provincial le da domicilio en Perito Moreno 70, 1º piso, of. 10, Godoy Cruz (dato de 2015, no publicado hoy por la empresa). El sitio es una SPA de React que no publica dirección, mail ni teléfono (sólo un botón flotante de WhatsApp sin número en el HTML y dos videos), así que `contacto` va vacío y el panel pide el dato. `vertical: iot` es inferida por la telemetría de flota; la empresa se define como «servicios telemáticos», que no tiene vertical propia en la taxonomía. "
+    },
+    {
+      "slug": "vib3",
+      "nombre": "VIB3",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "vib3.com.ar",
+      "descripcion": "Crea productos SaaS con IA para retail, estudios contables e inmobiliarias: ventas, stock y atención.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia"
+      ],
+      "contacto": {
+        "email": "hola@vib3.ar",
+        "telefono": "+54 9 264 474-7199"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://vib3.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://vib3.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio: «SaaS con IA · San Juan, Argentina»; fundador Facu Schiavi (firma como CoFounder y hola@vib3.ar es el contacto). No confundir con Vib3 Inc. (vib3.tech, AdTech de EE. UU.): son empresas distintas con la misma marca."
+    },
+    {
+      "slug": "cuyit",
+      "nombre": "CuyIT",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "cuyit.com",
+      "descripcion": "Marketplace que conecta vecinos con profesionales y oficios verificados de su zona, con reservas.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "info@cuyit.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://cuyit.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://cuyit.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. App sanjuanina creada por Rodrigo Muñoz (El Sol y Diario Huarpe, jun-2026; LinkedIn HQ San Juan). Vertical ecommerce: marketplace transaccional, no fábrica de software."
+    },
+    {
+      "slug": "avantti",
+      "nombre": "Avantti",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "avantti.com.ar",
+      "descripcion": "Vende entradas online para recitales, fiestas y teatro, con control de acceso QR para productores.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "stack": [
+        "qr"
+      ],
+      "anio_fundacion": 2023,
+      "contacto": {
+        "email": "info@avantti.io",
+        "telefono": "+54 264 551 5045"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://avantti.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://avantti.com.ar/ayuda",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://avantti.com.ar/ayuda",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio «Sobre Avantti»: nació en San Juan; JSON-LD con domicilio Sarmiento Sur 270, San Juan, y foundingDate 2023-09."
+    },
+    {
+      "slug": "mineracatch",
+      "nombre": "MineraCatch",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "mineracatch.com",
+      "descripcion": "Bolsa de trabajo minera de San Juan: publica búsquedas, perfiles por especialidad y match entre empresas y postulantes.",
+      "vertical": "mineria",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "contacto@mineracatch.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://mineracatch.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://mineracatch.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Creada por Antonella Barbano (Diario de Cuyo y Diario Huarpe). Vertical minería por el sector que atiende, igual que Nodos: el producto es el mercado laboral minero, no un SaaS genérico."
+    },
+    {
+      "slug": "domestique",
+      "nombre": "Domestique",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "domestique.com.ar",
+      "descripcion": "Selecciona y coloca personal doméstico en San Juan: define el perfil, filtra candidatos y acompaña la contratación.",
+      "vertical": "rrhh",
+      "tipo_oferta": "servicios",
+      "anio_fundacion": 2014,
+      "contacto": {
+        "email": "info@domestique.com.ar",
+        "telefono": "+54 9 264 488-8497"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "vertical": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://domestique.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://domestique.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/domestique-digital",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. LinkedIn «Domestique» (domestique-digital): Human Resources Services, San Juan, fundada en 2014. Vertical RRHH: el 2026-12-03 se abrió el rubro `rrhh` y la ficha se movió de `consultoria` a su lugar (el sitio se declara «agencia especializada en reclutamiento y selección de personal»). No es Domestique Digital de PR/comunicación (domestiquedigital.com)."
+    },
+    {
+      "slug": "obraq",
+      "nombre": "Obraq",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "obraq.com",
+      "descripcion": "Agente de IA que lee pedidos de distribuidores, arma la cotización con sus precios y la carga al ERP.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "erp"
+      ],
+      "contacto": {
+        "email": "joaquin@obraq.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://obraq.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://obraq.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. LinkedIn: software development, San Juan, fundada en 2026; cofundador Joaquín Moya en San Juan (el otro cofundador, Gastón Yuni, en Córdoba). Integra Tango, Bejerman, Calipso y SAP."
+    },
+    {
+      "slug": "yendly",
+      "nombre": "Yendly",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "yendly.com",
+      "descripcion": "App que reúne la agenda de eventos de San Juan y Mendoza: conciertos, teatro, ferias y gastronomía.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "eventos@yendly.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://yendly.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://yendly.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio «Quiénes somos»: plataforma de descubrimiento de eventos, hoy en San Juan y Mendoza. El teléfono del JSON-LD es 264 555-6610 (formato de relleno): no se carga; sí el mail del canal de contacto."
+    },
+    {
+      "slug": "quorum",
+      "nombre": "Quorum Holding Tech",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "Rawson",
+      "web": "quorumholdingtech.com",
+      "descripcion": "Desarrolla software a medida e implementa sistemas, licencias y equipamiento para empresas de San Juan.",
+      "vertical": "software",
+      "tipo_oferta": "mixto",
+      "contacto": {
+        "email": "info@quorumholdingtech.com",
+        "telefono": "+54 264 428-8777"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://quorumholdingtech.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://quorumholdingtech.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio: oficina en calle 5, Rawson, lateral de Ruta 40; LinkedIn «Quorum Holding Tech» con HQ San Juan 5400. OfiPro no se publica por ahora: el sitio de Quorum no lo menciona y ofipro.com.ar no publica domicilio ni equipo (ver ficha de ofipro en borrador)."
+    },
+    {
+      "slug": "aserto",
+      "nombre": "Aserto",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "asertoweb.com",
+      "descripcion": "Gestiona la marca personal en LinkedIn de CEOs y directivos: estrategia, contenidos y networking.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "anio_fundacion": 2016,
+      "contacto": {
+        "telefono": "+54 9 264 458-6366"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://asertoweb.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://asertoweb.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/aserto-marketing-digital-y-branding",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. LinkedIn «Aserto Digital Marketing & Branding»: Marketing Services, Capital, San Juan, fundada en 2016. El teléfono 264 está en el encabezado del sitio. No es Aserto Inc. (aserto.com, autorización cloud de EE. UU.)."
+    },
+    {
+      "slug": "elevate",
+      "nombre": "Elevate",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "elevatemas.io",
+      "descripcion": "Acelera agentes inmobiliarios con redes sociales, pauta y proceso comercial para vender más propiedades.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://elevatemas.io/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. LinkedIn «Elevate» (elevatemas): real estate, HQ San Juan; equipo de 30+ personas según el sitio, con integrantes en San Juan y Buenos Aires. Sin mail ni teléfono local publicados: el único canal es un WhatsApp con número de EE. UU., así que contacto queda vacío y lo pide el panel de la ficha. No es Elevate Credit (Fort Worth, EE. UU.)."
+    },
+    {
+      "slug": "kahu",
+      "nombre": "Kahu",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "kahu.com.ar",
+      "descripcion": "App que reúne historial clínico, turnos y prestadores para mascotas, con una chapa de identificación.",
+      "vertical": "salud",
+      "tipo_oferta": "producto",
+      "anio_fundacion": 2023,
+      "contacto": {
+        "email": "contacto@kahu.com.ar",
+        "telefono": "+54 9 264 518-8792"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://kahu.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.kahu.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/kahuapp",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Diario Huarpe y del Sur Diario: app sanjuanina. LinkedIn «Kahuapp»: fundada en 2023, San Juan. Producto: KahuApp + KahuTag + Kahu Partners."
+    },
+    {
+      "slug": "industriafutura",
+      "nombre": "Industria Futura",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "industriafutura.com.ar",
+      "descripcion": "Consultoría en ISO 9001 y arquitectura digital para PyMEs industriales de San Juan y Mendoza.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "contacto": {
+        "email": "mlahoz@industriafutura.com.ar",
+        "telefono": "+54 9 264 443-4991"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://industriafutura.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://industriafutura.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio: «Profesionalización de empresas · San Juan y Mendoza», con páginas propias por provincia y WhatsApp 264."
+    },
+    {
+      "slug": "agritech",
+      "nombre": "AgriTech",
+      "razon_social": "AgriTech Solutions",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "agritech.ar",
+      "descripcion": "Consultoría agrotecnológica: agricultura de precisión, riego inteligente y analítica para el agro.",
+      "vertical": "agtech",
+      "tipo_oferta": "servicios",
+      "contacto": {
+        "email": "contacto@agritech.ar",
+        "telefono": "+54 264 415-5014"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://agritech.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://agritech.ar/es/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio (es): «Dirección San Juan, Argentina», teléfono 264 y contacto@agritech.ar; footer «© AgriTech Solutions», desarrollo de Max Santana. Declara 10+ años y 500+ proyectos (sin fuente externa que lo respalde: no se cargó como campo)."
+    },
+    {
+      "slug": "investmining",
+      "nombre": "Invest Mining",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "investminingsanjuan.com.ar",
+      "descripcion": "Estructura la tokenización de activos para captar inversores, con respaldo legal y tecnológico de Trustoken.",
+      "vertical": "fintech",
+      "tipo_oferta": "servicios",
+      "contacto": {},
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://investminingsanjuan.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Sitio y política de privacidad: «Invest Mining es un proyecto de San Juan, Argentina, a cargo de Paola Vargas»; opera con Trustoken. Sin mail ni teléfono publicados: el canal es agendar una llamada, así que contacto queda vacío."
+    },
+    {
+      "slug": "cravel",
+      "nombre": "Cravel",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "cravel.com.ar",
+      "descripcion": "Plataforma de gestión para gastronomía: mesas, pedidos, stock, costos y venta online sin comisiones.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "anio_fundacion": 2023,
+      "contacto": {
+        "email": "contacto@cravel.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://cravel.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://play.google.com/store/apps/details?id=com.cravel",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/cravel-app",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. LinkedIn «Cravel»: software development, San Juan, fundada en 2023. El mail contacto@cravel.com.ar está publicado en la ficha de Google Play del desarrollador (Marco Cortez Flores), no en el sitio. El sitio no publica domicilio."
+    },
+    {
+      "slug": "leotta",
+      "nombre": "Fátima Leotta",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "fatimaleotta.com",
+      "descripcion": "Consultoría en talento y organización para empresas tech: diseño de equipos, contratación y desarrollo.",
+      "vertical": "rrhh",
+      "tipo_oferta": "servicios",
+      "contacto": {
+        "email": "fatimaleotta@gmail.com",
+        "telefono": "+54 9 264 627-2661"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "contacto": "verificada",
+        "vertical": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://fatimaleotta.com/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://fatimaleotta.com/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Consultora unipersonal con marca propia: talento y diseño organizacional para empresas tech. Vertical RRHH desde el 2026-12-03 (antes `consultoria`): el negocio es talento, no equipos tercerizados. Presencia en prensa local (Diario de Cuyo, Ciclo Pilares) y LinkedIn con 8.785 seguidores. Mail y WhatsApp publicados en el sitio."
+    },
+    {
+      "slug": "ofipro",
+      "nombre": "OfiPro",
+      "tipo_entidad": "empresa",
+      "provincia": "",
+      "ciudad": "",
+      "web": "ofiprogroup.com.ar",
+      "descripcion": "",
+      "vertical": "",
+      "tipo_oferta": "",
+      "contacto": {
+        "email": "hola@ofipro.com.ar"
+      },
+      "confianza": {},
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://ofiprogroup.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "borrador",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Eze corrigió el dominio: el de la empresa es `ofiprogroup.com.ar` (el de la lista, quorumholdingtech.com, era de Quorum; tampoco es ofipro.com.ar, que es un marketplace de proveedores para consorcios y ofipro.com una empresa gallega de facturación con el mismo nombre). Verificado el 2026-12-03: `ofiprogroup.com.ar` no resuelve a una IP pública —el resolver devuelve una dirección privada y no hay respuesta HTTP ni registro en índices—, así que no se puede confirmar desde el sitio que sea de Cuyo ni cargar descripción, rubro o contacto. Queda en `borrador` hasta que el dominio esté publicado."
+    },
+    {
+      "slug": "nexus-talento-humano",
+      "nombre": "Nexus Talento Humano",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "nexustalentohumano.com.ar",
+      "descripcion": "Selecciona personal y administra el área de RRHH de empresas de San Juan, por búsqueda o en forma permanente.",
+      "vertical": "rrhh",
+      "tipo_oferta": "servicios",
+      "contacto": {
+        "email": "info@nexustalentohumano.com.ar",
+        "telefono": "+54 264 626-2201"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://nexustalentohumano.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://nexustalentohumano.com.ar/",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta propia 2026-12-03 a partir de la búsqueda del rubro `rrhh` (rrhh abierto el mismo día con Domestique y Fátima Leotta; 02_ficha.md §3). Sitio con dirección publicada (9 de Julio 116 Este, Capital, San Juan) y teléfono 264; ofrece selección, administración de personal y consultoría. No se carga el LinkedIn «Nexus consultora de RR.HH» (Jáchal, fundada 2021, 51-200 empleados): es otra empresa con nombre parecido, no ésta. Sin año de fundación publicado."
+    },
+    {
+      "slug": "potencial-capital-humano",
+      "nombre": "Potencial Capital Humano",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "potencial.com.ar",
+      "descripcion": "Asesora en RRHH a empresas de Mendoza: selección, headhunting, desarrollo organizacional y clima laboral.",
+      "vertical": "rrhh",
+      "tipo_oferta": "servicios",
+      "linkedin": "https://www.linkedin.com/company/potencial-capital-humano",
+      "anio_fundacion": 2025,
+      "contacto": {
+        "email": "soluciones@potencialrh.org",
+        "telefono": "+54 9 261 704-8032"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://potencial.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://potencial.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/potencial-capital-humano",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta propia 2026-12-03 a partir de la búsqueda del rubro `rrhh` (rrhh abierto el mismo día con Domestique y Fátima Leotta; 02_ficha.md §3). Sitio: «Agencia de Recursos Humanos en Mendoza»; equipo de dos personas (Valentín Coronado y Belén Mesa) que declara +15 años combinados y +70 empresas. No publica dirección: la ciudad sale del título y del área 261. Declara «presencia global LATAM + Europa», que no alcanza para cargar `exporta`/`mercados` (es alcance de servicio, no exportación)."
+    },
+    {
+      "slug": "centro-de-talentos",
+      "nombre": "Centro de Talentos",
+      "tipo_entidad": "empresa",
+      "provincia": "San Luis",
+      "ciudad": "San Luis",
+      "web": "centrodetalentos.com.ar",
+      "descripcion": "Reclutamiento y selección con datos y machine learning; sede en San Luis y Río Cuarto, servicio en todo el país.",
+      "vertical": "rrhh",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "datos",
+        "machine-learning"
+      ],
+      "anio_fundacion": 2026,
+      "contacto": {
+        "email": "hola@centrodetalentos.com.ar",
+        "telefono": "+54 9 358 576-4683"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://centrodetalentos.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://centrodetalentos.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/centrodetalentos",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "archivada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta propia 2026-12-03 a partir de la búsqueda del rubro `rrhh`. **Archivada el 2026-12-03 a pedido de Eze**: el LinkedIn del fundador (Elias Mana) declara Río Cuarto, Córdoba, y la «sede en San Luis capital» sólo está declarada en el sitio, sin dirección, teléfono ni dotación local. Se republica cuando haya dirección o equipo verificables en San Luis. El logo y el manifiesto quedan cargados para ese día. Resto de la verificación: domicilio en Río Cuarto, WhatsApp 358 (Córdoba), fundada en 2026 según LinkedIn; no hay página de empresa en LinkedIn, sólo el perfil personal del fundador."
+    },
+    {
+      "slug": "origen-empresarial",
+      "nombre": "Origen Empresarial",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "origenempresarial.com.ar",
+      "descripcion": "Consultora de RRHH y gestión para PyMEs y proveedores mineros de San Juan: selección, calidad y procesos.",
+      "vertical": "rrhh",
+      "tipo_oferta": "consultoria",
+      "stack": [
+        "ia"
+      ],
+      "linkedin": "https://www.linkedin.com/company/origen-empresarial",
+      "anio_fundacion": 2026,
+      "contacto": {
+        "email": "contacto@origenempresarial.com.ar",
+        "telefono": "+54 9 264 679-7345"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://origenempresarial.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://origenempresarial.com.ar/",
+          "fecha": "2026-12-03"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/origen-empresarial",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-03",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta propia 2026-12-03 a partir de la búsqueda del rubro `rrhh` (rrhh abierto el mismo día con Domestique y Fátima Leotta; 02_ficha.md §3). Fundada por Nahuel Mareca (Lic. en RRHH); LinkedIn de empresa con sede San Juan y año 2026. Además de RRHH suma gestión, calidad, SHMA y marketing & IA: se clasifica en `rrhh` porque la selección y la base de talento son el servicio con el que sale al mercado, y el resto queda en la descripción/stack. Sin dirección publicada (contacto: «San Juan, Argentina»)."
     }
   ],
   "instituciones": [

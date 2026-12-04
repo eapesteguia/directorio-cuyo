@@ -1365,6 +1365,368 @@
         0.096,
         0.133
       ]
+    },
+    "vib3": {
+      "slug": "vib3",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "vib3.png",
+      "url": "datos/Logos originales/vib3.png",
+      "motivo": "manual",
+      "w": 171,
+      "h": 66,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.659,
+        0.186
+      ],
+      "nota": "Archivo original de la empresa que entregó Eze (datos/Logos originales/vib3.png). Fondo oscuro recortado a transparente y bbox; el logo del sitio es un SVG inline con el wordmark en blanco, invisible sobre tarjeta clara."
+    },
+    "cuyit": {
+      "slug": "cuyit",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "cuyit.png",
+      "url": "https://www.cuyit.com/apple-touch-icon.png",
+      "motivo": "apple-touch",
+      "w": 180,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 46,
+      "fondo": "oscuro",
+      "tinta": [
+        0.881,
+        0.901
+      ],
+      "nota": "El apple-touch-icon es un cuadrado opaco negro con las letras en blanco: va con placa oscura para que el cuadrado desaparezca y queden las letras, igual que DAMS. Medición: 88 % de tinta oscura sobre claro y 90 % sobre oscuro."
+    },
+    "avantti": {
+      "slug": "avantti",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "avantti.png",
+      "url": "https://avantti.com.ar/thumbnail_logo.png",
+      "motivo": "manual",
+      "w": 390,
+      "h": 80,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.289,
+        0.289
+      ]
+    },
+    "mineracatch": {
+      "slug": "mineracatch",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "mineracatch.png",
+      "url": "https://www.mineracatch.com/wp-content/uploads/2026/07/mineramatch-icono-96.png",
+      "motivo": "json-ld",
+      "w": 96,
+      "h": 96,
+      "fmt": "png",
+      "puntos": 53,
+      "fondo": "claro",
+      "tinta": [
+        0.234,
+        0.209
+      ]
+    },
+    "domestique": {
+      "slug": "domestique",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "domestique.png",
+      "url": "https://www.domestique.com.ar/assets/logo-banner-small-BLRar3Vi.png",
+      "motivo": "manual",
+      "w": 284,
+      "h": 110,
+      "fmt": "png",
+      "puntos": 990,
+      "fondo": "claro",
+      "tinta": [
+        0.107,
+        0.104
+      ]
+    },
+    "obraq": {
+      "slug": "obraq",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "obraq.svg",
+      "url": "https://www.obraq.com/img/obraq-logo-horizontal.svg?dpl=dpl_EGejm4UvivSmxzVgwqAFzqXFYoJC",
+      "motivo": "img-logo-svg",
+      "w": 536,
+      "h": 158,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.094,
+        0.081
+      ]
+    },
+    "yendly": {
+      "slug": "yendly",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "yendly.png",
+      "url": "https://yendly.com/",
+      "motivo": "render",
+      "w": 312,
+      "h": 144,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.142,
+        0.045
+      ]
+    },
+    "quorum": {
+      "slug": "quorum",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "quorum.svg",
+      "url": "https://quorumholdingtech.com/assets/Quorum_Holding_Tech_San_Juan_Tecnologia_Logo.svg",
+      "motivo": "img-logo-svg",
+      "w": 260,
+      "h": 66,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.08,
+        0.0
+      ]
+    },
+    "aserto": {
+      "slug": "aserto",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "aserto.png",
+      "url": "https://asertoweb.com/wp-content/uploads/2025/07/Logo-Aserto-Horizontal.png",
+      "motivo": "json-ld",
+      "w": 500,
+      "h": 167,
+      "fmt": "png",
+      "puntos": 70,
+      "fondo": "claro",
+      "tinta": [
+        0.108,
+        0.11
+      ]
+    },
+    "elevate": {
+      "slug": "elevate",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "elevate.svg",
+      "url": "https://elevatemas.io/marca/elevate-horizontal-crema.svg",
+      "motivo": "manual",
+      "w": 1554,
+      "h": 174,
+      "fmt": "svg",
+      "puntos": 1028,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.051
+      ]
+    },
+    "kahu": {
+      "slug": "kahu",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "kahu.png",
+      "url": "https://cxfkwzyymscdtgthqznh.supabase.co/storage/v1/object/public/branding/isologo%20kahuapp.png",
+      "motivo": "icon",
+      "w": 500,
+      "h": 500,
+      "fmt": "png",
+      "puntos": 44,
+      "fondo": "claro",
+      "tinta": [
+        0.418,
+        0.421
+      ]
+    },
+    "industriafutura": {
+      "slug": "industriafutura",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "industriafutura.png",
+      "url": "https://industriafutura.com.ar/images/logo-industria-futura.png",
+      "motivo": "json-ld",
+      "w": 512,
+      "h": 512,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "claro",
+      "tinta": [
+        0.261,
+        0.922
+      ]
+    },
+    "agritech": {
+      "slug": "agritech",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "agritech.png",
+      "url": "https://agritech.ar/logo_header.webp",
+      "motivo": "manual",
+      "w": 2048,
+      "h": 2048,
+      "fmt": "webp",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.237,
+        0.225
+      ]
+    },
+    "investmining": {
+      "slug": "investmining",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "investmining.png",
+      "url": "https://investminingsanjuan.com.ar/",
+      "motivo": "render",
+      "w": 630,
+      "h": 78,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.026,
+        0.048
+      ]
+    },
+    "cravel": {
+      "slug": "cravel",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "cravel.png",
+      "url": "https://cravel.com.ar/",
+      "motivo": "render",
+      "w": 312,
+      "h": 96,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.102,
+        0.103
+      ]
+    },
+    "leotta": {
+      "slug": "leotta",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "leotta.png",
+      "url": "https://fatimaleotta.com/",
+      "motivo": "render",
+      "w": 447,
+      "h": 54,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.049,
+        0.007
+      ]
+    },
+    "nexus-talento-humano": {
+      "slug": "nexus-talento-humano",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "nexus-talento-humano.png",
+      "url": "https://nexustalentohumano.com.ar/img/nexus-emblema.png",
+      "motivo": "header-img",
+      "w": 145,
+      "h": 128,
+      "fmt": "png",
+      "puntos": 50,
+      "fondo": "claro",
+      "tinta": [
+        0.558,
+        0.329
+      ]
+    },
+    "potencial-capital-humano": {
+      "slug": "potencial-capital-humano",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "potencial-capital-humano.png",
+      "url": "https://www.potencial.com.ar/logo_recortado.webp",
+      "motivo": "manual",
+      "w": 110,
+      "h": 104,
+      "fmt": "webp",
+      "puntos": 1004,
+      "fondo": "claro",
+      "tinta": [
+        0.333,
+        0.858
+      ]
+    },
+    "centro-de-talentos": {
+      "slug": "centro-de-talentos",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "centro-de-talentos.png",
+      "url": "https://www.centrodetalentos.com.ar/logo.png",
+      "motivo": "manual",
+      "w": 512,
+      "h": 512,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.506,
+        0.23
+      ]
+    },
+    "origen-empresarial": {
+      "slug": "origen-empresarial",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "origen-empresarial.png",
+      "url": "https://origenempresarial.com.ar/",
+      "motivo": "render",
+      "w": 420,
+      "h": 132,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.104,
+        0.026
+      ]
     }
   },
   "sin_logo": []

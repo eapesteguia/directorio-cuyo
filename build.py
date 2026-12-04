@@ -44,6 +44,7 @@ VERTICALES = {
     "marketing": "Marketing",
     "videojuegos": "Videojuegos",
     "consultoria": "Consultoría",
+    "rrhh": "RRHH",
 }
 
 OFERTAS = {

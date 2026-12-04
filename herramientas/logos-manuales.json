@@ -31,6 +31,42 @@
     "mimic-games": "https://mimicgames.com/images/brand.png?crc=4062201039",
     "plataforma-ras": "https://plataforma-ras.com/wp-content/themes/plataforma-ras-2026/assets/img/ras-logo-blanco.png",
     "biobox": "https://bioboxmed.com/site/wp-content/uploads/2024/08/BioboxMed-centrado-sombra.png",
-    "acp-sistemas": "https://www.acpsistemas.com.ar/SitioACP/static/Resources/acp_logo_blanco.png"
+    "acp-sistemas": "https://www.acpsistemas.com.ar/SitioACP/static/Resources/acp_logo_blanco.png",
+    "vib3": {
+      "render": "https://vib3.com.ar/",
+      "selector": "nav a[href=\"/\"]",
+      "nota": "El logo es SVG inline (isotipo + texto VIB3) en el encabezado; no hay archivo de logo y el favicon no se puede leer."
+    },
+    "avantti": "https://avantti.com.ar/thumbnail_logo.png",
+    "domestique": "https://www.domestique.com.ar/assets/logo-banner-small-BLRar3Vi.png",
+    "yendly": {
+      "render": "https://yendly.com/",
+      "selector": "nav .ld-wrap > span",
+      "nota": "El wordmark es texto estilizado (span con la fuente decorativa); el único PNG disponible es el icono 120x120 de la app."
+    },
+    "elevate": "https://elevatemas.io/marca/elevate-horizontal-crema.svg",
+    "agritech": "https://agritech.ar/logo_header.webp",
+    "investmining": {
+      "render": "https://investminingsanjuan.com.ar/",
+      "selector": "a.barra__marca",
+      "nota": "El logo de marca es texto compuesto (paolatoken · invest mining); el único archivo es un icon.svg de 32x32 que no se lee."
+    },
+    "cravel": {
+      "render": "https://cravel.com.ar/",
+      "selector": "nav a[href=\"./\"] div[data-framer-component-type=\"SVG\"]",
+      "nota": "El wordmark es un SVG de Framer referenciado con <use>. El pipeline elegía logos de CLIENTES (Vancheri, Ilpi, Spartanos) de la home, que no son de la empresa."
+    },
+    "leotta": {
+      "render": "https://fatimaleotta.com/",
+      "selector": ".site-nav a[aria-label=\"Ir al inicio\"]",
+      "nota": "El logo del encabezado es un SVG embebido como data URI (186x21); no hay URL de archivo y el favicon es un glifo suelto."
+    },
+    "potencial-capital-humano": "https://www.potencial.com.ar/logo_recortado.webp",
+    "centro-de-talentos": "https://www.centrodetalentos.com.ar/logo.png",
+    "origen-empresarial": {
+      "render": "https://origenempresarial.com.ar/",
+      "selector": "header a.group",
+      "nota": "El header no expone archivo de logo: el lockup es el iconmark PNG + «ORIGEN EMPRESARIAL®» en texto. Se captura el <a> del encabezado (icono + wordmark) y se le quita el fondo."
+    }
   }
 }
