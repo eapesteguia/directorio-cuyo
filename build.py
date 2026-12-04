@@ -847,7 +847,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
         ("Empresas publicadas", total),
         ("Exportan", exportan),
         ("Rubros con empresas", rubros_cubiertos),
-        ("Instituciones", instituciones),
+        ("ORGs del ecosistema", instituciones),
     ]
     registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
     registro_html += (f'<div><dt>Última revisión</dt><dd class="registro-fecha">'
@@ -1232,6 +1232,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
         ("plataforma", "Plataformas internacionales"),
+        ("medio", "Medios"),
     ]
     # Cada grupo es una fila del registro: título y cantidad a la izquierda, tarjetas a la derecha.
     bloques = []
@@ -1240,7 +1241,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         if not items:
             continue
         ident = f"grupo-{normalizar(clave)}"
-        cantidad = f"{len(items)} institución" if len(items) == 1 else f"{len(items)} instituciones"
+        cantidad = f"{len(items)} organización" if len(items) == 1 else f"{len(items)} organizaciones"
         tarjetas = chr(10).join(f"        {institucion(i)}" for i in items)
         bloques.append(
             f"""    <section class="conjunto" aria-labelledby="{ident}">
@@ -1253,15 +1254,16 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     camaras = sum(1 for i in inst if i.get("tipo") == "cámara")
     universidades = sum(1 for i in inst if i.get("tipo") == "universidad")
-    registro = [("Instituciones", len(inst)), ("Cámaras", camaras), ("Universidades", universidades)]
+    medios = sum(1 for i in inst if i.get("tipo") == "medio")
+    registro = [("Organizaciones", len(inst)), ("Cámaras", camaras), ("Universidades", universidades), ("Medios", medios)]
     registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
 
     contenido = f"""<section class="hero hero--pagina" aria-labelledby="titulo-eco">
   {curvas()}
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">El ecosistema · Mendoza · San Juan · San Luis</p>
-    <h1 id="titulo-eco" class="aparece" style="--i:1">Las instituciones del <em>ecosistema tech de Cuyo.</em></h1>
-    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas y universidades de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
+    <h1 id="titulo-eco" class="aparece" style="--i:1">Las organizaciones del <em>ecosistema tech de Cuyo.</em></h1>
+    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas, universidades y medios de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
@@ -1274,8 +1276,8 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     return render_base(
         base,
-        titulo="Ecosistema tech de Cuyo — cámaras, parques y universidades · Tech Cuyo",
-        descripcion="Cámaras, consorcios, parques tecnológicos, programas, universidades y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
+        titulo="Ecosistema tech de Cuyo — cámaras, parques, universidades y medios · Tech Cuyo",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas, universidades, medios y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",
@@ -1428,7 +1430,7 @@ def main() -> int:
         print(f"   {p}: {sum(1 for x in publicadas if x['provincia'] == p)}")
     print(f"   exportan: {sum(1 for x in publicadas if x.get('exporta') == 'si')}")
     print(f"   rubros con empresas: {sum(1 for n in contar(publicadas, 'vertical', list(VERTICALES)).values() if n)}")
-    print(f"   ecosistema: {len(data.get('instituciones', []))} instituciones")
+    print(f"   ecosistema: {len(data.get('instituciones', []))} organizaciones")
     print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
     print(f"   sitios amigos: {len(AMIGOS)}")
     print(f"   páginas: {len(publicadas) + 3} html (incluye 404) + sitemap + robots")

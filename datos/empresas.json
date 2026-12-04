@@ -4470,6 +4470,556 @@
       "ultima_revision": "2026-12-03",
       "fuente_alta": "propia",
       "notas_internas": "Alta propia 2026-12-03 a partir de la búsqueda del rubro `rrhh` (rrhh abierto el mismo día con Domestique y Fátima Leotta; 02_ficha.md §3). Fundada por Nahuel Mareca (Lic. en RRHH); LinkedIn de empresa con sede San Juan y año 2026. Además de RRHH suma gestión, calidad, SHMA y marketing & IA: se clasifica en `rrhh` porque la selección y la base de talento son el servicio con el que sale al mercado, y el resto queda en la descripción/stack. Sin dirección publicada (contacto: «San Juan, Argentina»)."
+    },
+    {
+      "slug": "compra-en-san-juan",
+      "nombre": "Comprá en San Juan",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "compraensanjuan.com",
+      "descripcion": "Portal de clasificados gratuitos de San Juan: vehículos, inmuebles, servicios y tiendas virtuales para comercios locales.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "info@compraensanjuan.com",
+        "telefono": "+54 9 264 661-1185"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.compraensanjuan.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.compraensanjuan.com/ayuda.php",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta propia 2026-12-04 a pedido de Eze: portal de clasificados, no fábrica de software; entra a `ecommerce` como portal/marketplace, criterio que se documenta en `17_portales-ecommerce.md`. Publica «Copyright © 2010 - 2026», el WhatsApp 264 661-1185 y `info@compraensanjuan.com` en /ayuda.php; no publica razón social, CUIT ni domicilio, así que la empresa detrás del dominio no está identificada. La radicación se sostiene por la operación exclusiva en San Juan (avisos y 305 tiendas de inmobiliarias listadas, con más de 300 tiendas en total) y el canal 264, no por una sede declarada. El logo es el wordmark blanco del encabezado, con placa oscura."
+    },
+    {
+      "slug": "eisplus",
+      "nombre": "EISPLUS",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "eisplus.com.ar",
+      "linkedin": "https://www.linkedin.com/company/eisplus",
+      "descripcion": "Implementa, integra y da soporte a JD Edwards (Oracle) y desarrolla CRM y apps a medida.",
+      "vertical": "consultoria",
+      "tipo_oferta": "consultoria",
+      "stack": [
+        "erp"
+      ],
+      "anio_fundacion": 2019,
+      "tamano": "11-50",
+      "contacto": {
+        "email": "info@eisplus.com.ar",
+        "telefono": "+54 911 3618-0673"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://eisplus.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://eisplus.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/eisplus",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D2 de 18_pendientes.md; padrón Polo TIC, fila «persona/sin forma» que en realidad es empresa). El sitio dice «Partner de Oracle... desde Mendoza» y LinkedIn declara Mendoza, fundada en 2019 y 11-50 empleados. El teléfono publicado es CABA (+54 911) y el sitio no publica domicilio: la radicación se sostiene por la sede declarada en el sitio y LinkedIn, no por una dirección. Productos propios: eisBot, EISPLUS CRM y localizaciones argentinas para JD Edwards. El logo del header es un PNG embebido en base64 (alt «eisplus»), extraído del HTML."
+    },
+    {
+      "slug": "metajuridico",
+      "nombre": "MetaJurídico",
+      "razon_social": "JAVERIM TECH SA",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "metajuridico.com",
+      "linkedin": "https://www.linkedin.com/company/metajuridico-legaltech",
+      "descripcion": "Software de gestión para estudios jurídicos: expedientes, procuración automática en 10 portales, escritos y liquidaciones.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "saas"
+      ],
+      "anio_fundacion": 2021,
+      "tamano": "1-10",
+      "contacto": {
+        "email": "contacto@metajuridico.com",
+        "telefono": "+54 9 11 5934-9479"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://metajuridico.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://metajuridico.com/contacto/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/metajuridico",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/metajuridico-legaltech",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D2 de 18_pendientes.md; padrón Polo TIC, fila «persona/sin forma» que en realidad es empresa). `metajuridico.com` se declara «plataforma legaltech argentina» y la prensa mendocina la describe como creada en Mendoza; LinkedIn HQ Mendoza, fundada en 2021, 1-10 empleados. Cancillería la registra como JAVERIM TECH SA, que resuelve la razón social. Teléfono 11; no publica domicilio. El sitio declara +1.500 estudios, que no se carga como campo. Logo del pie en SVG blanco, con placa oscura."
+    },
+    {
+      "slug": "smart-fusion",
+      "nombre": "Smart Fusion",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "smartfusion.digital",
+      "linkedin": "https://www.linkedin.com/company/smart-fusion-digital",
+      "descripcion": "Desarrolla software a medida, plataformas SaaS e integra IA para empresas.",
+      "vertical": "software",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "ia",
+        "saas"
+      ],
+      "anio_fundacion": 2024,
+      "tamano": "1-10",
+      "contacto": {
+        "telefono": "+54 9 261 516-2234"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://smartfusion.digital/about",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://smartfusion.digital/contact",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/smart-fusion-digital",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D2 de 18_pendientes.md; la página que pasó Eze es `smartfusion.digital`, no el LinkedIn suelto). Sitio: software a medida, plataformas SaaS e IA; WhatsApp 261 516-2234 en /contact; LinkedIn HQ Godoy Cruz, fundada en 2024, 1-10. No publica mail ni domicilio: el canal es WhatsApp. La home tiene un challenge de Cloudflare que no abre desde el sandbox, pero /about, /services y /contact renderizan. El header usa un JPEG cuadrado 1600×1600 con fondo navy; se recortó al bbox y se hizo transparente el fondo, con placa oscura."
+    },
+    {
+      "slug": "sercom",
+      "nombre": "SERCOM",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "sercommedia.com",
+      "linkedin": "https://ar.linkedin.com/company/sercom-mendoza-contact-center",
+      "descripcion": "Opera contact center omnicanal y despliega soluciones de Smart City: videovigilancia, monitoreo e integración.",
+      "vertical": "consultoria",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "chatbots",
+        "seguridad-electronica"
+      ],
+      "anio_fundacion": 2014,
+      "tamano": "51-200",
+      "contacto": {
+        "email": "contacto@sercommedia.com",
+        "telefono": "+54 9 261 361-6161"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://sercommedia.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://sercommedia.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://ar.linkedin.com/company/sercom-mendoza-contact-center",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D2 de 18_pendientes.md; la página que pasó Eze es `sercommedia.com`, no el LinkedIn suelto). SERCOM se define «empresa tecnológica de Mendoza» y combina Contact Center (BPO) con Smart City. Se clasifica en `consultoria` por el negocio principal (equipos y atención tercerizados); la línea Smart City (videovigilancia, centros de monitoreo) queda en la descripción y no justifica otra vertical. Dirección publicada: Videla Correa 324, M5500 Mendoza; WhatsApp 261 361-6161; `contacto@sercommedia.com`. LinkedIn HQ Mendoza, fundada en 2014, 51-200 empleados. Logo blanco del header, con placa oscura."
+    },
+    {
+      "slug": "mercado-san-juan",
+      "nombre": "Mercado San Juan",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "mercadosanjuan.ar",
+      "descripcion": "Clasificados y tiendas de San Juan: conecta comercios, emprendedores y vecinos por rubro y localidad.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "anio_fundacion": 2026,
+      "contacto": {
+        "email": "hola@mercadosanjuan.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.mercadosanjuan.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.mercadosanjuan.ar/quienes-somos",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D3 de 18_pendientes.md: entran todos los portales de e-commerce menos ClasiCuyo). Lanzado el 8/10/2026; lo llevan Pablo Páez, Gustavo Garramuño y Carolina Luna; «Nacimos en San Juan»; ~300 usuarios y 16 tiendas al 15/10/2026 (0264 Noticias). El mail está ofuscado con Cloudflare en /quienes-somos y se decodificó; no publica teléfono ni dirección. El logo es el favicon (marca naranja) porque el wordmark del header es la variante de Navidad."
+    },
+    {
+      "slug": "move-san-juan",
+      "nombre": "Mové San Juan",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "movesanjuan.com.ar",
+      "descripcion": "Clasificados de San Juan para comprar, vender y encontrar servicios por categoría.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "desarrollado_por": "epicentro",
+      "contacto": {
+        "email": "soporte@epicentro.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://movesanjuan.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://movesanjuan.com.ar/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D3 de 18_pendientes.md). El sitio publica «Lo que se vende, se ofrece y se busca en San Juan» y su canal de soporte es `soporte@epicentro.com.ar`; los assets viven en `cdn.epicentro.com.ar`. **Es un producto de Epicentro Digital** (confirmado por Eze el 2026-12-04; la relación se guarda en `desarrollado_por`). Sin teléfono central ni domicilio publicados. Logo claro del CDN de Epicentro."
+    },
+    {
+      "slug": "nexel",
+      "nombre": "Nexel",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "nexel.ar",
+      "descripcion": "Plataforma de compraventa de autos y propiedades en San Juan, con ofertas, visitas y negociación en el sitio.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "desarrollado_por": "novaris",
+      "anio_fundacion": 2026,
+      "contacto": {
+        "email": "info@nexel.ar",
+        "telefono": "+54 9 11 6197-1373"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.nexel.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.nexel.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.sanjuan8.com/empresas/una-empresa-loca-lanzo-nexel-una-plataforma-comprar-y-vender-autos-y-propiedades-n1620312",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D3 de 18_pendientes.md). Desarrollada por Novaris Tecnología S.A.S. (San Juan; IA, datos y software), lanzada en noviembre de 2026 (San Juan 8, 26/11/2026). `info.nexel.ar` explica que Nexel son tres piezas: www.nexel.ar (publicar y buscar), panel.nexel.ar (administrar) e info.nexel.ar (el servicio explicado). **Novaris es la empresa detrás y ya tiene ficha.** El teléfono publicado es 11 y no hay domicilio; la radicación es la operación exclusiva en San Juan y la empresa local que la desarrolló. Logo blanco, con placa oscura."
+    },
+    {
+      "slug": "todo-envio",
+      "nombre": "Todo Envío",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "todoenvio.com.ar",
+      "descripcion": "Delivery y tienda online de comercios de San Juan: compra local y entrega en el día.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "mixto",
+      "contacto": {
+        "telefono": "+54 264 464-5017"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.todoenvio.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.todoenvio.com.ar/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (D3 de 18_pendientes.md). «Vos vendé. Nosotros lo llevamos»: delivery y tiendas de San Juan; teléfono 264 464-5017. El pie dice «Desarrollado por HR.DEV», que es un crédito de desarrollo, no la empresa dueña: no se carga como razón social. Sin mail ni domicilio. Si HR.DEV aparece como empresa, se ficha aparte. Logo ilustrado del header, sobre fondo transparente."
+    },
+    {
+      "slug": "epicentro",
+      "nombre": "Epicentro Digital",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "Santa Lucía",
+      "web": "epicentro.com.ar",
+      "descripcion": "Desarrolla el portal Mové, software a medida y automatizaciones para empresas de San Juan.",
+      "vertical": "software",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "ia",
+        "saas"
+      ],
+      "desarrolla": [
+        "move-san-juan"
+      ],
+      "tamano": "1-10",
+      "contacto": {
+        "email": "info@epicentro.com.ar",
+        "telefono": "+54 264 528-1384"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://epicentro.com.ar/nosotros/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://epicentro.com.ar/contacto/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 a pedido de Eze. **Desarrolla el portal Mové** (confirmado por Eze el 2026-12-04; la relación se guarda en `desarrolla`). Sitio: tecnología, automatización y comunicación; +10 años; Av. Libertador San Martín Este 1350, Santa Lucía; equipo Sergio Calderón y Alexis Rivera; productos Nexta, Fluxia, Pynex, Nodo Prisma, SIREL y Arcos. Logo blanco del header, con placa oscura."
+    },
+    {
+      "slug": "hrdev",
+      "nombre": "HR.DEV",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "hrdev.com.ar",
+      "descripcion": "Estudio de software de San Juan: webs, sistemas a medida y automatizaciones para empresas y emprendedores.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia"
+      ],
+      "tamano": "1-10",
+      "contacto": {
+        "telefono": "+54 9 264 442-4486"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.hrdev.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.hrdev.com.ar/#contacto",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 a pedido de Eze, al fichar Todo Envío (su pie dice «Desarrollado por HR.DEV»). Sitio: webs, sistemas y automatizaciones; «Somos Leandro y Emanuel»; WhatsApp 264 442-4486; clientes Todo Envío, Alfalfa San Juan, Empresa Libertador, Quinta La Pintada, Acosta Mecánica, Adhemax y Torque Gestión. Sin mail ni domicilio. El logo es el wordmark oscuro del sitio, para fondo claro."
+    },
+    {
+      "slug": "novaris",
+      "nombre": "Novaris Tecnología",
+      "razon_social": "Novaris Tecnología S.A.S.",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "novaristecnologia.com",
+      "descripcion": "Consultora de IA, datos y software; desarrolla Nexel, el portal de clasificados de San Juan.",
+      "vertical": "consultoria",
+      "tipo_oferta": "mixto",
+      "stack": [
+        "ia",
+        "datos"
+      ],
+      "desarrolla": [
+        "nexel"
+      ],
+      "contacto": {
+        "email": "administracion@novaristecnologia.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "razon_social": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://novaristecnologia.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://novaristecnologia.com/contacto",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://info.nexel.ar/particulares/prensa",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04: `info.nexel.ar/particulares/prensa` reproduce la nota de San Juan 8 (26/11/2026) que dice «Desarrollada por la firma local Novaris»; `info.nexel.ar` explica que Nexel son tres piezas (www, panel e info). Novaris es la empresa; Nexel, el producto. Sitio: IA, datos, software, productos, telecomunicaciones y ciberseguridad; S.A.S.; +7 años; `administracion@novaristecnologia.com`; no publica domicilio ni teléfono. Logo cyan del header, con placa oscura."
     }
   ],
   "instituciones": [
@@ -4568,6 +5118,100 @@
       "tipo": "ecosistema",
       "web": "embarca.tech",
       "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork."
+    },
+    {
+      "nombre": "Diario de Cuyo",
+      "tipo": "medio",
+      "web": "diariodecuyo.com.ar",
+      "detalle": "Diario de San Juan",
+      "cubre": [
+        "mineracatch",
+        "leotta"
+      ]
+    },
+    {
+      "nombre": "Diario Huarpe",
+      "tipo": "medio",
+      "web": "diariohuarpe.com",
+      "detalle": "Portal de San Juan",
+      "cubre": [
+        "cuyit"
+      ]
+    },
+    {
+      "nombre": "El Sol de San Juan",
+      "tipo": "medio",
+      "web": "elsoldesanjuan.com.ar",
+      "detalle": "Diario de San Juan",
+      "cubre": [
+        "mercado-san-juan"
+      ]
+    },
+    {
+      "nombre": "0264 Noticias",
+      "tipo": "medio",
+      "web": "0264noticias.com.ar",
+      "detalle": "Portal de noticias de San Juan",
+      "cubre": [
+        "mercado-san-juan"
+      ]
+    },
+    {
+      "nombre": "San Juan 8",
+      "tipo": "medio",
+      "web": "sanjuan8.com",
+      "detalle": "Canal y portal de San Juan",
+      "cubre": [
+        "nexel",
+        "novaris"
+      ]
+    },
+    {
+      "nombre": "Tiempo de San Juan",
+      "tipo": "medio",
+      "web": "tiempodesanjuan.com",
+      "detalle": "Diario de San Juan",
+      "cubre": [
+        "nexel",
+        "novaris"
+      ]
+    },
+    {
+      "nombre": "Los Andes",
+      "tipo": "medio",
+      "web": "losandes.com.ar",
+      "detalle": "Diario de Mendoza",
+      "cubre": [
+        "sercom"
+      ]
+    },
+    {
+      "nombre": "Mendoza Post",
+      "tipo": "medio",
+      "web": "mendozapost.com",
+      "detalle": "Portal de Mendoza",
+      "cubre": [
+        "sercom"
+      ]
+    },
+    {
+      "nombre": "Diario UNO",
+      "tipo": "medio",
+      "web": "diariouno.com.ar",
+      "detalle": "Diario de Mendoza",
+      "cubre": [
+        "sercom"
+      ]
+    },
+    {
+      "nombre": "Agencia de Noticias San Luis (ANSL)",
+      "tipo": "medio",
+      "web": "agenciasanluis.com",
+      "detalle": "Agencia provincial de San Luis",
+      "cubre": [
+        "alantia",
+        "srk-consulting"
+      ]
     }
   ]
 }

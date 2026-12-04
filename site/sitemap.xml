@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://techcuyo.ar/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://techcuyo.ar/ecosistema.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://techcuyo.ar/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://techcuyo.ar/ecosistema.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/acp-sistemas.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/agp-rod.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/acaciasec.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -18,6 +18,7 @@
   <url><loc>https://techcuyo.ar/empresa/core-desarrollos.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/corpora.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/cuencotech.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/eisplus.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/electrosof.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/gpower.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/globalis.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -29,6 +30,7 @@
   <url><loc>https://techcuyo.ar/empresa/kafe.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/linkup.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/mateware.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/metajuridico.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/midas.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/mimic-games.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/nomade-soft.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -40,8 +42,10 @@
   <url><loc>https://techcuyo.ar/empresa/potencial-capital-humano.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/powersis.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/quienvino.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/sercom.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/scubalight-studios.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/sequre.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/smart-fusion.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/solus.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/tiemposoft.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/underc0de.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -52,6 +56,7 @@
   <url><loc>https://techcuyo.ar/empresa/aserto.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/asistel.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/avantti.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/compra-en-san-juan.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/cravel.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/cuyit.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/dams.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -59,19 +64,25 @@
   <url><loc>https://techcuyo.ar/empresa/elevate.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/emenube.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/encalle.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/epicentro.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/folcode.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/leotta.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/gmo-solutions.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/hrdev.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/io-conexion-total.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/industriafutura.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/intersat.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/investmining.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/kahu.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/mercado-san-juan.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/mineracatch.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/minexus.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/move-san-juan.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/nitro2.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/nexel.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/nexus-talento-humano.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/nodos.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/novaris.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/obraq.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/onpower.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/origen-empresarial.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -79,6 +90,7 @@
   <url><loc>https://techcuyo.ar/empresa/quorum.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/sammaweb.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/thorus.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://techcuyo.ar/empresa/todo-envio.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/vib3.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/wes.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://techcuyo.ar/empresa/yendly.html</loc><lastmod>2026-12-03</lastmod></url>
