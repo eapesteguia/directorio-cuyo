@@ -5020,6 +5020,174 @@
       "ultima_revision": "2026-12-04",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-04: `info.nexel.ar/particulares/prensa` reproduce la nota de San Juan 8 (26/11/2026) que dice «Desarrollada por la firma local Novaris»; `info.nexel.ar` explica que Nexel son tres piezas (www, panel e info). Novaris es la empresa; Nexel, el producto. Sitio: IA, datos, software, productos, telecomunicaciones y ciberseguridad; S.A.S.; +7 años; `administracion@novaristecnologia.com`; no publica domicilio ni teléfono. Logo cyan del header, con placa oscura."
+    },
+    {
+      "slug": "bilder",
+      "nombre": "Bilder",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "tiendabilder.com",
+      "descripcion": "Marketplace de materiales de construcción, decoración y herramientas de tiendas de Mendoza, con envío.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "hola@tiendabilder.com",
+        "telefono": "+54 261 660-8408"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://tiendabilder.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://conocebilder.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://conocebilder.com.ar/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (relevamiento 20_medios-sl-y-marketplaces.md §3, aprobado por Eze). Primer marketplace de materiales de construcción de Mendoza: arrancó con 14 firmas y +15.000 productos (Los Andes) y a febrero de 2025 eran 20 empresas (InfoMendoza). Corre sobre VTEX. Fundado por Pablo Catalani y Pablo Bicego; LinkedIn declara la empresa desde 2023 y la plataforma opera desde febrero de 2025, por eso no se carga anio_fundacion. Mail y teléfono publicados en conocebilder.com.ar, el sitio de marca que explica el marketplace."
+    },
+    {
+      "slug": "fluxs",
+      "nombre": "FLUXs",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "San Rafael",
+      "web": "fluxs.com.ar",
+      "descripcion": "Delivery y tienda online de comercios de San Rafael: pedidos y reparto local desde una sola app.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "mixto",
+      "contacto": {
+        "email": "soporte@fluxs.com",
+        "telefono": "+54 260 438-3100"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.fluxs.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.fluxs.com.ar/terminos",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (relevamiento 20_medios-sl-y-marketplaces.md §3, aprobado por Eze). Plataforma de delivery de San Rafael operada por F2J S.A.S. (razón social en el pie del sitio y en los Términos v2.0, vigentes desde el 19/11/2026). Los Términos publican contacto y domicilio: Lisandro de la Torre 1054, San Rafael, Mendoza; WhatsApp 260-4383100; fluxsarg@gmail.com. Se carga el mail de soporte del sitio (soporte@fluxs.com) y el WhatsApp. Sin anio_fundacion: ninguna fuente lo declara."
+    },
+    {
+      "slug": "vinos-directos-de-bodegas",
+      "nombre": "Vinos Directos de Bodegas",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "vinosdirectosdebodegas.com",
+      "descripcion": "Marketplace de vinos boutique de bodegas argentinas, con venta minorista y mayorista sin intermediarios.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "mixto",
+      "contacto": {
+        "email": "info@vinosdirectosdebodegas.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://vinosdirectosdebodegas.com/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://vinosdirectosdebodegas.com/contactanos/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 (relevamiento 20_medios-sl-y-marketplaces.md §3, aprobado por Eze). Marketplace de vinos boutique con dos canales (minorista y mayorista para vinotecas, hoteles y restaurantes) y +20 bodegas. Se presenta como «el primer marketplace de vinos boutique de Argentina» en su propio post del 11/12/2024; eso es el lanzamiento del producto, no la fundación de la empresa, así que no se carga anio_fundacion. Base en Mendoza (Lun a Sáb 9-21). El sitio publica el WhatsApp enmascarado (+549****0874), así que se carga solo el mail. No publica razón social ni domicilio."
+    },
+    {
+      "slug": "mikant",
+      "nombre": "Mikant",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "mikant.com.ar",
+      "descripcion": "Estudio de software a medida en Mendoza: aplicaciones web, ERP/CRM, SaaS y APIs con Laravel y Vue.js.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "api",
+        "erp",
+        "saas",
+        "react"
+      ],
+      "contacto": {
+        "email": "info@mikant.com.ar",
+        "telefono": "+54 9 261 416-3796"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "stack": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://mikant.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://mikant.com.ar/",
+          "fecha": "2026-12-04"
+        },
+        {
+          "campo": "stack",
+          "url": "https://mikant.com.ar/",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-04",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-04 a pedido de Eze (URL pasada por él). Estudio de desarrollo a medida de Mendoza (el schema declara addressLocality Mendoza, CP M5500); un solo empleado no se declara. Stack declarado en el FAQ y en el JSON-LD: Laravel/PHP, JavaScript, Vue.js, React, Node.js, MySQL/MariaDB/PostgreSQL, APIs RESTful. Del dict cerrado de `build.py` se cargan api, erp, saas y react; laravel/php/vue/mysql no existen como tags y no se agregan por una sola ficha. Contacto: mail y WhatsApp publicados en el sitio; no publica razón social, CUIT, domicilio ni año de fundación. **Desarrolla Avisos Mendoza, Avisos San Juan y Avisos Córdoba**: el pie de avisosmendoza.com.ar dice «Desarrollado por mikant.com.ar» y los tres logos están en su carrusel de clientes, así que los portales de avisos son suyos (no son empresas aparte). Logo: `logoBlanco.png` viene con lienzo blanco y tinta negra, se recortó al bbox y se volvió transparente; placa clara."
     }
   ],
   "instituciones": [
@@ -5211,6 +5379,24 @@
       "cubre": [
         "alantia",
         "srk-consulting"
+      ]
+    },
+    {
+      "nombre": "El Diario de la República",
+      "tipo": "medio",
+      "web": "eldiariodelarepublica.com",
+      "detalle": "Diario de San Luis",
+      "cubre": [
+        "coradir"
+      ]
+    },
+    {
+      "nombre": "El Chorrillero",
+      "tipo": "medio",
+      "web": "elchorrillero.com",
+      "detalle": "Diario digital de San Luis",
+      "cubre": [
+        "coradir"
       ]
     }
   ]

@@ -1,4 +1,53 @@
+# Tech Cuyo - AI usage policy
+# Contact: techcuyo@gmail.com | Last updated: 2026-12-04
+#
+# Allowed: indexing, quoting and summarizing with a link back to the profile.
+# Not allowed: republishing the directory in whole or in substantial part,
+# training models on this content, or presenting the listing as your own.
+#
+# search   = build a search index and return links
+# ai-input = use the content to answer, citing the source
+# ai-train = train or fine-tune models (declined)
+# use      = what may be retained: reference only, not the full content
+
+# --- Search engines and agents that cite: allowed ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+User-agent: meta-webindexer
+Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+Allow: /
+
+# --- Model training and bulk scrapers: blocked ---
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: omgili
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: PetalBot
+User-agent: ImagesiftBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+Disallow: /
+
+# --- Everyone else: the general rule ---
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /
 
 Sitemap: https://techcuyo.ar/sitemap.xml

@@ -1760,7 +1760,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "claro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "PNG embebido en base64 en el header del sitio (alt «eisplus»), extraído del HTML. Wordmark verde sobre transparente."
     },
     "metajuridico": {
@@ -1776,7 +1779,10 @@
       "fmt": "svg",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "SVG del pie, 16 paths en blanco: va con placa oscura. El logo del header es un SVG de 9414×12060 (CorelDraw) que no sirve para la tarjeta."
     },
     "smart-fusion": {
@@ -1792,7 +1798,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "El header usa un JPEG cuadrado 1600×1600 con fondo navy; se recortó al bbox y se hizo transparente el fondo. Logo blanco, con placa oscura."
     },
     "sercom": {
@@ -1808,7 +1817,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Logo blanco del header sobre transparente: va con placa oscura."
     },
     "mercado-san-juan": {
@@ -1824,7 +1836,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "claro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "El wordmark del header es la variante de Navidad (`msj-logo-navidad.svg`); se usa el favicon naranja de 96 px, que no depende de la temporada."
     },
     "move-san-juan": {
@@ -1840,7 +1855,10 @@
       "fmt": "webp",
       "puntos": 1000.0,
       "fondo": "claro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Wordmark para fondo claro del CDN de Epicentro, sobre transparente."
     },
     "nexel": {
@@ -1856,7 +1874,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Wordmark blanco del header sobre transparente: va con placa oscura."
     },
     "todo-envio": {
@@ -1872,7 +1893,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "claro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Logo ilustrado del header, sobre fondo transparente; se usa completo."
     },
     "epicentro": {
@@ -1888,7 +1912,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Logo horizontal blanco del header, sobre transparente: va con placa oscura."
     },
     "hrdev": {
@@ -1904,7 +1931,10 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "claro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Wordmark oscuro del sitio, para fondo claro; sobre transparente."
     },
     "novaris": {
@@ -1920,8 +1950,83 @@
       "fmt": "png",
       "puntos": 1000.0,
       "fondo": "oscuro",
-      "tinta": [0.0, 0.0],
+      "tinta": [
+        0.0,
+        0.0
+      ],
       "nota": "Wordmark horizontal cyan del header, sobre transparente: va con placa oscura."
+    },
+    "bilder": {
+      "slug": "bilder",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "bilder.svg",
+      "url": "https://mkptiendabilderar.vtexassets.com/assets/vtex/assets-builder/mkptiendabilderar.bilder/4.0.13/iconos/logo-bilder___1915da854d1309a00f82c1d0cd35ec2b.svg",
+      "motivo": "img-logo-svg",
+      "w": 159,
+      "h": 51,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "oscuro",
+      "tinta": [
+        0.044,
+        0.12
+      ]
+    },
+    "fluxs": {
+      "slug": "fluxs",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "fluxs.png",
+      "url": "https://fluxs.com.ar/logo-mark.png",
+      "motivo": "img-logo",
+      "w": 512,
+      "h": 427,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.356
+      ]
+    },
+    "vinos-directos-de-bodegas": {
+      "slug": "vinos-directos-de-bodegas",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "vinos-directos-de-bodegas.png",
+      "url": "https://vinosdirectosdebodegas.com/wp-content/uploads/2022/09/vinosdirectos-05.png",
+      "motivo": "manual",
+      "w": 512,
+      "h": 197,
+      "fmt": "png",
+      "puntos": 1024,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.183
+      ]
+    },
+    "mikant": {
+      "slug": "mikant",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "mikant.png",
+      "url": "https://mikant.com.ar/assets/img/logoBlanco.png",
+      "motivo": "manual",
+      "w": 321,
+      "h": 314,
+      "fmt": "png",
+      "puntos": 5093,
+      "fondo": "claro",
+      "tinta": [
+        0.078,
+        0.065
+      ]
     }
   },
   "sin_logo": []

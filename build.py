@@ -1302,8 +1302,129 @@ def sitemap(publicadas: list[dict]) -> str:
     )
 
 
-def robots() -> str:
-    return f"User-agent: *\nAllow: /\n\nSitemap: {SITIO_URL}/sitemap.xml\n"
+def robots(publicadas: list[dict]) -> str:
+    """Política de uso por agentes de IA (Content Signals + grupos explícitos).
+
+    La regla del sitio es una sola: **citar sí, copiar no**. Los buscadores y los
+    agentes que devuelven un enlace son distribución —para un directorio, que te
+    citen es el negocio—; los rastreadores de entrenamiento y los scrapers masivos
+    son los que se llevan el trabajo sin devolver nada.
+
+    Ojo: robots.txt es una declaración, no un bloqueo. El que no lo respeta sigue
+    pasando; esto fija el derecho (uso reservado) y ordena a los que sí lo leen.
+    """
+    citan = [
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "Claude-SearchBot",
+        "Claude-User",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Amzn-SearchBot",
+        "Amzn-User",
+        "DuckAssistBot",
+        "MistralAI-Index",
+        "MistralAI-User",
+        "meta-webindexer",
+    ]
+    entrenan = [
+        "GPTBot",
+        "ClaudeBot",
+        "Google-Extended",
+        "Applebot-Extended",
+        "meta-externalagent",
+        "Amazonbot",
+        "CCBot",
+        "Bytespider",
+        "Diffbot",
+        "omgili",
+        "cohere-ai",
+        "MistralAI-Training",
+        "PetalBot",
+        "ImagesiftBot",
+        "anthropic-ai",
+        "Claude-Web",
+    ]
+    senal = "Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference"
+    revision = max(x["ultima_revision"] for x in publicadas)
+
+    lineas = [
+        "# Tech Cuyo - AI usage policy",
+        f"# Contact: techcuyo@gmail.com | Last updated: {revision}",
+        "#",
+        "# Allowed: indexing, quoting and summarizing with a link back to the profile.",
+        "# Not allowed: republishing the directory in whole or in substantial part,",
+        "# training models on this content, or presenting the listing as your own.",
+        "#",
+        "# search   = build a search index and return links",
+        "# ai-input = use the content to answer, citing the source",
+        "# ai-train = train or fine-tune models (declined)",
+        "# use      = what may be retained: reference only, not the full content",
+        "",
+        "# --- Search engines and agents that cite: allowed ---",
+    ]
+    lineas += [f"User-agent: {ua}" for ua in citan]
+    lineas += [senal, "Allow: /", ""]
+    lineas += ["# --- Model training and bulk scrapers: blocked ---"]
+    lineas += [f"User-agent: {ua}" for ua in entrenan]
+    lineas += ["Disallow: /", ""]
+    lineas += [
+        "# --- Everyone else: the general rule ---",
+        "User-agent: *",
+        senal,
+        "Allow: /",
+        "",
+        f"Sitemap: {SITIO_URL}/sitemap.xml",
+    ]
+    return "\n".join(lineas) + "\n"
+
+
+def llms_txt(publicadas: list[dict], data: dict) -> str:
+    """Mapa del sitio para agentes, en el formato llms.txt.
+
+    A propósito **no** lista las fichas una por una: un archivo con las 108
+    empresas en texto plano es el volcado perfecto para clonar el directorio en
+    una sola request. El mapa dice qué hay, dónde está y cómo citarlo; el que
+    quiera el dato entra a la ficha (y ahí sí queda el log).
+    """
+    n = len(publicadas)
+    instituciones = data.get("instituciones", [])
+    provincias = " · ".join(f"{p} {sum(1 for x in publicadas if x['provincia'] == p)}" for p in PROVINCIAS)
+    return f"""# Tech Cuyo
+
+> Verified directory of technology companies in Mendoza, San Juan and San Luis
+> (Argentina): {n} company profiles and {len(instituciones)} ecosystem organizations.
+> Every profile is built by hand from the source (company site, LinkedIn, press) and
+> reviewed; it is not a scrape of someone else's directory.
+
+## What is here
+
+- {n} technology companies from the region: what they do, size, stack, city, whether
+  they export and whether they are hiring. Coverage: {provincias}.
+- {len(instituciones)} ecosystem organizations: chambers, clusters, tech hubs, public
+  programs, universities and events.
+
+## Main pages
+
+- [Directory]({SITIO_URL}/): the full listing, filterable by province, category and
+  hiring. Profiles live at `{SITIO_URL}/empresa/<slug>.html`.
+- [Ecosystem]({SITIO_URL}/ecosistema.html): institutions and programs in the region.
+- [Sitemap]({SITIO_URL}/sitemap.xml): every URL with its `lastmod`.
+
+## How to cite
+
+Attribute to "Tech Cuyo" and link the profile you used. Suggested phrasing:
+`According to Tech Cuyo ({SITIO_URL}), ...`
+
+## Usage
+
+- Allowed: indexing, quoting, summarizing and answering with a link to the source.
+- Not allowed: republishing the directory in whole or in substantial part as your own
+  product, or training models on this content.
+- Machine-readable preferences: see [{SITIO_URL}/robots.txt]({SITIO_URL}/robots.txt)
+  (`Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference`).
+- Contact: techcuyo@gmail.com
+"""
 
 
 def pagina_404(base: str, total: int) -> str:
@@ -1413,7 +1534,8 @@ def main() -> int:
 
     (SITIO / "404.html").write_text(pagina_404(base, len(publicadas)), encoding="utf-8")
     (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
-    (SITIO / "robots.txt").write_text(robots(), encoding="utf-8")
+    (SITIO / "robots.txt").write_text(robots(publicadas), encoding="utf-8")
+    (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
 
     pendientes = []
     for archivo in SITIO.rglob("*.html"):
