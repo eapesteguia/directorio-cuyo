@@ -6,11 +6,24 @@
 var m=/[?&]interno=([01])/.exec(location.search);
 if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
 w.__tcInterno=localStorage.getItem('tc-interno')==='1';
-}catch(e){}})(window);</script><script>if(!window.__tcInterno){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5THZZXB4');}</script>
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mateware — IoT en Mendoza · Tech Cuyo</title>
 <meta name="description" content="Hardware y firmware a medida; opera MoTI, plataforma IIoT de monitoreo y telemetría.">
@@ -31,8 +44,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5THZZXB4"
-height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
      dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->

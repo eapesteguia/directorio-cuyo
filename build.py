@@ -106,39 +106,52 @@ MESES =["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "n
 # Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
 SITIO_URL = "https://techcuyo.ar"
 
-# Google Tag Manager. Excepción documentada a la regla 4 (cero recursos externos):
-# única dependencia remota del sitio, decidida para medir audiencia. Con GTM el
-# snippet es el único script en el HTML; la etiqueta de GA4 se configura dentro del
-# contenedor (no se hardcodea el G-...). Vacío = no se inyecta nada.
-GTM_ID = "GTM-5THZZXB4"
+# Google Analytics 4, cargado directo con gtag.js. Excepción documentada a la regla 4 (cero recursos
+# externos): es la única dependencia remota del sitio, decidida para medir audiencia.
+#
+# Hasta el 2026-12-04 iba por un contenedor de GTM (GTM-5THZZXB4). Se sacó porque la **medición
+# mejorada** —clics de salida, desplazamientos, búsquedas, formularios, descargas— la ejecuta gtag.js,
+# y a través del contenedor esos eventos no se disparaban nunca, con los toggles prendidos en GA4
+# (medido: `typeof gtag === "undefined"`, cero `scroll`, cero `click`; `08_analitica.md` §6).
+# Con la etiqueta directa el `G-...` queda escrito en el HTML: no es un secreto, es un identificador
+# público del flujo, y a cambio desaparece el contenedor y toda su configuración.
+# Para volver a GTM: reponer el contenedor en Google, cambiar este bloque por el loader y devolver
+# `__MEDICION_HEAD__` en la plantilla. El contenedor quedó pausado, no borrado.
+GA4_ID = "G-7SX0HHQCDY"
 
-if GTM_ID and not re.fullmatch(r"GTM-[A-Z0-9]{5,9}", GTM_ID):
-    raise SystemExit(f"GTM_ID inválido: {GTM_ID!r} (formato GTM-XXXXXXX)")
+if GA4_ID and not re.fullmatch(r"G-[A-Z0-9]{6,12}", GA4_ID):
+    raise SystemExit(f"GA4_ID inválido: {GA4_ID!r} (formato G-XXXXXXXXXX)")
 
-GTM_HEAD = (
+MEDICION_HEAD = (
     # Tráfico interno: el navegador de Eze no cuenta. Se marca una sola vez por navegador con
     # https://techcuyo.ar/?interno=1 y se desmarca con ?interno=0. La marca vive en localStorage
     # (sobrevive a los cambios de IP, que es lo que rompe una regla por IP en GA4) y con el
     # navegador marcado el loader no se carga: no sale ningún hit a Google. Por eso la exclusión
-    # no depende de configurar nada en el contenedor ni de activar el filtro de GA4.
+    # no depende de configurar nada en la cuenta de Google.
     """<script>(function(w){try{
 var m=/[?&]interno=([01])/.exec(location.search);
 if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
 w.__tcInterno=localStorage.getItem('tc-interno')==='1';
 }catch(e){}})(window);</script>"""
-    + f"""<script>if(!window.__tcInterno){{(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-}})(window,document,'script','dataLayer','{GTM_ID}');}}</script>"""
-    if GTM_ID
-    else ""
-)
-
-GTM_BODY = (
-    f"""<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
-height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>"""
-    if GTM_ID
+    + f"""<script>if(!window.__tcInterno){{var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){{window.dataLayer.push(arguments)}}
+window.gtag=gtag;gtag('js',new Date());gtag('config','{GA4_ID}');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){{
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\\/empresa\\/([^\\/]+)\\.html/.exec(location.pathname);
+  var dominio='';try{{dominio=new URL(href).hostname}}catch(e){{}}
+  gtag('event','clic_salida',{{empresa:m?m[1]:'',link_url:href,link_domain:dominio}});
+}},{{capture:true}});}}</script>"""
+    if GA4_ID
     else ""
 )
 
@@ -1684,8 +1697,7 @@ def render_base(
         .replace("__ROOT__", root)
         .replace("__CONTENIDO__", contenido)
         .replace("__AMIGOS__", bloque_sitios_amigos())
-        .replace("__GTM_HEAD__", GTM_HEAD)
-        .replace("__GTM_BODY__", GTM_BODY)
+        .replace("__MEDICION_HEAD__", MEDICION_HEAD)
         # La sección activa se marca con aria-current (la cabecera lo usa también para el estilo):
         # "page" cuando el enlace es la página misma, "true" cuando es la sección que la contiene.
         # El valor trae su espacio inicial porque el marcador va pegado al href en base.html.
