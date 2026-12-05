@@ -20,7 +20,7 @@ regionales**— para que la foto no sea sólo de empresas.
 
 Es un **sitio estático pre-renderizado**: sin backend, sin base de datos y sin JS de render.
 Se descubre por Google, se comparte por link y renderiza igual sin red. La única dependencia
-remota es el contenedor de Google Tag Manager, que sólo agrega medición.
+remota es la etiqueta de Google Analytics (gtag.js), que sólo agrega medición.
 
 ## Cómo está dividido
 
