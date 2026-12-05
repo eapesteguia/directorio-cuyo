@@ -966,6 +966,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
         root="",
         activo="inicio",
         ruta="",
+        jsonld=jsonld_indice(empresas),
     )
 
 
@@ -1193,14 +1194,16 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
 </div>
 {JS_VOLVER}"""
 
+    titulo = f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo"
     return render_base(
         base,
-        titulo=f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo",
+        titulo=titulo,
         descripcion=x["descripcion"],
         contenido=contenido,
         root=root,
         activo="inicio",
         ruta=f"empresa/{x['slug']}.html",
+        jsonld=jsonld_ficha(x, titulo),
     )
 
 
@@ -1282,6 +1285,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         root="",
         activo="eco",
         ruta="ecosistema.html",
+        jsonld=jsonld_ecosistema(data),
     )
 
 
@@ -1466,8 +1470,197 @@ def bloque_sitios_amigos() -> str:
     </section>"""
 
 
+# ---------- Datos estructurados (JSON-LD) ----------
+# El vocabulario de schema.org está en inglés por definición; los valores van en castellano porque
+# son los datos (regla de compañía §2.8: lo que lee una máquina, en inglés; el contenido, en la
+# lengua del contenido). Todo sale de datos/empresas.json: nada hardcodeado y nada inventado
+# (regla 2). El contacto NO entra: este bloque existe para que una máquina entienda qué empresa es
+# y dónde está, no para repartir la lista de leads en un formato más cómodo de parsear que el HTML.
+
+ID_SITIO = f"{SITIO_URL}/#sitio"
+
+
+def json_ld(bloques: list[dict]) -> str:
+    """Un solo <script> con @graph. Se escapa `</` porque un "</script>" dentro de un texto
+    (una descripción, un nombre) cerraría el bloque y rompería la página."""
+    cuerpo = json.dumps(
+        {"@context": "https://schema.org", "@graph": bloques},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return f'<script type="application/ld+json">{cuerpo.replace("</", "<\\/")}</script>'
+
+
+def organizacion(x: dict) -> dict:
+    """`url` es el sitio de la empresa, no la ficha: decir que el sitio oficial de Globalis es
+    techcuyo.ar sería falso. La ficha aparece como `@id` y como mainEntity del WebPage."""
+    ficha = f"{SITIO_URL}/empresa/{x['slug']}.html"
+    nodo = {
+        "@type": "Organization",
+        "@id": f"{ficha}#organizacion",
+        "name": x["nombre"],
+        "url": url_externa(x["web"]),
+        "description": x["descripcion"],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": x["ciudad"],
+            "addressRegion": x["provincia"],
+            "addressCountry": "AR",
+        },
+        # Rubro primero; el stack recortado a 6 para que el bloque no crezca más que la ficha.
+        "knowsAbout": list(dict.fromkeys(
+            [VERTICALES[x["vertical"]]] + [STACK[s] for s in (x.get("stack") or [])[:6]]
+        )),
+    }
+    razon = x.get("razon_social")
+    if razon and normalizar(razon) != normalizar(x["nombre"]):
+        nodo["alternateName"] = razon
+    if x.get("linkedin"):
+        nodo["sameAs"] = [url_externa(x["linkedin"])]
+    if x.get("anio_fundacion"):
+        nodo["foundingDate"] = str(x["anio_fundacion"])
+    return nodo
+
+
+def migas_ficha(x: dict) -> dict:
+    ficha = f"{SITIO_URL}/empresa/{x['slug']}.html"
+    return {
+        "@type": "BreadcrumbList",
+        "@id": f"{ficha}#migas",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Directorio",
+             "item": f"{SITIO_URL}/#directorio"},
+            {"@type": "ListItem", "position": 2, "name": VERTICALES[x["vertical"]],
+             "item": f"{SITIO_URL}/?v={x['vertical']}#directorio"},
+            {"@type": "ListItem", "position": 3, "name": x["nombre"]},
+        ],
+    }
+
+
+def jsonld_ficha(x: dict, titulo: str) -> str:
+    """Organization + migas + WebPage de una ficha. `dateModified` es la última revisión real,
+    no la fecha del build: es lo único que le dice a un agente si el dato está fresco."""
+    ficha = f"{SITIO_URL}/empresa/{x['slug']}.html"
+    return json_ld([
+        organizacion(x),
+        migas_ficha(x),
+        {
+            "@type": "WebPage",
+            "@id": ficha,
+            "url": ficha,
+            "name": titulo,
+            "inLanguage": "es-AR",
+            "dateModified": x["ultima_revision"],
+            "isPartOf": {"@id": ID_SITIO},
+            "breadcrumb": {"@id": f"{ficha}#migas"},
+            "mainEntity": {"@id": f"{ficha}#organizacion"},
+        },
+    ])
+
+
+def jsonld_indice(publicadas: list[dict]) -> str:
+    """WebSite + CollectionPage con las fichas. El SearchAction es legítimo porque el directorio
+    acepta `?q=` en la URL (JS_DIRECTORIO, "Estado inicial desde la URL"): no se declara una
+    búsqueda que no existe."""
+    items = [
+        {"@type": "ListItem", "position": i, "name": x["nombre"],
+         "url": f"{SITIO_URL}/empresa/{x['slug']}.html"}
+        for i, x in enumerate(publicadas, 1)
+    ]
+    return json_ld([
+        {
+            "@type": "WebSite",
+            "@id": ID_SITIO,
+            "url": f"{SITIO_URL}/",
+            "name": "Tech Cuyo",
+            "inLanguage": "es-AR",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {"@type": "EntryPoint",
+                           "urlTemplate": f"{SITIO_URL}/?q={{search_term_string}}"},
+                "query-input": "required name=search_term_string",
+            },
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": f"{SITIO_URL}/#directorio",
+            "url": f"{SITIO_URL}/",
+            "name": "Directorio de empresas de tecnología de Cuyo",
+            "inLanguage": "es-AR",
+            "isPartOf": {"@id": ID_SITIO},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+                           "itemListElement": items},
+        },
+    ])
+
+
+def jsonld_ecosistema(data: dict) -> str:
+    """Las 28 organizaciones del ecosistema, como lo que son: una lista, no empresas fichadas."""
+    items = []
+    for i, o in enumerate(data.get("instituciones") or [], 1):
+        item = {"@type": "ListItem", "position": i, "name": o["nombre"]}
+        if o.get("web"):
+            item["url"] = url_externa(o["web"])
+        items.append(item)
+    return json_ld([{
+        "@type": "CollectionPage",
+        "@id": f"{SITIO_URL}/ecosistema.html",
+        "url": f"{SITIO_URL}/ecosistema.html",
+        "name": "Ecosistema tech de Cuyo",
+        "inLanguage": "es-AR",
+        "isPartOf": {"@id": ID_SITIO},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
+    }])
+
+
+def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[dict]) -> list[str]:
+    """Un JSON-LD que no parsea o que dice algo distinto de la página es peor que no tenerlo:
+    Google lo trata como dato estructurado inconsistente. La validación vive en el build (regla 3)."""
+    errores = []
+
+    def nodos(archivo: Path) -> dict[str, dict]:
+        crudo = archivo.read_text(encoding="utf-8")
+        bloques = re.findall(r'<script type="application/ld\+json">(.*?)</script>', crudo, re.S)
+        if len(bloques) != 1:
+            raise ValueError(f"{len(bloques)} bloques JSON-LD (se esperaba 1)")
+        return {n["@type"]: n for n in json.loads(bloques[0])["@graph"]}
+
+    for x in publicadas:
+        archivo = sitio / "empresa" / f"{x['slug']}.html"
+        try:
+            n = nodos(archivo)
+        except (ValueError, KeyError, json.JSONDecodeError, FileNotFoundError) as err:
+            errores.append(f"{x['slug']}: JSON-LD ilegible ({err})")
+            continue
+        if set(n) != {"Organization", "BreadcrumbList", "WebPage"}:
+            errores.append(f"{x['slug']}: nodos {sorted(n)}")
+            continue
+        if n["Organization"]["url"] != url_externa(x["web"]):
+            errores.append(f"{x['slug']}: Organization.url no es el sitio de la empresa")
+        if n["WebPage"]["dateModified"] != x["ultima_revision"]:
+            errores.append(f"{x['slug']}: dateModified ≠ ultima_revision")
+        if len(n["BreadcrumbList"]["itemListElement"]) != 3:
+            errores.append(f"{x['slug']}: las migas no tienen 3 niveles")
+
+    for archivo, esperado in (
+        (sitio / "index.html", len(publicadas)),
+        (sitio / "ecosistema.html", len(instituciones)),
+    ):
+        try:
+            lista = nodos(archivo)["CollectionPage"]["mainEntity"]
+        except (ValueError, KeyError, json.JSONDecodeError, FileNotFoundError) as err:
+            errores.append(f"{archivo.name}: JSON-LD ilegible ({err})")
+            continue
+        if lista["numberOfItems"] != esperado or len(lista["itemListElement"]) != esperado:
+            errores.append(f"{archivo.name}: ItemList con {len(lista['itemListElement'])} "
+                           f"elementos (se esperaban {esperado})")
+
+    return errores
+
+
 def render_base(
-    base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str, ruta: str | None
+    base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str,
+    ruta: str | None, jsonld: str = ""
 ) -> str:
     """`ruta` es el path público de la página ("", "ecosistema.html", "empresa/<slug>.html").
 
@@ -1486,6 +1679,7 @@ def render_base(
         base.replace("__TITULO__", e(titulo))
         .replace("__DESCRIPCION__", e(descripcion))
         .replace("__TAGS_URL__\n", tags_url + "\n" if tags_url else "")
+        .replace("__JSONLD__\n", jsonld + "\n" if jsonld else "")
         .replace("__CSS__", root + "estilos.css")
         .replace("__ROOT__", root)
         .replace("__CONTENIDO__", contenido)
@@ -1545,6 +1739,13 @@ def main() -> int:
         print("ERROR: placeholders sin reemplazar en:", ", ".join(pendientes))
         return 1
 
+    errores_ld = comprobar_jsonld(SITIO, publicadas, data.get("instituciones") or [])
+    if errores_ld:
+        print("ERROR: JSON-LD inconsistente con la página:")
+        for err in errores_ld:
+            print("  ✗", err)
+        return 1
+
     borradores = [x for x in todas if x.get("estado") == "borrador"]
     archivadas = [x for x in todas if x.get("estado") == "archivada"]
     print(f"OK · {len(publicadas)} fichas publicadas · {len(borradores)} en borrador · {len(archivadas)} archivadas")
@@ -1555,6 +1756,7 @@ def main() -> int:
     print(f"   ecosistema: {len(data.get('instituciones', []))} organizaciones")
     print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
     print(f"   sitios amigos: {len(AMIGOS)}")
+    print(f"   JSON-LD: {len(publicadas)} fichas + índice + ecosistema verificados")
     print(f"   páginas: {len(publicadas) + 3} html (incluye 404) + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0
