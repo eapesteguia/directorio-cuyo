@@ -70,6 +70,12 @@
     },
     "vinos-directos-de-bodegas": "https://vinosdirectosdebodegas.com/wp-content/uploads/2022/09/vinosdirectos-05.png",
     "mikant": "https://mikant.com.ar/assets/img/logoBlanco.png",
-    "genesys": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png"
+    "genesys": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png",
+    "nubecode": "https://web.nubecode.ar/assets/nubecode-logo-blue-D6k81WML.svg",
+    "unicornios-humanos": {
+      "archivo": "datos/Logos originales/unicornioshumanos.png",
+      "nota": "Logo entregado por el fundador el 2026-12-06: export de 204x64 con fondo #F7F7F7 opaco. Se vuelve transparente el fondo plano y se recorta al bbox. El sitio no sirve un archivo mejor (la home redirige a /ecosistema)."
+    },
+    "mix-branding": "https://www.mixbranding.com/wp-content/uploads/2020/02/mix-branding-100.png"
   }
 }

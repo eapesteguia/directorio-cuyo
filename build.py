@@ -67,15 +67,19 @@ STACK = {
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
     "iot": "IoT", "isp": "ISP", "java": "Java", "low-code": "Low-code", "machine-learning": "Machine learning",
     "microsoft": "Microsoft", "mikrotik": "MikroTik", "mobile": "Mobile", "odoo": "Odoo",
-    "oil-gas": "Oil & gas", "power-platform": "Power Platform", "qr": "QR", "react": "React",
-    "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
+    "oil-gas": "Oil & gas", "postgresql": "PostgreSQL", "power-platform": "Power Platform", "qr": "QR", "react": "React",
+    "redis": "Redis", "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
     "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
 }
 
+# Node.js se muestra como «Node.js» y no como «Node»: en un directorio el nombre solo no dice
+# que sea el runtime y no una herramienta de diseño de grafos.
+STACK["nodejs"] = "Node.js"
+
 # En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
 # ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
-TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "odoo",
-               "power-platform", "react", "sap", "totvs", "cloud", "api", "firmware"}
+TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
+               "postgresql", "power-platform", "react", "redis", "sap", "totvs", "cloud", "api", "firmware"}
 if TECNOLOGIAS - STACK.keys():
     raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")
 

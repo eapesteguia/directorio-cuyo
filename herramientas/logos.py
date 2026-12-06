@@ -28,6 +28,8 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
+NOTA_MANIFIESTO = ("Logos obtenidos del sitio oficial de cada empresa y guardados en local "
+                   "(sin hotlink). Uso nominativo en la ficha; se retiran a pedido.")
 DATOS = RAIZ / "app" / "datos" / "empresas.json"
 DIR_LOGOS = RAIZ / "app" / "logos"
 MANIFIESTO = RAIZ / "app" / "datos" / "logos.json"
@@ -254,6 +256,33 @@ def _luminancia_opaca(im: Image.Image) -> float:
     return total / len(visibles)
 
 
+def _sin_fondo_plano(im: Image.Image, tolerancia: int = 12) -> Image.Image:
+    """Hace transparente el fondo liso de un PNG entregado sin alfa (export de Figma).
+
+    Solo actúa cuando el PNG es opaco y el color de la esquina cubre más de la mitad del
+    lienzo: un logo con fondo de color plano exportado sin canal alfa. Si el fondo no es
+    plano, el archivo se deja igual — adivinarlo empeora el logo.
+    """
+    if im.mode == "RGBA" and im.getextrema()[3][0] < 255:
+        return im
+    im = im.convert("RGBA")
+    w, h = im.size
+    base = im.getpixel((0, 0))
+    px = im.load()
+    iguales = sum(1 for y in range(0, h, max(1, h // 200))
+                  for x in range(0, w, max(1, w // 200))
+                  if max(abs(a - b) for a, b in zip(px[x, y][:3], base[:3])) <= tolerancia)
+    muestras = len(range(0, h, max(1, h // 200))) * len(range(0, w, max(1, w // 200)))
+    if iguales / muestras < 0.5:
+        return im
+    for y in range(h):
+        for x in range(w):
+            r, g, b, _ = px[x, y]
+            if max(abs(r - base[0]), abs(g - base[1]), abs(b - base[2])) <= tolerancia:
+                px[x, y] = (r, g, b, 0)
+    return im
+
+
 def _svg_claro(bruto: bytes) -> bool:
     txt = bruto.decode("utf-8", "replace").lower()
     if any(t in txt for t in ("#fff", "#ffffff", "white", "f8fafc", "#fafafa")):
@@ -385,6 +414,27 @@ def relevar(x: dict, probe: bool = False) -> dict:
     if MANUALES.exists():
         manual = json.loads(MANUALES.read_text(encoding="utf-8")).get("logos", {})
     entrada = manual.get(slug)
+    if isinstance(entrada, dict) and entrada.get("archivo"):
+        # El logo lo entregó el fundador (export original de la marca). Es la fuente más
+        # confiable: no se scrapea ni se compite con el scorer. Ruta relativa al taller.
+        ruta = Path(__file__).resolve().parent.parent / entrada["archivo"]
+        if ruta.exists():
+            bruto = ruta.read_bytes()
+            im = _sin_fondo_plano(Image.open(io.BytesIO(bruto)))
+            buf = io.BytesIO()
+            im.save(buf, "PNG", optimize=True)
+            bruto = buf.getvalue()
+            m = medir(bruto, "image/png")
+            if m.get("ok"):
+                out, ext, meta = normalizar(bruto, m)
+                return {
+                    "slug": slug, "estado": "ok", "cert_ok": True, "intentos": [],
+                    "claro": meta["claro"], "archivo": f"{slug}.{ext}",
+                    "url": entrada["archivo"], "motivo": "archivo",
+                    "w": m["w"], "h": m["h"], "fmt": m["fmt"], "puntos": 1000.0, "_bytes": out,
+                }
+        else:
+            print(f"  ! {slug}: falta {ruta}, se sigue con el sitio", file=sys.stderr)
     if isinstance(entrada, dict) and entrada.get("render"):
         # El logo no es un archivo: es tipografía en el sitio. Se captura el elemento.
         render = renderizar(entrada["render"], entrada.get("selector", "header a"))
@@ -536,6 +586,13 @@ def main() -> int:
         return 0
     data = json.loads(DATOS.read_text(encoding="utf-8"))
     empresas = [x for x in data["empresas"] if x.get("estado") == "publicada" and x.get("web")]
+    # --solo slug[,slug]: releva solo esas fichas y actualiza el manifiesto sin tocar las demás.
+    # Un relevamiento completo vuelve a bajar 118 sitios y pisa picks ya aprobados.
+    solo = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--solo=")), None)
+    if solo:
+        objetivo = {s.strip() for s in solo.split(",")}
+        empresas = [x for x in empresas if x["slug"] in objetivo]
+        manifiesto = json.loads(MANIFIESTO.read_text(encoding="utf-8")) if MANIFIESTO.exists() else {"logos": {}}
     DIR_LOGOS.mkdir(parents=True, exist_ok=True)
 
     resultados = []
@@ -563,11 +620,20 @@ def main() -> int:
             if logos_ok[slug].get("tinta", [0, 0])[max(0, f["fondo"] == "oscuro")] < 0.02:
                 print(f"  ! {slug:<14} casi sin tinta en ningún fondo {f}")
     print(f"\n{len(ok)}/{len(empresas)} con logo.")
-    if not probe:
+    if not probe and solo:
+        # Modo --solo: se actualizan las entradas relevadas y se conserva el resto del manifiesto.
+        for r in ok:
+            manifiesto["logos"][r["slug"]] = {k: v for k, v in r.items() if k != "_bytes" and k != "intentos"}
+        manifiesto.setdefault("version", "1.0")
+        manifiesto.setdefault("nota", NOTA_MANIFIESTO)
+        manifiesto["sin_logo"] = sorted({*manifiesto.get("sin_logo", []),
+                                         *(r["slug"] for r in resultados if r["estado"] != "ok")} - set(manifiesto["logos"]))
+        MANIFIESTO.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Manifiesto: {MANIFIESTO.relative_to(RAIZ)} · {len(manifiesto['logos'])} logos")
+    elif not probe:
         manifiesto = {
             "version": "1.0",
-            "nota": ("Logos obtenidos del sitio oficial de cada empresa y guardados en local "
-                     "(sin hotlink). Uso nominativo en la ficha; se retiran a pedido."),
+            "nota": NOTA_MANIFIESTO,
             "logos": {r["slug"]: {k: v for k, v in r.items() if k != "_bytes" and k != "intentos"}
                       for r in ok},
             "sin_logo": [r["slug"] for r in resultados if r["estado"] != "ok"],

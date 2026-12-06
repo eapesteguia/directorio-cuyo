@@ -2138,13 +2138,17 @@
       "stack": [
         "api",
         "mobile",
-        "flotas"
+        "flotas",
+        "react",
+        "nodejs",
+        "postgresql",
+        "redis"
       ],
       "confianza": {
         "descripcion": "verificada",
         "vertical": "verificada",
         "tipo_oferta": "verificada",
-        "stack": "verificada",
+        "stack": "declarada",
         "sitio": "verificada"
       },
       "fuentes": [
@@ -2172,12 +2176,17 @@
           "campo": "stack",
           "url": "https://encalle.com/#red",
           "fecha": "2026-12-03"
+        },
+        {
+          "campo": "stack",
+          "url": "mail de Facundo Caselles (2026-12-03)",
+          "fecha": "2026-12-06"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-12-03",
       "fuente_alta": "referido",
-      "notas_internas": "Confirmado por el fundador el 2026-12-03 (respondió a Eze por X): Encalle es un producto de OnPower, no una empresa aparte, y lo sostiene el equipo de tecnología de OnPower. OnPower opera como persona física —el ASN AS267833 figura a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER)—, así que no hay razón social ni CUIT que cargar. La ficha se mantiene porque el producto tiene marca, sitio y precios propios: SaaS por técnico en la calle, con planes de $25.000 y $50.000/mes. El sitio lo respalda: «Encalle nació en ONPOWER» y las cuadrillas de OnPower lo usan a diario. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto."
+      "notas_internas": "Confirmado por el fundador el 2026-12-03 (respondió a Eze por X): Encalle es un producto de OnPower, no una empresa aparte, y lo sostiene el equipo de tecnología de OnPower. OnPower opera como persona física —el ASN AS267833 figura a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER)—, así que no hay razón social ni CUIT que cargar. La ficha se mantiene porque el producto tiene marca, sitio y precios propios: SaaS por técnico en la calle, con planes de $25.000 y $50.000/mes. El sitio lo respalda: «Encalle nació en ONPOWER» y las cuadrillas de OnPower lo usan a diario. No publica mail, teléfono ni LinkedIn: el único canal es el formulario de demo, que vive en la misma home y por eso no se carga como contacto. Stack declarado por el dueño por mail el 2026-12-03 (React, Node, PostgreSQL, Redis) y aplicado el 2026-12-06: las etiquetas `nodejs`, `postgresql` y `redis` se sumaron a `STACK` el 2026-12-06 (el dueño las nombra como tecnologías centrales del producto). Contacto: el dueño pidió el alta pero no autorizó publicar su mail; queda el formulario de demo."
     },
     {
       "slug": "epicentro",
@@ -4318,6 +4327,46 @@
       ]
     },
     {
+      "slug": "mix-branding",
+      "nombre": "Mix Branding",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "mixbranding.com",
+      "linkedin": "https://www.linkedin.com/company/mix-branding/",
+      "descripcion": "Agencia de marketing digital: diseño y desarrollo web, SEO, campañas de Google Ads y redes.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia"
+      ],
+      "anio_fundacion": 2017,
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://mixbranding.com",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/mix-branding/",
+          "fecha": "2026-12-06"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-06",
+      "fuente_alta": "propia",
+      "notas_internas": "El dato de Cuyo salió de la firma del mail (Pasaje Ottone 291, Godoy Cruz) y el 2026-12-06 lo confirmaron LinkedIn ('Headquartered in Godoy Cruz, Mendoza') y la página /agencia/ del sitio ('Estamos ubicados en Mendoza, Argentina'). La home sigue diciendo Caseros y Buenos Aires: es copy de la agencia, no la sede. Unipersonal de Alfredo Escolar (§2.1.1); Self-owned por LinkedIn. No publica mail ni teléfono en el sitio —solo un formulario que en /contacto/ no renderiza y `alfredo@mixbranding.com` está en el mail, no en el sitio—: contacto queda vacío. Fundación 2017: LinkedIn."
+    },
+    {
       "slug": "moon-valley-studio",
       "nombre": "Moon Valley Studio",
       "tipo_entidad": "empresa",
@@ -6218,6 +6267,47 @@
       "estado": "publicada",
       "ultima_revision": "2026-11-27",
       "fuente_alta": "camara"
+    },
+    {
+      "slug": "unicornios-humanos",
+      "nombre": "unicornios humanos",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "unicornioshumanos.com",
+      "linkedin": "https://www.linkedin.com/company/unicornioshumanos/",
+      "descripcion": "Ecosistema de software de RRHH: ATS de selección, HRMS, recibos de sueldo y analítica de personas.",
+      "vertical": "rrhh",
+      "tipo_oferta": "producto",
+      "stack": [
+        "saas",
+        "ia"
+      ],
+      "anio_fundacion": 2021,
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://unicornioshumanos.com",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/unicornioshumanos/",
+          "fecha": "2026-12-06"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-06",
+      "fuente_alta": "propia",
+      "notas_internas": "Razón social CASOTO SAS (firma del mail del dueño y © del sitio); no abre ficha propia por §2.1.5. El ecosistema agrupa vuska.me (ATS), Único (HRMS), Recibosdesueldo, CASOTO (desarrollo) y Xlima.digital, que viven en el mismo sitio: un sitio, una ficha. Sede Godoy Cruz confirmada por LinkedIn ('Headquartered in Godoy Cruz, Mendoza') y por el Parque TIC (Rafael Cubillos 2056) en la firma del mail; el sitio no publica dirección. Fundación 2021: solo LinkedIn. Sin dato de tamaño (LinkedIn marca 2 empleados, el dueño declara más de 30.000 usuarios: son métricas distintas). Mail y teléfono los dio el dueño en el mail; no se publican sin su consentimiento, la ficha queda con la web y el LinkedIn."
     },
     {
       "slug": "unitech",
