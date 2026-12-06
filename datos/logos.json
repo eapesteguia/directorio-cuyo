@@ -1,2051 +1,2104 @@
 {
-  "version": "1.0",
-  "nota": "Logos obtenidos del sitio oficial de cada empresa y guardados en local (sin hotlink). Uso nominativo en la ficha; se retiran a pedido.",
-  "logos": {
-    "globalis": {
-      "slug": "globalis",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "globalis.png",
-      "url": "https://globalis-sa.com/wp-content/uploads/2025/09/logo-2.png",
-      "motivo": "img-logo",
-      "w": 624,
-      "h": 113,
-      "fmt": "png",
-      "puntos": 81,
-      "fondo": "oscuro",
-      "tinta": [
-        0.025,
-        0.11
-      ]
-    },
-    "possumus": {
-      "slug": "possumus",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "possumus.svg",
-      "url": "https://possumus.tech/images/logos/logoPossumus.svg",
-      "motivo": "manual",
-      "w": 181,
-      "h": 32,
-      "fmt": "svg",
-      "puntos": 1028,
-      "fondo": "claro",
-      "tinta": [
-        0.072,
-        0.052
-      ]
-    },
-    "solus": {
-      "slug": "solus",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "solus.svg",
-      "url": "https://solus.com.ar/wp-content/uploads/2019/06/logo-solus-color.svg",
-      "motivo": "json-ld",
-      "w": 271,
-      "h": 108,
-      "fmt": "svg",
-      "puntos": 78,
-      "fondo": "claro",
-      "tinta": [
-        0.117,
-        0.1
-      ]
-    },
-    "abstic": {
-      "slug": "abstic",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "abstic.png",
-      "url": "https://abstictecnologia.com/images/abstic-marca.png",
-      "motivo": "img-logo",
-      "w": 388,
-      "h": 517,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "claro",
-      "tinta": [
-        0.235,
-        0.053
-      ]
-    },
-    "runaid": {
-      "slug": "runaid",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "runaid.png",
-      "url": "https://www.runaid.com.ar/wp-content/uploads/2024/12/LogotipoBlanco-runaid-dos.png",
-      "motivo": "img-logo",
-      "w": 500,
-      "h": 121,
-      "fmt": "png",
-      "puntos": 95,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.111
-      ]
-    },
-    "case": {
-      "slug": "case",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "case.png",
-      "url": "https://casesa.com.ar/wp-content/uploads/2026/04/CASE-logo.webp",
-      "motivo": "img-logo",
-      "w": 977,
-      "h": 281,
-      "fmt": "webp",
-      "puntos": 99,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.121
-      ]
-    },
-    "minexus": {
-      "slug": "minexus",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "minexus.png",
-      "url": "https://minexus.net/apple-touch-icon.png",
-      "motivo": "apple-touch",
-      "w": 180,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 46,
-      "fondo": "claro",
-      "tinta": [
-        0.164,
-        0.888
-      ]
-    },
-    "interbrain": {
-      "slug": "interbrain",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "interbrain.svg",
-      "url": "https://interbrainco.com/wp-content/uploads/2024/07/interbrain-logo-header.svg",
-      "motivo": "manual",
-      "w": 231,
-      "h": 46,
-      "fmt": "svg",
-      "puntos": 1028,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.078
-      ]
-    },
-    "kafe": {
-      "slug": "kafe",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "kafe.png",
-      "url": "https://kafesistemas.com/wp-content/uploads/2025/11/logo-kafe-scaled.png",
-      "motivo": "json-ld",
-      "w": 2560,
-      "h": 948,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "claro",
-      "tinta": [
-        0.129,
-        0.076
-      ]
-    },
-    "tiemposoft": {
-      "slug": "tiemposoft",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "tiemposoft.png",
-      "url": "https://tiemposoft.com.ar/wp-content/uploads/2018/12/logo-tiempo.png",
-      "motivo": "img-logo",
-      "w": 200,
-      "h": 50,
-      "fmt": "png",
-      "puntos": 71,
-      "fondo": "claro",
-      "tinta": [
-        0.099,
-        0.088
-      ]
-    },
-    "emenube": {
-      "slug": "emenube",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "emenube.png",
-      "url": "https://www.emenube.com/gestion/public/assets/img/logos/logo_header_emenube_flotas.webp",
-      "motivo": "manual",
-      "w": 192,
-      "h": 150,
-      "fmt": "webp",
-      "puntos": 1020,
-      "fondo": "claro",
-      "tinta": [
-        0.714,
-        0.716
-      ]
-    },
-    "circli": {
-      "slug": "circli",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "circli.svg",
-      "url": "https://circli.app/icon.svg",
-      "motivo": "manual",
-      "w": 96,
-      "h": 80,
-      "fmt": "svg",
-      "puntos": 1014,
-      "fondo": "claro",
-      "tinta": [
-        0.395,
-        0.395
-      ]
-    },
-    "aureoinnova": {
-      "slug": "aureoinnova",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "aureoinnova.png",
-      "url": "https://aureoinnova.com",
-      "motivo": "render",
-      "w": 747,
-      "h": 108,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.028,
-        0.049
-      ]
-    },
-    "gpower": {
-      "slug": "gpower",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "gpower.png",
-      "url": "https://www.gpowersa.com/wp-content/uploads/2023/08/Logo-GPower.jpg",
-      "motivo": "json-ld",
-      "w": 1401,
-      "h": 356,
-      "fmt": "jpeg",
-      "puntos": 72,
-      "fondo": "claro",
-      "tinta": [
-        0.138,
-        0.23
-      ]
-    },
-    "mateware": {
-      "slug": "mateware",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "mateware.png",
-      "url": "https://mateware.com.ar/assets/img/matelogo.png",
-      "motivo": "manual",
-      "w": 800,
-      "h": 800,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "claro",
-      "tinta": [
-        0.732,
-        0.737
-      ]
-    },
-    "omnitronic": {
-      "slug": "omnitronic",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "omnitronic.png",
-      "url": "https://omnitronic-sa.com/wp-content/uploads/2023/05/footer-logo.png",
-      "motivo": "manual",
-      "w": 275,
-      "h": 75,
-      "fmt": "png",
-      "puntos": 1003,
-      "fondo": "oscuro",
-      "tinta": [
-        0.007,
-        0.099
-      ]
-    },
-    "thorus": {
-      "slug": "thorus",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "thorus.png",
-      "url": "https://thorus.com.ar/assets/image/logo.png",
-      "motivo": "manual",
-      "w": 90,
-      "h": 78,
-      "fmt": "png",
-      "puntos": 1003,
-      "fondo": "claro",
-      "tinta": [
-        0.235,
-        0.242
-      ]
-    },
-    "beclever": {
-      "slug": "beclever",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "beclever.svg",
-      "url": "https://beclevercorp.com/wp-content/uploads/2023/09/LOGO-HORIZONTAL.svg",
-      "motivo": "img-logo-svg",
-      "w": 263,
-      "h": 110,
-      "fmt": "svg",
-      "puntos": 99,
-      "fondo": "claro",
-      "tinta": [
-        0.057,
-        0.054
-      ]
-    },
-    "underc0de": {
-      "slug": "underc0de",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "underc0de.png",
-      "url": "https://underc0de.org/assets/marca/logos/PULPO%20BLANCO%20Arreglado.png",
-      "motivo": "json-ld",
-      "w": 4961,
-      "h": 5079,
-      "fmt": "png",
-      "puntos": 60,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.368
-      ]
-    },
-    "electrosof": {
-      "slug": "electrosof",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "electrosof.png",
-      "url": "https://tienda.electrosof.com.ar/wp-content/uploads/2021/01/logoiso.png",
-      "motivo": "json-ld",
-      "w": 200,
-      "h": 67,
-      "fmt": "png",
-      "puntos": 53,
-      "fondo": "claro",
-      "tinta": [
-        0.077,
-        0.138
-      ]
-    },
-    "onpower": {
-      "slug": "onpower",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "onpower.png",
-      "url": "https://onpower.ar/assets/img/logo.png",
-      "motivo": "img-logo",
-      "w": 380,
-      "h": 122,
-      "fmt": "png",
-      "puntos": 81,
-      "fondo": "claro",
-      "tinta": [
-        0.073,
-        0.051
-      ]
-    },
-    "intersat": {
-      "slug": "intersat",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "intersat.png",
-      "url": "https://intersatargentina.com/wp-content/uploads/2023/03/isologo-1.png",
-      "motivo": "manual",
-      "w": 335,
-      "h": 91,
-      "fmt": "png",
-      "puntos": 1003,
-      "fondo": "claro",
-      "tinta": [
-        0.104,
-        0.087
-      ]
-    },
-    "promatix": {
-      "slug": "promatix",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "promatix.svg",
-      "url": "https://promatix.com.ar/wp-content/uploads/2022/08/promatix-logo.svg",
-      "motivo": "img-logo-svg",
-      "w": 298,
-      "h": 136,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.136,
-        0.112
-      ]
-    },
-    "asistel": {
-      "slug": "asistel",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "asistel.png",
-      "url": "https://asistel.com.ar/wp-content/uploads/2021/09/cropped-logon2-180x180.png",
-      "motivo": "apple-touch",
-      "w": 180,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 46,
-      "fondo": "claro",
-      "tinta": [
-        0.219,
-        0.222
-      ]
-    },
-    "artori": {
-      "slug": "artori",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "artori.png",
-      "url": "https://artori.com.ar/logos/artori-logo-white.png",
-      "motivo": "img-logo",
-      "w": 912,
-      "h": 256,
-      "fmt": "png",
-      "puntos": 99,
-      "fondo": "oscuro",
-      "tinta": [
-        0.031,
-        0.089
-      ]
-    },
-    "raona": {
-      "slug": "raona",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "raona.png",
-      "url": "https://raona.com/wp-content/uploads/2023/03/logo-raona-blanco.png",
-      "motivo": "manual",
-      "w": 2560,
-      "h": 1440,
-      "fmt": "png",
-      "puntos": 1024,
-      "fondo": "oscuro",
-      "tinta": [
-        0.001,
-        0.149
-      ]
-    },
-    "linkup": {
-      "slug": "linkup",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "linkup.svg",
-      "url": "https://linkupgroup.com.ar/resources/brand.svg",
-      "motivo": "manual",
-      "w": 178,
-      "h": 82,
-      "fmt": "svg",
-      "puntos": 1014,
-      "fondo": "claro",
-      "tinta": [
-        0.177,
-        0.169
-      ]
-    },
-    "midas": {
-      "slug": "midas",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "midas.svg",
-      "url": "https://midasconsultores.com/wp-content/uploads/2022/11/logo-header.svg",
-      "motivo": "manual",
-      "w": 121,
-      "h": 35,
-      "fmt": "svg",
-      "puntos": 1014,
-      "fondo": "claro",
-      "tinta": [
-        0.098,
-        0.094
-      ]
-    },
-    "gestioo": {
-      "slug": "gestioo",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "gestioo.svg",
-      "url": "https://gestioo.com/assets/img/logo_blanco.svg",
-      "motivo": "img-logo-svg",
-      "w": 557,
-      "h": 109,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.09
-      ]
-    },
-    "inwork": {
-      "slug": "inwork",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "inwork.png",
-      "url": "https://inwork.com.ar/wp-content/uploads/2024/07/logo-en-blanco-fondo-transp2.png",
-      "motivo": "img-logo",
-      "w": 200,
-      "h": 79,
-      "fmt": "png",
-      "puntos": 78,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.104
-      ]
-    },
-    "dams": {
-      "slug": "dams",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "dams.png",
-      "url": "https://dams.com.ar/wp-content/uploads/2024/09/logo-DAMS.png",
-      "motivo": "json-ld",
-      "w": 1080,
-      "h": 1080,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "oscuro",
-      "tinta": [
-        0.865,
-        0.111
-      ]
-    },
-    "nitro2": {
-      "slug": "nitro2",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "nitro2.png",
-      "url": "https://nitro2.com.ar/",
-      "motivo": "render",
-      "w": 645,
-      "h": 126,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.02,
-        0.1
-      ]
-    },
-    "alfa-digital": {
-      "slug": "alfa-digital",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "alfa-digital.png",
-      "url": "original entregado por Eze (datos/Logos originales/AlfaDigital.png)",
-      "motivo": "manual",
-      "w": 642,
-      "h": 57,
-      "fmt": "png",
-      "puntos": 0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark completo (símbolo + ALFA DIGITAL) del archivo original, recortado con transparencia. Símbolo #CAA621, texto #B5B395."
-    },
-    "cat-technologies": {
-      "slug": "cat-technologies",
-      "estado": "ok",
-      "cert_ok": true,
-      "intentos": [],
-      "claro": true,
-      "archivo": "cat-technologies.png",
-      "url": "https://cat-technologies.com/",
-      "motivo": "render",
-      "w": 531,
-      "h": 96,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.021,
-        0.065
-      ]
-    },
-    "arido-software": {
-      "slug": "arido-software",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "arido-software.svg",
-      "url": "https://www.aridosoftware.com/assets/image/logo-primary.svg",
-      "motivo": "img-logo-svg",
-      "w": 196,
-      "h": 78,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.177,
-        0.134
-      ]
-    },
-    "gpf-soluciones": {
-      "slug": "gpf-soluciones",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "gpf-soluciones.png",
-      "url": "https://gpf-soluciones.com.ar/wp-content/uploads/2016/11/cropped-logo-web.png",
-      "motivo": "img-logo",
-      "w": 100,
-      "h": 48,
-      "fmt": "png",
-      "puntos": 71,
-      "fondo": "claro",
-      "tinta": [
-        0.157,
-        0.157
-      ]
-    },
-    "coradir": {
-      "slug": "coradir",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "coradir.png",
-      "url": "https://coradir.com.ar/design/home/logo-coradir.webp",
-      "motivo": "json-ld",
-      "w": 344,
-      "h": 69,
-      "fmt": "webp",
-      "puntos": 67,
-      "fondo": "oscuro",
-      "tinta": [
-        0.003,
-        0.067
-      ]
-    },
-    "mercadolibre": {
-      "slug": "mercadolibre",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "mercadolibre.png",
-      "url": "https://http2.mlstatic.com/static/org-img/homesnw/mercado-libre.png",
-      "motivo": "json-ld",
-      "w": 200,
-      "h": 200,
-      "fmt": "png",
-      "puntos": 60,
-      "fondo": "claro",
-      "tinta": [
-        0.262,
-        0.922
-      ]
-    },
-    "alantia": {
-      "slug": "alantia",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "alantia.png",
-      "url": "https://www.alantia.com.ar/en/assets/images/logo.png",
-      "motivo": "manual",
-      "w": 2359,
-      "h": 1119,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "oscuro",
-      "tinta": [
-        0.002,
-        0.112
-      ]
-    },
-    "srk-consulting": {
-      "slug": "srk-consulting",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "srk-consulting.png",
-      "url": "https://cdn-web-content.srk.com/upload/custompageimages/logos/SRK-Logo-trademark-mobile.webp",
-      "motivo": "img-logo",
-      "w": 410,
-      "h": 114,
-      "fmt": "webp",
-      "puntos": 81,
-      "fondo": "claro",
-      "tinta": [
-        0.104,
-        0.105
-      ]
-    },
-    "gmo-solutions": {
-      "slug": "gmo-solutions",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "gmo-solutions.png",
-      "url": "https://gmosolutions.com.ar/img/logo-gmo.png",
-      "motivo": "json-ld",
-      "w": 1598,
-      "h": 219,
-      "fmt": "png",
-      "puntos": 60,
-      "fondo": "claro",
-      "tinta": [
-        0.055,
-        0.059
-      ]
-    },
-    "wes": {
-      "slug": "wes",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "wes.png",
-      "url": "https://www.wes-it.com/logo.png",
-      "motivo": "img-logo",
-      "w": 1024,
-      "h": 304,
-      "fmt": "png",
-      "puntos": 85,
-      "fondo": "claro",
-      "tinta": [
-        0.168,
-        0.159
-      ]
-    },
-    "nodos": {
-      "slug": "nodos",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "nodos.png",
-      "url": "https://nodoshub.com/assets/logo%20secundario-08-BL6dglAl.png",
-      "motivo": "manual",
-      "w": 2021,
-      "h": 432,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "oscuro",
-      "tinta": [
-        0.034,
-        0.087
-      ]
-    },
-    "infocontrol": {
-      "slug": "infocontrol",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "infocontrol.png",
-      "url": "https://www.infocontrolweb.com/static/img/infocontrol.png",
-      "motivo": "img-logo",
-      "w": 2299,
-      "h": 531,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.048
-      ]
-    },
-    "sammaweb": {
-      "slug": "sammaweb",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "sammaweb.png",
-      "url": "https://sammaweb.com/wp-content/plugins/sammaweb-home/sitio/assets/img/logo-sammaweb-blanco.png.webp",
-      "motivo": "img-logo",
-      "w": 914,
-      "h": 207,
-      "fmt": "webp",
-      "puntos": 99,
-      "fondo": "oscuro",
-      "tinta": [
-        0.004,
-        0.091
-      ]
-    },
-    "yoca-tech": {
-      "slug": "yoca-tech",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "yoca-tech.png",
-      "url": "https://yocatech.com/images/yocatech.png",
-      "motivo": "img-logo",
-      "w": 1600,
-      "h": 473,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "claro",
-      "tinta": [
-        0.112,
-        0.253
-      ]
-    },
-    "io-conexion-total": {
-      "slug": "io-conexion-total",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "io-conexion-total.svg",
-      "url": "https://ioconexiontotal.com/wp-content/uploads/2024/11/Asset-4.svg",
-      "motivo": "json-ld",
-      "w": 926,
-      "h": 702,
-      "fmt": "svg",
-      "puntos": 64,
-      "fondo": "claro",
-      "tinta": [
-        0.273,
-        0.267
-      ]
-    },
-    "folcode": {
-      "slug": "folcode",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "folcode.svg",
-      "url": "https://resources.bridgenext.com/wp-content/uploads/2026/02/Bridgenext-with-tagline.svg",
-      "motivo": "img-logo-svg",
-      "w": 5625,
-      "h": 1250,
-      "fmt": "svg",
-      "puntos": 99,
-      "fondo": "claro",
-      "tinta": [
-        0.078,
-        0.026
-      ]
-    },
-    "wispro": {
-      "slug": "wispro",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "wispro.png",
-      "url": "https://www.wispro.co/wp-content/uploads/2026/04/wispro-by-ixc-soft.webp",
-      "motivo": "json-ld",
-      "w": 401,
-      "h": 130,
-      "fmt": "webp",
-      "puntos": 70,
-      "fondo": "oscuro",
-      "tinta": [
-        0.039,
-        0.065
-      ]
-    },
-    "globant": {
-      "slug": "globant",
-      "estado": "ok",
-      "archivo": "globant.svg",
-      "url": "https://stayrelevant.globant.com/wp-content/uploads/2022/03/logo-globant.svg",
-      "w": 249,
-      "h": 49,
-      "fmt": "svg",
-      "motivo": "manual",
-      "fondo": "claro",
-      "tinta": [
-        0.084,
-        0.052
-      ]
-    },
-    "goschool": {
-      "slug": "goschool",
-      "estado": "ok",
-      "archivo": "goschool.svg",
-      "url": "https://www.colegium.com.ar/wp-content/uploads/sites/2/2024/02/logo_colegium_white-no_slogan.svg",
-      "w": 209,
-      "h": 96,
-      "fmt": "svg",
-      "motivo": "manual",
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.166
-      ]
-    },
-    "powersis": {
-      "slug": "powersis",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "powersis.png",
-      "url": "https://powersis.com.ar/wp-content/uploads/2019/12/Powersis-logo.png",
-      "motivo": "img-logo",
-      "w": 500,
-      "h": 79,
-      "fmt": "png",
-      "puntos": 92,
-      "fondo": "claro",
-      "tinta": [
-        0.098,
-        0.074
-      ]
-    },
-    "itc-soluciones": {
-      "slug": "itc-soluciones",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "itc-soluciones.png",
-      "url": "https://itcsoluciones.com.ar/assets/images/logo-icon.png",
-      "motivo": "manual",
-      "w": 284,
-      "h": 216,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "claro",
-      "tinta": [
-        0.391,
-        0.361
-      ]
-    },
-    "cuencotech": {
-      "slug": "cuencotech",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "cuencotech.png",
-      "url": "https://cuencotech.com/assets/images/logo.png",
-      "motivo": "json-ld",
-      "w": 153,
-      "h": 69,
-      "fmt": "png",
-      "puntos": 53,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.124
-      ]
-    },
-    "cerebro-curioso": {
-      "slug": "cerebro-curioso",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "cerebro-curioso.png",
-      "url": "https://cerebrocurioso.com.ar/wp-content/uploads/2022/10/cerebro-curioso-logo-blanco.png",
-      "motivo": "img-logo",
-      "w": 501,
-      "h": 170,
-      "fmt": "png",
-      "puntos": 95,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.102
-      ]
-    },
-    "quienvino": {
-      "slug": "quienvino",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "quienvino.svg",
-      "url": "https://www.quienvino.com/wp-content/uploads/2024/03/QuienVino_QV_empresas_business_recursos-humanos_human-resources_brand-logo-iso.svg",
-      "motivo": "img-logo-svg",
-      "w": 260,
-      "h": 55,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "oscuro",
-      "tinta": [
-        0.05,
-        0.048
-      ]
-    },
-    "administranet": {
-      "slug": "administranet",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "administranet.svg",
-      "url": "https://administranet.com.ar/img/logo-administranet-negativo.svg",
-      "motivo": "img-logo-svg",
-      "w": 200,
-      "h": 40,
-      "fmt": "svg",
-      "puntos": 88,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.069
-      ]
-    },
-    "pxsol": {
-      "slug": "pxsol",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "pxsol.png",
-      "url": "https://www.pxsol.com/pxsol-logo-color.png",
-      "motivo": "json-ld",
-      "w": 378,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "claro",
-      "tinta": [
-        0.131,
-        0.042
-      ]
-    },
-    "asf": {
-      "slug": "asf",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "asf.png",
-      "url": "https://asf.ar/apple-touch-icon.png",
-      "motivo": "apple-touch",
-      "w": 180,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 46,
-      "fondo": "claro",
-      "tinta": [
-        0.922,
-        0.071
-      ]
-    },
-    "core-desarrollos": {
-      "slug": "core-desarrollos",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "core-desarrollos.png",
-      "url": "https://www.coredes.com.ar/public/assets/logo-isotipo.png",
-      "motivo": "manual",
-      "w": 290,
-      "h": 188,
-      "fmt": "png",
-      "puntos": 1006,
-      "fondo": "claro",
-      "tinta": [
-        0.312,
-        0.309
-      ]
-    },
-    "on-blocks": {
-      "slug": "on-blocks",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "on-blocks.svg",
-      "url": "https://www.on-blocks.com/assets/logo-oscuro.svg",
-      "motivo": "img-logo-svg",
-      "w": 448,
-      "h": 128,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.075,
-        0.085
-      ]
-    },
-    "code-first-lab": {
-      "slug": "code-first-lab",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "code-first-lab.png",
-      "url": "https://www.codefirstlab.com/favicon.ico",
-      "motivo": "icon",
-      "w": 256,
-      "h": 256,
-      "fmt": "ico",
-      "puntos": 40,
-      "fondo": "claro",
-      "tinta": [
-        0.435,
-        0.479
-      ]
-    },
-    "scubalight-studios": {
-      "slug": "scubalight-studios",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "scubalight-studios.png",
-      "url": "https://firebasestorage.googleapis.com/v0/b/studio-4821949847-ebaa4.firebasestorage.app/o/Public%2FLogoScuba_01.png?alt=media",
-      "motivo": "img-logo",
-      "w": 962,
-      "h": 267,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.104
-      ]
-    },
-    "sequre": {
-      "slug": "sequre",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "sequre.png",
-      "url": "https://sequre.com.ar/images/logo.png",
-      "motivo": "img-logo",
-      "w": 224,
-      "h": 70,
-      "fmt": "png",
-      "puntos": 53,
-      "fondo": "claro",
-      "tinta": [
-        0.11,
-        0.095
-      ]
-    },
-    "holos": {
-      "slug": "holos",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "holos.svg",
-      "url": "https://holos-consulting.com/wp-content/uploads/2023/08/holos-consulting-2023.svg",
-      "motivo": "img-logo-svg",
-      "w": 992,
-      "h": 295,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.086,
-        0.07
-      ]
-    },
-    "corpora": {
-      "slug": "corpora",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "corpora.png",
-      "url": "https://www.somoscorpora.com/favicon.ico",
-      "motivo": "icon",
-      "w": 59,
-      "h": 59,
-      "fmt": "png",
-      "puntos": 16,
-      "fondo": "claro",
-      "tinta": [
-        0.348,
-        0.337
-      ]
-    },
-    "acaciasec": {
-      "slug": "acaciasec",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "acaciasec.png",
-      "url": "https://acaciasec.io/acaciasec-logoprincipal.png",
-      "motivo": "json-ld",
-      "w": 3585,
-      "h": 582,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "oscuro",
-      "tinta": [
-        0.018,
-        0.086
-      ]
-    },
-    "agp-rod": {
-      "slug": "agp-rod",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "agp-rod.png",
-      "url": "https://solutionshub.com.ar/website/images/logoAgp2.png",
-      "motivo": "img-logo",
-      "w": 484,
-      "h": 197,
-      "fmt": "png",
-      "puntos": 85,
-      "fondo": "claro",
-      "tinta": [
-        0.128,
-        0.082
-      ]
-    },
-    "equilybrio": {
-      "slug": "equilybrio",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "equilybrio.png",
-      "url": "https://www.equilybrio.ar/eqg-plateado.webp?v=mw54w2t1",
-      "motivo": "img-logo",
-      "w": 480,
-      "h": 119,
-      "fmt": "webp",
-      "puntos": 95,
-      "fondo": "claro",
-      "tinta": [
-        0.072,
-        0.09
-      ]
-    },
-    "encalle": {
-      "slug": "encalle",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "encalle.svg",
-      "url": "https://encalle.com/assets/img/logo-encalle-oscuro.svg",
-      "motivo": "img-logo-svg",
-      "w": 200,
-      "h": 204,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.398,
-        0.0
-      ]
-    },
-    "mimic-games": {
-      "slug": "mimic-games",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "mimic-games.png",
-      "url": "https://mimicgames.com/images/brand.png?crc=4062201039",
-      "motivo": "manual",
-      "w": 172,
-      "h": 65,
-      "fmt": "png",
-      "puntos": 1003,
-      "fondo": "claro",
-      "tinta": [
-        0.197,
-        0.212
-      ]
-    },
-    "plataforma-ras": {
-      "slug": "plataforma-ras",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "plataforma-ras.png",
-      "url": "https://plataforma-ras.com/wp-content/themes/plataforma-ras-2026/assets/img/ras-logo-blanco.png",
-      "motivo": "manual",
-      "w": 512,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.084,
-        0.206
-      ]
-    },
-    "nomade-soft": {
-      "slug": "nomade-soft",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "nomade-soft.svg",
-      "url": "https://site.nomadesoft.com.ar/wp-content/uploads/2024/06/Logo-Nomade.svg",
-      "motivo": "img-logo-svg",
-      "w": 482,
-      "h": 306,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.171,
-        0.192
-      ]
-    },
-    "biobox": {
-      "slug": "biobox",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "biobox.png",
-      "url": "https://bioboxmed.com/site/wp-content/uploads/2024/08/BioboxMed-centrado-sombra.png",
-      "motivo": "manual",
-      "w": 512,
-      "h": 403,
-      "fmt": "png",
-      "puntos": 0,
-      "fondo": "claro",
-      "tinta": [
-        0.252,
-        0.23
-      ]
-    },
-    "col-sa": {
-      "slug": "col-sa",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "col-sa.png",
-      "url": "https://colsa.com.ar/logo192.png",
-      "motivo": "apple-touch",
-      "w": 192,
-      "h": 192,
-      "fmt": "png",
-      "puntos": 46,
-      "fondo": "claro",
-      "tinta": [
-        0.368,
-        0.379
-      ]
-    },
-    "acp-sistemas": {
-      "slug": "acp-sistemas",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "acp-sistemas.png",
-      "url": "https://www.acpsistemas.com.ar/SitioACP/static/Resources/acp_logo_blanco.png",
-      "motivo": "manual",
-      "w": 512,
-      "h": 238,
-      "fmt": "png",
-      "puntos": 0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.096,
-        0.133
-      ]
-    },
-    "vib3": {
-      "slug": "vib3",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "vib3.png",
-      "url": "datos/Logos originales/vib3.png",
-      "motivo": "manual",
-      "w": 171,
-      "h": 66,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.659,
-        0.186
-      ],
-      "nota": "Archivo original de la empresa que entregó Eze (datos/Logos originales/vib3.png). Fondo oscuro recortado a transparente y bbox; el logo del sitio es un SVG inline con el wordmark en blanco, invisible sobre tarjeta clara."
-    },
-    "cuyit": {
-      "slug": "cuyit",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "cuyit.png",
-      "url": "https://www.cuyit.com/apple-touch-icon.png",
-      "motivo": "apple-touch",
-      "w": 180,
-      "h": 180,
-      "fmt": "png",
-      "puntos": 46,
-      "fondo": "oscuro",
-      "tinta": [
-        0.881,
-        0.901
-      ],
-      "nota": "El apple-touch-icon es un cuadrado opaco negro con las letras en blanco: va con placa oscura para que el cuadrado desaparezca y queden las letras, igual que DAMS. Medición: 88 % de tinta oscura sobre claro y 90 % sobre oscuro."
-    },
-    "avantti": {
-      "slug": "avantti",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "avantti.png",
-      "url": "https://avantti.com.ar/thumbnail_logo.png",
-      "motivo": "manual",
-      "w": 390,
-      "h": 80,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "claro",
-      "tinta": [
-        0.289,
-        0.289
-      ]
-    },
-    "mineracatch": {
-      "slug": "mineracatch",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "mineracatch.png",
-      "url": "https://www.mineracatch.com/wp-content/uploads/2026/07/mineramatch-icono-96.png",
-      "motivo": "json-ld",
-      "w": 96,
-      "h": 96,
-      "fmt": "png",
-      "puntos": 53,
-      "fondo": "claro",
-      "tinta": [
-        0.234,
-        0.209
-      ]
-    },
-    "domestique": {
-      "slug": "domestique",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "domestique.png",
-      "url": "https://www.domestique.com.ar/assets/logo-banner-small-BLRar3Vi.png",
-      "motivo": "manual",
-      "w": 284,
-      "h": 110,
-      "fmt": "png",
-      "puntos": 990,
-      "fondo": "claro",
-      "tinta": [
-        0.107,
-        0.104
-      ]
-    },
-    "obraq": {
-      "slug": "obraq",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "obraq.svg",
-      "url": "https://www.obraq.com/img/obraq-logo-horizontal.svg?dpl=dpl_EGejm4UvivSmxzVgwqAFzqXFYoJC",
-      "motivo": "img-logo-svg",
-      "w": 536,
-      "h": 158,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.094,
-        0.081
-      ]
-    },
-    "yendly": {
-      "slug": "yendly",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "yendly.png",
-      "url": "https://yendly.com/",
-      "motivo": "render",
-      "w": 312,
-      "h": 144,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.142,
-        0.045
-      ]
-    },
-    "quorum": {
-      "slug": "quorum",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "quorum.svg",
-      "url": "https://quorumholdingtech.com/assets/Quorum_Holding_Tech_San_Juan_Tecnologia_Logo.svg",
-      "motivo": "img-logo-svg",
-      "w": 260,
-      "h": 66,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "claro",
-      "tinta": [
-        0.08,
-        0.0
-      ]
-    },
-    "aserto": {
-      "slug": "aserto",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "aserto.png",
-      "url": "https://asertoweb.com/wp-content/uploads/2025/07/Logo-Aserto-Horizontal.png",
-      "motivo": "json-ld",
-      "w": 500,
-      "h": 167,
-      "fmt": "png",
-      "puntos": 70,
-      "fondo": "claro",
-      "tinta": [
-        0.108,
-        0.11
-      ]
-    },
-    "elevate": {
-      "slug": "elevate",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "elevate.svg",
-      "url": "https://elevatemas.io/marca/elevate-horizontal-crema.svg",
-      "motivo": "manual",
-      "w": 1554,
-      "h": 174,
-      "fmt": "svg",
-      "puntos": 1028,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.051
-      ]
-    },
-    "kahu": {
-      "slug": "kahu",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "kahu.png",
-      "url": "https://cxfkwzyymscdtgthqznh.supabase.co/storage/v1/object/public/branding/isologo%20kahuapp.png",
-      "motivo": "icon",
-      "w": 500,
-      "h": 500,
-      "fmt": "png",
-      "puntos": 44,
-      "fondo": "claro",
-      "tinta": [
-        0.418,
-        0.421
-      ]
-    },
-    "industriafutura": {
-      "slug": "industriafutura",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "industriafutura.png",
-      "url": "https://industriafutura.com.ar/images/logo-industria-futura.png",
-      "motivo": "json-ld",
-      "w": 512,
-      "h": 512,
-      "fmt": "png",
-      "puntos": 74,
-      "fondo": "claro",
-      "tinta": [
-        0.261,
-        0.922
-      ]
-    },
-    "agritech": {
-      "slug": "agritech",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "agritech.png",
-      "url": "https://agritech.ar/logo_header.webp",
-      "motivo": "manual",
-      "w": 2048,
-      "h": 2048,
-      "fmt": "webp",
-      "puntos": 1010,
-      "fondo": "claro",
-      "tinta": [
-        0.237,
-        0.225
-      ]
-    },
-    "investmining": {
-      "slug": "investmining",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "investmining.png",
-      "url": "https://investminingsanjuan.com.ar/",
-      "motivo": "render",
-      "w": 630,
-      "h": 78,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.026,
-        0.048
-      ]
-    },
-    "cravel": {
-      "slug": "cravel",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "cravel.png",
-      "url": "https://cravel.com.ar/",
-      "motivo": "render",
-      "w": 312,
-      "h": 96,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.102,
-        0.103
-      ]
-    },
-    "leotta": {
-      "slug": "leotta",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "leotta.png",
-      "url": "https://fatimaleotta.com/",
-      "motivo": "render",
-      "w": 447,
-      "h": 54,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.049,
-        0.007
-      ]
-    },
-    "nexus-talento-humano": {
-      "slug": "nexus-talento-humano",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "nexus-talento-humano.png",
-      "url": "https://nexustalentohumano.com.ar/img/nexus-emblema.png",
-      "motivo": "header-img",
-      "w": 145,
-      "h": 128,
-      "fmt": "png",
-      "puntos": 50,
-      "fondo": "claro",
-      "tinta": [
-        0.558,
-        0.329
-      ]
-    },
-    "potencial-capital-humano": {
-      "slug": "potencial-capital-humano",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "potencial-capital-humano.png",
-      "url": "https://www.potencial.com.ar/logo_recortado.webp",
-      "motivo": "manual",
-      "w": 110,
-      "h": 104,
-      "fmt": "webp",
-      "puntos": 1004,
-      "fondo": "claro",
-      "tinta": [
-        0.333,
-        0.858
-      ]
-    },
-    "centro-de-talentos": {
-      "slug": "centro-de-talentos",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "centro-de-talentos.png",
-      "url": "https://www.centrodetalentos.com.ar/logo.png",
-      "motivo": "manual",
-      "w": 512,
-      "h": 512,
-      "fmt": "png",
-      "puntos": 1010,
-      "fondo": "claro",
-      "tinta": [
-        0.506,
-        0.23
-      ]
-    },
-    "origen-empresarial": {
-      "slug": "origen-empresarial",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "origen-empresarial.png",
-      "url": "https://origenempresarial.com.ar/",
-      "motivo": "render",
-      "w": 420,
-      "h": 132,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.104,
-        0.026
-      ]
-    },
-    "compra-en-san-juan": {
-      "slug": "compra-en-san-juan",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "compra-en-san-juan.png",
-      "url": "https://www.compraensanjuan.com/img/logowhite_navbar.png",
-      "motivo": "manual",
-      "w": 127,
-      "h": 47,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark del encabezado (img/logowhite_navbar.png), blanco sobre transparente: va con placa oscura, su contexto nativo. El favicon es un cuadrado naranja con la marca y no se usa para no publicar un bloque."
-    },
-    "eisplus": {
-      "slug": "eisplus",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "eisplus.png",
-      "url": "https://eisplus.com.ar/",
-      "motivo": "manual",
-      "w": 640,
-      "h": 235,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "PNG embebido en base64 en el header del sitio (alt «eisplus»), extraído del HTML. Wordmark verde sobre transparente."
-    },
-    "metajuridico": {
-      "slug": "metajuridico",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "metajuridico.svg",
-      "url": "https://metajuridico.com/wp-content/uploads/2026/01/logo-footer.svg",
-      "motivo": "img-logo-svg",
-      "w": 205,
-      "h": 39,
-      "fmt": "svg",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "SVG del pie, 16 paths en blanco: va con placa oscura. El logo del header es un SVG de 9414×12060 (CorelDraw) que no sirve para la tarjeta."
-    },
-    "smart-fusion": {
-      "slug": "smart-fusion",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "smart-fusion.png",
-      "url": "https://horizons-cdn.hostinger.com/6045860c-2ad3-4674-b1e9-4ec3be2990c8/355c012de43ce59c2c8370bef2b73c35.jpg",
-      "motivo": "manual",
-      "w": 1149,
-      "h": 592,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "El header usa un JPEG cuadrado 1600×1600 con fondo navy; se recortó al bbox y se hizo transparente el fondo. Logo blanco, con placa oscura."
-    },
-    "sercom": {
-      "slug": "sercom",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "sercom.png",
-      "url": "https://sercommedia.com/images/logo.png",
-      "motivo": "img-logo",
-      "w": 1257,
-      "h": 730,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Logo blanco del header sobre transparente: va con placa oscura."
-    },
-    "mercado-san-juan": {
-      "slug": "mercado-san-juan",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "mercado-san-juan.png",
-      "url": "https://www.mercadosanjuan.ar/favicon-96x96.png",
-      "motivo": "favicon",
-      "w": 96,
-      "h": 96,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "El wordmark del header es la variante de Navidad (`msj-logo-navidad.svg`); se usa el favicon naranja de 96 px, que no depende de la temporada."
-    },
-    "move-san-juan": {
-      "slug": "move-san-juan",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "move-san-juan.webp",
-      "url": "https://cdn.epicentro.com.ar/brand/logo-move-fclaro.webp",
-      "motivo": "manual",
-      "w": 352,
-      "h": 179,
-      "fmt": "webp",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark para fondo claro del CDN de Epicentro, sobre transparente."
-    },
-    "nexel": {
-      "slug": "nexel",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "nexel.png",
-      "url": "https://www.nexel.ar/assets/img/logo.png",
-      "motivo": "img-logo",
-      "w": 442,
-      "h": 123,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark blanco del header sobre transparente: va con placa oscura."
-    },
-    "todo-envio": {
-      "slug": "todo-envio",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "todo-envio.png",
-      "url": "https://www.todoenvio.com.ar/logo-todo-envio.png",
-      "motivo": "img-logo",
-      "w": 2904,
-      "h": 1553,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Logo ilustrado del header, sobre fondo transparente; se usa completo."
-    },
-    "epicentro": {
-      "slug": "epicentro",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "epicentro.png",
-      "url": "https://epicentro.com.ar/images/logo-horizontal-white.png",
-      "motivo": "img-logo",
-      "w": 725,
-      "h": 193,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Logo horizontal blanco del header, sobre transparente: va con placa oscura."
-    },
-    "hrdev": {
-      "slug": "hrdev",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "hrdev.png",
-      "url": "https://www.hrdev.com.ar/logo/hrdev-oscuro.png",
-      "motivo": "img-logo",
-      "w": 1129,
-      "h": 241,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark oscuro del sitio, para fondo claro; sobre transparente."
-    },
-    "novaris": {
-      "slug": "novaris",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "novaris.png",
-      "url": "https://novaristecnologia.com/__l5e/assets-v1/7551ce31-f901-4217-a7f5-2258d04c18b9/novaris-horizontal-cyan.png",
-      "motivo": "img-logo",
-      "w": 558,
-      "h": 141,
-      "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.0
-      ],
-      "nota": "Wordmark horizontal cyan del header, sobre transparente: va con placa oscura."
-    },
-    "bilder": {
-      "slug": "bilder",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "bilder.svg",
-      "url": "https://mkptiendabilderar.vtexassets.com/assets/vtex/assets-builder/mkptiendabilderar.bilder/4.0.13/iconos/logo-bilder___1915da854d1309a00f82c1d0cd35ec2b.svg",
-      "motivo": "img-logo-svg",
-      "w": 159,
-      "h": 51,
-      "fmt": "svg",
-      "puntos": 113,
-      "fondo": "oscuro",
-      "tinta": [
-        0.044,
-        0.12
-      ]
-    },
-    "fluxs": {
-      "slug": "fluxs",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "fluxs.png",
-      "url": "https://fluxs.com.ar/logo-mark.png",
-      "motivo": "img-logo",
-      "w": 512,
-      "h": 427,
-      "fmt": "png",
-      "puntos": 60,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.356
-      ]
-    },
-    "vinos-directos-de-bodegas": {
-      "slug": "vinos-directos-de-bodegas",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": true,
-      "archivo": "vinos-directos-de-bodegas.png",
-      "url": "https://vinosdirectosdebodegas.com/wp-content/uploads/2022/09/vinosdirectos-05.png",
-      "motivo": "manual",
-      "w": 512,
-      "h": 197,
-      "fmt": "png",
-      "puntos": 1024,
-      "fondo": "oscuro",
-      "tinta": [
-        0.0,
-        0.183
-      ]
-    },
-    "mikant": {
-      "slug": "mikant",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "mikant.png",
-      "url": "https://mikant.com.ar/assets/img/logoBlanco.png",
-      "motivo": "manual",
-      "w": 321,
-      "h": 314,
-      "fmt": "png",
-      "puntos": 5093,
-      "fondo": "claro",
-      "tinta": [
-        0.078,
-        0.065
-      ]
-    },
-    "genesys": {
-      "slug": "genesys",
-      "estado": "ok",
-      "cert_ok": true,
-      "claro": false,
-      "archivo": "genesys.png",
-      "url": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png",
-      "motivo": "manual",
-      "w": 96,
-      "h": 96,
-      "fmt": "png",
-      "puntos": 1017,
-      "fondo": "claro",
-      "tinta": [
-        0.601,
-        0.724
-      ]
-    }
+ "version": "1.0",
+ "nota": "Logos obtenidos del sitio oficial de cada empresa y guardados en local (sin hotlink). Uso nominativo en la ficha; se retiran a pedido.",
+ "logos": {
+  "globalis": {
+   "slug": "globalis",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "globalis.png",
+   "url": "https://globalis-sa.com/wp-content/uploads/2025/09/logo-2.png",
+   "motivo": "img-logo",
+   "w": 624,
+   "h": 113,
+   "fmt": "png",
+   "puntos": 81,
+   "fondo": "oscuro",
+   "tinta": [
+    0.025,
+    0.11
+   ]
   },
-  "sin_logo": []
+  "possumus": {
+   "slug": "possumus",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "possumus.svg",
+   "url": "https://possumus.tech/images/logos/logoPossumus.svg",
+   "motivo": "manual",
+   "w": 181,
+   "h": 32,
+   "fmt": "svg",
+   "puntos": 1028,
+   "fondo": "claro",
+   "tinta": [
+    0.072,
+    0.052
+   ]
+  },
+  "solus": {
+   "slug": "solus",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "solus.svg",
+   "url": "https://solus.com.ar/wp-content/uploads/2019/06/logo-solus-color.svg",
+   "motivo": "json-ld",
+   "w": 271,
+   "h": 108,
+   "fmt": "svg",
+   "puntos": 78,
+   "fondo": "claro",
+   "tinta": [
+    0.117,
+    0.1
+   ]
+  },
+  "abstic": {
+   "slug": "abstic",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "abstic.png",
+   "url": "https://abstictecnologia.com/images/abstic-marca.png",
+   "motivo": "img-logo",
+   "w": 388,
+   "h": 517,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "claro",
+   "tinta": [
+    0.235,
+    0.053
+   ]
+  },
+  "runaid": {
+   "slug": "runaid",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "runaid.png",
+   "url": "https://www.runaid.com.ar/wp-content/uploads/2024/12/LogotipoBlanco-runaid-dos.png",
+   "motivo": "img-logo",
+   "w": 500,
+   "h": 121,
+   "fmt": "png",
+   "puntos": 95,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.111
+   ]
+  },
+  "case": {
+   "slug": "case",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "case.png",
+   "url": "https://casesa.com.ar/wp-content/uploads/2026/04/CASE-logo.webp",
+   "motivo": "img-logo",
+   "w": 977,
+   "h": 281,
+   "fmt": "webp",
+   "puntos": 99,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.121
+   ]
+  },
+  "minexus": {
+   "slug": "minexus",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "minexus.png",
+   "url": "https://minexus.net/apple-touch-icon.png",
+   "motivo": "apple-touch",
+   "w": 180,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 46,
+   "fondo": "claro",
+   "tinta": [
+    0.164,
+    0.888
+   ]
+  },
+  "interbrain": {
+   "slug": "interbrain",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "interbrain.svg",
+   "url": "https://interbrainco.com/wp-content/uploads/2024/07/interbrain-logo-header.svg",
+   "motivo": "manual",
+   "w": 231,
+   "h": 46,
+   "fmt": "svg",
+   "puntos": 1028,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.078
+   ]
+  },
+  "kafe": {
+   "slug": "kafe",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "kafe.png",
+   "url": "https://kafesistemas.com/wp-content/uploads/2025/11/logo-kafe-scaled.png",
+   "motivo": "json-ld",
+   "w": 2560,
+   "h": 948,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "claro",
+   "tinta": [
+    0.129,
+    0.076
+   ]
+  },
+  "tiemposoft": {
+   "slug": "tiemposoft",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "tiemposoft.png",
+   "url": "https://tiemposoft.com.ar/wp-content/uploads/2018/12/logo-tiempo.png",
+   "motivo": "img-logo",
+   "w": 200,
+   "h": 50,
+   "fmt": "png",
+   "puntos": 71,
+   "fondo": "claro",
+   "tinta": [
+    0.099,
+    0.088
+   ]
+  },
+  "emenube": {
+   "slug": "emenube",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "emenube.png",
+   "url": "https://www.emenube.com/gestion/public/assets/img/logos/logo_header_emenube_flotas.webp",
+   "motivo": "manual",
+   "w": 192,
+   "h": 150,
+   "fmt": "webp",
+   "puntos": 1020,
+   "fondo": "claro",
+   "tinta": [
+    0.714,
+    0.716
+   ]
+  },
+  "circli": {
+   "slug": "circli",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "circli.svg",
+   "url": "https://circli.app/icon.svg",
+   "motivo": "manual",
+   "w": 96,
+   "h": 80,
+   "fmt": "svg",
+   "puntos": 1014,
+   "fondo": "claro",
+   "tinta": [
+    0.395,
+    0.395
+   ]
+  },
+  "aureoinnova": {
+   "slug": "aureoinnova",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "aureoinnova.png",
+   "url": "https://aureoinnova.com",
+   "motivo": "render",
+   "w": 747,
+   "h": 108,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.028,
+    0.049
+   ]
+  },
+  "gpower": {
+   "slug": "gpower",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "gpower.png",
+   "url": "https://www.gpowersa.com/wp-content/uploads/2023/08/Logo-GPower.jpg",
+   "motivo": "json-ld",
+   "w": 1401,
+   "h": 356,
+   "fmt": "jpeg",
+   "puntos": 72,
+   "fondo": "claro",
+   "tinta": [
+    0.138,
+    0.23
+   ]
+  },
+  "mateware": {
+   "slug": "mateware",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "mateware.png",
+   "url": "https://mateware.com.ar/assets/img/matelogo.png",
+   "motivo": "manual",
+   "w": 800,
+   "h": 800,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "claro",
+   "tinta": [
+    0.732,
+    0.737
+   ]
+  },
+  "omnitronic": {
+   "slug": "omnitronic",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "omnitronic.png",
+   "url": "https://omnitronic-sa.com/wp-content/uploads/2023/05/footer-logo.png",
+   "motivo": "manual",
+   "w": 275,
+   "h": 75,
+   "fmt": "png",
+   "puntos": 1003,
+   "fondo": "oscuro",
+   "tinta": [
+    0.007,
+    0.099
+   ]
+  },
+  "thorus": {
+   "slug": "thorus",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "thorus.png",
+   "url": "https://thorus.com.ar/assets/image/logo.png",
+   "motivo": "manual",
+   "w": 90,
+   "h": 78,
+   "fmt": "png",
+   "puntos": 1003,
+   "fondo": "claro",
+   "tinta": [
+    0.235,
+    0.242
+   ]
+  },
+  "beclever": {
+   "slug": "beclever",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "beclever.svg",
+   "url": "https://beclevercorp.com/wp-content/uploads/2023/09/LOGO-HORIZONTAL.svg",
+   "motivo": "img-logo-svg",
+   "w": 263,
+   "h": 110,
+   "fmt": "svg",
+   "puntos": 99,
+   "fondo": "claro",
+   "tinta": [
+    0.057,
+    0.054
+   ]
+  },
+  "underc0de": {
+   "slug": "underc0de",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "underc0de.png",
+   "url": "https://underc0de.org/assets/marca/logos/PULPO%20BLANCO%20Arreglado.png",
+   "motivo": "json-ld",
+   "w": 4961,
+   "h": 5079,
+   "fmt": "png",
+   "puntos": 60,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.368
+   ]
+  },
+  "electrosof": {
+   "slug": "electrosof",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "electrosof.png",
+   "url": "https://tienda.electrosof.com.ar/wp-content/uploads/2021/01/logoiso.png",
+   "motivo": "json-ld",
+   "w": 200,
+   "h": 67,
+   "fmt": "png",
+   "puntos": 53,
+   "fondo": "claro",
+   "tinta": [
+    0.077,
+    0.138
+   ]
+  },
+  "onpower": {
+   "slug": "onpower",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "onpower.png",
+   "url": "https://onpower.ar/assets/img/logo.png",
+   "motivo": "img-logo",
+   "w": 380,
+   "h": 122,
+   "fmt": "png",
+   "puntos": 81,
+   "fondo": "claro",
+   "tinta": [
+    0.073,
+    0.051
+   ]
+  },
+  "intersat": {
+   "slug": "intersat",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "intersat.png",
+   "url": "https://intersatargentina.com/wp-content/uploads/2023/03/isologo-1.png",
+   "motivo": "manual",
+   "w": 335,
+   "h": 91,
+   "fmt": "png",
+   "puntos": 1003,
+   "fondo": "claro",
+   "tinta": [
+    0.104,
+    0.087
+   ]
+  },
+  "promatix": {
+   "slug": "promatix",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "promatix.svg",
+   "url": "https://promatix.com.ar/wp-content/uploads/2022/08/promatix-logo.svg",
+   "motivo": "img-logo-svg",
+   "w": 298,
+   "h": 136,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.136,
+    0.112
+   ]
+  },
+  "asistel": {
+   "slug": "asistel",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "asistel.png",
+   "url": "https://asistel.com.ar/wp-content/uploads/2021/09/cropped-logon2-180x180.png",
+   "motivo": "apple-touch",
+   "w": 180,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 46,
+   "fondo": "claro",
+   "tinta": [
+    0.219,
+    0.222
+   ]
+  },
+  "artori": {
+   "slug": "artori",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "artori.png",
+   "url": "https://artori.com.ar/logos/artori-logo-white.png",
+   "motivo": "img-logo",
+   "w": 912,
+   "h": 256,
+   "fmt": "png",
+   "puntos": 99,
+   "fondo": "oscuro",
+   "tinta": [
+    0.031,
+    0.089
+   ]
+  },
+  "raona": {
+   "slug": "raona",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "raona.png",
+   "url": "https://raona.com/wp-content/uploads/2023/03/logo-raona-blanco.png",
+   "motivo": "manual",
+   "w": 2560,
+   "h": 1440,
+   "fmt": "png",
+   "puntos": 1024,
+   "fondo": "oscuro",
+   "tinta": [
+    0.001,
+    0.149
+   ]
+  },
+  "linkup": {
+   "slug": "linkup",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "linkup.svg",
+   "url": "https://linkupgroup.com.ar/resources/brand.svg",
+   "motivo": "manual",
+   "w": 178,
+   "h": 82,
+   "fmt": "svg",
+   "puntos": 1014,
+   "fondo": "claro",
+   "tinta": [
+    0.177,
+    0.169
+   ]
+  },
+  "midas": {
+   "slug": "midas",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "midas.svg",
+   "url": "https://midasconsultores.com/wp-content/uploads/2022/11/logo-header.svg",
+   "motivo": "manual",
+   "w": 121,
+   "h": 35,
+   "fmt": "svg",
+   "puntos": 1014,
+   "fondo": "claro",
+   "tinta": [
+    0.098,
+    0.094
+   ]
+  },
+  "gestioo": {
+   "slug": "gestioo",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "gestioo.svg",
+   "url": "https://gestioo.com/assets/img/logo_blanco.svg",
+   "motivo": "img-logo-svg",
+   "w": 557,
+   "h": 109,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.09
+   ]
+  },
+  "inwork": {
+   "slug": "inwork",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "inwork.png",
+   "url": "https://inwork.com.ar/wp-content/uploads/2024/07/logo-en-blanco-fondo-transp2.png",
+   "motivo": "img-logo",
+   "w": 200,
+   "h": 79,
+   "fmt": "png",
+   "puntos": 78,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.104
+   ]
+  },
+  "dams": {
+   "slug": "dams",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "dams.png",
+   "url": "https://dams.com.ar/wp-content/uploads/2024/09/logo-DAMS.png",
+   "motivo": "json-ld",
+   "w": 1080,
+   "h": 1080,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "oscuro",
+   "tinta": [
+    0.865,
+    0.111
+   ]
+  },
+  "nitro2": {
+   "slug": "nitro2",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "nitro2.png",
+   "url": "https://nitro2.com.ar/",
+   "motivo": "render",
+   "w": 645,
+   "h": 126,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.02,
+    0.1
+   ]
+  },
+  "alfa-digital": {
+   "slug": "alfa-digital",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "alfa-digital.png",
+   "url": "original entregado por Eze (datos/Logos originales/AlfaDigital.png)",
+   "motivo": "manual",
+   "w": 642,
+   "h": 57,
+   "fmt": "png",
+   "puntos": 0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark completo (símbolo + ALFA DIGITAL) del archivo original, recortado con transparencia. Símbolo #CAA621, texto #B5B395."
+  },
+  "cat-technologies": {
+   "slug": "cat-technologies",
+   "estado": "ok",
+   "cert_ok": true,
+   "intentos": [],
+   "claro": true,
+   "archivo": "cat-technologies.png",
+   "url": "https://cat-technologies.com/",
+   "motivo": "render",
+   "w": 531,
+   "h": 96,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.021,
+    0.065
+   ]
+  },
+  "arido-software": {
+   "slug": "arido-software",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "arido-software.svg",
+   "url": "https://www.aridosoftware.com/assets/image/logo-primary.svg",
+   "motivo": "img-logo-svg",
+   "w": 196,
+   "h": 78,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.177,
+    0.134
+   ]
+  },
+  "gpf-soluciones": {
+   "slug": "gpf-soluciones",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "gpf-soluciones.png",
+   "url": "https://gpf-soluciones.com.ar/wp-content/uploads/2016/11/cropped-logo-web.png",
+   "motivo": "img-logo",
+   "w": 100,
+   "h": 48,
+   "fmt": "png",
+   "puntos": 71,
+   "fondo": "claro",
+   "tinta": [
+    0.157,
+    0.157
+   ]
+  },
+  "coradir": {
+   "slug": "coradir",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "coradir.png",
+   "url": "https://coradir.com.ar/design/home/logo-coradir.webp",
+   "motivo": "json-ld",
+   "w": 344,
+   "h": 69,
+   "fmt": "webp",
+   "puntos": 67,
+   "fondo": "oscuro",
+   "tinta": [
+    0.003,
+    0.067
+   ]
+  },
+  "mercadolibre": {
+   "slug": "mercadolibre",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "mercadolibre.png",
+   "url": "https://http2.mlstatic.com/static/org-img/homesnw/mercado-libre.png",
+   "motivo": "json-ld",
+   "w": 200,
+   "h": 200,
+   "fmt": "png",
+   "puntos": 60,
+   "fondo": "claro",
+   "tinta": [
+    0.262,
+    0.922
+   ]
+  },
+  "alantia": {
+   "slug": "alantia",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "alantia.png",
+   "url": "https://www.alantia.com.ar/en/assets/images/logo.png",
+   "motivo": "manual",
+   "w": 2359,
+   "h": 1119,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "oscuro",
+   "tinta": [
+    0.002,
+    0.112
+   ]
+  },
+  "srk-consulting": {
+   "slug": "srk-consulting",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "srk-consulting.png",
+   "url": "https://cdn-web-content.srk.com/upload/custompageimages/logos/SRK-Logo-trademark-mobile.webp",
+   "motivo": "img-logo",
+   "w": 410,
+   "h": 114,
+   "fmt": "webp",
+   "puntos": 81,
+   "fondo": "claro",
+   "tinta": [
+    0.104,
+    0.105
+   ]
+  },
+  "gmo-solutions": {
+   "slug": "gmo-solutions",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "gmo-solutions.png",
+   "url": "https://gmosolutions.com.ar/img/logo-gmo.png",
+   "motivo": "json-ld",
+   "w": 1598,
+   "h": 219,
+   "fmt": "png",
+   "puntos": 60,
+   "fondo": "claro",
+   "tinta": [
+    0.055,
+    0.059
+   ]
+  },
+  "wes": {
+   "slug": "wes",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "wes.png",
+   "url": "https://www.wes-it.com/logo.png",
+   "motivo": "img-logo",
+   "w": 1024,
+   "h": 304,
+   "fmt": "png",
+   "puntos": 85,
+   "fondo": "claro",
+   "tinta": [
+    0.168,
+    0.159
+   ]
+  },
+  "nodos": {
+   "slug": "nodos",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "nodos.png",
+   "url": "https://nodoshub.com/assets/logo%20secundario-08-BL6dglAl.png",
+   "motivo": "manual",
+   "w": 2021,
+   "h": 432,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "oscuro",
+   "tinta": [
+    0.034,
+    0.087
+   ]
+  },
+  "infocontrol": {
+   "slug": "infocontrol",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "infocontrol.png",
+   "url": "https://www.infocontrolweb.com/static/img/infocontrol.png",
+   "motivo": "img-logo",
+   "w": 2299,
+   "h": 531,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.048
+   ]
+  },
+  "sammaweb": {
+   "slug": "sammaweb",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "sammaweb.png",
+   "url": "https://sammaweb.com/wp-content/plugins/sammaweb-home/sitio/assets/img/logo-sammaweb-blanco.png.webp",
+   "motivo": "img-logo",
+   "w": 914,
+   "h": 207,
+   "fmt": "webp",
+   "puntos": 99,
+   "fondo": "oscuro",
+   "tinta": [
+    0.004,
+    0.091
+   ]
+  },
+  "yoca-tech": {
+   "slug": "yoca-tech",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "yoca-tech.png",
+   "url": "https://yocatech.com/images/yocatech.png",
+   "motivo": "img-logo",
+   "w": 1600,
+   "h": 473,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "claro",
+   "tinta": [
+    0.112,
+    0.253
+   ]
+  },
+  "io-conexion-total": {
+   "slug": "io-conexion-total",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "io-conexion-total.svg",
+   "url": "https://ioconexiontotal.com/wp-content/uploads/2024/11/Asset-4.svg",
+   "motivo": "json-ld",
+   "w": 926,
+   "h": 702,
+   "fmt": "svg",
+   "puntos": 64,
+   "fondo": "claro",
+   "tinta": [
+    0.273,
+    0.267
+   ]
+  },
+  "folcode": {
+   "slug": "folcode",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "folcode.svg",
+   "url": "https://resources.bridgenext.com/wp-content/uploads/2026/02/Bridgenext-with-tagline.svg",
+   "motivo": "img-logo-svg",
+   "w": 5625,
+   "h": 1250,
+   "fmt": "svg",
+   "puntos": 99,
+   "fondo": "claro",
+   "tinta": [
+    0.078,
+    0.026
+   ]
+  },
+  "wispro": {
+   "slug": "wispro",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "wispro.png",
+   "url": "https://www.wispro.co/wp-content/uploads/2026/04/wispro-by-ixc-soft.webp",
+   "motivo": "json-ld",
+   "w": 401,
+   "h": 130,
+   "fmt": "webp",
+   "puntos": 70,
+   "fondo": "oscuro",
+   "tinta": [
+    0.039,
+    0.065
+   ]
+  },
+  "globant": {
+   "slug": "globant",
+   "estado": "ok",
+   "archivo": "globant.svg",
+   "url": "https://stayrelevant.globant.com/wp-content/uploads/2022/03/logo-globant.svg",
+   "w": 249,
+   "h": 49,
+   "fmt": "svg",
+   "motivo": "manual",
+   "fondo": "claro",
+   "tinta": [
+    0.084,
+    0.052
+   ]
+  },
+  "goschool": {
+   "slug": "goschool",
+   "estado": "ok",
+   "archivo": "goschool.svg",
+   "url": "https://www.colegium.com.ar/wp-content/uploads/sites/2/2024/02/logo_colegium_white-no_slogan.svg",
+   "w": 209,
+   "h": 96,
+   "fmt": "svg",
+   "motivo": "manual",
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.166
+   ]
+  },
+  "powersis": {
+   "slug": "powersis",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "powersis.png",
+   "url": "https://powersis.com.ar/wp-content/uploads/2019/12/Powersis-logo.png",
+   "motivo": "img-logo",
+   "w": 500,
+   "h": 79,
+   "fmt": "png",
+   "puntos": 92,
+   "fondo": "claro",
+   "tinta": [
+    0.098,
+    0.074
+   ]
+  },
+  "itc-soluciones": {
+   "slug": "itc-soluciones",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "itc-soluciones.png",
+   "url": "https://itcsoluciones.com.ar/assets/images/logo-icon.png",
+   "motivo": "manual",
+   "w": 284,
+   "h": 216,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "claro",
+   "tinta": [
+    0.391,
+    0.361
+   ]
+  },
+  "cuencotech": {
+   "slug": "cuencotech",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "cuencotech.png",
+   "url": "https://cuencotech.com/assets/images/logo.png",
+   "motivo": "json-ld",
+   "w": 153,
+   "h": 69,
+   "fmt": "png",
+   "puntos": 53,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.124
+   ]
+  },
+  "cerebro-curioso": {
+   "slug": "cerebro-curioso",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "cerebro-curioso.png",
+   "url": "https://cerebrocurioso.com.ar/wp-content/uploads/2022/10/cerebro-curioso-logo-blanco.png",
+   "motivo": "img-logo",
+   "w": 501,
+   "h": 170,
+   "fmt": "png",
+   "puntos": 95,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.102
+   ]
+  },
+  "quienvino": {
+   "slug": "quienvino",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "quienvino.svg",
+   "url": "https://www.quienvino.com/wp-content/uploads/2024/03/QuienVino_QV_empresas_business_recursos-humanos_human-resources_brand-logo-iso.svg",
+   "motivo": "img-logo-svg",
+   "w": 260,
+   "h": 55,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "oscuro",
+   "tinta": [
+    0.05,
+    0.048
+   ]
+  },
+  "administranet": {
+   "slug": "administranet",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "administranet.svg",
+   "url": "https://administranet.com.ar/img/logo-administranet-negativo.svg",
+   "motivo": "img-logo-svg",
+   "w": 200,
+   "h": 40,
+   "fmt": "svg",
+   "puntos": 88,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.069
+   ]
+  },
+  "pxsol": {
+   "slug": "pxsol",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "pxsol.png",
+   "url": "https://www.pxsol.com/pxsol-logo-color.png",
+   "motivo": "json-ld",
+   "w": 378,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "claro",
+   "tinta": [
+    0.131,
+    0.042
+   ]
+  },
+  "asf": {
+   "slug": "asf",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "asf.png",
+   "url": "https://asf.ar/apple-touch-icon.png",
+   "motivo": "apple-touch",
+   "w": 180,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 46,
+   "fondo": "claro",
+   "tinta": [
+    0.922,
+    0.071
+   ]
+  },
+  "core-desarrollos": {
+   "slug": "core-desarrollos",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "core-desarrollos.png",
+   "url": "https://www.coredes.com.ar/public/assets/logo-isotipo.png",
+   "motivo": "manual",
+   "w": 290,
+   "h": 188,
+   "fmt": "png",
+   "puntos": 1006,
+   "fondo": "claro",
+   "tinta": [
+    0.312,
+    0.309
+   ]
+  },
+  "on-blocks": {
+   "slug": "on-blocks",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "on-blocks.svg",
+   "url": "https://www.on-blocks.com/assets/logo-oscuro.svg",
+   "motivo": "img-logo-svg",
+   "w": 448,
+   "h": 128,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.075,
+    0.085
+   ]
+  },
+  "code-first-lab": {
+   "slug": "code-first-lab",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "code-first-lab.png",
+   "url": "https://www.codefirstlab.com/favicon.ico",
+   "motivo": "icon",
+   "w": 256,
+   "h": 256,
+   "fmt": "ico",
+   "puntos": 40,
+   "fondo": "claro",
+   "tinta": [
+    0.435,
+    0.479
+   ]
+  },
+  "scubalight-studios": {
+   "slug": "scubalight-studios",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "scubalight-studios.png",
+   "url": "https://firebasestorage.googleapis.com/v0/b/studio-4821949847-ebaa4.firebasestorage.app/o/Public%2FLogoScuba_01.png?alt=media",
+   "motivo": "img-logo",
+   "w": 962,
+   "h": 267,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.104
+   ]
+  },
+  "sequre": {
+   "slug": "sequre",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "sequre.png",
+   "url": "https://sequre.com.ar/images/logo.png",
+   "motivo": "img-logo",
+   "w": 224,
+   "h": 70,
+   "fmt": "png",
+   "puntos": 53,
+   "fondo": "claro",
+   "tinta": [
+    0.11,
+    0.095
+   ]
+  },
+  "holos": {
+   "slug": "holos",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "holos.svg",
+   "url": "https://holos-consulting.com/wp-content/uploads/2023/08/holos-consulting-2023.svg",
+   "motivo": "img-logo-svg",
+   "w": 992,
+   "h": 295,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.086,
+    0.07
+   ]
+  },
+  "corpora": {
+   "slug": "corpora",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "corpora.png",
+   "url": "https://www.somoscorpora.com/favicon.ico",
+   "motivo": "icon",
+   "w": 59,
+   "h": 59,
+   "fmt": "png",
+   "puntos": 16,
+   "fondo": "claro",
+   "tinta": [
+    0.348,
+    0.337
+   ]
+  },
+  "acaciasec": {
+   "slug": "acaciasec",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "acaciasec.png",
+   "url": "https://acaciasec.io/acaciasec-logoprincipal.png",
+   "motivo": "json-ld",
+   "w": 3585,
+   "h": 582,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "oscuro",
+   "tinta": [
+    0.018,
+    0.086
+   ]
+  },
+  "agp-rod": {
+   "slug": "agp-rod",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "agp-rod.png",
+   "url": "https://solutionshub.com.ar/website/images/logoAgp2.png",
+   "motivo": "img-logo",
+   "w": 484,
+   "h": 197,
+   "fmt": "png",
+   "puntos": 85,
+   "fondo": "claro",
+   "tinta": [
+    0.128,
+    0.082
+   ]
+  },
+  "equilybrio": {
+   "slug": "equilybrio",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "equilybrio.png",
+   "url": "https://www.equilybrio.ar/eqg-plateado.webp?v=mw54w2t1",
+   "motivo": "img-logo",
+   "w": 480,
+   "h": 119,
+   "fmt": "webp",
+   "puntos": 95,
+   "fondo": "claro",
+   "tinta": [
+    0.072,
+    0.09
+   ]
+  },
+  "encalle": {
+   "slug": "encalle",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "encalle.svg",
+   "url": "https://encalle.com/assets/img/logo-encalle-oscuro.svg",
+   "motivo": "img-logo-svg",
+   "w": 200,
+   "h": 204,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.398,
+    0.0
+   ]
+  },
+  "mimic-games": {
+   "slug": "mimic-games",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "mimic-games.png",
+   "url": "https://mimicgames.com/images/brand.png?crc=4062201039",
+   "motivo": "manual",
+   "w": 172,
+   "h": 65,
+   "fmt": "png",
+   "puntos": 1003,
+   "fondo": "claro",
+   "tinta": [
+    0.197,
+    0.212
+   ]
+  },
+  "plataforma-ras": {
+   "slug": "plataforma-ras",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "plataforma-ras.png",
+   "url": "https://plataforma-ras.com/wp-content/themes/plataforma-ras-2026/assets/img/ras-logo-blanco.png",
+   "motivo": "manual",
+   "w": 512,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.084,
+    0.206
+   ]
+  },
+  "nomade-soft": {
+   "slug": "nomade-soft",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "nomade-soft.svg",
+   "url": "https://site.nomadesoft.com.ar/wp-content/uploads/2024/06/Logo-Nomade.svg",
+   "motivo": "img-logo-svg",
+   "w": 482,
+   "h": 306,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.171,
+    0.192
+   ]
+  },
+  "biobox": {
+   "slug": "biobox",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "biobox.png",
+   "url": "https://bioboxmed.com/site/wp-content/uploads/2024/08/BioboxMed-centrado-sombra.png",
+   "motivo": "manual",
+   "w": 512,
+   "h": 403,
+   "fmt": "png",
+   "puntos": 0,
+   "fondo": "claro",
+   "tinta": [
+    0.252,
+    0.23
+   ]
+  },
+  "col-sa": {
+   "slug": "col-sa",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "col-sa.png",
+   "url": "https://colsa.com.ar/logo192.png",
+   "motivo": "apple-touch",
+   "w": 192,
+   "h": 192,
+   "fmt": "png",
+   "puntos": 46,
+   "fondo": "claro",
+   "tinta": [
+    0.368,
+    0.379
+   ]
+  },
+  "acp-sistemas": {
+   "slug": "acp-sistemas",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "acp-sistemas.png",
+   "url": "https://www.acpsistemas.com.ar/SitioACP/static/Resources/acp_logo_blanco.png",
+   "motivo": "manual",
+   "w": 512,
+   "h": 238,
+   "fmt": "png",
+   "puntos": 0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.096,
+    0.133
+   ]
+  },
+  "vib3": {
+   "slug": "vib3",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "vib3.png",
+   "url": "datos/Logos originales/vib3.png",
+   "motivo": "manual",
+   "w": 171,
+   "h": 66,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.659,
+    0.186
+   ],
+   "nota": "Archivo original de la empresa que entregó Eze (datos/Logos originales/vib3.png). Fondo oscuro recortado a transparente y bbox; el logo del sitio es un SVG inline con el wordmark en blanco, invisible sobre tarjeta clara."
+  },
+  "cuyit": {
+   "slug": "cuyit",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "cuyit.png",
+   "url": "https://www.cuyit.com/apple-touch-icon.png",
+   "motivo": "apple-touch",
+   "w": 180,
+   "h": 180,
+   "fmt": "png",
+   "puntos": 46,
+   "fondo": "oscuro",
+   "tinta": [
+    0.881,
+    0.901
+   ],
+   "nota": "El apple-touch-icon es un cuadrado opaco negro con las letras en blanco: va con placa oscura para que el cuadrado desaparezca y queden las letras, igual que DAMS. Medición: 88 % de tinta oscura sobre claro y 90 % sobre oscuro."
+  },
+  "avantti": {
+   "slug": "avantti",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "avantti.png",
+   "url": "https://avantti.com.ar/thumbnail_logo.png",
+   "motivo": "manual",
+   "w": 390,
+   "h": 80,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "claro",
+   "tinta": [
+    0.289,
+    0.289
+   ]
+  },
+  "mineracatch": {
+   "slug": "mineracatch",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "mineracatch.png",
+   "url": "https://www.mineracatch.com/wp-content/uploads/2026/07/mineramatch-icono-96.png",
+   "motivo": "json-ld",
+   "w": 96,
+   "h": 96,
+   "fmt": "png",
+   "puntos": 53,
+   "fondo": "claro",
+   "tinta": [
+    0.234,
+    0.209
+   ]
+  },
+  "domestique": {
+   "slug": "domestique",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "domestique.png",
+   "url": "https://www.domestique.com.ar/assets/logo-banner-small-BLRar3Vi.png",
+   "motivo": "manual",
+   "w": 284,
+   "h": 110,
+   "fmt": "png",
+   "puntos": 990,
+   "fondo": "claro",
+   "tinta": [
+    0.107,
+    0.104
+   ]
+  },
+  "obraq": {
+   "slug": "obraq",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "obraq.svg",
+   "url": "https://www.obraq.com/img/obraq-logo-horizontal.svg?dpl=dpl_EGejm4UvivSmxzVgwqAFzqXFYoJC",
+   "motivo": "img-logo-svg",
+   "w": 536,
+   "h": 158,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.094,
+    0.081
+   ]
+  },
+  "yendly": {
+   "slug": "yendly",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "yendly.png",
+   "url": "https://yendly.com/",
+   "motivo": "render",
+   "w": 312,
+   "h": 144,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.142,
+    0.045
+   ]
+  },
+  "quorum": {
+   "slug": "quorum",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "quorum.svg",
+   "url": "https://quorumholdingtech.com/assets/Quorum_Holding_Tech_San_Juan_Tecnologia_Logo.svg",
+   "motivo": "img-logo-svg",
+   "w": 260,
+   "h": 66,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "claro",
+   "tinta": [
+    0.08,
+    0.0
+   ]
+  },
+  "aserto": {
+   "slug": "aserto",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "aserto.png",
+   "url": "https://asertoweb.com/wp-content/uploads/2025/07/Logo-Aserto-Horizontal.png",
+   "motivo": "json-ld",
+   "w": 500,
+   "h": 167,
+   "fmt": "png",
+   "puntos": 70,
+   "fondo": "claro",
+   "tinta": [
+    0.108,
+    0.11
+   ]
+  },
+  "elevate": {
+   "slug": "elevate",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "elevate.svg",
+   "url": "https://elevatemas.io/marca/elevate-horizontal-crema.svg",
+   "motivo": "manual",
+   "w": 1554,
+   "h": 174,
+   "fmt": "svg",
+   "puntos": 1028,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.051
+   ]
+  },
+  "kahu": {
+   "slug": "kahu",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "kahu.png",
+   "url": "https://cxfkwzyymscdtgthqznh.supabase.co/storage/v1/object/public/branding/isologo%20kahuapp.png",
+   "motivo": "icon",
+   "w": 500,
+   "h": 500,
+   "fmt": "png",
+   "puntos": 44,
+   "fondo": "claro",
+   "tinta": [
+    0.418,
+    0.421
+   ]
+  },
+  "industriafutura": {
+   "slug": "industriafutura",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "industriafutura.png",
+   "url": "https://industriafutura.com.ar/images/logo-industria-futura.png",
+   "motivo": "json-ld",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "puntos": 74,
+   "fondo": "claro",
+   "tinta": [
+    0.261,
+    0.922
+   ]
+  },
+  "agritech": {
+   "slug": "agritech",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "agritech.png",
+   "url": "https://agritech.ar/logo_header.webp",
+   "motivo": "manual",
+   "w": 2048,
+   "h": 2048,
+   "fmt": "webp",
+   "puntos": 1010,
+   "fondo": "claro",
+   "tinta": [
+    0.237,
+    0.225
+   ]
+  },
+  "investmining": {
+   "slug": "investmining",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "investmining.png",
+   "url": "https://investminingsanjuan.com.ar/",
+   "motivo": "render",
+   "w": 630,
+   "h": 78,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.026,
+    0.048
+   ]
+  },
+  "cravel": {
+   "slug": "cravel",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "cravel.png",
+   "url": "https://cravel.com.ar/",
+   "motivo": "render",
+   "w": 312,
+   "h": 96,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.102,
+    0.103
+   ]
+  },
+  "leotta": {
+   "slug": "leotta",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "leotta.png",
+   "url": "https://fatimaleotta.com/",
+   "motivo": "render",
+   "w": 447,
+   "h": 54,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.049,
+    0.007
+   ]
+  },
+  "nexus-talento-humano": {
+   "slug": "nexus-talento-humano",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "nexus-talento-humano.png",
+   "url": "https://nexustalentohumano.com.ar/img/nexus-emblema.png",
+   "motivo": "header-img",
+   "w": 145,
+   "h": 128,
+   "fmt": "png",
+   "puntos": 50,
+   "fondo": "claro",
+   "tinta": [
+    0.558,
+    0.329
+   ]
+  },
+  "potencial-capital-humano": {
+   "slug": "potencial-capital-humano",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "potencial-capital-humano.png",
+   "url": "https://www.potencial.com.ar/logo_recortado.webp",
+   "motivo": "manual",
+   "w": 110,
+   "h": 104,
+   "fmt": "webp",
+   "puntos": 1004,
+   "fondo": "claro",
+   "tinta": [
+    0.333,
+    0.858
+   ]
+  },
+  "centro-de-talentos": {
+   "slug": "centro-de-talentos",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "centro-de-talentos.png",
+   "url": "https://www.centrodetalentos.com.ar/logo.png",
+   "motivo": "manual",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "puntos": 1010,
+   "fondo": "claro",
+   "tinta": [
+    0.506,
+    0.23
+   ]
+  },
+  "origen-empresarial": {
+   "slug": "origen-empresarial",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "origen-empresarial.png",
+   "url": "https://origenempresarial.com.ar/",
+   "motivo": "render",
+   "w": 420,
+   "h": 132,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.104,
+    0.026
+   ]
+  },
+  "compra-en-san-juan": {
+   "slug": "compra-en-san-juan",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "compra-en-san-juan.png",
+   "url": "https://www.compraensanjuan.com/img/logowhite_navbar.png",
+   "motivo": "manual",
+   "w": 127,
+   "h": 47,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark del encabezado (img/logowhite_navbar.png), blanco sobre transparente: va con placa oscura, su contexto nativo. El favicon es un cuadrado naranja con la marca y no se usa para no publicar un bloque."
+  },
+  "eisplus": {
+   "slug": "eisplus",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "eisplus.png",
+   "url": "https://eisplus.com.ar/",
+   "motivo": "manual",
+   "w": 640,
+   "h": 235,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "PNG embebido en base64 en el header del sitio (alt «eisplus»), extraído del HTML. Wordmark verde sobre transparente."
+  },
+  "metajuridico": {
+   "slug": "metajuridico",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "metajuridico.svg",
+   "url": "https://metajuridico.com/wp-content/uploads/2026/01/logo-footer.svg",
+   "motivo": "img-logo-svg",
+   "w": 205,
+   "h": 39,
+   "fmt": "svg",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "SVG del pie, 16 paths en blanco: va con placa oscura. El logo del header es un SVG de 9414×12060 (CorelDraw) que no sirve para la tarjeta."
+  },
+  "smart-fusion": {
+   "slug": "smart-fusion",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "smart-fusion.png",
+   "url": "https://horizons-cdn.hostinger.com/6045860c-2ad3-4674-b1e9-4ec3be2990c8/355c012de43ce59c2c8370bef2b73c35.jpg",
+   "motivo": "manual",
+   "w": 1149,
+   "h": 592,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "El header usa un JPEG cuadrado 1600×1600 con fondo navy; se recortó al bbox y se hizo transparente el fondo. Logo blanco, con placa oscura."
+  },
+  "sercom": {
+   "slug": "sercom",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "sercom.png",
+   "url": "https://sercommedia.com/images/logo.png",
+   "motivo": "img-logo",
+   "w": 1257,
+   "h": 730,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Logo blanco del header sobre transparente: va con placa oscura."
+  },
+  "mercado-san-juan": {
+   "slug": "mercado-san-juan",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "mercado-san-juan.png",
+   "url": "https://www.mercadosanjuan.ar/favicon-96x96.png",
+   "motivo": "favicon",
+   "w": 96,
+   "h": 96,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "El wordmark del header es la variante de Navidad (`msj-logo-navidad.svg`); se usa el favicon naranja de 96 px, que no depende de la temporada."
+  },
+  "move-san-juan": {
+   "slug": "move-san-juan",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "move-san-juan.webp",
+   "url": "https://cdn.epicentro.com.ar/brand/logo-move-fclaro.webp",
+   "motivo": "manual",
+   "w": 352,
+   "h": 179,
+   "fmt": "webp",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark para fondo claro del CDN de Epicentro, sobre transparente."
+  },
+  "nexel": {
+   "slug": "nexel",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "nexel.png",
+   "url": "https://www.nexel.ar/assets/img/logo.png",
+   "motivo": "img-logo",
+   "w": 442,
+   "h": 123,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark blanco del header sobre transparente: va con placa oscura."
+  },
+  "todo-envio": {
+   "slug": "todo-envio",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "todo-envio.png",
+   "url": "https://www.todoenvio.com.ar/logo-todo-envio.png",
+   "motivo": "img-logo",
+   "w": 2904,
+   "h": 1553,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Logo ilustrado del header, sobre fondo transparente; se usa completo."
+  },
+  "epicentro": {
+   "slug": "epicentro",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "epicentro.png",
+   "url": "https://epicentro.com.ar/images/logo-horizontal-white.png",
+   "motivo": "img-logo",
+   "w": 725,
+   "h": 193,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Logo horizontal blanco del header, sobre transparente: va con placa oscura."
+  },
+  "hrdev": {
+   "slug": "hrdev",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "hrdev.png",
+   "url": "https://www.hrdev.com.ar/logo/hrdev-oscuro.png",
+   "motivo": "img-logo",
+   "w": 1129,
+   "h": 241,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "claro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark oscuro del sitio, para fondo claro; sobre transparente."
+  },
+  "novaris": {
+   "slug": "novaris",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "novaris.png",
+   "url": "https://novaristecnologia.com/__l5e/assets-v1/7551ce31-f901-4217-a7f5-2258d04c18b9/novaris-horizontal-cyan.png",
+   "motivo": "img-logo",
+   "w": 558,
+   "h": 141,
+   "fmt": "png",
+   "puntos": 1000.0,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.0
+   ],
+   "nota": "Wordmark horizontal cyan del header, sobre transparente: va con placa oscura."
+  },
+  "bilder": {
+   "slug": "bilder",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "bilder.svg",
+   "url": "https://mkptiendabilderar.vtexassets.com/assets/vtex/assets-builder/mkptiendabilderar.bilder/4.0.13/iconos/logo-bilder___1915da854d1309a00f82c1d0cd35ec2b.svg",
+   "motivo": "img-logo-svg",
+   "w": 159,
+   "h": 51,
+   "fmt": "svg",
+   "puntos": 113,
+   "fondo": "oscuro",
+   "tinta": [
+    0.044,
+    0.12
+   ]
+  },
+  "fluxs": {
+   "slug": "fluxs",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "fluxs.png",
+   "url": "https://fluxs.com.ar/logo-mark.png",
+   "motivo": "img-logo",
+   "w": 512,
+   "h": 427,
+   "fmt": "png",
+   "puntos": 60,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.356
+   ]
+  },
+  "vinos-directos-de-bodegas": {
+   "slug": "vinos-directos-de-bodegas",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": true,
+   "archivo": "vinos-directos-de-bodegas.png",
+   "url": "https://vinosdirectosdebodegas.com/wp-content/uploads/2022/09/vinosdirectos-05.png",
+   "motivo": "manual",
+   "w": 512,
+   "h": 197,
+   "fmt": "png",
+   "puntos": 1024,
+   "fondo": "oscuro",
+   "tinta": [
+    0.0,
+    0.183
+   ]
+  },
+  "mikant": {
+   "slug": "mikant",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "mikant.png",
+   "url": "https://mikant.com.ar/assets/img/logoBlanco.png",
+   "motivo": "manual",
+   "w": 321,
+   "h": 314,
+   "fmt": "png",
+   "puntos": 5093,
+   "fondo": "claro",
+   "tinta": [
+    0.078,
+    0.065
+   ]
+  },
+  "genesys": {
+   "slug": "genesys",
+   "estado": "ok",
+   "cert_ok": true,
+   "claro": false,
+   "archivo": "genesys.png",
+   "url": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png",
+   "motivo": "manual",
+   "w": 96,
+   "h": 96,
+   "fmt": "png",
+   "puntos": 1017,
+   "fondo": "claro",
+   "tinta": [
+    0.601,
+    0.724
+   ]
+  },
+  "nubecode": {
+   "slug": "nubecode",
+   "estado": "ok",
+   "archivo": "nubecode.png",
+   "url": "https://web.nubecode.ar/assets/nubecode-logo-blue-D6k81WML.svg",
+   "motivo": "manual",
+   "w": 1787,
+   "h": 235,
+   "fmt": "png",
+   "puntos": 0,
+   "fondo": "claro",
+   "tinta": [
+    0.07,
+    0.018
+   ],
+   "nota": "Recorte al bbox de tinta del lockup azul del header (SVG de Figma que envuelve un PNG 1950x681 con márgenes): sin el recorte la caja tomaba el aspecto del lienzo. Tinta: texto #0500FF y acento naranja sobre transparente; va sobre placa clara. El logo blanco (nubecode-logo-QxBPNh4j.svg) es la versión para fondo oscuro y no se usa."
+  },
+  "inmersivo": {
+   "archivo": "inmersivo.png",
+   "w": 746,
+   "h": 184,
+   "fondo": "claro"
+  },
+  "makers": {
+   "archivo": "makers.png",
+   "w": 1220,
+   "h": 1354,
+   "fondo": "claro"
+  },
+  "auplit": {
+   "archivo": "auplit.png",
+   "w": 740,
+   "h": 256,
+   "fondo": "claro"
+  },
+  "por-aqui": {
+   "archivo": "por-aqui.png",
+   "w": 192,
+   "h": 192,
+   "fondo": "claro"
+  },
+  "toroide-it": {
+   "archivo": "toroide-it.png",
+   "w": 1920,
+   "h": 1080,
+   "fondo": "claro"
+  },
+  "flitmo": {
+   "archivo": "flitmo.png",
+   "w": 180,
+   "h": 180,
+   "fondo": "claro"
+  }
+ },
+ "sin_logo": []
 }

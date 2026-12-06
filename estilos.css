@@ -521,3 +521,44 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Personas de la ficha: nombre, rol, redes y la fuente que sostiene el dato. */
+.personas > li{padding-block:var(--e-3);border-top:1px solid var(--linea)}
+.personas > li:first-child{border-top:0;padding-top:0}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e-2) var(--e-4);align-items:start}
+.persona-identidad{min-width:0}
+.persona-nombre{margin:0;font-weight:600;display:flex;align-items:center;gap:var(--e-2);flex-wrap:wrap}
+.persona-sello{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--marca-tinta);background:var(--marca-lavado);border-radius:var(--r-1);padding:1px 6px}
+.persona-rol{margin:var(--e-1) 0 0;color:var(--tinta-2);font-size:var(--t-sm)}
+.persona-redes{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.persona-redes a{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);font:500 var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2);text-decoration:none}
+.persona-redes a:hover{color:var(--tinta);background:var(--superficie-2)}
+.persona-redes svg{width:14px;height:14px}
+.persona-redes .vo{display:none}
+.persona-fuente{grid-column:1/-1;margin:0;font-size:var(--t-xs);color:var(--tinta-2)}
+.persona-fuente a{color:var(--tinta-2);text-decoration:underline;text-underline-offset:2px}
+
+/* «En video»: tarjeta que se cita. El player de YouTube entra sólo con el clic (build.py, JS_VIDEO). */
+.videos{margin:0;padding:0;list-style:none;display:grid;gap:var(--e-4)}
+.video{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--e-4);align-items:start;border-top:1px solid var(--linea);padding-top:var(--e-4)}
+.video:first-child{border-top:0;padding-top:0}
+.video--reproduce{display:block}
+.video-portada{position:relative;display:block;border-radius:var(--r-2);overflow:hidden;background:var(--superficie-2);aspect-ratio:16/9}
+.video-portada img{width:100%;height:100%;object-fit:cover;display:block}
+.video-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35))}
+.video-play svg{width:36px;height:36px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.video-texto{min-width:0}
+.video-programa{margin:0;display:flex;gap:6px;flex-wrap:wrap;font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.video-titulo{margin:var(--e-2) 0 var(--e-3);font-weight:600}
+.video-boton{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-sm);font-weight:600;color:var(--marca-tinta);text-decoration:none}
+.video-boton svg{width:14px;height:14px}
+.video-boton:hover{text-decoration:underline}
+.nota-video{margin:var(--e-4) 0 0;font-size:var(--t-xs);color:var(--tinta-2)}
+.video-iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-2);display:block}
+@media (max-width:560px){
+  /* En el teléfono el nombre necesita el ancho completo: los chips van abajo. */
+  .persona{grid-template-columns:1fr}
+  .persona-redes{margin-top:var(--e-2)}
+}
+@media (max-width:640px){.video{grid-template-columns:1fr}}

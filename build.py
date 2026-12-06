@@ -87,6 +87,7 @@ CONFIANZA_CAMPOS = {
     "mercados": "Mercados", "razon_social": "Razón social", "anio_fundacion": "Año de fundación",
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
     "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
+    "personas": "Personas", "videos": "Video",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
@@ -158,6 +159,10 @@ document.addEventListener('click',function(ev){{
 PROVINCIAS = ["Mendoza", "San Juan", "San Luis"]
 PROV_SLUG = {"Mendoza": "mendoza", "San Juan": "san-juan", "San Luis": "san-luis"}
 MAX_DESC = 140
+
+# CUIT, CUIL y DNI no se publican: son dato de referencia interna, no de ficha. El build frena
+# si aparecen en un campo que se muestra (descripción o personas). Regla en `02_ficha.md` §2.1.4.
+PII_PUBLICO = re.compile(r"\b(?:CUIT|CUIL|DNI)\b|\b\d{2}[-\s]?\d{8}[-\s]?\d\b", re.I)
 
 
 def e(t: str) -> str:
@@ -324,9 +329,30 @@ def validar(empresas: list[dict]) -> list[str]:
             errores.append(f"{x.get('slug')}: vertical desconocida {x['vertical']}")
         if x.get("tipo_oferta") and x["tipo_oferta"] not in OFERTAS:
             errores.append(f"{x.get('slug')}: tipo_oferta desconocida {x['tipo_oferta']}")
+        publico = " ".join([x["descripcion"]] + [f"{p.get('nombre','')} {p.get('rol','')}"
+                                                 for p in x.get("personas") or []])
+        if PII_PUBLICO.search(publico):
+            errores.append(f"{x.get('slug')}: publica CUIT/CUIL/DNI (va en notas_internas)")
         for s in x.get("stack") or []:
             if s not in STACK:
                 errores.append(f"{x.get('slug')}: stack desconocido {s!r} (agregá su etiqueta a STACK en build.py)")
+        for p in x.get("personas") or []:
+            if not p.get("nombre") or not p.get("rol"):
+                errores.append(f"{x.get('slug')}: persona sin nombre o sin rol {p.get('nombre')!r}")
+            if p.get("sello") and not isinstance(p["sello"], str):
+                errores.append(f"{x.get('slug')}: sello de {p.get('nombre')!r} no es texto")
+            if not (p.get("fuente") or p.get("fuente_url")):
+                errores.append(f"{x.get('slug')}: persona sin fuente {p.get('nombre')!r} (no se publica)")
+            for r in p.get("enlaces") or []:
+                if r.get("tipo") not in REDES:
+                    errores.append(f"{x.get('slug')}: red desconocida {r.get('tipo')!r} (usar {', '.join(REDES)})")
+                elif not (r.get("url") or "").startswith("http"):
+                    errores.append(f"{x.get('slug')}: enlace sin URL en {p.get('nombre')!r}")
+        for v in x.get("videos") or []:
+            if not re.fullmatch(r"[\w-]{11}", v.get("youtube") or ""):
+                errores.append(f"{x.get('slug')}: id de YouTube inválido {v.get('youtube')!r}")
+            if not isinstance(v.get("segundo"), int):
+                errores.append(f"{x.get('slug')}: video sin segundo de arranque ({v.get('youtube')})")
         for campo, estado in (x.get("confianza") or {}).items():
             if campo not in CONFIANZA_CAMPOS:
                 errores.append(f"{x.get('slug')}: confianza de un campo desconocido {campo!r} (agregalo a CONFIANZA_CAMPOS)")
@@ -424,6 +450,10 @@ ICONO = {
     "volver": svg('<path d="M19 12H5M11 18l-6-6 6-6"/>', grosor=2),
     "declarada": svg('<path d="M3 3.5h10v6.5H7.5L4.5 13v-3H3z"/>', "0 0 16 16", 1.6),
     "inferida": svg('<circle cx="8" cy="8" r="6"/><path d="M8 7.5v3.5M8 5v.01"/>', "0 0 16 16", 1.7),
+    "play": svg('<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>'),
+    "instagram": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'
+                    '<path d="M17.2 6.8v.01"/>', "0 0 24 24", 1.7),
+    "x": svg('<path d="M4 4l16 16M20 4L4 20"/>', "0 0 24 24", 1.8),
 }
 ESTADO_ICONO = {"verificada": ICONO["check"], "declarada": ICONO["declarada"], "inferida": ICONO["inferida"]}
 
@@ -1066,6 +1096,89 @@ def stack_empresa(x: dict) -> str:
     return f'<section class="panel" aria-labelledby="t-stack"><h2 id="t-stack">Tecnologías y capacidades</h2>{bloques}</section>'
 
 
+# Redes que puede tener una persona de la ficha. LinkedIn primero: es donde vive el cargo.
+REDES = {"linkedin": ("LinkedIn", "perfil"), "instagram": ("Instagram", "instagram"), "x": ("X", "x")}
+
+# El video se cita, no se copia: se reemplaza la tarjeta por el player recién cuando hay un clic,
+# así la ficha no carga ~1 MB de JS de YouTube ni cookies de terceros para leer cuatro líneas.
+JS_VIDEO = ("<script>(function(){document.querySelectorAll('.video-boton').forEach(function(b){"
+            "b.addEventListener('click',function(ev){var c=b.closest('.video');if(!c)return;"
+            "if(location.protocol==='file:')return;ev.preventDefault();"
+            "var f=document.createElement('iframe');"
+            "f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.video+'?start='+c.dataset.desde+'&autoplay=1';"
+            "f.title='Video';f.className='video-iframe';f.loading='lazy';"
+            "f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';"
+            "f.setAttribute('allowfullscreen','');c.classList.add('video--reproduce');c.replaceChildren(f);});});})();</script>")
+
+
+def personas_empresa(x: dict) -> str:
+    """Quiénes están detrás: nombre, rol y redes. Sin fuente cargada, la persona no se lista (regla 2)."""
+    personas = x.get("personas") or []
+    if not personas:
+        return ""
+    filas = []
+    for p in personas:
+        redes = "".join(
+            f'<li><a href="{e(url_con_ref(r["url"]))}"{ATRIBUTOS_EXTERNO}>'
+            f'{ICONO[REDES[r["tipo"]][1]]}<span>{e(REDES[r["tipo"]][0])}</span>{VO}</a></li>'
+            for r in (p.get("enlaces") or []) if r.get("tipo") in REDES and r.get("url")
+        )
+        fuente = (p.get("fuente_url") or "").strip()
+        if fuente:
+            fuente_html = (f'Fuente: <a href="{e(url_con_ref(fuente))}"{ATRIBUTOS_EXTERNO}>'
+                           f'{e(p.get("fuente") or dominio(fuente))}</a>')
+        elif p.get("fuente"):
+            fuente_html = f'Fuente: {e(p["fuente"])}'
+        else:
+            fuente_html = ""
+        sello = f'<span class="persona-sello">{e(p["sello"])}</span>' if p.get("sello") else ""
+        filas.append(
+            f'<li class="persona"><div class="persona-identidad">'
+            f'<p class="persona-nombre">{e(p["nombre"])}{sello}</p>'
+            f'<p class="persona-rol">{e(p.get("rol") or "")}</p></div>'
+            + (f'<ul class="persona-redes">{redes}</ul>' if redes else "")
+            + (f'<p class="persona-fuente">{fuente_html}</p>' if fuente_html else "")
+            + "</li>"
+        )
+    return (f'<section class="panel" aria-labelledby="t-personas"><h2 id="t-personas">Personas</h2>'
+            f'<ul class="personas">{"".join(filas)}</ul></section>')
+
+
+def videos_empresa(x: dict) -> str:
+    """Bloque «En video», con el minuto donde empieza el bloque de la empresa."""
+    videos = x.get("videos") or []
+    if not videos:
+        return ""
+    tarjetas = []
+    for v in videos:
+        vid = v["youtube"]
+        seg = int(v.get("segundo") or 0)
+        minuto = f"{seg // 60}:{seg % 60:02d}"
+        url = f"https://www.youtube.com/watch?v={vid}&t={seg}s"
+        portada = ""
+        if (DIR_LOGOS / "miniaturas" / f"{vid}.jpg").exists():
+            portada = (f'<img src="../logos/miniaturas/{vid}.jpg" alt="" width="320" height="180" '
+                       f'loading="lazy" decoding="async">')
+        quien = f' · {e(v["persona"])}' if v.get("persona") else ""
+        fecha = (f'<time datetime="{e(v["fecha"])}">{fecha_corta(v["fecha"])}</time>'
+                 if v.get("fecha") else "")
+        tarjetas.append(
+            f'<li class="video" data-video="{e(vid)}" data-desde="{seg}">'
+            f'<a class="video-portada" href="{e(url_con_ref(url))}"{ATRIBUTOS_EXTERNO}>{portada}'
+            f'<span class="video-play">{ICONO["play"]}</span></a>'
+            f'<div class="video-texto">'
+            f'<p class="video-programa">{e(v.get("programa") or "Video")}{fecha}{quien}</p>'
+            f'<p class="video-titulo">{e(v.get("titulo") or "")}</p>'
+            f'<a class="video-boton" href="{e(url_con_ref(url))}"{ATRIBUTOS_EXTERNO}>'
+            f'{ICONO["play"]}Ver desde {minuto}{VO}</a>'
+            f'</div></li>'
+        )
+    primero = videos[0]
+    return (f'<section class="panel" aria-labelledby="t-video"><h2 id="t-video">En video</h2>'
+            f'<ul class="videos">{"".join(tarjetas)}</ul>'
+            f'<p class="nota-video">El video es de {e(primero.get("canal") or "sus autores")}.</p></section>')
+
+
 def faltante_empresa(x: dict) -> str:
     """Lo que la ficha todavía no sabe se dice y se pide; nunca se completa a ojo (regla 2)."""
     faltan = []
@@ -1195,6 +1308,8 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
       <div class="ficha-principal">
         <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root)}</dl></section>
         {stack_empresa(x)}
+        {personas_empresa(x)}
+        {videos_empresa(x)}
         {faltante_empresa(x)}
       </div>
       <aside class="ficha-lateral" aria-label="Contacto y confianza">
@@ -1205,6 +1320,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     {similares_empresa(x, publicadas, root)}
   </div>
 </div>
+{JS_VIDEO if x.get('videos') else ''}
 {JS_VOLVER}"""
 
     titulo = f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo"
@@ -1476,7 +1592,7 @@ def bloque_sitios_amigos() -> str:
         for s in AMIGOS
     )
     return f"""<section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
-      <h2 id="pie-amigos-titulo">Mapas amigos</h2>
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
       <ul>
 {items}
       </ul>

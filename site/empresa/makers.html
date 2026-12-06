@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makers — Software en San Juan · Tech Cuyo</title>
+<meta name="description" content="Software a medida e IA para minería e industria: órdenes de trabajo, mantenimiento e integraciones con SAP.">
+<link rel="canonical" href="https://techcuyo.ar/empresa/makers.html">
+<meta property="og:url" content="https://techcuyo.ar/empresa/makers.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://techcuyo.ar/empresa/makers.html#organizacion","name":"Makers","url":"https://mmakers.ar","description":"Software a medida e IA para minería e industria: órdenes de trabajo, mantenimiento e integraciones con SAP.","address":{"@type":"PostalAddress","addressLocality":"San Juan","addressRegion":"San Juan","addressCountry":"AR"},"knowsAbout":["Software","SAP","ERP","IA","Datos"],"sameAs":["https://www.linkedin.com/company/mmmakers"]},{"@type":"BreadcrumbList","@id":"https://techcuyo.ar/empresa/makers.html#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Directorio","item":"https://techcuyo.ar/#directorio"},{"@type":"ListItem","position":2,"name":"Software","item":"https://techcuyo.ar/?v=software#directorio"},{"@type":"ListItem","position":3,"name":"Makers"}]},{"@type":"WebPage","@id":"https://techcuyo.ar/empresa/makers.html","url":"https://techcuyo.ar/empresa/makers.html","name":"Makers — Software en San Juan · Tech Cuyo","inLanguage":"es-AR","dateModified":"2026-12-06","isPartOf":{"@id":"https://techcuyo.ar/#sitio"},"breadcrumb":{"@id":"https://techcuyo.ar/empresa/makers.html#migas"},"mainEntity":{"@id":"https://techcuyo.ar/empresa/makers.html#organizacion"}}]}</script>
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>(function(r){r.classList.replace('no-js','js');try{var t=localStorage.getItem('tc-tema');if(t==='claro'||t==='oscuro')r.setAttribute('data-tema',t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="../estilos.css">
+<!-- Favicon: el ícono de la marca. SVG para los navegadores modernos (con variante oscura), ICO 16/32/48
+     para Safari y los clientes que piden /favicon.ico, y el touch de iOS. Los raster los genera
+     herramientas/iconos_marca.py desde la misma geometría. -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../index.html#directorio" aria-current="true">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <button type="button" class="tema-boton solo-js" data-tema-boton aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="boton boton--chico" href="../index.html#sumar">Sumá tu empresa</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<div class="ficha-pagina">
+  <div class="envoltura">
+    <nav class="migas" aria-label="Migas de pan">
+      <ol>
+        <li><a href="../index.html#directorio">Directorio</a></li>
+        <li><a href="../index.html?v=software#directorio">Software</a></li>
+        <li aria-current="page">Makers</li>
+      </ol>
+    </nav>
+    <a class="volver" id="volver" href="../index.html#directorio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Volver a los resultados</a>
+
+    <header class="ficha-cabecera">
+      <div class="placa placa--grande" style="--w:49px"><img src="../logos/makers.png" alt="" width="1220" height="1354" decoding="async"></div>
+      <div class="ficha-titulo">
+        <h1>Makers</h1>
+        
+        <ul class="etiquetas"><li><a class="etiqueta etiqueta--marca" href="../index.html?v=software#directorio">Software</a></li><li><a class="etiqueta" href="../index.html?o=servicios#directorio">Servicios a medida</a></li><li><a class="etiqueta" href="../index.html?p=san-juan#directorio">San Juan</a></li></ul>
+      </div>
+      <div class="ficha-acciones">
+        <a class="boton" href="https://mmakers.ar?ref=techcuyo.ar" target="_blank" rel="noopener">Visitar sitio<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a>
+        
+      </div>
+    </header>
+
+    <p class="ficha-lead">Software a medida e IA para minería e industria: órdenes de trabajo, mantenimiento e integraciones con SAP.</p>
+
+    <div class="ficha-grilla">
+      <div class="ficha-principal">
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos"><div><dt>Rubro</dt><dd><a href="../index.html?v=software#directorio">Software</a></dd></div><div><dt>Tipo de oferta</dt><dd>Servicios a medida</dd></div><div><dt>Ubicación</dt><dd>San Juan</dd></div></dl></section>
+        <section class="panel" aria-labelledby="t-stack"><h2 id="t-stack">Tecnologías y capacidades</h2><div class="grupo-stack"><h3>Tecnologías</h3><ul class="chips"><li>SAP</li></ul></div><div class="grupo-stack"><h3>Capacidades y sectores</h3><ul class="chips"><li>ERP</li><li>IA</li><li>Datos</li></ul></div></section>
+        <section class="panel" aria-labelledby="t-personas"><h2 id="t-personas">Personas</h2><ul class="personas"><li class="persona"><div class="persona-identidad"><p class="persona-nombre">Matías Junco<span class="persona-sello">Fundador</span></p><p class="persona-rol">Cofundador</p></div><ul class="persona-redes"><li><a href="https://www.linkedin.com/in/mati-junco/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span><span class="vo"> (se abre en otra pestaña)</span></a></li></ul><p class="persona-fuente">Fuente: <a href="https://www.diariodecuyo.com.ar/suplementos/makers-la-empresa-que-acelera-su-produccion-la-mineria-y-la-industria-n6574823?ref=techcuyo.ar" target="_blank" rel="noopener">Diario de Cuyo</a></p></li><li class="persona"><div class="persona-identidad"><p class="persona-nombre">Matías Lahoz<span class="persona-sello">Fundador</span></p><p class="persona-rol">Cofundador</p></div><ul class="persona-redes"><li><a href="https://www.linkedin.com/in/matiaslahoz3/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span><span class="vo"> (se abre en otra pestaña)</span></a></li></ul><p class="persona-fuente">Fuente: <a href="https://www.diariodecuyo.com.ar/suplementos/makers-la-empresa-que-acelera-su-produccion-la-mineria-y-la-industria-n6574823?ref=techcuyo.ar" target="_blank" rel="noopener">Diario de Cuyo</a></p></li></ul></section>
+        <section class="panel" aria-labelledby="t-video"><h2 id="t-video">En video</h2><ul class="videos"><li class="video" data-video="_XzyNA8mkhY" data-desde="1472"><a class="video-portada" href="https://www.youtube.com/watch?v=_XzyNA8mkhY&amp;t=1472s&amp;ref=techcuyo.ar" target="_blank" rel="noopener"><img src="../logos/miniaturas/_XzyNA8mkhY.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></a><div class="video-texto"><p class="video-programa">En las Nubes<time datetime="2026-06-10">10 jun 2026</time> · Matías Junco</p><p class="video-titulo">En las Nubes — 2026-06-10</p><a class="video-boton" href="https://www.youtube.com/watch?v=_XzyNA8mkhY&amp;t=1472s&amp;ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>Ver desde 24:32<span class="vo"> (se abre en otra pestaña)</span></a></div></li></ul><p class="nota-video">El video es de Dame Teve.</p></section>
+        <section class="panel panel--faltante" aria-labelledby="t-faltan"><h2 id="t-faltan">A esta ficha le faltan datos</h2><p>Todavía no sabemos si exporta. No lo inventamos: lo pedimos.</p><a class="boton boton--fantasma" href="mailto:techcuyo@gmail.com?subject=Completar%20ficha%3A%20Makers">¿Trabajás en Makers? Completá la ficha</a></section>
+      </div>
+      <aside class="ficha-lateral" aria-label="Contacto y confianza">
+        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">Contacto</h2><ul class="contactos"><li><a href="https://mmakers.ar?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><span class="tipo">Sitio web</span><span class="valor">mmakers.ar</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li><li><a href="https://www.linkedin.com/company/mmmakers?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span><span class="tipo">LinkedIn</span><span class="valor">linkedin.com/company/mmmakers</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li></ul></section>
+        <section class="panel" aria-labelledby="t-confianza">
+          <h2 id="t-confianza">Confianza</h2>
+          <ul class="confianza"><li><span>Descripción</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Sitio</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Rubro</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Tipo de oferta</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Stack</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Personas</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Video</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li></ul>
+          <p class="leyenda"><b>Verificada:</b> la contrastamos contra el sitio de la empresa u otra fuente pública. <b>Declarada:</b> la informa la propia empresa. <b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. Sin fuente, un dato no se publica.</p>
+          <p class="revision">Última revisión <time datetime="2026-12-06">6 dic 2026</time></p>
+          <h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes"><li><a href="https://mmakers.ar?ref=techcuyo.ar" target="_blank" rel="noopener">mmakers.ar</a> · sitio · <time datetime="2026-12-06">6 dic 2026</time></li><li><a href="https://www.diariodecuyo.com.ar/suplementos/makers-la-empresa-que-acelera-su-produccion-la-mineria-y-la-industria-n6574823?ref=techcuyo.ar" target="_blank" rel="noopener">diariodecuyo.com.ar/suplementos/makers-la-empresa-que-acelera-su-produccion-la-mineria-y-la-industria-n6574823</a> · personas · <time datetime="2026-12-06">6 dic 2026</time></li><li><a href="https://www.youtube.com/watch?v=_XzyNA8mkhY&amp;t=1472s&amp;ref=techcuyo.ar" target="_blank" rel="noopener">youtube.com/watch?v=_XzyNA8mkhY&amp;t=1472s</a> · video · <time datetime="2026-06-10">10 jun 2026</time></li></ul>
+          <a class="enlace-sutil" href="mailto:techcuyo@gmail.com?subject=Correcci%C3%B3n%20de%20ficha%3A%20Makers">¿Ves un error? Avisanos</a>
+        </section>
+      </aside>
+    </div>
+    <section class="similares" aria-labelledby="t-similares">
+      <h2 id="t-similares">Más empresas de Software</h2>
+      <ul class="fichas" role="list">
+          <li class="ficha aparece" style="--i:0" data-slug="abstic" data-p="san-juan" data-v="software" data-o="servicios" data-x="1" data-q="abstic tecnologia desarrollo de software a medida: e-commerce, salud digital, mineria y apps moviles. san juan san juan software servicios a medida abstictecnologia.com ecommerce mobile ia e-commerce mobile ia latam">
+            <div class="placa" style="--w:41px"><img src="../logos/abstic.png" alt="" width="388" height="517" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/abstic.html">ABSTIC Tecnología</a></h3>
+              <p class="ficha-desc">Desarrollo de software a medida: e-commerce, salud digital, minería y apps móviles.</p>
+              <ul class="stack" aria-label="Stack"><li>E-commerce</li><li>Mobile</li><li>IA</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">abstictecnologia.com</span><span class="sello"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>Exporta</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:1" data-slug="asf" data-p="mendoza" data-v="software" data-o="servicios" data-x="" data-q="aconcagua software factory aconcagua software factory s.a. software a medida guiado por ingenieria de requisitos y agentes de ia, de la especificacion a produccion. mendoza mendoza software servicios a medida asf.ar ia ia">
+            <div class="placa" style="--w:54px"><img src="../logos/asf.png" alt="" width="180" height="180" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/asf.html">Aconcagua Software Factory</a></h3>
+              <p class="ficha-desc">Software a medida guiado por ingeniería de requisitos y agentes de IA, de la especificación a producción.</p>
+              <ul class="stack" aria-label="Stack"><li>IA</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">asf.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:2" data-slug="acp-sistemas" data-p="mendoza" data-v="software" data-o="servicios" data-x="" data-q="acp ingenieria en sistemas desarrolla software a medida con genexus para empresas y organismos publicos: el sistema contable sidico y la plataforma escolar petra. mendoza mendoza software servicios a medida acpsistemas.com.ar genexus govtech genexus govtech">
+            <div class="placa placa--oscura" style="--w:80px"><img src="../logos/acp-sistemas.png" alt="" width="512" height="238" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/acp-sistemas.html">ACP Ingeniería en Sistemas</a></h3>
+              <p class="ficha-desc">Desarrolla software a medida con GeneXus para empresas y organismos públicos: el sistema contable SIDICO y la plataforma escolar Petra.</p>
+              <ul class="stack" aria-label="Stack"><li>GeneXus</li><li>GovTech</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">acpsistemas.com.ar</span></div>
+          </li>
+      </ul>
+    </section>
+  </div>
+</div>
+<script>(function(){document.querySelectorAll('.video-boton').forEach(function(b){b.addEventListener('click',function(ev){var c=b.closest('.video');if(!c)return;if(location.protocol==='file:')return;ev.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.video+'?start='+c.dataset.desde+'&autoplay=1';f.title='Video';f.className='video-iframe';f.loading='lazy';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.setAttribute('allowfullscreen','');c.classList.add('video--reproduce');c.replaceChildren(f);});});})();</script>
+<script>(function(){var a=document.getElementById('volver');try{var q=sessionStorage.getItem('tc-directorio');if(q&&q.charAt(0)==='?')a.href='../index.html'+q+'#directorio'}catch(e){}})()</script>
+</main>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio verificado de empresas de tecnología de Mendoza, San Juan y San Luis.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="../index.html#directorio">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+        <li><a href="../index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
+    </nav>
+    <section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
+      <ul>
+        <li><a href="https://rosariostartups.com?ref=techcuyo.ar" target="_blank" rel="noopener">Rosario Startups<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.instagram.com/enlasnubes.stream?ref=techcuyo.ar" target="_blank" rel="noopener">En las Nubes, San Juan<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </section>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza/" target="_blank" rel="noopener">Juanma</a></p>
+  </div>
+</footer>
+<script>
+// Botón de tema: alterna claro/oscuro y guarda la elección. Sin elección guardada manda el sistema.
+(function () {
+  var r = document.documentElement;
+  var b = document.querySelector('[data-tema-boton]');
+  if (!b) return;
+  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function actual() { return r.getAttribute('data-tema') || (sistemaOscuro.matches ? 'oscuro' : 'claro'); }
+  function sincronizar() {
+    var texto = actual() === 'oscuro' ? 'Usar modo claro' : 'Usar modo oscuro';
+    b.setAttribute('aria-label', texto);
+    b.title = texto;
+    var papel = getComputedStyle(r).getPropertyValue('--papel').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', papel); });
+  }
+  b.addEventListener('click', function () {
+    var t = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    r.setAttribute('data-tema', t);
+    try { localStorage.setItem('tc-tema', t); } catch (e) {}
+    sincronizar();
+  });
+  if (sistemaOscuro.addEventListener) sistemaOscuro.addEventListener('change', sincronizar);
+  sincronizar();
+})();
+</script>
+</body>
+</html>
