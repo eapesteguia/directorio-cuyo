@@ -5196,7 +5196,7 @@
       "provincia": "San Juan",
       "ciudad": "San Juan",
       "web": "genesys.ar",
-      "descripcion": "Unifica en un solo mapa la red de fibra que un ISP comparte con otros proveedores: puertos, señal de las OLT y ventas en tiempo real.",
+      "descripcion": "SaaS de OnPower para unificar en un mapa la red de fibra compartida entre ISPs: puertos, señal de las OLT y ventas en tiempo real.",
       "vertical": "saas",
       "tipo_oferta": "producto",
       "stack": [
@@ -5261,7 +5261,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-06",
       "fuente_alta": "referido",
-      "notas_internas": "Alta 2026-12-06 referida por Eze: Facundo Caselles (@facuxt, fundador de OnPower) la presentó por X como otro spinoff de OnPower — software tailor made para la red de fibra compartida de San Juan, que hoy unifica a más de 9 ISPs locales con sistemas de gestión y tecnologías distintas. Radicación: el dominio resuelve en 45.175.100.3, ASN 267833 a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER, San Juan), y el WhatsApp publicado es 264 627-8148 (área San Juan). El sitio no nombra a OnPower ni publica razón social, año, domicilio ni precios, y onpower.ar no menciona a Genesys: el vínculo con la empresa madre queda por la infraestructura y la declaración del fundador, no por el sitio. Integra ISPCube, Mikrowisp, SmartOLT y Wispro, y lee señal de OLT ZTE, Huawei y VSOL. No confundir con Genesys (genesys.com), el contact center de EE. UU. La exportación (Colombia, Ecuador, México, Brasil y otras provincias) la declaró el fundador en el hilo del 2026-12-04 (x.com/facuxt/status/2128931881299083621) y no está publicada en el sitio: `exporta` va como declarada. No hay LinkedIn ni precios; la demo se agenda por Calendly (mpenaloza-genesys)."
+      "notas_internas": "Alta 2026-12-06 referida por Eze: Facundo Caselles (@facuxt, fundador de OnPower) la presentó por X como otro spinoff de OnPower — software tailor made para la red de fibra compartida de San Juan, que hoy unifica a más de 9 ISPs locales con sistemas de gestión y tecnologías distintas. Radicación: el dominio resuelve en 45.175.100.3, ASN 267833 a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER, San Juan), y el WhatsApp publicado es 264 627-8148 (área San Juan). El sitio no nombra a OnPower —la descripción pública sí lo hace, a pedido de Eze el 2026-12-06, igual que en Encalle— ni publica razón social, año, domicilio ni precios, y onpower.ar no menciona a Genesys: el vínculo con la empresa madre queda por la infraestructura y la declaración del fundador, no por el sitio. Integra ISPCube, Mikrowisp, SmartOLT y Wispro, y lee señal de OLT ZTE, Huawei y VSOL. No confundir con Genesys (genesys.com), el contact center de EE. UU. La exportación (Colombia, Ecuador, México, Brasil y otras provincias) la declaró el fundador en el hilo del 2026-12-04 (x.com/facuxt/status/2128931881299083621) y no está publicada en el sitio: `exporta` va como declarada. No hay LinkedIn ni precios; la demo se agenda por Calendly (mpenaloza-genesys)."
     }
   ],
   "instituciones": [
