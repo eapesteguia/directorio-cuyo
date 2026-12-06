@@ -5188,6 +5188,80 @@
       "ultima_revision": "2026-12-04",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-04 a pedido de Eze (URL pasada por él). Estudio de desarrollo a medida de Mendoza (el schema declara addressLocality Mendoza, CP M5500); un solo empleado no se declara. Stack declarado en el FAQ y en el JSON-LD: Laravel/PHP, JavaScript, Vue.js, React, Node.js, MySQL/MariaDB/PostgreSQL, APIs RESTful. Del dict cerrado de `build.py` se cargan api, erp, saas y react; laravel/php/vue/mysql no existen como tags y no se agregan por una sola ficha. Contacto: mail y WhatsApp publicados en el sitio; no publica razón social, CUIT, domicilio ni año de fundación. **Desarrolla Avisos Mendoza, Avisos San Juan y Avisos Córdoba**: el pie de avisosmendoza.com.ar dice «Desarrollado por mikant.com.ar» y los tres logos están en su carrusel de clientes, así que los portales de avisos son suyos (no son empresas aparte). Logo: `logoBlanco.png` viene con lienzo blanco y tinta negra, se recortó al bbox y se volvió transparente; placa clara."
+    },
+    {
+      "slug": "genesys",
+      "nombre": "Genesys",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "genesys.ar",
+      "descripcion": "Unifica en un solo mapa la red de fibra que un ISP comparte con otros proveedores: puertos, señal de las OLT y ventas en tiempo real.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "fibra",
+        "isp",
+        "redes"
+      ],
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "hola@genesys.ar",
+        "telefono": "+54 9 264 627-8148"
+      },
+      "confianza": {
+        "sitio": "verificada",
+        "descripcion": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "contacto": "verificada",
+        "exporta": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "stack",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://genesys.ar",
+          "fecha": "2026-12-06"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://x.com/facuxt/status/2128931881299083621",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-06",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-06 referida por Eze: Facundo Caselles (@facuxt, fundador de OnPower) la presentó por X como otro spinoff de OnPower — software tailor made para la red de fibra compartida de San Juan, que hoy unifica a más de 9 ISPs locales con sistemas de gestión y tecnologías distintas. Radicación: el dominio resuelve en 45.175.100.3, ASN 267833 a nombre de CASELLES COSTA FACUNDO JAVIER (ONPOWER, San Juan), y el WhatsApp publicado es 264 627-8148 (área San Juan). El sitio no nombra a OnPower ni publica razón social, año, domicilio ni precios, y onpower.ar no menciona a Genesys: el vínculo con la empresa madre queda por la infraestructura y la declaración del fundador, no por el sitio. Integra ISPCube, Mikrowisp, SmartOLT y Wispro, y lee señal de OLT ZTE, Huawei y VSOL. No confundir con Genesys (genesys.com), el contact center de EE. UU. La exportación (Colombia, Ecuador, México, Brasil y otras provincias) la declaró el fundador en el hilo del 2026-12-04 (x.com/facuxt/status/2128931881299083621) y no está publicada en el sitio: `exporta` va como declarada. No hay LinkedIn ni precios; la demo se agenda por Calendly (mpenaloza-genesys)."
     }
   ],
   "instituciones": [

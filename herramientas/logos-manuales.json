@@ -67,6 +67,9 @@
       "render": "https://origenempresarial.com.ar/",
       "selector": "header a.group",
       "nota": "El header no expone archivo de logo: el lockup es el iconmark PNG + «ORIGEN EMPRESARIAL®» en texto. Se captura el <a> del encabezado (icono + wordmark) y se le quita el fondo."
-    }
+    },
+    "vinos-directos-de-bodegas": "https://vinosdirectosdebodegas.com/wp-content/uploads/2022/09/vinosdirectos-05.png",
+    "mikant": "https://mikant.com.ar/assets/img/logoBlanco.png",
+    "genesys": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png"
   }
 }

@@ -2027,6 +2027,24 @@
         0.078,
         0.065
       ]
+    },
+    "genesys": {
+      "slug": "genesys",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "genesys.png",
+      "url": "https://genesys.ar/assets/images/genesys-fullcolor-200px.png-96x96.png",
+      "motivo": "manual",
+      "w": 96,
+      "h": 96,
+      "fmt": "png",
+      "puntos": 1017,
+      "fondo": "claro",
+      "tinta": [
+        0.601,
+        0.724
+      ]
     }
   },
   "sin_logo": []
