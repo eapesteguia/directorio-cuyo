@@ -91,9 +91,17 @@ CONFIANZA_CAMPOS = {
     "mercados": "Mercados", "razon_social": "Razón social", "anio_fundacion": "Año de fundación",
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
     "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
+    "origen": "Origen en Cuyo",
     "personas": "Personas", "videos": "Video",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
+
+# Origen en Cuyo: la empresa nació en la provincia —fundador documentado o prensa— aunque hoy no se
+# pueda confirmar que siga operando ahí. Excepción a «el directorio publica donde opera hoy»: cambia
+# la etiqueta de provincia por «Nacida en <provincia>» y suma una línea al panel
+# de confianza. Sin este campo la provincia se sigue leyendo como sede actual.
+ORIGEN_MOTIVOS = {"fundador", "prensa", "padron"}
+UNIVERSO_ORIGEN = (None,) + tuple(sorted(ORIGEN_MOTIVOS))
 
 # Leyenda del panel Confianza. AGENTS.md no define los tres estados uno por uno: el texto sale de su
 # regla 2 ("Nunca inventar un dato... Si no hay fuente, la ficha queda en borrador"), del criterio
@@ -367,6 +375,13 @@ def validar(empresas: list[dict]) -> list[str]:
                 errores.append(f"{x.get('slug')}: fuente de un campo desconocido {f.get('campo')!r} (agregalo a CONFIANZA_CAMPOS)")
         if x.get("provincia") not in PROVINCIAS:
             errores.append(f"{x.get('slug')}: provincia inválida")
+        if x.get("origen") is not None:
+            if x["origen"] not in ORIGEN_MOTIVOS:
+                errores.append(f"{x.get('slug')}: origen desconocido {x['origen']!r} (usar {', '.join(sorted(ORIGEN_MOTIVOS))})")
+            elif (x.get("confianza") or {}).get("origen") != "verificada":
+                errores.append(f"{x.get('slug')}: origen sin confianza «verificada» (es lo que sostiene la ficha)")
+            elif not any(f.get("campo") == "origen" for f in x.get("fuentes") or []):
+                errores.append(f"{x.get('slug')}: origen sin fuente (no se publica)")
     return errores
 
 
@@ -439,6 +454,8 @@ def svg(trazos: str, caja: str = "0 0 24 24", grosor: float = 1.8) -> str:
 ICONO = {
     "lupa": svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', grosor=2),
     "check": svg('<path d="m3.5 8.5 3 3 6-7"/>', "0 0 16 16", 2),
+    # Origen: la provincia donde nació, no donde está. Semilla, no pin de mapa.
+    "origen": svg('<path d="M12 21v-8"/><path d="M12 13c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 16c0-2.5-1.5-4-4-4 0 2.5 1.5 4 4 4Z"/>'),
     "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>'),
     "fichas": svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>'
                   '<rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
@@ -1048,8 +1065,14 @@ def etiquetas_empresa(x: dict, root: str) -> str:
     if OFERTAS[x["tipo_oferta"]] != VERTICALES[x["vertical"]]:
         etiquetas.append(
             f'<li><a class="etiqueta" href="{directorio}?o={e(x["tipo_oferta"])}#directorio">{e(OFERTAS[x["tipo_oferta"]])}</a></li>')
-    etiquetas.append(
-        f'<li><a class="etiqueta" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">{e(lugar(x))}</a></li>')
+    if x.get("origen"):
+        # La provincia deja de leerse como sede: la etiqueta dice qué es y el común sigue filtrando.
+        etiquetas.append(
+            f'<li><a class="etiqueta etiqueta--origen" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">'
+            f'{ICONO["origen"]}Nacida en {e(x["provincia"])}</a></li>')
+    else:
+        etiquetas.append(
+            f'<li><a class="etiqueta" href="{directorio}?p={PROV_SLUG[x["provincia"]]}#directorio">{e(lugar(x))}</a></li>')
     if x.get("radicada_en") == "PIC":
         etiquetas.append('<li><span class="etiqueta">PIC</span></li>')
     if x.get("adquirida_por"):
@@ -1064,7 +1087,8 @@ def datos_empresa(x: dict, root: str) -> str:
     filas = [
         ("Rubro", f'<a href="{root}index.html?v={e(x["vertical"])}#directorio">{e(VERTICALES[x["vertical"]])}</a>'),
         ("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])),
-        ("Ubicación", e(lugar(x))),
+        (("Origen", e(lugar(x))) if x.get("origen")
+         else ("Ubicación", e(lugar(x)))),
     ]
     razon = x.get("razon_social")
     if razon and normalizar(razon) != normalizar(x["nombre"]):
@@ -1245,10 +1269,15 @@ def confianza_empresa(x: dict) -> str:
     fuentes_html = (f'<h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes">{"".join(fuentes)}</ul>'
                     if fuentes else "")
     revision = x["ultima_revision"]
+    origen = ""
+    if x.get("origen"):
+        origen = (f'\n          <p class="aviso-origen">{ICONO["origen"]}<span>Nació en {e(lugar(x))}, pero '
+                  f'<b>no podemos verificar que hoy tenga oficinas en Cuyo</b>: '
+                  f'la ficha se publica por su origen.</span></p>')
     return f"""<section class="panel" aria-labelledby="t-confianza">
           <h2 id="t-confianza">Confianza</h2>
           <ul class="confianza">{filas}</ul>
-          <p class="leyenda">{LEYENDA_CONFIANZA}</p>
+          <p class="leyenda">{LEYENDA_CONFIANZA}</p>{origen}
           <p class="revision">Última revisión <time datetime="{e(revision)}">{fecha_corta(revision)}</time></p>
           {fuentes_html}
           <a class="enlace-sutil" href="mailto:techcuyo@gmail.com?subject={asunto("Corrección de ficha: " + x["nombre"])}">¿Ves un error? Avisanos</a>

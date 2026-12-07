@@ -3074,7 +3074,7 @@
       "provincia": "San Juan",
       "ciudad": "San Juan",
       "web": "infocontrolweb.com",
-      "descripcion": "Plataforma web para controlar la documentación laboral y previsional de contratistas y personal tercerizado.",
+      "descripcion": "SaaS nacido en San Juan para controlar la documentación laboral y previsional de contratistas; desde 2025 pertenece a Achilles.",
       "vertical": "saas",
       "tipo_oferta": "producto",
       "stack": [
@@ -3093,9 +3093,19 @@
         "adquirida_por": "verificada",
         "adquirida_en": "verificada",
         "personas": "verificada",
-        "videos": "verificada"
+        "videos": "verificada",
+        "origen": "verificada",
+        "anio_fundacion": "verificada",
+        "exporta": "declarada",
+        "mercados": "declarada",
+        "tamano": "verificada"
       },
       "fuentes": [
+        {
+          "campo": "origen",
+          "url": "https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340",
+          "fecha": "2026-12-01"
+        },
         {
           "campo": "sitio",
           "url": "https://www.infocontrolweb.com/",
@@ -3135,12 +3145,32 @@
           "campo": "videos",
           "url": "https://www.youtube.com/watch?v=M-laqFmq8xM&t=2062s",
           "fecha": "2026-05-13"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.ambito.com/negocios/una-multinacional-inglesa-compro-una-startup-inteligencia-artificial-fundada-emprendedores-san-juan-n6135340",
+          "fecha": "2026-12-01"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://www.youtube.com/watch?v=M-laqFmq8xM&t=2062s",
+          "fecha": "2026-05-13"
+        },
+        {
+          "campo": "mercados",
+          "url": "https://www.youtube.com/watch?v=M-laqFmq8xM&t=2062s",
+          "fecha": "2026-05-13"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/infocontrol_contratistas/about/",
+          "fecha": "2026-12-06"
         }
       ],
-      "estado": "archivada",
-      "ultima_revision": "2026-12-01",
+      "estado": "publicada",
+      "ultima_revision": "2026-12-06",
       "fuente_alta": "camara",
-      "notas_internas": "Archivada 2026-12-01 con el mismo criterio que Globant: no se puede sostener una sede en San Juan. La dirección «Urquiza 52 (Norte) - San Juan» está dentro de un bloque HTML comentado en infocontrolweb.com/contacto —no se renderiza: el texto visible de la página no la incluye— así que la empresa dejó de publicarla; la otra dirección (Arenales Oeste 1249, Capital) sale de un formulario del padrón provincial, no de la empresa. El teléfono argentino es un celular de CABA y el LinkedIn de la marca declara casa central en Santiago de Chile. Además, Achilles Information (multinacional británica de gestión de riesgo de proveedores) la adquirió en 2025 (Ámbito, 2025-04-16; fundada en 2013 por Sebastián Lobo y Francisco Pontoriero, ambos sanjuaninos). Se conserva el registro para no recargarla en el próximo barrido y para el caso «nacida en Cuyo y adquirida»: si se decide mostrar esas fichas con sello, esta vuelve con el dato de la adquisición.",
+      "notas_internas": "Republicada 2026-12-06 a pedido de Eze con la regla nueva de origen (02_ficha.md §2.2): nació en San Juan —la fundaron en 2013 Sebastián Lobo y Francisco Pontoriero, egresados de la UNSJ (Ámbito, 16/04/2025)— y su fundador dio la entrevista en «En las Nubes» (13/05/2026, min 34:22), así que la ficha se publica con `origen: fundador` aunque no se pueda confirmar que hoy tenga oficina en Cuyo. Sigue archivada la evidencia de sede: la dirección «Urquiza 52 (Norte) - San Juan» está dentro de un bloque HTML comentado en infocontrolweb.com/contacto y no se renderiza; la otra (Arenales Oeste 1249, Capital) sale del padrón Oferta Exportable, no de la empresa; el teléfono argentino es un celular de CABA y el LinkedIn de la marca declara casa central en Santiago de Chile. Comprada en 2025 por Achilles Information (multinacional británica de gestión de riesgo de proveedores). Se republica como sede si aparece una dirección viva en San Juan. Exporta a LatAm y EE. UU. según Francisco Pontoriero en «En las Nubes» (13/05/2026): Achilles llevó la tecnología a todo el mundo; queda `declarada` porque es la voz del propio fundador. Tamaño 201-500 tomado del LinkedIn de la empresa (2026-12-06), `verificada` contra ese perfil. El mismo LinkedIn confirma la lectura de sede: declara casa central en Santiago de Chile y la dirección de Urquiza 52 (Rivadavia, San Juan, CP 5400) figura como «Current: No» —o sea, el perfil también la da por cerrada—; el «Fundado en 2017» del perfil no se usa: la prensa dice 2013 y la ficha conserva esa fecha.",
       "adquirida_por": "Achilles Information",
       "adquirida_en": 2025,
       "personas": [
@@ -3162,7 +3192,15 @@
           "segundo": 2062,
           "persona": "Francisco Pontoriero"
         }
-      ]
+      ],
+      "origen": "fundador",
+      "anio_fundacion": 2013,
+      "exporta": "si",
+      "mercados": [
+        "LATAM",
+        "EE.UU."
+      ],
+      "tamano": "201-500"
     },
     {
       "slug": "inmersivo",
