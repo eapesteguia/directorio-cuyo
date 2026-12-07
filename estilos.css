@@ -542,6 +542,8 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 .persona-redes a:hover{color:var(--tinta);background:var(--superficie-2)}
 .persona-redes svg{width:14px;height:14px}
 .persona-redes .vo{display:none}
+.persona-estado{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2);border:1px solid var(--linea-fuerte);border-radius:var(--r-1);padding:1px 6px}
+.persona-periodo{color:var(--tinta-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .persona-fuente{grid-column:1/-1;margin:0;font-size:var(--t-xs);color:var(--tinta-2)}
 .persona-fuente a{color:var(--tinta-2);text-decoration:underline;text-underline-offset:2px}
 

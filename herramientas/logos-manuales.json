@@ -76,6 +76,8 @@
       "archivo": "datos/Logos originales/unicornioshumanos.png",
       "nota": "Logo entregado por el fundador el 2026-12-06: export de 204x64 con fondo #F7F7F7 opaco. Se vuelve transparente el fondo plano y se recorta al bbox. El sitio no sirve un archivo mejor (la home redirige a /ecosistema)."
     },
-    "mix-branding": "https://www.mixbranding.com/wp-content/uploads/2020/02/mix-branding-100.png"
+    "mix-branding": "https://www.mixbranding.com/wp-content/uploads/2020/02/mix-branding-100.png",
+    "pinta": "https://pintamkt.com/assets/images/footer-logo.png",
+    "trazalog": "https://trazalog.com/wp-content/uploads/2025/05/cropped-cropped-Sin-titulo-100-x-100-px-92x88.png"
   }
 }

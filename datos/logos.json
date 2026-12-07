@@ -2134,6 +2134,62 @@
         0.064,
         0.068
       ]
+    },
+    "pinta": {
+      "slug": "pinta",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "pinta.png",
+      "url": "https://pintamkt.com/assets/images/footer-logo.png",
+      "motivo": "manual",
+      "w": 811,
+      "h": 176,
+      "fmt": "png",
+      "puntos": 1006,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.112
+      ],
+      "nota": "`footer-logo.png` del pie: wordmark «pinta» y la abeja en BLANCO sobre transparente, pensados para fondo oscuro. El detector de fondos la marcó «clara» porque el amarillo de la abeja pesa igual en los dos fondos; se fija a mano en oscuro. El isologo del encabezado (680×450, abeja amarilla) no se usa en la tarjeta."
+    },
+    "trazalog": {
+      "slug": "trazalog",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "trazalog.png",
+      "url": "https://trazalog.com/wp-content/uploads/2025/05/cropped-cropped-Sin-titulo-100-x-100-px-92x88.png",
+      "motivo": "manual",
+      "w": 92,
+      "h": 88,
+      "fmt": "png",
+      "puntos": 1003,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.117
+      ],
+      "nota": "Marca blanca del encabezado (`custom-logo-link`): es el único logo que publica el tema (92×88 en el sitio, 52×57 ya recortado). Baja resolución, con placa oscura; si la empresa entrega el original se reemplaza."
+    },
+    "vinciu": {
+      "slug": "vinciu",
+      "estado": "ok",
+      "claro": true,
+      "archivo": "vinciu.svg",
+      "url": "https://vinciu.com/",
+      "motivo": "manual",
+      "w": 575,
+      "h": 128,
+      "fmt": "svg",
+      "puntos": 1000.0,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.0
+      ],
+      "nota": "Wordmark SVG inline del encabezado (`app-logo`, un path con fill=currentColor): se extrajo del HTML, se fijó en blanco y se guardó además en `datos/Logos originales/vinciu.svg` para poder reponerlo si se rehace un bundle completo — el pipeline no procesa SVG como fuente. Placa oscura, su contexto nativo. El apple-touch-icon (placa violeta con el símbolo) no se usa."
     }
   },
   "sin_logo": []

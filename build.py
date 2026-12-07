@@ -355,6 +355,11 @@ def validar(empresas: list[dict]) -> list[str]:
                 errores.append(f"{x.get('slug')}: sello de {p.get('nombre')!r} no es texto")
             if not (p.get("fuente") or p.get("fuente_url")):
                 errores.append(f"{x.get('slug')}: persona sin fuente {p.get('nombre')!r} (no se publica)")
+            for campo in ("desde", "hasta"):
+                if p.get(campo) is not None and not (isinstance(p[campo], int) and 1900 <= p[campo] <= 2100):
+                    errores.append(f"{x.get('slug')}: {campo} de {p.get('nombre')!r} tiene que ser un año")
+            if isinstance(p.get("desde"), int) and isinstance(p.get("hasta"), int) and p["desde"] > p["hasta"]:
+                errores.append(f"{x.get('slug')}: {p.get('nombre')!r} se fue antes de entrar")
             for r in p.get("enlaces") or []:
                 if r.get("tipo") not in REDES:
                     errores.append(f"{x.get('slug')}: red desconocida {r.get('tipo')!r} (usar {', '.join(REDES)})")
@@ -1160,10 +1165,23 @@ def personas_empresa(x: dict) -> str:
         else:
             fuente_html = ""
         sello = f'<span class="persona-sello">{e(p["sello"])}</span>' if p.get("sello") else ""
+        # Quien ya no está lleva el período y un estado explícito: la ficha mapea personas y vínculos,
+        # no sólo a la plantilla de hoy, y sin fecha la relación con la empresa sería falsa.
+        desde, hasta = p.get("desde"), p.get("hasta")
+        if desde and hasta:
+            periodo = f'<span class="persona-periodo">{desde}-{hasta}</span>'
+        elif hasta:
+            periodo = f'<span class="persona-periodo">hasta {hasta}</span>'
+        elif desde:
+            periodo = f'<span class="persona-periodo">desde {desde}</span>'
+        else:
+            periodo = ""
+        estado = '<span class="persona-estado">Ya no está</span>' if hasta else ""
+        rol = e(p.get("rol") or "")
         filas.append(
             f'<li class="persona"><div class="persona-identidad">'
-            f'<p class="persona-nombre">{e(p["nombre"])}{sello}</p>'
-            f'<p class="persona-rol">{e(p.get("rol") or "")}</p></div>'
+            f'<p class="persona-nombre">{e(p["nombre"])}{sello}{estado}</p>'
+            f'<p class="persona-rol">{rol}{" · " if periodo else ""}{periodo}</p></div>'
             + (f'<ul class="persona-redes">{redes}</ul>' if redes else "")
             + (f'<p class="persona-fuente">{fuente_html}</p>' if fuente_html else "")
             + "</li>"

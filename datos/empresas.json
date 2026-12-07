@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado": "2026-12-02",
+  "generado": "2026-12-07",
   "empresas": [
     {
       "slug": "abstic",
@@ -6816,6 +6816,369 @@
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
       "notas_internas": "Alta 2026-12-01 desde el padrón provincial Oferta Exportable (ficha 46: CUIT 23-234487884, Bº Portal Esperanza, Rawson; contacto Guillermo Yornet). El sitio se presenta como «San Juan, Argentina» con teléfono 264; la ciudad fina (Rawson) sale del padrón, que da el domicilio y el departamento. Descripción sin los adjetivos del sitio («empresa líder»)."
+    },
+    {
+      "slug": "pinta",
+      "nombre": "Pinta",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "pintamkt.com",
+      "linkedin": "https://www.linkedin.com/company/pinta-digital/",
+      "descripcion": "Ecosistemas digitales para pymes: marketing y performance, sitios y e-commerce, CRM, automatización con IA y tableros.",
+      "vertical": "marketing",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "ia",
+        "chatbots",
+        "ecommerce",
+        "datos"
+      ],
+      "anio_fundacion": 2021,
+      "tamano": "1-5",
+      "contacto": {
+        "email": "admin@pintamkt.com",
+        "telefono": "+54 9 261 700-7256"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "stack",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://pintamkt.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/pinta-digital/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/pinta-digital/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "personas",
+          "url": "https://pintamkt.com/nosotros",
+          "fecha": "2026-12-07"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-07",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI (https://api.cecisanjuan.gob.ar/api/organizaciones/public). El mapeo la publica con ubicacion «Capital» (San Juan) y el mail emilia@pintamkt.com; la ficha sigue a la empresa: el JSON-LD de su sitio declara Maipú 30, Godoy Cruz (M5501), el teléfono 261 700-7256 y el mail admin@pintamkt.com, y el pie dice «Mendoza & San Juan». Por eso provincia Mendoza y ciudad Godoy Cruz: el padrón provincial la lista porque trabaja para pymes de San Juan (Samaco, el Teatro del Bicentenario). Vertical `marketing` y no `software`: es una agencia que implementa sistemas y agentes de IA sobre su oferta de demanda, no una fábrica de software. Stack declarado en el sitio (bots/chatbots, automatización con IA, web y e-commerce, tableros). Del mapeo no se copian rubro, categoría ni tamaño. LinkedIn: 5 empleados, fundada en 2021 (declaradas). Personas: la página «Nosotros» del sitio tiene la sección **«Quiénes lideran Pinta»** con los dos cofundadores —**Emilia Burela** (negocios, estrategia y transformación digital; su LinkedIn dice «Co-founder Pinta MKT» y el CECI tiene `emilia@pintamkt.com`) y **Elias Gonzalez** (operaciones, marketing y automatización con IA; perfil de LinkedIn que pasó Eze el 2026-12-07)—, y el texto aclara que los dos «comparten la dirección de la compañía». El nombre se escribe como lo publica el sitio, sin tilde en «Elias».",
+      "personas": [
+        {
+          "nombre": "María Emilia Burela",
+          "rol": "Cofundadora · negocios, estrategia y transformación digital",
+          "sello": "Fundadora",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/ma-emilia-burela-p"
+            }
+          ],
+          "fuente": "Sitio de Pinta (Nosotros) y LinkedIn",
+          "fuente_url": "https://pintamkt.com/nosotros"
+        },
+        {
+          "nombre": "Elias Gonzalez",
+          "rol": "Cofundador · operaciones, marketing y automatización con IA",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/elias-gonzalez-347b6b159"
+            }
+          ],
+          "fuente": "Sitio de Pinta (Nosotros) y LinkedIn",
+          "fuente_url": "https://pintamkt.com/nosotros"
+        }
+      ]
+    },
+    {
+      "slug": "trazalog",
+      "nombre": "Trazalog",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "trazalog.com",
+      "linkedin": "https://www.linkedin.com/company/trazalog",
+      "descripcion": "Software de gestión operativa por suscripción: producción, almacenes, logística, mantenimiento y residuos, en la nube.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "cloud"
+      ],
+      "anio_fundacion": 2009,
+      "tamano": "1-10",
+      "contacto": {
+        "email": "ventas@trazalog.com",
+        "telefono": "+54 9 264 507-0782"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "contacto": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "stack",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://trazalog.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/trazalog",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/trazalog",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.linkedin.com/in/mauricio-perez-5b092126",
+          "fecha": "2026-12-07"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-07",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. San Juan capital (domicilio Av. Libertador Gral. San Martín oeste 1890 y teléfono 264 en el sitio), fundada en 2009 según LinkedIn, 1-10 empleados. Producto propio por membresía mensual —se presenta como «el Netflix de las PYMES»—, en nube y modular: procesos, producción, almacenes, logística, mantenimiento, tareas, herramientas y residuos, con páginas por sector (petróleo, agroindustria, minería, metalmecánica, gobierno). Va como `saas`/`producto`: el negocio es la suscripción al módulo, no el desarrollo por proyecto. El sitio repite la dirección de San Juan en el bloque de Mendoza (error de su web): la ficha no toma esa copia. No publica stack técnico; sólo se carga `cloud`, que sí declara. Logo: el sitio usa una marca blanca de 92×88 en el encabezado (es la única que publica el tema), de baja resolución y con placa oscura. Personas: **Mauricio Pérez**, «Founder-Director comercial en Trazalog» según su LinkedIn, y el que Los Andes (19/12/2021) presenta como el programador que la fundó. Dos fuentes no coinciden en la fecha —Los Andes dice 2015 y LinkedIn 2009—: la ficha publica 2009, que es lo que declara la empresa. **Roberto Sánchez** aparece en SI San Juan (21/09/2022) como el emprendedor que «lanzó al mercado Trazalog» en 2020, pero su LinkedIn es de consultoría en gestión de activos y no menciona la empresa: no se publica como persona.",
+      "personas": [
+        {
+          "nombre": "Mauricio Pérez",
+          "rol": "Fundador y director comercial",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/mauricio-perez-5b092126"
+            }
+          ],
+          "fuente": "LinkedIn y Los Andes (19/12/2021)",
+          "fuente_url": "https://www.linkedin.com/in/mauricio-perez-5b092126"
+        }
+      ]
+    },
+    {
+      "slug": "vinciu",
+      "nombre": "VinciU",
+      "tipo_entidad": "empresa",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "web": "vinciu.com",
+      "linkedin": "https://www.linkedin.com/company/vinciu",
+      "descripcion": "Plataforma de educación técnica para colegios: programación, modelado 3D, multimedia y robótica, con capacitación docente.",
+      "vertical": "educacion",
+      "tipo_oferta": "producto",
+      "stack": [
+        "robotica",
+        "3d",
+        "cursos"
+      ],
+      "anio_fundacion": 2021,
+      "tamano": "1-5",
+      "exporta": "si",
+      "mercados": [
+        "LATAM"
+      ],
+      "contacto": {
+        "email": "hola@vinciu.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "stack": "verificada",
+        "contacto": "verificada",
+        "exporta": "verificada",
+        "mercados": "verificada",
+        "anio_fundacion": "declarada",
+        "tamano": "declarada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "vertical",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tipo_oferta",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "stack",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "exporta",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "mercados",
+          "url": "https://vinciu.com/",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/vinciu",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/vinciu",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.linkedin.com/in/frandominguezh",
+          "fecha": "2026-12-07"
+        },
+        {
+          "campo": "personas",
+          "url": "https://frant.dev/",
+          "fecha": "2026-12-07"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-07",
+      "fuente_alta": "referido",
+      "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. Editorial virtual que convierte colegios K-12 en escuelas de educación técnica: programación web, modelado 3D, edición multimedia y robótica, con plataforma 24/7, capacitación docente y panel para familias. Colegios en Ecuador, Argentina, México, Guatemala y Perú (declarado en el sitio) → `exporta: si`, mercados LATAM. Fundada en 2021 (JSON-LD del sitio y LinkedIn); LinkedIn declara 2 empleados. Su home muestra el apoyo de Start-Up Chile (BIG4) y CORFO, Endeavor, San Juan Lab y el MIT TR35 LatAm —no se cargan como campos porque el modelo de ficha no tiene «aceleradoras»—. El CECI trae contacto@vinciu.com y el 264 672-3180; se publica sólo hola@vinciu.com, que es el que está en su sitio. Logo: wordmark SVG inline del encabezado (`app-logo`, currentColor), extraído y fijado en blanco, con placa oscura. Personas: **Francisco Domínguez**, fundador y CEO (el JSON-LD del sitio lo declara `founder` y su LinkedIn dice «CEO & Founder at VinciU»). **Cristian Lucero** va como COO —cargo que declara el LinkedIn de la empresa— y sin sello: La Nación (20/06/2022) cuenta que se sumó como socio junto a Franco Terenti, no como fundador. Los otros dos fundadores que menciona esa nota no están nombrados: no se completan por deducción. **Franco Terenti** entra el 2026-12-07 como **ex cofundador**: su sitio declara «VinciU 2019-2024, CTO & Co-Founder», y va con `desde`/`hasta`, al final del panel y con el estado «Ya no está» —criterio de Eze: la ficha mapea personas y vínculos, no sólo la plantilla actual—. Los años son los que declara su sitio; LinkedIn dice CTO desde 2021 y la nota de La Nación lo cuenta como socio que se sumó, así que la relación es de cofundador con período, no de cargo vigente.",
+      "personas": [
+        {
+          "nombre": "Francisco Domínguez",
+          "rol": "Fundador y CEO",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/frandominguezh"
+            }
+          ],
+          "fuente": "LinkedIn y La Nación (20/06/2022)",
+          "fuente_url": "https://www.linkedin.com/in/frandominguezh"
+        },
+        {
+          "nombre": "Cristian Lucero",
+          "rol": "COO",
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/sircristianl",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/sircristianl"
+            }
+          ]
+        },
+        {
+          "nombre": "Franco Terenti",
+          "rol": "CTO y cofundador",
+          "sello": "Fundador",
+          "desde": 2019,
+          "hasta": 2024,
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://linkedin.com/in/francoterenti"
+            },
+            {
+              "tipo": "x",
+              "url": "https://x.com/francoterenti"
+            }
+          ],
+          "fuente": "frant.dev",
+          "fuente_url": "https://frant.dev/"
+        }
+      ]
     }
   ],
   "instituciones": [
@@ -6908,6 +7271,12 @@
       "tipo": "plataforma",
       "web": "connectamericas.com",
       "detalle": "Plataforma de comercio del BID. Varias empresas del directorio ya tienen perfil ahí, con acceso a compras internacionales y ruedas de negocio."
+    },
+    {
+      "nombre": "Start-Up Chile",
+      "tipo": "plataforma",
+      "web": "startupchile.org",
+      "detalle": "Aceleradora pública del gobierno de Chile: financiamiento equity-free y los programas Build, Ignite y Growth. Varias startups de Cuyo pasaron por ahí."
     },
     {
       "nombre": "Embarca",
