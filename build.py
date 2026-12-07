@@ -101,6 +101,18 @@ ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 # la etiqueta de provincia por «Nacida en <provincia>» y suma una línea al panel
 # de confianza. Sin este campo la provincia se sigue leyendo como sede actual.
 ORIGEN_MOTIVOS = {"fundador", "prensa", "padron"}
+
+# Vínculos entre una organización del ecosistema y una empresa o una persona del directorio.
+# Es el dato que sostiene el mapa: sin tipo cerrado, cada relación es una frase suelta en `detalle`.
+# `dirige` es el único que apunta a una persona (cargo dentro de la organización) y exige `rol`.
+TIPOS_VINCULO = {
+    "cubre": "publica notas sobre la empresa",     # medio → empresa
+    "radica": "tiene oficina en el predio",        # parque → empresa
+    "acelera": "la aceleró o la incubó",           # programa → empresa
+    "apoya": "la respaldó como institución",       # red/programa → empresa
+    "socia": "la empresa es socia",                # cámara → empresa
+    "dirige": "una persona ocupa un cargo",        # organización → persona
+}
 UNIVERSO_ORIGEN = (None,) + tuple(sorted(ORIGEN_MOTIVOS))
 
 # Leyenda del panel Confianza. AGENTS.md no define los tres estados uno por uno: el texto sale de su
@@ -348,9 +360,16 @@ def validar(empresas: list[dict]) -> list[str]:
         for s in x.get("stack") or []:
             if s not in STACK:
                 errores.append(f"{x.get('slug')}: stack desconocido {s!r} (agregá su etiqueta a STACK en build.py)")
+        slugs_persona = set()
         for p in x.get("personas") or []:
             if not p.get("nombre") or not p.get("rol"):
                 errores.append(f"{x.get('slug')}: persona sin nombre o sin rol {p.get('nombre')!r}")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", p.get("slug") or ""):
+                errores.append(f"{x.get('slug')}: persona sin slug válido {p.get('nombre')!r}")
+            elif p["slug"] in slugs_persona:
+                errores.append(f"{x.get('slug')}: persona repetida en la ficha ({p['slug']})")
+            else:
+                slugs_persona.add(p["slug"])
             if p.get("sello") and not isinstance(p["sello"], str):
                 errores.append(f"{x.get('slug')}: sello de {p.get('nombre')!r} no es texto")
             if not (p.get("fuente") or p.get("fuente_url")):
@@ -387,6 +406,44 @@ def validar(empresas: list[dict]) -> list[str]:
                 errores.append(f"{x.get('slug')}: origen sin confianza «verificada» (es lo que sostiene la ficha)")
             elif not any(f.get("campo") == "origen" for f in x.get("fuentes") or []):
                 errores.append(f"{x.get('slug')}: origen sin fuente (no se publica)")
+    return errores
+
+
+def validar_vinculos(data: dict) -> list[str]:
+    """Los vínculos del ecosistema son datos, no copy: un slug roto o un tipo inventado frena el build."""
+    errores: list[str] = []
+    empresas = data.get("empresas") or []
+    slugs_empresa = {x.get("slug") for x in empresas}
+    slugs_persona = {p.get("slug") for x in empresas for p in (x.get("personas") or [])}
+    for x in empresas:
+        adq = x.get("adquirida_por_slug")
+        if adq is not None and adq not in slugs_empresa:
+            errores.append(f"{x.get('slug')}: adquirida_por_slug no existe ({adq})")
+    for i in data.get("instituciones") or []:
+        vistos = set()
+        for v in i.get("vinculos") or []:
+            tipo, empresa, persona = v.get("tipo"), v.get("empresa"), v.get("persona")
+            donde = f"institución {i.get('nombre')!r}"
+            if tipo not in TIPOS_VINCULO:
+                errores.append(f"{donde}: tipo de vínculo desconocido {tipo!r}")
+            if bool(empresa) == bool(persona):
+                errores.append(f"{donde}: cada vínculo apunta a una empresa O a una persona {v}")
+            if empresa and empresa not in slugs_empresa:
+                errores.append(f"{donde}: la empresa {empresa!r} no existe")
+            if persona:
+                if persona not in slugs_persona:
+                    errores.append(f"{donde}: la persona {persona!r} no existe")
+                if not (v.get("rol") or "").strip():
+                    errores.append(f"{donde}: vínculo con persona sin rol ({persona})")
+            clave = (tipo, empresa or persona)
+            if clave in vistos:
+                errores.append(f"{donde}: vínculo repetido {clave}")
+            vistos.add(clave)
+            for campo in ("desde", "hasta"):
+                if v.get(campo) is not None and not (isinstance(v[campo], int) and 1900 <= v[campo] <= 2100):
+                    errores.append(f"{donde}: {campo} del vínculo {clave} tiene que ser un año")
+            if isinstance(v.get("desde"), int) and isinstance(v.get("hasta"), int) and v["desde"] > v["hasta"]:
+                errores.append(f"{donde}: el vínculo {clave} termina antes de empezar")
     return errores
 
 
@@ -1882,7 +1939,7 @@ def main() -> int:
     publicadas = [x for x in todas if x.get("estado") == "publicada"]
     publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
 
-    errores = validar(todas)
+    errores = validar(todas) + validar_vinculos(data)
     if errores:
         print("ERRORES DE VALIDACIÓN:")
         for err in errores:

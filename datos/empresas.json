@@ -295,7 +295,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://es.linkedin.com/posts/maira-mateo_agritech-soluciones-activity-7434930295184707584-yvsZ"
+          "fuente_url": "https://es.linkedin.com/posts/maira-mateo_agritech-soluciones-activity-7434930295184707584-yvsZ",
+          "slug": "maira-mateo"
         }
       ],
       "videos": [
@@ -726,7 +727,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch"
+          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch",
+          "slug": "jorge-aguilera"
         }
       ],
       "videos": [
@@ -850,7 +852,8 @@
             }
           ],
           "fuente": "Los Andes / Diario de Cuyo",
-          "fuente_url": "https://www.losandes.com.ar/empresas-y-negocios/los-andes-y-diario-cuyo-se-alian-avantti-facilitar-el-acceso-los-shows-y-eventos-mas-importantes-y-mucho-mas-n6003209"
+          "fuente_url": "https://www.losandes.com.ar/empresas-y-negocios/los-andes-y-diario-cuyo-se-alian-avantti-facilitar-el-acceso-los-shows-y-eventos-mas-importantes-y-mucho-mas-n6003209",
+          "slug": "joaquin-cortez"
         },
         {
           "nombre": "Agustín Nozica",
@@ -863,7 +866,8 @@
             }
           ],
           "fuente": "Diario de Cuyo",
-          "fuente_url": "https://www.diariodecuyo.com.ar/espectaculos/el-uso-la-ia-vender-mas-eventos-y-los-perfiles-los-espectadores-sanjuaninos-los-ejes-una-charla-gratuita-imperdible-n6579915"
+          "fuente_url": "https://www.diariodecuyo.com.ar/espectaculos/el-uso-la-ia-vender-mas-eventos-y-los-perfiles-los-espectadores-sanjuaninos-los-ejes-una-charla-gratuita-imperdible-n6579915",
+          "slug": "agustin-nozica"
         }
       ],
       "videos": [
@@ -960,7 +964,8 @@
       "estado": "archivada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-12-01 y archivada en el mismo acto: no se publica ficha porque **la reemplaza Globant (Mendoza)**, que ocupa el mismo domicilio (Gutiérrez 50) y la misma operación desde la integración de 2019. Se conserva el registro para no volver a cargarla en un barrido y para el caso «nacida en Cuyo y adquirida». Fundada en 2002 por Luis Robbio, la primera de Mendoza en exportar servicios de software; al momento de la compra tenía ~1.200 personas y sucursal en Silicon Valley, y la operación se anunció en agosto de 2019 por USD 65 M. `web` vacío a propósito: belatrix.com responde hoy con un challenge de Cloudflare («Just a moment…») y no hay contenido verificable; el sitio del comprador es globant.com."
+      "notas_internas": "Alta 2026-12-01 y archivada en el mismo acto: no se publica ficha porque **la reemplaza Globant (Mendoza)**, que ocupa el mismo domicilio (Gutiérrez 50) y la misma operación desde la integración de 2019. Se conserva el registro para no volver a cargarla en un barrido y para el caso «nacida en Cuyo y adquirida». Fundada en 2002 por Luis Robbio, la primera de Mendoza en exportar servicios de software; al momento de la compra tenía ~1.200 personas y sucursal en Silicon Valley, y la operación se anunció en agosto de 2019 por USD 65 M. `web` vacío a propósito: belatrix.com responde hoy con un challenge de Cloudflare («Just a moment…») y no hay contenido verificable; el sitio del comprador es globant.com.",
+      "adquirida_por_slug": "globant"
     },
     {
       "slug": "bigmedia",
@@ -1645,7 +1650,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/marco-andres-cortez-flores"
+          "fuente_url": "https://www.linkedin.com/in/marco-andres-cortez-flores",
+          "slug": "marco-andres-cortez-flores"
         }
       ],
       "videos": [
@@ -1754,7 +1760,8 @@
           "nombre": "Rodrigo Mauro Muñoz",
           "rol": "Desarrollador y emprendedor; creador de la app",
           "fuente": "Infocaucete",
-          "fuente_url": "https://www.infocaucete.com.ar/caucete/15/09/2026/cuyit-rompe-las-distancias-la-app-sanjuanina-lleva-empleo-y-servicios-a-caucete-jachal-e-iglesia"
+          "fuente_url": "https://www.infocaucete.com.ar/caucete/15/09/2026/cuyit-rompe-las-distancias-la-app-sanjuanina-lleva-empleo-y-servicios-a-caucete-jachal-e-iglesia",
+          "slug": "rodrigo-mauro-munoz"
         }
       ],
       "videos": [
@@ -1884,7 +1891,8 @@
             }
           ],
           "fuente": "domestique.com.ar + LinkedIn",
-          "fuente_url": "https://www.domestique.com.ar/"
+          "fuente_url": "https://www.domestique.com.ar/",
+          "slug": "nadia-nozica"
         }
       ],
       "videos": [
@@ -2033,7 +2041,8 @@
             }
           ],
           "fuente": "Diario de Cuyo",
-          "fuente_url": "https://www.diariodecuyo.com.ar/san-juan/francisco-moya-el-ingeniero-que-fundo-una-aceleradora-negocios-inmobiliarios-y-busca-cambiar-la-imagen-los-corredores-san-juan-n6588398"
+          "fuente_url": "https://www.diariodecuyo.com.ar/san-juan/francisco-moya-el-ingeniero-que-fundo-una-aceleradora-negocios-inmobiliarios-y-busca-cambiar-la-imagen-los-corredores-san-juan-n6588398",
+          "slug": "francisco-moya-inglese"
         }
       ],
       "videos": [
@@ -2110,7 +2119,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch"
+          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch",
+          "slug": "jorge-aguilera"
         }
       ],
       "videos": [
@@ -2342,7 +2352,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch"
+          "fuente_url": "https://www.linkedin.com/in/jorgeaguilera-torch",
+          "slug": "jorge-aguilera"
         }
       ],
       "videos": [
@@ -2503,14 +2514,16 @@
             }
           ],
           "fuente": "Diario de Cuyo, 06/03/2024",
-          "fuente_url": "https://www.diariodecuyo.com.ar/economia/Empresa-local-se-unio-a-una-de-EEUU-y-abriran-un-enorme-nicho-laboral-20240306-0084.html"
+          "fuente_url": "https://www.diariodecuyo.com.ar/economia/Empresa-local-se-unio-a-una-de-EEUU-y-abriran-un-enorme-nicho-laboral-20240306-0084.html",
+          "slug": "juan-manuel-peralta"
         },
         {
           "nombre": "Hernán García",
           "rol": "Socio",
           "sello": "Fundador",
           "fuente": "Diario de Cuyo, 06/03/2024",
-          "fuente_url": "https://www.diariodecuyo.com.ar/economia/Empresa-local-se-unio-a-una-de-EEUU-y-abriran-un-enorme-nicho-laboral-20240306-0084.html"
+          "fuente_url": "https://www.diariodecuyo.com.ar/economia/Empresa-local-se-unio-a-una-de-EEUU-y-abriran-un-enorme-nicho-laboral-20240306-0084.html",
+          "slug": "hernan-garcia"
         },
         {
           "nombre": "Maximiliano Alves Pinheiro",
@@ -2523,7 +2536,8 @@
             }
           ],
           "fuente": "Bridgenext + LinkedIn",
-          "fuente_url": "https://www.bridgenext.com/company/news/bridgenext-expands-into-south-america-completes-acquisition-of-folcode/"
+          "fuente_url": "https://www.bridgenext.com/company/news/bridgenext-expands-into-south-america-completes-acquisition-of-folcode/",
+          "slug": "maximiliano-alves-pinheiro"
         }
       ],
       "videos": [
@@ -3179,7 +3193,8 @@
           "rol": "Presidente de Achilles AI y fundador de InfoControl",
           "sello": "Fundador",
           "fuente": "Los Andes",
-          "fuente_url": "https://www.losandes.com.ar/economia/ciclo-pilares-francisco-pontoriero-y-como-la-ia-sirve-auditar-la-cadena-suministro-las-empresas-n5996208"
+          "fuente_url": "https://www.losandes.com.ar/economia/ciclo-pilares-francisco-pontoriero-y-como-la-ia-sirve-auditar-la-cadena-suministro-las-empresas-n5996208",
+          "slug": "francisco-pontoriero"
         }
       ],
       "videos": [
@@ -3264,7 +3279,8 @@
             }
           ],
           "fuente": "LinkedIn + Diario de Cuyo",
-          "fuente_url": "https://www.diariodecuyo.com.ar/economia/ciclo-pilares-diario-cuyo-todos-los-expertos-ia-que-exponen-san-juan-y-los-dos-conferencistas-renombre-que-disertaran-n6575982"
+          "fuente_url": "https://www.diariodecuyo.com.ar/economia/ciclo-pilares-diario-cuyo-todos-los-expertos-ia-que-exponen-san-juan-y-los-dos-conferencistas-renombre-que-disertaran-n6575982",
+          "slug": "franco-penizzotto"
         }
       ],
       "videos": [
@@ -3575,7 +3591,8 @@
             }
           ],
           "fuente": "Del Sur Diario",
-          "fuente_url": "https://www.delsurdiario.com/84411-desde-san-juan-lanzan-una-app-para-ordenar-la-salud-de-perros-y-gatos"
+          "fuente_url": "https://www.delsurdiario.com/84411-desde-san-juan-lanzan-una-app-para-ordenar-la-salud-de-perros-y-gatos",
+          "slug": "juan-ignacio-olivares-chicahuala"
         }
       ],
       "videos": [
@@ -3654,7 +3671,8 @@
             }
           ],
           "fuente": "fatimaleotta.com",
-          "fuente_url": "https://fatimaleotta.com/"
+          "fuente_url": "https://fatimaleotta.com/",
+          "slug": "fatima-leotta"
         }
       ],
       "videos": [
@@ -3792,7 +3810,8 @@
               "tipo": "linkedin",
               "url": "https://www.linkedin.com/in/mati-junco/"
             }
-          ]
+          ],
+          "slug": "matias-junco"
         },
         {
           "nombre": "Matías Lahoz",
@@ -3805,7 +3824,8 @@
               "tipo": "linkedin",
               "url": "https://www.linkedin.com/in/matiaslahoz3/"
             }
-          ]
+          ],
+          "slug": "matias-lahoz"
         }
       ],
       "videos": [
@@ -4195,7 +4215,8 @@
             }
           ],
           "fuente": "Diario Huarpe, 04/08/2026",
-          "fuente_url": "https://www.diariohuarpe.com/nota/una-sanjuanina-creo-minera-catch-plataforma-para-empleo-minero-20268419490"
+          "fuente_url": "https://www.diariohuarpe.com/nota/una-sanjuanina-creo-minera-catch-plataforma-para-empleo-minero-20268419490",
+          "slug": "antonella-barbano"
         }
       ],
       "videos": [
@@ -4310,7 +4331,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/giuliana-bozzola"
+          "fuente_url": "https://www.linkedin.com/in/giuliana-bozzola",
+          "slug": "giuliana-bozzola"
         },
         {
           "nombre": "Carlos Augusto Benítez Svriz",
@@ -4323,7 +4345,8 @@
             }
           ],
           "fuente": "Cancillería (Next from Argentina) + LinkedIn",
-          "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/minexus"
+          "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/minexus",
+          "slug": "carlos-augusto-benitez-svriz"
         },
         {
           "nombre": "Julián Rojas",
@@ -4336,7 +4359,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/julianmrojas"
+          "fuente_url": "https://www.linkedin.com/in/julianmrojas",
+          "slug": "julian-rojas"
         },
         {
           "nombre": "Andrés Menegazzo",
@@ -4349,7 +4373,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/andresmenegazzo"
+          "fuente_url": "https://www.linkedin.com/in/andresmenegazzo",
+          "slug": "andres-menegazzo"
         }
       ],
       "videos": [
@@ -4706,7 +4731,8 @@
             }
           ],
           "fuente": "LinkedIn + SiSanJuan, 10/01/2024",
-          "fuente_url": "https://sisanjuan.gob.ar/23-economia/2024-01-10/53377-la-secretaria-de-transformacion-digital-recibio-al-sector-tecnologico"
+          "fuente_url": "https://sisanjuan.gob.ar/23-economia/2024-01-10/53377-la-secretaria-de-transformacion-digital-recibio-al-sector-tecnologico",
+          "slug": "cristian-gonzalez"
         },
         {
           "nombre": "Juan Cruz González Sevilla",
@@ -4718,7 +4744,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/juan-cruz-gonzalez-sevilla-a4854116b"
+          "fuente_url": "https://www.linkedin.com/in/juan-cruz-gonzalez-sevilla-a4854116b",
+          "slug": "juan-cruz-gonzalez-sevilla"
         }
       ],
       "videos": [
@@ -4984,7 +5011,8 @@
             }
           ],
           "fuente": "LinkedIn: Co-Fundador @ Obraq (feb 2026-), Software Engineer en Webstarted, ex-Folcode",
-          "fuente_url": "https://www.linkedin.com/in/joaquin-moya"
+          "fuente_url": "https://www.linkedin.com/in/joaquin-moya",
+          "slug": "joaquin-moya"
         }
       ],
       "videos": [
@@ -5196,7 +5224,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/leonardo-bordon"
+          "fuente_url": "https://www.linkedin.com/in/leonardo-bordon",
+          "slug": "leonardo-bordon"
         },
         {
           "nombre": "Facundo Caselles",
@@ -5209,7 +5238,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/facundocaselles/"
+          "fuente_url": "https://www.linkedin.com/in/facundocaselles/",
+          "slug": "facundo-caselles"
         }
       ],
       "videos": [
@@ -5391,7 +5421,8 @@
           "nombre": "Agustín Lara",
           "rol": "Titular y responsable del producto",
           "fuente": "poraqui.com.ar (términos y privacidad)",
-          "fuente_url": "https://poraqui.com.ar/"
+          "fuente_url": "https://poraqui.com.ar/",
+          "slug": "agustin-lara"
         }
       ],
       "videos": [
@@ -6262,7 +6293,8 @@
             }
           ],
           "fuente": "Diario de Cuyo",
-          "fuente_url": "https://www.diariodecuyo.com.ar/economia/automatizaron-y-mejoraron-el-manejo-de-procesos-de-principio-a-fin-1778186.html"
+          "fuente_url": "https://www.diariodecuyo.com.ar/economia/automatizaron-y-mejoraron-el-manejo-de-procesos-de-principio-a-fin-1778186.html",
+          "slug": "hector-jorge-rial"
         }
       ],
       "videos": [
@@ -6593,7 +6625,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/osvaldo-riveros-ll-m-4873b163"
+          "fuente_url": "https://www.linkedin.com/in/osvaldo-riveros-ll-m-4873b163",
+          "slug": "osvaldo-riveros"
         },
         {
           "nombre": "Lisandro Moreno",
@@ -6605,7 +6638,8 @@
             }
           ],
           "fuente": "LinkedIn: People Care Executive Manager and IT Recruiter at WES Innovation & Technology",
-          "fuente_url": "https://www.linkedin.com/in/lisandro-moreno-7b73a3237"
+          "fuente_url": "https://www.linkedin.com/in/lisandro-moreno-7b73a3237",
+          "slug": "lisandro-moreno"
         }
       ],
       "videos": [
@@ -6748,7 +6782,8 @@
             }
           ],
           "fuente": "LinkedIn",
-          "fuente_url": "https://www.linkedin.com/in/nicolasvalentino"
+          "fuente_url": "https://www.linkedin.com/in/nicolasvalentino",
+          "slug": "nicolas-valentino"
         }
       ],
       "videos": [
@@ -6914,7 +6949,8 @@
             }
           ],
           "fuente": "Sitio de Pinta (Nosotros) y LinkedIn",
-          "fuente_url": "https://pintamkt.com/nosotros"
+          "fuente_url": "https://pintamkt.com/nosotros",
+          "slug": "maria-emilia-burela"
         },
         {
           "nombre": "Elias Gonzalez",
@@ -6927,7 +6963,8 @@
             }
           ],
           "fuente": "Sitio de Pinta (Nosotros) y LinkedIn",
-          "fuente_url": "https://pintamkt.com/nosotros"
+          "fuente_url": "https://pintamkt.com/nosotros",
+          "slug": "elias-gonzalez"
         }
       ]
     },
@@ -7025,7 +7062,8 @@
             }
           ],
           "fuente": "LinkedIn y Los Andes (19/12/2021)",
-          "fuente_url": "https://www.linkedin.com/in/mauricio-perez-5b092126"
+          "fuente_url": "https://www.linkedin.com/in/mauricio-perez-5b092126",
+          "slug": "mauricio-perez"
         }
       ]
     },
@@ -7145,7 +7183,8 @@
             }
           ],
           "fuente": "LinkedIn y La Nación (20/06/2022)",
-          "fuente_url": "https://www.linkedin.com/in/frandominguezh"
+          "fuente_url": "https://www.linkedin.com/in/frandominguezh",
+          "slug": "francisco-dominguez"
         },
         {
           "nombre": "Cristian Lucero",
@@ -7157,7 +7196,8 @@
               "tipo": "linkedin",
               "url": "https://www.linkedin.com/in/sircristianl"
             }
-          ]
+          ],
+          "slug": "cristian-lucero"
         },
         {
           "nombre": "Franco Terenti",
@@ -7176,7 +7216,8 @@
             }
           ],
           "fuente": "frant.dev",
-          "fuente_url": "https://frant.dev/"
+          "fuente_url": "https://frant.dev/",
+          "slug": "franco-terenti"
         }
       ]
     }
@@ -7186,118 +7227,184 @@
       "nombre": "Polo TIC Mendoza",
       "tipo": "cámara",
       "web": "poloticmendoza.org",
-      "detalle": "Tiene 143 socios listados."
+      "detalle": "Tiene 143 socios listados.",
+      "vinculos": []
     },
     {
       "nombre": "CASETIC",
       "tipo": "cámara",
       "web": "casetic.com.ar",
-      "detalle": "Cámara de Empresas TIC de San Juan. Tiene más de 40 socios."
+      "detalle": "Cámara de Empresas TIC de San Juan. Tiene más de 40 socios.",
+      "vinculos": [
+        {
+          "tipo": "dirige",
+          "persona": "cristian-gonzalez",
+          "rol": "Presidente",
+          "desde": 2022
+        }
+      ]
     },
     {
       "nombre": "CISTIC",
       "tipo": "cámara",
       "web": "cistic.com.ar",
-      "detalle": "Cámara de la Industria del Software y la Comunicación de San Luis con 12 socios."
+      "detalle": "Cámara de la Industria del Software y la Comunicación de San Luis con 12 socios.",
+      "vinculos": []
     },
     {
       "nombre": "CONEMTEC",
       "tipo": "consorcio",
       "web": "conemtec.com",
-      "detalle": "7 empresas tecnológicas de San Juan articuladas para proyectos mineros."
+      "detalle": "7 empresas tecnológicas de San Juan articuladas para proyectos mineros.",
+      "vinculos": []
     },
     {
       "nombre": "Parque de la Industria del Conocimiento (PIC)",
       "tipo": "parque",
       "web": "pic.ulp.edu.ar",
-      "detalle": "Ex Parque Informático La Punta. Radicación de empresas tech en San Luis."
+      "detalle": "Ex Parque Informático La Punta. Radicación de empresas tech en San Luis.",
+      "vinculos": [
+        {
+          "tipo": "radica",
+          "empresa": "alantia"
+        },
+        {
+          "tipo": "radica",
+          "empresa": "arni"
+        },
+        {
+          "tipo": "radica",
+          "empresa": "cat-technologies"
+        },
+        {
+          "tipo": "radica",
+          "empresa": "gestioo"
+        },
+        {
+          "tipo": "radica",
+          "empresa": "mercadolibre"
+        },
+        {
+          "tipo": "radica",
+          "empresa": "srk-consulting"
+        }
+      ]
     },
     {
       "nombre": "Parque TIC Mendoza (Godoy Cruz)",
       "tipo": "parque",
       "web": "https://www.godoycruz.gob.ar/parque-tic/",
-      "detalle": "Parque tecnológico municipal en Godoy Cruz: alberga empresas de software, hardware e informática desde 2017. Sin sitio propio y sin padrón público de empresas radicadas."
+      "detalle": "Parque tecnológico municipal en Godoy Cruz: alberga empresas de software, hardware e informática desde 2017. Sin sitio propio y sin padrón público de empresas radicadas.",
+      "vinculos": []
     },
     {
       "nombre": "Andén",
       "tipo": "ecosistema",
       "web": "investinmendoza.com",
-      "detalle": "Programa de Mendoza para consolidar el polo tecnológico provincial."
+      "detalle": "Programa de Mendoza para consolidar el polo tecnológico provincial.",
+      "vinculos": []
     },
     {
       "nombre": "Endeavor Cuyo",
       "tipo": "ecosistema",
       "web": "endeavor.org.ar",
-      "detalle": "Red de emprendedores de alto impacto con capítulo en Cuyo."
+      "detalle": "Red de emprendedores de alto impacto con capítulo en Cuyo.",
+      "vinculos": [
+        {
+          "tipo": "apoya",
+          "empresa": "vinciu"
+        }
+      ]
     },
     {
       "nombre": "Cuyo Tech Week",
       "tipo": "evento",
       "web": "",
-      "detalle": "Semana de eventos tech de la región, organizada desde Mendoza."
+      "detalle": "Semana de eventos tech de la región, organizada desde Mendoza.",
+      "vinculos": []
     },
     {
       "nombre": "Red Federal de Economía del Conocimiento",
       "tipo": "red",
       "web": "redfederal.org.ar",
-      "detalle": "Nuclea clusters y polos tecnológicos de todo el país."
+      "detalle": "Nuclea clusters y polos tecnológicos de todo el país.",
+      "vinculos": []
     },
     {
       "nombre": "UNCuyo",
       "tipo": "universidad",
       "web": "uncuyo.edu.ar",
-      "detalle": "Universidad Nacional de Cuyo (Mendoza)."
+      "detalle": "Universidad Nacional de Cuyo (Mendoza).",
+      "vinculos": []
     },
     {
       "nombre": "UNSJ",
       "tipo": "universidad",
       "web": "unsj.edu.ar",
-      "detalle": "Universidad Nacional de San Juan."
+      "detalle": "Universidad Nacional de San Juan.",
+      "vinculos": []
     },
     {
       "nombre": "UNSL",
       "tipo": "universidad",
       "web": "unsl.edu.ar",
-      "detalle": "Universidad Nacional de San Luis."
+      "detalle": "Universidad Nacional de San Luis.",
+      "vinculos": []
     },
     {
       "nombre": "Universidad de La Punta (ULP)",
       "tipo": "universidad",
       "web": "ulp.edu.ar",
-      "detalle": "Universidad provincial de San Luis; impulsa el PIC."
+      "detalle": "Universidad provincial de San Luis; impulsa el PIC.",
+      "vinculos": []
     },
     {
       "nombre": "ConnectAmericas",
       "tipo": "plataforma",
       "web": "connectamericas.com",
-      "detalle": "Plataforma de comercio del BID. Varias empresas del directorio ya tienen perfil ahí, con acceso a compras internacionales y ruedas de negocio."
+      "detalle": "Plataforma de comercio del BID. Varias empresas del directorio ya tienen perfil ahí, con acceso a compras internacionales y ruedas de negocio.",
+      "vinculos": []
     },
     {
       "nombre": "Start-Up Chile",
       "tipo": "plataforma",
       "web": "startupchile.org",
-      "detalle": "Aceleradora pública del gobierno de Chile: financiamiento equity-free y los programas Build, Ignite y Growth. Varias startups de Cuyo pasaron por ahí."
+      "detalle": "Aceleradora pública del gobierno de Chile: financiamiento equity-free y los programas Build, Ignite y Growth. Varias startups de Cuyo pasaron por ahí.",
+      "vinculos": [
+        {
+          "tipo": "acelera",
+          "empresa": "vinciu"
+        }
+      ]
     },
     {
       "nombre": "Embarca",
       "tipo": "ecosistema",
       "web": "embarca.tech",
-      "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork."
+      "detalle": "Fondo de capital semilla y aceleradora de Mendoza: invierte (Venture), corre un programa de 18 semanas (Booster) y opera Campus Olegario como espacio de cowork.",
+      "vinculos": []
     },
     {
       "nombre": "CECI San Juan",
       "tipo": "ecosistema",
       "web": "cecisanjuan.gob.ar",
-      "detalle": "Centro de Economía del Conocimiento e Innovación de la provincia: articula universidades, empresas y Estado, y publica el mapeo de instituciones de ciencia y tecnología de San Juan."
+      "detalle": "Centro de Economía del Conocimiento e Innovación de la provincia: articula universidades, empresas y Estado, y publica el mapeo de instituciones de ciencia y tecnología de San Juan.",
+      "vinculos": []
     },
     {
       "nombre": "Diario de Cuyo",
       "tipo": "medio",
       "web": "diariodecuyo.com.ar",
       "detalle": "Diario de San Juan",
-      "cubre": [
-        "mineracatch",
-        "leotta"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "mineracatch"
+        },
+        {
+          "tipo": "cubre",
+          "empresa": "leotta"
+        }
       ]
     },
     {
@@ -7305,8 +7412,11 @@
       "tipo": "medio",
       "web": "diariohuarpe.com",
       "detalle": "Portal de San Juan",
-      "cubre": [
-        "cuyit"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "cuyit"
+        }
       ]
     },
     {
@@ -7314,8 +7424,11 @@
       "tipo": "medio",
       "web": "elsoldesanjuan.com.ar",
       "detalle": "Diario de San Juan",
-      "cubre": [
-        "mercado-san-juan"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "mercado-san-juan"
+        }
       ]
     },
     {
@@ -7323,8 +7436,11 @@
       "tipo": "medio",
       "web": "0264noticias.com.ar",
       "detalle": "Portal de noticias de San Juan",
-      "cubre": [
-        "mercado-san-juan"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "mercado-san-juan"
+        }
       ]
     },
     {
@@ -7332,9 +7448,15 @@
       "tipo": "medio",
       "web": "sanjuan8.com",
       "detalle": "Canal y portal de San Juan",
-      "cubre": [
-        "nexel",
-        "novaris"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "nexel"
+        },
+        {
+          "tipo": "cubre",
+          "empresa": "novaris"
+        }
       ]
     },
     {
@@ -7342,9 +7464,15 @@
       "tipo": "medio",
       "web": "tiempodesanjuan.com",
       "detalle": "Diario de San Juan",
-      "cubre": [
-        "nexel",
-        "novaris"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "nexel"
+        },
+        {
+          "tipo": "cubre",
+          "empresa": "novaris"
+        }
       ]
     },
     {
@@ -7352,8 +7480,11 @@
       "tipo": "medio",
       "web": "losandes.com.ar",
       "detalle": "Diario de Mendoza",
-      "cubre": [
-        "sercom"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "sercom"
+        }
       ]
     },
     {
@@ -7361,8 +7492,11 @@
       "tipo": "medio",
       "web": "mendozapost.com",
       "detalle": "Portal de Mendoza",
-      "cubre": [
-        "sercom"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "sercom"
+        }
       ]
     },
     {
@@ -7370,8 +7504,11 @@
       "tipo": "medio",
       "web": "diariouno.com.ar",
       "detalle": "Diario de Mendoza",
-      "cubre": [
-        "sercom"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "sercom"
+        }
       ]
     },
     {
@@ -7379,9 +7516,15 @@
       "tipo": "medio",
       "web": "agenciasanluis.com",
       "detalle": "Agencia provincial de San Luis",
-      "cubre": [
-        "alantia",
-        "srk-consulting"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "alantia"
+        },
+        {
+          "tipo": "cubre",
+          "empresa": "srk-consulting"
+        }
       ]
     },
     {
@@ -7389,8 +7532,11 @@
       "tipo": "medio",
       "web": "eldiariodelarepublica.com",
       "detalle": "Diario de San Luis",
-      "cubre": [
-        "coradir"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "coradir"
+        }
       ]
     },
     {
@@ -7398,8 +7544,11 @@
       "tipo": "medio",
       "web": "elchorrillero.com",
       "detalle": "Diario digital de San Luis",
-      "cubre": [
-        "coradir"
+      "vinculos": [
+        {
+          "tipo": "cubre",
+          "empresa": "coradir"
+        }
       ]
     }
   ]
