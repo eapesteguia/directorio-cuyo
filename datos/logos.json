@@ -2377,16 +2377,16 @@
       "cert_ok": true,
       "claro": true,
       "archivo": "ciclo.png",
-      "url": "https://www.ciclosoluciones.com/",
-      "motivo": "render",
-      "w": 450,
-      "h": 144,
+      "url": "https://www.ciclosoluciones.com/icons/ciclo-logo.png",
+      "motivo": "manual",
+      "w": 634,
+      "h": 194,
       "fmt": "png",
-      "puntos": 1000.0,
-      "fondo": "claro",
+      "puntos": 1020,
+      "fondo": "oscuro",
       "tinta": [
-        0.085,
-        0.135
+        0.043,
+        0.133
       ]
     }
   },

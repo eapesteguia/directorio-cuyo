@@ -80,10 +80,7 @@
     "pinta": "https://pintamkt.com/assets/images/footer-logo.png",
     "trazalog": "https://trazalog.com/wp-content/uploads/2025/05/cropped-cropped-Sin-titulo-100-x-100-px-92x88.png",
     "escala-contech": "https://somoscontech.com/brand/logo-escala-144.png",
-    "ciclo": {
-      "render": "https://www.ciclosoluciones.com/",
-      "selector": "header a[aria-label='Ciclo Home Page']"
-    },
+    "ciclo": "https://www.ciclosoluciones.com/icons/ciclo-logo.png",
     "sentinel": {
       "render": "https://www.sentineltech.com.ar/",
       "selector": "a.tpf-logo"

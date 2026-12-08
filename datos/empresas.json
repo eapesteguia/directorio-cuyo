@@ -7319,7 +7319,13 @@
           "sello": "Fundador",
           "fuente": "Cancillería, Next from Argentina",
           "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
-          "slug": "fernando-del-peral"
+          "slug": "fernando-del-peral",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/fernandodelperal"
+            }
+          ]
         },
         {
           "nombre": "Juan Pablo del Peral",
@@ -7327,7 +7333,13 @@
           "sello": "Fundador",
           "fuente": "Cancillería, Next from Argentina",
           "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
-          "slug": "juan-pablo-del-peral"
+          "slug": "juan-pablo-del-peral",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/juandelperal"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7393,7 +7405,7 @@
       "linkedin": "linkedin.com/company/splight",
       "origen": "fundador",
       "descripcion": "Aumenta la capacidad de transmisión eléctrica con IA y datos en tiempo real: monitoreo y control de red para operadores y generadores.",
-      "vertical": "cleantech",
+      "vertical": "energia",
       "tipo_oferta": "producto",
       "stack": [
         "ia",
@@ -7410,7 +7422,13 @@
           "sello": "Fundador",
           "fuente": "Ecocuyo",
           "fuente_url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
-          "slug": "fernando-llaver"
+          "slug": "fernando-llaver",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/fernando-llaver"
+            }
+          ]
         },
         {
           "nombre": "Thomas Vadora",
@@ -7418,7 +7436,13 @@
           "sello": "Fundador",
           "fuente": "LinkedIn",
           "fuente_url": "https://www.linkedin.com/in/thvadora",
-          "slug": "thomas-vadora"
+          "slug": "thomas-vadora",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/thvadora"
+            }
+          ]
         },
         {
           "nombre": "Carlos Caldart",
@@ -7426,7 +7450,13 @@
           "sello": "Fundador",
           "fuente": "Ecocuyo",
           "fuente_url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
-          "slug": "carlos-caldart"
+          "slug": "carlos-caldart",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/carloscaldart"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7474,7 +7504,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-12-08. Sede central en San Francisco (LinkedIn, founded 2021, 51-200); Fernando Llaver nació en Rivadavia (Ecocuyo, 22/07/2026) y es CEO. Se publica con `origen: fundador`: la ficha dice «Nacida en Mendoza», no que hoy opere en Cuyo. Sin email publicado: el sitio es una SPA y no expone canal de contacto, así que la ficha queda sin contacto."
+      "notas_internas": "Alta 2026-12-08. Sede central en San Francisco (LinkedIn, founded 2021, 51-200); Fernando Llaver nació en Rivadavia (Ecocuyo, 22/07/2026) y es CEO. Se publica con `origen: fundador`: la ficha dice «Nacida en Mendoza», no que hoy opere en Cuyo. Sin email publicado: el sitio es una SPA y no expone canal de contacto, así que la ficha queda sin contacto. Rubro: `energia` (antes `cleantech`), por pedido de Eze del 2026-12-08: nombra el sector real de la empresa —red de transmisión eléctrica— en vez de una etiqueta de moda. Perfiles: Fernando Llaver, Thomas Vadora y Carlos Caldart enlazados a LinkedIn."
     },
     {
       "slug": "bioeleven",
@@ -7497,7 +7527,13 @@
           "sello": "Fundadora",
           "fuente": "Los Andes",
           "fuente_url": "https://www.losandes.com.ar/economia/analia-funes-peleitay-el-desafio-esta-dar-el-salto-escala-y-convertirlo-un-proceso-industrial-n6013371",
-          "slug": "analia-funes-peleitay"
+          "slug": "analia-funes-peleitay",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/anal%C3%ADa-funes-peleitay-8325b1289"
+            }
+          ]
         },
         {
           "nombre": "Gabriela Negri",
@@ -7505,7 +7541,13 @@
           "sello": "Fundadora",
           "fuente": "Portal educativo Mendoza",
           "fuente_url": "https://hportal.mendoza.edu.ar/reconocimiento-de-nivel-superior-a-profesionales-por-sus-huellas-creativas/",
-          "slug": "gabriela-negri"
+          "slug": "gabriela-negri",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/gabriela-negri-b6838ab9"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7579,11 +7621,17 @@
         },
         {
           "nombre": "Lenín Henríquez",
-          "rol": "Cofundador",
+          "rol": "CTO y cofundador",
           "sello": "Fundador",
-          "fuente": "Sitio de EcoAgsus",
-          "fuente_url": "https://www.ecoagsus.com/",
-          "slug": "lenin-henriquez"
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/lenin-henriquez-dole-ecoagsus",
+          "slug": "lenin-henriquez",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/lenin-henriquez-dole-ecoagsus"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7713,7 +7761,7 @@
       "ciudad": "Mendoza",
       "web": "somoscontech.com",
       "descripcion": "SaaS para obras: partes diarios, asistencia, materiales, certificaciones y avance de cada obra en un solo tablero.",
-      "vertical": "contech",
+      "vertical": "construccion",
       "tipo_oferta": "producto",
       "stack": [
         "saas",
@@ -7730,7 +7778,13 @@
           "sello": "Fundador",
           "fuente": "Ecocuyo",
           "fuente_url": "https://ecocuyo.com/nota/150446/de-la-facultad-a-la-obra-dos-estudiantes-mendocinos-crearon-una",
-          "slug": "emanuel-ricaldi"
+          "slug": "emanuel-ricaldi",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/emanuel-ricaldi-33390a234"
+            }
+          ]
         },
         {
           "nombre": "Sebastián Zaragoza",
@@ -7738,7 +7792,13 @@
           "sello": "Fundador",
           "fuente": "Ecocuyo",
           "fuente_url": "https://ecocuyo.com/nota/150446/de-la-facultad-a-la-obra-dos-estudiantes-mendocinos-crearon-una",
-          "slug": "sebastian-zaragoza"
+          "slug": "sebastian-zaragoza",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/sebazaragoza"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7774,7 +7834,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda."
+      "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda. Rubro: `construccion` (antes `contech`), por pedido de Eze del 2026-12-08: el rubro se nombra como el sector —construcción— y no con el anglicismo."
     },
     {
       "slug": "chaturno",
@@ -7802,7 +7862,13 @@
           "sello": "Fundador",
           "fuente": "Sitio de Chaturno (JSON-LD)",
           "fuente_url": "https://chaturno.io/",
-          "slug": "gaston-fenske"
+          "slug": "gaston-fenske",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/gastonfenske"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7869,7 +7935,13 @@
           "sello": "Fundador",
           "fuente": "Cancillería, Next from Argentina",
           "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
-          "slug": "gerardo-germano"
+          "slug": "gerardo-germano",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/gerardogermano"
+            }
+          ]
         },
         {
           "nombre": "Andrés Puebla",
@@ -7877,7 +7949,13 @@
           "sello": "Fundador",
           "fuente": "Cancillería, Next from Argentina",
           "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
-          "slug": "andres-puebla"
+          "slug": "andres-puebla",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/andr%C3%A9s-puebla-a23464117"
+            }
+          ]
         },
         {
           "nombre": "Gerardo Stella",
@@ -7885,7 +7963,13 @@
           "sello": "Fundador",
           "fuente": "Cancillería, Next from Argentina",
           "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
-          "slug": "gerardo-stella"
+          "slug": "gerardo-stella",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/gerardostella"
+            }
+          ]
         }
       ],
       "confianza": {
@@ -7949,7 +8033,7 @@
       "ciudad": "San Rafael",
       "web": "sentineltech.com.ar",
       "descripcion": "Detección temprana de incendios forestales con drones, visión térmica, mapeo 3D e IA; nació en la UTN San Rafael.",
-      "vertical": "cleantech",
+      "vertical": "iot",
       "tipo_oferta": "producto",
       "stack": [
         "drones",
@@ -7964,7 +8048,8 @@
         "sitio": "verificada",
         "vertical": "verificada",
         "tipo_oferta": "verificada",
-        "contacto": "verificada"
+        "contacto": "verificada",
+        "personas": "verificada"
       },
       "fuentes": [
         {
@@ -7981,12 +8066,76 @@
           "campo": "descripcion",
           "url": "https://www.sentineltech.com.ar/",
           "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.sentineltech.com.ar/#equipo",
+          "fecha": "2026-12-08"
         }
       ],
       "estado": "publicada",
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-12-08. Panel de personas incompleto a propósito: la prensa los presenta como «estudiantes» de la UTN San Rafael (Franco Garino, Martín Toledano y Lautaro Silva, sanrafaelinos, junto a Franco Riquero, de Catriel, Río Negro) y no publica cargos; sin cargo no entra persona. Fuente de ese dato: https://diariosanrafael.com.ar/sentinel-innovacion-sanrafaelina-que-usa-drones-e-ia-para-detectar-incendios-forestales-en-sus-primeros-minutos. El sitio lista premios (ILAN 2025, JIJE, Sadosky) y cobertura de Mediamendoza y Diario San Rafael. Rubro `cleantech` abierto en esta tanda."
+      "notas_internas": "Alta 2026-12-08, corregida el mismo día. El panel de personas sale de la sección «Quiénes somos» del sitio: «Somos cuatro ingenieros de la Patagonia… Empezamos Sentinel en la universidad», con cargo y LinkedIn de cada uno (Lautaro Silva CEO, Franco Riquero CDO, Alexis Ramundo CTO, Martín Toledano CFO). Rubro: `iot` y no `cleantech` — siguiendo el criterio de DAMS/ABSTIC, la identidad técnica es el sistema aéreo (drones autónomos, sensórica e IA), y el sector (ambiente, emergencias) va en la descripción. LinkedIn de la empresa: linkedin.com/company/sentinel-technologies-1a7a87362 (1-10 empleados, fundada 2025).",
+      "linkedin": "linkedin.com/company/sentinel-technologies-1a7a87362",
+      "personas": [
+        {
+          "nombre": "Lautaro Silva",
+          "rol": "CEO",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/lautaro-silva-0188781a2"
+            }
+          ],
+          "fuente": "Sitio de Sentinel, sección Equipo",
+          "fuente_url": "https://www.sentineltech.com.ar/#equipo",
+          "slug": "lautaro-silva"
+        },
+        {
+          "nombre": "Franco Riquero",
+          "rol": "CDO",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/francoriquero"
+            }
+          ],
+          "fuente": "Sitio de Sentinel, sección Equipo",
+          "fuente_url": "https://www.sentineltech.com.ar/#equipo",
+          "slug": "franco-riquero"
+        },
+        {
+          "nombre": "Alexis Ramundo",
+          "rol": "CTO",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/alexisramundo-dev"
+            }
+          ],
+          "fuente": "Sitio de Sentinel, sección Equipo",
+          "fuente_url": "https://www.sentineltech.com.ar/#equipo",
+          "slug": "alexis-ramundo"
+        },
+        {
+          "nombre": "Martín Toledano",
+          "rol": "CFO",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/martin-toledano-804a69264"
+            }
+          ],
+          "fuente": "Sitio de Sentinel, sección Equipo",
+          "fuente_url": "https://www.sentineltech.com.ar/#equipo",
+          "slug": "martin-toledano"
+        }
+      ]
     },
     {
       "slug": "ciclo",
