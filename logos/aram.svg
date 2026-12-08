@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 44" fill="none">
+  <!-- Route dots -->
+  <circle cx="10" cy="22" r="5" fill="#3b82f6"/>
+  <path d="M15 22 Q28 10 40 22" stroke="url(#lg1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="40" cy="22" r="4" fill="url(#lg1)"/>
+  <path d="M44 22 Q52 32 60 22" stroke="url(#lg2)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="22" r="5" fill="#10b981"/>
+  <!-- ARAM text -->
+  <text x="74" y="30" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.5" fill="white">ARAM</text>
+  <defs>
+    <linearGradient id="lg1" x1="15" y1="22" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="lg2" x1="44" y1="22" x2="60" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+</svg>

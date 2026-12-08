@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "app" / "marca"
+SALIDA = RAIZ / "marca"
 
 UNIDADES = 32          # el viewBox del símbolo #marca-icono
 ESCALA = 8             # supersampling antes de reducir

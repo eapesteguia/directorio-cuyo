@@ -2190,6 +2190,24 @@
         0.0
       ],
       "nota": "Wordmark SVG inline del encabezado (`app-logo`, un path con fill=currentColor): se extrajo del HTML, se fijó en blanco y se guardó además en `datos/Logos originales/vinciu.svg` para poder reponerlo si se rehace un bundle completo — el pipeline no procesa SVG como fuente. Placa oscura, su contexto nativo. El apple-touch-icon (placa violeta con el símbolo) no se usa."
+    },
+    "aram": {
+      "slug": "aram",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "aram.svg",
+      "url": "https://aram.com.ar/assets/logo.svg",
+      "motivo": "json-ld",
+      "w": 160,
+      "h": 44,
+      "fmt": "svg",
+      "puntos": 64,
+      "fondo": "oscuro",
+      "tinta": [
+        0.013,
+        0.042
+      ]
     }
   },
   "sin_logo": []

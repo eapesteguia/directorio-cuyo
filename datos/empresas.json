@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado": "2026-12-07",
+  "generado": "2026-12-08",
   "empresas": [
     {
       "slug": "abstic",
@@ -1512,6 +1512,9 @@
       "descripcion": "Software a medida, consultoría IT y productos propios como ARAM, su plataforma de gestión operativa.",
       "vertical": "software",
       "tipo_oferta": "mixto",
+      "desarrolla": [
+        "aram"
+      ],
       "tamano": "1-10",
       "contacto": {
         "email": "info@coredes.com.ar",
@@ -1543,7 +1546,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Sólo responde con www (el dominio sin www no conecta, por eso la web queda con www). Domicilio legal en Gobernador Videla 2299, San José, Guaymallén (Boletín Oficial). Producto propio ARAM: aram.com.ar."
+      "notas_internas": "Sólo responde con www (el dominio sin www no conecta, por eso la web queda con www). Domicilio legal en Gobernador Videla 2299, San José, Guaymallén (Boletín Oficial). Producto propio ARAM: aram.com.ar. 2026-12-08: aram.com.ar publica «ARAM es el producto de Core Desarrollos» y la sede en Rafael Cubillos 2056 (Mendoza TIC Parque Tecnológico, Godoy Cruz); se sumó la ficha `aram` y la relación `desarrolla`/`desarrollado_por`."
     },
     {
       "tipo_entidad": "empresa",
@@ -7220,6 +7223,58 @@
           "slug": "franco-terenti"
         }
       ]
+    },
+    {
+      "slug": "aram",
+      "nombre": "ARAM",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Godoy Cruz",
+      "web": "aram.com.ar",
+      "descripcion": "Plataforma operativa modular de Core Desarrollos: logística, agro, manufactura y minería, con trazabilidad, flota e IA.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "saas",
+        "ia",
+        "iot",
+        "api",
+        "flotas",
+        "datos",
+        "erp"
+      ],
+      "desarrollado_por": "core-desarrollos",
+      "contacto": {
+        "email": "info@coredes.com.ar"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://aram.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://aram.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://aram.com.ar/",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08 a pedido de Eze. **Es el producto de Core Desarrollos** (aram.com.ar: «ARAM es el producto de Core Desarrollos», más «Core Desarrollos S.A.S · Mendoza, Argentina»); la relación se guarda en `desarrollado_por` y en `desarrolla` de la madre. Seis verticales declaradas (logística y distribución, agroindustria, procesadoras y manufactura, freight forwarder, última milla, energía/oil & gas/minería y expediciones mineras); módulos de trazabilidad GPS+IoT, flota, analítica, workflows, integraciones ERP/WMS/TMS y asistente IA; go-live declarado en menos de 2 semanas. Sede publicada: Rafael Cubillos 2056, Mendoza TIC Parque Tecnológico, Godoy Cruz (el predio está en Godoy Cruz según mendoza.gov.ar; la ficha de la madre mantiene el domicilio legal en Guaymallén). Contacto publicado: info@coredes.com.ar, WhatsApp e Instagram @aram.cd. Logo en `assets/logo.svg` del sitio."
     }
   ],
   "instituciones": [

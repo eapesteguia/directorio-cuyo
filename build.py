@@ -1144,14 +1144,22 @@ def etiquetas_empresa(x: dict, root: str) -> str:
     return "".join(etiquetas)
 
 
-def datos_empresa(x: dict, root: str) -> str:
+def datos_empresa(x: dict, root: str, por_slug: dict[str, dict] | None = None) -> str:
     """Filas de "Datos de la empresa": solo las que tienen dato, nada de "No declarado"."""
+    por_slug = por_slug or {}
     filas = [
         ("Rubro", f'<a href="{root}index.html?v={e(x["vertical"])}#directorio">{e(VERTICALES[x["vertical"]])}</a>'),
         ("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])),
         (("Origen", e(lugar(x))) if x.get("origen")
          else ("Ubicación", e(lugar(x)))),
     ]
+    def enlace_ficha(slug: str) -> str:
+        return f'<a href="{root}empresa/{e(slug)}.html">{e(por_slug[slug]["nombre"])}</a>'
+    if x.get("desarrollado_por") in por_slug:
+        filas.append(("Desarrollado por", enlace_ficha(x["desarrollado_por"])))
+    productos = [s for s in (x.get("desarrolla") or []) if s in por_slug]
+    if productos:
+        filas.append(("Productos", " · ".join(enlace_ficha(s) for s in productos)))
     razon = x.get("razon_social")
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         filas.append(("Razón social", e(razon)))
@@ -1414,7 +1422,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
 
     <div class="ficha-grilla">
       <div class="ficha-principal">
-        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root)}</dl></section>
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root, {y["slug"]: y for y in publicadas})}</dl></section>
         {stack_empresa(x)}
         {personas_empresa(x)}
         {videos_empresa(x)}

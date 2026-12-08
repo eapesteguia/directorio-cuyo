@@ -30,9 +30,9 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parent.parent
 NOTA_MANIFIESTO = ("Logos obtenidos del sitio oficial de cada empresa y guardados en local "
                    "(sin hotlink). Uso nominativo en la ficha; se retiran a pedido.")
-DATOS = RAIZ / "app" / "datos" / "empresas.json"
-DIR_LOGOS = RAIZ / "app" / "logos"
-MANIFIESTO = RAIZ / "app" / "datos" / "logos.json"
+DATOS = RAIZ / "datos" / "empresas.json"
+DIR_LOGOS = RAIZ / "logos"
+MANIFIESTO = RAIZ / "datos" / "logos.json"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
