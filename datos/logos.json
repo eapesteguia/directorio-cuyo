@@ -2215,17 +2215,18 @@
       "cert_ok": true,
       "claro": true,
       "archivo": "debi.svg",
-      "url": "https://debi.pro/mkt/_nuxt/logo-incupo.B4Cs-81P.svg",
-      "motivo": "img-logo-svg",
-      "w": 390,
-      "h": 129,
+      "url": "https://debi.pro/es-AR",
+      "motivo": "header-data-uri",
+      "w": 561,
+      "h": 176,
       "fmt": "svg",
       "puntos": 74,
-      "fondo": "claro",
+      "fondo": "oscuro",
       "tinta": [
         0.116,
         0.114
-      ]
+      ],
+      "nota": "El header de debi.pro embebe el wordmark como SVG en un data URI (alt «Debi»). El archivo anterior era `logo-incupo.*.svg`, un logo de aliado que el extractor tomó por error. Marca blanca: placa oscura."
     },
     "splight": {
       "slug": "splight",
@@ -2357,19 +2358,20 @@
       "slug": "sentinel",
       "estado": "ok",
       "cert_ok": true,
-      "claro": false,
-      "archivo": "sentinel.png",
+      "claro": true,
+      "archivo": "sentinel.svg",
       "url": "https://www.sentineltech.com.ar/",
-      "motivo": "render",
-      "w": 132,
-      "h": 135,
-      "fmt": "png",
+      "motivo": "header-svg",
+      "w": 930,
+      "h": 235,
+      "fmt": "svg",
       "puntos": 1000.0,
-      "fondo": "claro",
+      "fondo": "oscuro",
       "tinta": [
         0.941,
         0.61
-      ]
+      ],
+      "nota": "Wordmark inline del header (llama blanca + SENTINEL, viewBox 40 40 930 235). El PNG anterior era el icono de app (cuadrado opaco) que ocupaba toda la placa. Marca blanca: placa oscura."
     },
     "ciclo": {
       "slug": "ciclo",

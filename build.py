@@ -28,27 +28,57 @@ DIR_LOGOS = RAIZ / "logos"
 PLANTILLAS = RAIZ / "plantillas"
 SITIO = RAIZ / "site"
 
-VERTICALES = {
-    "software": "Software",
-    "saas": "SaaS",
-    "datos": "Datos",
-    "infraestructura": "Infraestructura",
-    "seguridad": "Seguridad",
-    "fintech": "Fintech",
-    "agtech": "Agtech",
-    "biotech": "Biotech",
-    "construccion": "Construcción",
-    "energia": "Energía",
-    "mineria": "Minería",
-    "salud": "Salud",
-    "iot": "IoT",
-    "educacion": "Educación",
-    "ecommerce": "E-commerce",
-    "marketing": "Marketing",
-    "videojuegos": "Videojuegos",
-    "consultoria": "Consultoría",
-    "rrhh": "RRHH",
+# Rubros: nombre visible + sinónimos con los que la industria los nombra (es/en). La clave es el
+# slug que usan los datos; `alias` resuelve el rubro cuando llega por otro nombre (?v=agtech) y
+# alimenta `site/rubros.json`, que es la base para las páginas por rubro.
+RUBROS = {
+    "software": ("Software", ["software a medida", "software factory", "desarrollo de software", "software development", "IT services"]),
+    "saas": ("SaaS", ["software as a service", "suscripción", "suscripcion", "nube"]),
+    "datos": ("Datos", ["data", "analytics", "business intelligence", "BI", "big data", "data science", "inteligencia artificial", "AI"]),
+    "infraestructura": ("Infraestructura", ["infrastructure", "ISP", "datacenter", "hosting", "cloud", "redes", "conectividad"]),
+    "seguridad": ("Seguridad", ["security", "ciberseguridad", "cybersecurity"]),
+    "fintech": ("Fintech", ["pagos", "payments", "banca digital", "financial technology"]),
+    "agro": ("Agro", ["agtech", "agritech", "agricultura", "agriculture", "agrifood", "agroindustria", "agricultura de precisión"]),
+    "biotech": ("Biotech", ["biotecnología", "biotecnologia", "biotechnology", "biomateriales", "biotech research"]),
+    "construccion": ("Construcción", ["construccion", "contech", "construction", "construction tech", "proptech", "obras"]),
+    "cleantech": ("Cleantech", ["clean tech", "energía", "energia", "energy", "sustentabilidad", "ambiente", "environment", "climatetech"]),
+    "mineria": ("Minería", ["mineria", "mining", "mining tech"]),
+    "salud": ("Salud", ["health", "healthtech", "salud digital", "healthcare"]),
+    "iot": ("IoT", ["internet de las cosas", "hardware", "sensores", "drones", "robótica", "robotica"]),
+    "educacion": ("Educación", ["educacion", "education", "edtech", "e-learning"]),
+    "ecommerce": ("E-commerce", ["comercio electrónico", "comercio electronico", "marketplace", "retail", "tienda online"]),
+    "marketing": ("Marketing", ["adtech", "publicidad", "growth", "medios"]),
+    "videojuegos": ("Videojuegos", ["gaming", "games", "game dev", "esports"]),
+    "consultoria": ("Consultoría", ["consultoria", "consulting", "servicios profesionales"]),
+    "rrhh": ("RRHH", ["recursos humanos", "human resources", "HR", "hrtech", "talento"]),
 }
+
+VERTICALES = {k: nombre for k, (nombre, _) in RUBROS.items()}
+
+
+def _clave_rubro(valor: str) -> str:
+    """Normaliza un nombre de rubro: sin mayúsculas, sin acentos y sin signos."""
+    s = unicodedata.normalize("NFKD", valor or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+# slug, nombre y sinónimos apuntan todos al mismo rubro: así `?v=agtech` cae en `agro`.
+ALIAS_RUBRO = {}
+for _k, (_nombre, _alias) in RUBROS.items():
+    for _v in [_k, _nombre, *_alias]:
+        ALIAS_RUBRO[_clave_rubro(_v)] = _k
+
+
+def rubro_de(valor: str) -> str:
+    """Slug canónico de un rubro escrito con cualquiera de sus nombres; "" si no existe."""
+    return ALIAS_RUBRO.get(_clave_rubro(valor), "")
+
+
+def sinonimos_rubro(slug: str) -> list[str]:
+    """Sinónimos registrados para un rubro (sin el nombre visible ni el slug)."""
+    nombre, alias = RUBROS[slug]
+    propio = {_clave_rubro(nombre), _clave_rubro(slug)}
+    return [a for a in alias if _clave_rubro(a) not in propio]
 
 OFERTAS = {
     "servicios": "Servicios a medida",
@@ -95,7 +125,7 @@ CONFIANZA_CAMPOS = {
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
     "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
     "origen": "Origen en Cuyo",
-    "personas": "Personas", "videos": "Video",
+    "personas": "Personas", "videos": "Video", "linkedin": "LinkedIn de la empresa",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
@@ -352,8 +382,12 @@ def validar(empresas: list[dict]) -> list[str]:
             errores.append(f"{x.get('slug')}: sin descripcion")
         elif len(x["descripcion"]) > MAX_DESC:
             errores.append(f"{x.get('slug')}: descripcion {len(x['descripcion'])}>{MAX_DESC}")
-        if x.get("vertical") and x["vertical"] not in VERTICALES:
-            errores.append(f"{x.get('slug')}: vertical desconocida {x['vertical']}")
+        if x.get("vertical"):
+            canonico = rubro_de(x["vertical"])
+            if not canonico:
+                errores.append(f"{x.get('slug')}: vertical desconocida {x['vertical']}")
+            elif canonico != x["vertical"]:
+                x["vertical"] = canonico  # llegó con un sinónimo («agtech», «ConTech»): se normaliza
         if x.get("tipo_oferta") and x["tipo_oferta"] not in OFERTAS:
             errores.append(f"{x.get('slug')}: tipo_oferta desconocida {x['tipo_oferta']}")
         publico = " ".join([x["descripcion"]] + [f"{p.get('nombre','')} {p.get('rol','')}"
@@ -666,16 +700,22 @@ def fila(x: dict, root: str) -> str:
               </tr>"""
 
 
-def opcion(k: str, v: str, texto: str, n: int, barra: bool = False) -> str:
-    """Botón de una faceta. "Todas" (valor vacío) arranca activo; el JS recalcula el número."""
-    return (f'<button type="button" class="opcion" data-filtro="{k}" data-valor="{e(v)}" '
+def opcion(k: str, v: str, texto: str, n: int, barra: bool = False, alias: str = "") -> str:
+    """Botón de una faceta. "Todas" (valor vacío) arranca activo; el JS recalcula el número.
+
+    `alias` sólo lo llevan los rubros: son los otros nombres con los que se los busca.
+    """
+    extra = f' data-alias="{e(alias)}"' if alias else ""
+    return (f'<button type="button" class="opcion" data-filtro="{k}" data-valor="{e(v)}"{extra} '
             f'aria-pressed="{"false" if v else "true"}"><span>{e(texto)}</span><span class="n">{n}</span>'
             + ('<span class="barra" aria-hidden="true"><i></i></span>' if barra else "") + "</button>")
 
 
 def filtros_html(c_prov: dict[str, int], c_vert: dict[str, int], c_ofer: dict[str, int], total: int, exportan: int) -> str:
     prov = [opcion("p", "", "Todas", total)] + [opcion("p", PROV_SLUG[p], p, n) for p, n in por_cantidad(c_prov)]
-    vert = [opcion("v", "", "Todos", total)] + [opcion("v", k, VERTICALES[k], n, True) for k, n in por_cantidad(c_vert)]
+    vert = [opcion("v", "", "Todos", total)] + [
+        opcion("v", k, VERTICALES[k], n, True, ", ".join([VERTICALES[k], *sinonimos_rubro(k)]))
+        for k, n in por_cantidad(c_vert)]
     ofer = [opcion("o", "", "Todas", total)] + [opcion("o", k, OFERTAS[k], n, True) for k, n in por_cantidad(c_ofer)]
     return f"""<aside class="filtros solo-js" aria-label="Filtros">
         <details id="filtros-panel">
@@ -865,10 +905,29 @@ JS_DIRECTORIO = r"""
     buscar.focus();
   }
 
+  // Un rubro también puede llegar con cualquiera de sus nombres (?v=agtech, ?v=contech): se
+  // resuelve contra los sinónimos que cada control declara en data-alias.
+  function sinAcentos(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function canonico(k, v) {
+    if (!v) return '';
+    var meta = sinAcentos(v);
+    var cs = aArray(d.querySelectorAll('[data-filtro="' + k + '"][data-alias]'));
+    for (var i = 0; i < cs.length; i++) {
+      var al = String(cs[i].getAttribute('data-alias') || '').split(',');
+      for (var j = 0; j < al.length; j++) {
+        if (sinAcentos(al[j]) === meta) return cs[i].getAttribute('data-valor');
+      }
+    }
+    return v;
+  }
+
   // Estado inicial desde la URL: solo se aceptan valores que tienen un control en la página.
   var params = new URLSearchParams(location.search);
   FACETAS.forEach(function (k) {
-    var v = params.get(k);
+    var v = canonico(k, params.get(k));
     if (v && control(k, v)) estado[k] = v;
   });
   if (params.get('q')) fijarBusqueda(params.get('q').slice(0, 80));
@@ -1631,6 +1690,23 @@ def robots(publicadas: list[dict]) -> str:
     return "\n".join(lineas) + "\n"
 
 
+def rubros_json(publicadas: list[dict]) -> str:
+    """Catálogo de rubros para máquinas: slug, nombre visible, sinónimos y cuántas fichas tiene.
+
+    Es la base de las páginas por rubro y de cualquier buscador que hable «agtech» en vez de «agro»:
+    el sinónimo va explícito para no tener que adivinarlo del texto.
+    """
+    cuenta = contar(publicadas, "vertical", list(RUBROS))
+    filas = [{
+        "slug": k,
+        "nombre": RUBROS[k][0],
+        "sinonimos": sinonimos_rubro(k),
+        "empresas": cuenta.get(k, 0),
+        "url": f"{SITIO_URL}/index.html?v={k}",
+    } for k, _ in RUBROS.items()]
+    return json.dumps({"rubros": filas}, ensure_ascii=False, indent=2) + "\n"
+
+
 def llms_txt(publicadas: list[dict], data: dict) -> str:
     """Mapa del sitio para agentes, en el formato llms.txt.
 
@@ -1977,6 +2053,7 @@ def main() -> int:
     (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (SITIO / "robots.txt").write_text(robots(publicadas), encoding="utf-8")
     (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
+    (SITIO / "rubros.json").write_text(rubros_json(publicadas), encoding="utf-8")
 
     pendientes = []
     for archivo in SITIO.rglob("*.html"):

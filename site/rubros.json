@@ -1,0 +1,247 @@
+{
+  "rubros": [
+    {
+      "slug": "software",
+      "nombre": "Software",
+      "sinonimos": [
+        "software a medida",
+        "software factory",
+        "desarrollo de software",
+        "software development",
+        "IT services"
+      ],
+      "empresas": 27,
+      "url": "https://techcuyo.ar/index.html?v=software"
+    },
+    {
+      "slug": "saas",
+      "nombre": "SaaS",
+      "sinonimos": [
+        "software as a service",
+        "suscripción",
+        "suscripcion",
+        "nube"
+      ],
+      "empresas": 22,
+      "url": "https://techcuyo.ar/index.html?v=saas"
+    },
+    {
+      "slug": "datos",
+      "nombre": "Datos",
+      "sinonimos": [
+        "data",
+        "analytics",
+        "business intelligence",
+        "BI",
+        "big data",
+        "data science",
+        "inteligencia artificial",
+        "AI"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=datos"
+    },
+    {
+      "slug": "infraestructura",
+      "nombre": "Infraestructura",
+      "sinonimos": [
+        "infrastructure",
+        "ISP",
+        "datacenter",
+        "hosting",
+        "cloud",
+        "redes",
+        "conectividad"
+      ],
+      "empresas": 9,
+      "url": "https://techcuyo.ar/index.html?v=infraestructura"
+    },
+    {
+      "slug": "seguridad",
+      "nombre": "Seguridad",
+      "sinonimos": [
+        "security",
+        "ciberseguridad",
+        "cybersecurity"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=seguridad"
+    },
+    {
+      "slug": "fintech",
+      "nombre": "Fintech",
+      "sinonimos": [
+        "pagos",
+        "payments",
+        "banca digital",
+        "financial technology"
+      ],
+      "empresas": 3,
+      "url": "https://techcuyo.ar/index.html?v=fintech"
+    },
+    {
+      "slug": "agro",
+      "nombre": "Agro",
+      "sinonimos": [
+        "agtech",
+        "agritech",
+        "agricultura",
+        "agriculture",
+        "agrifood",
+        "agroindustria",
+        "agricultura de precisión"
+      ],
+      "empresas": 3,
+      "url": "https://techcuyo.ar/index.html?v=agro"
+    },
+    {
+      "slug": "biotech",
+      "nombre": "Biotech",
+      "sinonimos": [
+        "biotecnología",
+        "biotecnologia",
+        "biotechnology",
+        "biomateriales",
+        "biotech research"
+      ],
+      "empresas": 3,
+      "url": "https://techcuyo.ar/index.html?v=biotech"
+    },
+    {
+      "slug": "construccion",
+      "nombre": "Construcción",
+      "sinonimos": [
+        "contech",
+        "construction",
+        "construction tech",
+        "proptech",
+        "obras"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=construccion"
+    },
+    {
+      "slug": "cleantech",
+      "nombre": "Cleantech",
+      "sinonimos": [
+        "clean tech",
+        "energía",
+        "energia",
+        "energy",
+        "sustentabilidad",
+        "ambiente",
+        "environment",
+        "climatetech"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=cleantech"
+    },
+    {
+      "slug": "mineria",
+      "nombre": "Minería",
+      "sinonimos": [
+        "mining",
+        "mining tech"
+      ],
+      "empresas": 4,
+      "url": "https://techcuyo.ar/index.html?v=mineria"
+    },
+    {
+      "slug": "salud",
+      "nombre": "Salud",
+      "sinonimos": [
+        "health",
+        "healthtech",
+        "salud digital",
+        "healthcare"
+      ],
+      "empresas": 4,
+      "url": "https://techcuyo.ar/index.html?v=salud"
+    },
+    {
+      "slug": "iot",
+      "nombre": "IoT",
+      "sinonimos": [
+        "internet de las cosas",
+        "hardware",
+        "sensores",
+        "drones",
+        "robótica",
+        "robotica"
+      ],
+      "empresas": 6,
+      "url": "https://techcuyo.ar/index.html?v=iot"
+    },
+    {
+      "slug": "educacion",
+      "nombre": "Educación",
+      "sinonimos": [
+        "education",
+        "edtech",
+        "e-learning"
+      ],
+      "empresas": 5,
+      "url": "https://techcuyo.ar/index.html?v=educacion"
+    },
+    {
+      "slug": "ecommerce",
+      "nombre": "E-commerce",
+      "sinonimos": [
+        "comercio electrónico",
+        "comercio electronico",
+        "marketplace",
+        "retail",
+        "tienda online"
+      ],
+      "empresas": 12,
+      "url": "https://techcuyo.ar/index.html?v=ecommerce"
+    },
+    {
+      "slug": "marketing",
+      "nombre": "Marketing",
+      "sinonimos": [
+        "adtech",
+        "publicidad",
+        "growth",
+        "medios"
+      ],
+      "empresas": 6,
+      "url": "https://techcuyo.ar/index.html?v=marketing"
+    },
+    {
+      "slug": "videojuegos",
+      "nombre": "Videojuegos",
+      "sinonimos": [
+        "gaming",
+        "games",
+        "game dev",
+        "esports"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=videojuegos"
+    },
+    {
+      "slug": "consultoria",
+      "nombre": "Consultoría",
+      "sinonimos": [
+        "consulting",
+        "servicios profesionales"
+      ],
+      "empresas": 16,
+      "url": "https://techcuyo.ar/index.html?v=consultoria"
+    },
+    {
+      "slug": "rrhh",
+      "nombre": "RRHH",
+      "sinonimos": [
+        "recursos humanos",
+        "human resources",
+        "HR",
+        "hrtech",
+        "talento"
+      ],
+      "empresas": 6,
+      "url": "https://techcuyo.ar/index.html?v=rrhh"
+    }
+  ]
+}
