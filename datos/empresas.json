@@ -8168,6 +8168,177 @@
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-08. Radicación por evidencia indirecta y explícita en el sitio: «seleccionada por Embarca Aceleradora en la convocatoria de Mendoza Emprende Preacelera» y un premio de la línea «Mendoza TECLAB 2021». Sin email ni teléfono publicados (sólo Instagram @ciclo.software) y sin fundadores publicados: la ficha va sin contacto y sin panel de personas. Es el más flojo de la tanda; si aparece un canal, se completa."
+    },
+    {
+      "slug": "4m3-bio",
+      "nombre": "4m3.bio",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "4m3.bio",
+      "origen": "prensa",
+      "descripcion": "Biocajas compostables para vino cultivadas con micelio de hongos y restos de poda de la vid.",
+      "vertical": "biotech",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "info@4m3.bio"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "origen": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://4m3.bio/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://4m3.bio/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://4m3.bio/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "origen",
+          "url": "https://www.lanacion.com.ar/economia/campo/de-hongos-y-restos-de-poda-desarrollaron-cajas-de-vino-sustentables-y-ganaron-un-premio-a-francia-nid25102024",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08 (tanda 2). El sitio está en inglés y no publica domicilio; La Nación los presenta como «jóvenes mendocinos» y Unidiversidad como estudiantes de la UNCUYO, y el proyecto se incubó en Espacio Lodo (WofA «Vino la Idea»). Por eso va con `origen: prensa`: nació en Mendoza, sin sede verificable hoy. Panel de personas vacío a propósito: puntoapunto nombra al equipo —María José Laciar, Kevin Alcalde, Laura Hidalgo, Desiree Lepori y Mike «Tango» Bravo— pero no publica cargos."
+    },
+    {
+      "slug": "zavia-bio",
+      "nombre": "Zavia Bio",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "zaviabio.com",
+      "descripcion": "Diseña proteínas con IA para la agricultura: insumos biológicos rociables por hectárea, sin modificación genética.",
+      "vertical": "biotech",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "partners@zaviabio.com"
+      },
+      "personas": [
+        {
+          "nombre": "María Paz Álvarez",
+          "rol": "Cofundadora y CEO",
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/mpalvarezrua",
+          "slug": "maria-paz-alvarez",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/mpalvarezrua"
+            }
+          ]
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://zaviabio.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://zaviabio.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://zaviabio.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://fca.uncuyo.edu.ar/zavia-bio-la-innovadora-start-up-de-biotecnologia-que-se-radica-en-la-facultad-de-ciencias-agrarias",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08 (tanda 2). La Facultad de Ciencias Agrarias de la UNCuyo publica que la start-up se radicó en sus laboratorios (Chacras de Coria, Luján de Cuyo) y que Paz Álvarez, nacida en Mendoza, es cofundadora y CEO; la empresa se mudó desde Rosario a Mendoza en 2023. El sitio no publica domicilio: la ciudad queda en Mendoza y la dirección real de la sede (FCA) vive en esta nota. Sin teléfono. Su perfil de LinkedIn confirma «CEO & Cofounder at Zavia Bio» y el de la empresa es linkedin.com/company/zaviabio (1-10 empleados)."
+    },
+    {
+      "slug": "coef-digital",
+      "nombre": "Coef Digital",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "coefdigital.com",
+      "linkedin": "linkedin.com/company/coef-digital",
+      "descripcion": "Software para constructoras: organiza pedidos, acopio y recepción de materiales en obra con seguimiento por tablero.",
+      "vertical": "construccion",
+      "tipo_oferta": "producto",
+      "stack": [
+        "saas",
+        "api"
+      ],
+      "personas": [
+        {
+          "nombre": "Pablo Scherbovsky",
+          "rol": "Presidente de Coef S.A.",
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/pabloscherbovsky",
+          "slug": "pablo-scherbovsky",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/pabloscherbovsky"
+            }
+          ]
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://coefdigital.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://coefdigital.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.f6s.com/member/pablo-scherbovsky",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08 (tanda 2). El sitio publica el domicilio en el pie: Lateral Sur, Acceso Este 2497, Mendoza. No publica email ni teléfono (sólo «Cotizar» y el login): la ficha va sin contacto. El producto se llama «Track» en LinkedIn (11-50 empleados). CEO por F6S (perfil de Pablo Scherbovsky, Mendoza); sin perfil de LinkedIn enlazado porque no hay uno confirmado. Su perfil lo presenta como «CEO Coef S.A. / Presidente» y se declara líder de Coef, Gardens y Track (el producto): la ficha usa el cargo que publica el perfil."
     }
   ],
   "instituciones": [

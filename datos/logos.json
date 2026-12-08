@@ -2388,6 +2388,60 @@
         0.043,
         0.133
       ]
+    },
+    "4m3-bio": {
+      "slug": "4m3-bio",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "4m3-bio.svg",
+      "url": "https://4m3.bio/4m3bio_logo_white.svg",
+      "motivo": "img-logo-svg",
+      "w": 143,
+      "h": 47,
+      "fmt": "svg",
+      "puntos": 99,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.073
+      ]
+    },
+    "zavia-bio": {
+      "slug": "zavia-bio",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "zavia-bio.svg",
+      "url": "https://zaviabio.com/assets/logo/zavia-lockup.svg",
+      "motivo": "img-logo-svg",
+      "w": 10965,
+      "h": 2360,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.073,
+        0.044
+      ]
+    },
+    "coef-digital": {
+      "slug": "coef-digital",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "coef-digital.png",
+      "url": "https://coefdigital.com/wp-content/uploads/2024/06/EOSA-LOGO-19-1.png",
+      "motivo": "img-logo",
+      "w": 1343,
+      "h": 336,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.064,
+        0.018
+      ]
     }
   },
   "sin_logo": []
