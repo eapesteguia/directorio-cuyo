@@ -1690,7 +1690,7 @@ def datos_mapa(publicadas: list[dict], corte: str) -> str:
         "rubros": VERTICALES,
         "empresas": empresas,
     }
-    return json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return json_en_script(datos)
 
 
 JS_MAPA = r"""<script>
@@ -1701,11 +1701,14 @@ JS_MAPA = r"""<script>
   // Agrupar por rubro o por provincia: las dos vistas vienen hechas, el botón muestra una.
   const botones = [...d.querySelectorAll('[data-agrupar]')];
   const vistas = [...d.querySelectorAll('[data-mapa-vista]')];
+  const agrupado = d.getElementById('mapa-agrupado');
   let modo = 'rubro';
   botones.forEach(b => b.addEventListener('click', () => {
     modo = b.dataset.agrupar;
     botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     vistas.forEach(v => { v.hidden = v.dataset.mapaVista !== modo; });
+    // La bajada del encabezado dice cómo está agrupado lo que se ve.
+    agrupado.textContent = modo === 'rubro' ? 'por rubro' : 'por provincia';
   }));
 
   // ---- Afiche descargable: el mismo mapa en SVG, en el modo que se ve en pantalla.
@@ -1993,7 +1996,7 @@ def pagina_mapa(publicadas: list[dict], base: str) -> str:
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">Mapa de mercado · Mendoza · San Juan · San Luis</p>
     <h1 id="titulo-mapa" class="aparece" style="--i:1">Las empresas tech de Cuyo, <em>en un solo mapa.</em></h1>
-    <p class="bajada aparece" style="--i:2">Las {total} empresas del directorio agrupadas por rubro, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
+    <p class="bajada aparece" style="--i:2">Las {total} empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
@@ -2263,15 +2266,20 @@ def bloque_sitios_amigos() -> str:
 ID_SITIO = f"{SITIO_URL}/#sitio"
 
 
+def json_en_script(obj) -> str:
+    r"""JSON listo para ir dentro de un <script>: todo `<` sale como `<`.
+
+    Un "</script>" dentro de un texto (una descripción, un nombre) cerraría el bloque, y un
+    "<!--<script" lo dejaría abierto hasta el final de la página. JSON acepta el escape en
+    cualquier string, así que el dato que se lee es el mismo.
+    """
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def json_ld(bloques: list[dict]) -> str:
-    """Un solo <script> con @graph. Se escapa `</` porque un "</script>" dentro de un texto
-    (una descripción, un nombre) cerraría el bloque y rompería la página."""
-    cuerpo = json.dumps(
-        {"@context": "https://schema.org", "@graph": bloques},
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
-    return f'<script type="application/ld+json">{cuerpo.replace("</", "<\\/")}</script>'
+    """Un solo <script> con @graph."""
+    cuerpo = json_en_script({"@context": "https://schema.org", "@graph": bloques})
+    return f'<script type="application/ld+json">{cuerpo}</script>'
 
 
 def organizacion(x: dict) -> dict:
@@ -2539,12 +2547,20 @@ def main() -> int:
     (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
     (SITIO / "rubros.json").write_text(rubros_json(publicadas), encoding="utf-8")
 
-    pendientes = []
+    pendientes, json_crudo = [], []
     for archivo in SITIO.rglob("*.html"):
-        if re.search(r"__[A-Z_]+__", archivo.read_text(encoding="utf-8")):
+        texto = archivo.read_text(encoding="utf-8")
+        if re.search(r"__[A-Z_]+__", texto):
             pendientes.append(archivo.relative_to(SITIO).as_posix())
+        # Todo JSON embebido pasa por json_en_script: un `<` crudo puede cerrar o romper el bloque.
+        bloques = re.findall(r'<script type="application/(?:ld\+)?json"[^>]*>(.*?)</script>', texto, re.S)
+        if any("<" in b for b in bloques):
+            json_crudo.append(archivo.relative_to(SITIO).as_posix())
     if pendientes:
         print("ERROR: placeholders sin reemplazar en:", ", ".join(pendientes))
+        return 1
+    if json_crudo:
+        print("ERROR: JSON embebido con '<' sin escapar en:", ", ".join(json_crudo))
         return 1
 
     errores_ld = comprobar_jsonld(SITIO, publicadas, data.get("instituciones") or [])

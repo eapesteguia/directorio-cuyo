@@ -70,7 +70,7 @@ document.addEventListener('click',function(ev){
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">Mapa de mercado · Mendoza · San Juan · San Luis</p>
     <h1 id="titulo-mapa" class="aparece" style="--i:1">Las empresas tech de Cuyo, <em>en un solo mapa.</em></h1>
-    <p class="bajada aparece" style="--i:2">Las 136 empresas del directorio agrupadas por rubro, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
+    <p class="bajada aparece" style="--i:2">Las 136 empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
     <dl class="registro-linea aparece" style="--i:3"><div><dt>Empresas</dt><dd>136</dd></div><div><dt>Rubros</dt><dd>19</dd></div><div><dt>Mendoza</dt><dd>69</dd></div><div><dt>San Juan</dt><dd>56</dd></div><div><dt>San Luis</dt><dd>11</dd></div></dl>
   </div>
 </section>
@@ -731,11 +731,14 @@ document.addEventListener('click',function(ev){
   // Agrupar por rubro o por provincia: las dos vistas vienen hechas, el botón muestra una.
   const botones = [...d.querySelectorAll('[data-agrupar]')];
   const vistas = [...d.querySelectorAll('[data-mapa-vista]')];
+  const agrupado = d.getElementById('mapa-agrupado');
   let modo = 'rubro';
   botones.forEach(b => b.addEventListener('click', () => {
     modo = b.dataset.agrupar;
     botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     vistas.forEach(v => { v.hidden = v.dataset.mapaVista !== modo; });
+    // La bajada del encabezado dice cómo está agrupado lo que se ve.
+    agrupado.textContent = modo === 'rubro' ? 'por rubro' : 'por provincia';
   }));
 
   // ---- Afiche descargable: el mismo mapa en SVG, en el modo que se ve en pantalla.
