@@ -79,11 +79,10 @@
     "mix-branding": "https://www.mixbranding.com/wp-content/uploads/2020/02/mix-branding-100.png",
     "pinta": "https://pintamkt.com/assets/images/footer-logo.png",
     "trazalog": "https://trazalog.com/wp-content/uploads/2025/05/cropped-cropped-Sin-titulo-100-x-100-px-92x88.png",
-    "escala-contech": "https://somoscontech.com/brand/logo-escala-144.png",
-    "ciclo": "https://www.ciclosoluciones.com/icons/ciclo-logo.png",
-    "sentinel": {
-      "render": "https://www.sentineltech.com.ar/",
-      "selector": "a.tpf-logo"
-    }
+    "empujon-educativo": "https://empujoneducativo.com/images/landing/logo-empujon.svg",
+    "enerby": "https://static.wixstatic.com/media/5df929_63d6f9bb9df34b8380e4106dfd29d40f~mv2.png",
+    "hace-tu-reserva": "https://hacetureserva.com/static/img/logos/logo_blanco_naranja.png",
+    "kairox-lab": "https://www.kairoxlab.com/brand/kairox-light.svg",
+    "gtt-legal": "https://gtt.legal/logos/logo_blue.png"
   }
 }

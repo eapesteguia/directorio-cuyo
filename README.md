@@ -7,8 +7,8 @@ Sitio en producción: **https://techcuyo.ar**
 ## Qué hace
 
 Quien busca "empresas de software en Mendoza" hoy sólo encuentra listas viejas o notas de
-prensa. Tech Cuyo es un padrón: **122 empresas** con ficha propia, buscador y filtros por
-provincia, rubro, tipo de oferta y perfil exportador.
+prensa. Tech Cuyo es un padrón: **153 empresas** con ficha propia, buscador y filtros por
+provincia, rubro (22), tipo de oferta y perfil exportador.
 
 Cada ficha es una página compartible (`empresa/<slug>.html`) con qué hace la empresa, stack,
 contacto, empresas similares y **fuentes**: cada dato declara si está verificado, declarado

@@ -2444,6 +2444,312 @@
         0.064,
         0.018
       ]
+    },
+    "empujon-educativo": {
+      "slug": "empujon-educativo",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "empujon-educativo.svg",
+      "url": "https://empujoneducativo.com/images/landing/logo-empujon.svg",
+      "motivo": "manual",
+      "w": 241,
+      "h": 56,
+      "fmt": "svg",
+      "puntos": 1028,
+      "fondo": "claro",
+      "tinta": [
+        0.095,
+        0.0
+      ]
+    },
+    "imi-health": {
+      "slug": "imi-health",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "imi-health.png",
+      "url": "https://www.imihealth.ai/assets/images/imihealth-logo.webp",
+      "motivo": "json-ld",
+      "w": 1588,
+      "h": 756,
+      "fmt": "webp",
+      "puntos": 74,
+      "fondo": "claro",
+      "tinta": [
+        0.165,
+        0.442
+      ]
+    },
+    "kairox-lab": {
+      "slug": "kairox-lab",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "kairox-lab.svg",
+      "url": "https://www.kairoxlab.com/brand/kairox-light.svg",
+      "motivo": "manual",
+      "w": 106,
+      "h": 27,
+      "fmt": "svg",
+      "puntos": 1028,
+      "fondo": "oscuro",
+      "tinta": [
+        0.019,
+        0.107
+      ]
+    },
+    "propify-cloud": {
+      "slug": "propify-cloud",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "propify-cloud.png",
+      "url": "https://propifycloud.com/assets/logo-p.png",
+      "motivo": "img-logo",
+      "w": 1024,
+      "h": 1024,
+      "fmt": "png",
+      "puntos": 74,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.647
+      ]
+    },
+    "biotek": {
+      "slug": "biotek",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "biotek.svg",
+      "url": "https://biotek.com.ar/wp-content/uploads/2019/11/Logo_top.svg",
+      "motivo": "img-logo-svg",
+      "w": 242,
+      "h": 87,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "claro",
+      "tinta": [
+        0.115,
+        0.039
+      ]
+    },
+    "out-office": {
+      "slug": "out-office",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "out-office.png",
+      "url": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=180,h=180,fit=crop,f=png/YrD3jGVG57Fn5Bzx/logo_final_solologo_muy_chico_icon-m6L4GBpaLGtebGVb.png",
+      "motivo": "apple-touch",
+      "w": 180,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 46,
+      "fondo": "claro",
+      "tinta": [
+        0.49,
+        0.645
+      ]
+    },
+    "minutocero": {
+      "slug": "minutocero",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "minutocero.png",
+      "url": "https://minutocero.app/icons/512",
+      "motivo": "json-ld",
+      "w": 512,
+      "h": 512,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.922,
+        0.122
+      ]
+    },
+    "global-fan": {
+      "slug": "global-fan",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "global-fan.png",
+      "url": "https://global.fan/android-chrome-512x512.png",
+      "motivo": "json-ld",
+      "w": 512,
+      "h": 512,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.736,
+        0.681
+      ]
+    },
+    "corvus-erp": {
+      "slug": "corvus-erp",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "corvus-erp.png",
+      "url": "https://corvuserp.com.ar/landing/assets/corvus-mark-128.png",
+      "motivo": "img-logo",
+      "w": 128,
+      "h": 128,
+      "fmt": "png",
+      "puntos": 95,
+      "fondo": "claro",
+      "tinta": [
+        0.891,
+        0.119
+      ]
+    },
+    "hace-tu-reserva": {
+      "slug": "hace-tu-reserva",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "hace-tu-reserva.png",
+      "url": "https://hacetureserva.com/static/img/logos/logo_blanco_naranja.png",
+      "motivo": "manual",
+      "w": 4501,
+      "h": 2029,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.124,
+        0.183
+      ]
+    },
+    "librelex": {
+      "slug": "librelex",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "librelex.png",
+      "url": "https://librelex.com.ar/favicon.png",
+      "motivo": "icon",
+      "w": 192,
+      "h": 192,
+      "fmt": "png",
+      "puntos": 36,
+      "fondo": "claro",
+      "tinta": [
+        0.159,
+        0.922
+      ]
+    },
+    "vigilancia-marcaria": {
+      "slug": "vigilancia-marcaria",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "vigilancia-marcaria.svg",
+      "url": "https://www.vigilanciamarcaria.com.ar/assets/logo.svg",
+      "motivo": "json-ld",
+      "w": 512,
+      "h": 512,
+      "fmt": "svg",
+      "puntos": 64,
+      "fondo": "claro",
+      "tinta": [
+        0.856,
+        0.895
+      ]
+    },
+    "innovaducate-labs": {
+      "slug": "innovaducate-labs",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "innovaducate-labs.png",
+      "url": "https://innovaducatelabs.com/assets/images/innovaducate-logo.png",
+      "motivo": "img-logo",
+      "w": 2000,
+      "h": 469,
+      "fmt": "png",
+      "puntos": 99,
+      "fondo": "claro",
+      "tinta": [
+        0.099,
+        0.013
+      ]
+    },
+    "thinkconnect-ia": {
+      "slug": "thinkconnect-ia",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "thinkconnect-ia.png",
+      "url": "https://thinkconnect.com.ar/logo_thinkconnect_icon.png",
+      "motivo": "img-logo",
+      "w": 641,
+      "h": 700,
+      "fmt": "png",
+      "puntos": 99,
+      "fondo": "claro",
+      "tinta": [
+        0.595,
+        0.532
+      ]
+    },
+    "mendoza-icons": {
+      "slug": "mendoza-icons",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "mendoza-icons.png",
+      "url": "https://cdn.durable.co/logos/13GLkwsOH0U9Pt42fbcS2VtY3jI6X446KlAm4RU0V7ASV7H7zWKsD2jpog1DQq5E.png",
+      "motivo": "json-ld",
+      "w": 1024,
+      "h": 1024,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.282,
+        0.154
+      ]
+    },
+    "enerby": {
+      "slug": "enerby",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "enerby.png",
+      "url": "https://static.wixstatic.com/media/5df929_63d6f9bb9df34b8380e4106dfd29d40f~mv2.png",
+      "motivo": "manual",
+      "w": 1890,
+      "h": 472,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "oscuro",
+      "tinta": [
+        0.022,
+        0.061
+      ]
+    },
+    "gtt-legal": {
+      "slug": "gtt-legal",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "gtt-legal.png",
+      "url": "https://gtt.legal/logos/logo_blue.png",
+      "motivo": "manual",
+      "w": 3374,
+      "h": 661,
+      "fmt": "png",
+      "puntos": 1010,
+      "fondo": "claro",
+      "tinta": [
+        0.078,
+        0.058
+      ]
     }
   },
   "sin_logo": []

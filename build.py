@@ -39,7 +39,7 @@ RUBROS = {
     "infraestructura": ("Infraestructura", ["infrastructure", "ISP", "datacenter", "hosting", "cloud", "redes", "conectividad"]),
     "seguridad": ("Seguridad", ["security", "ciberseguridad", "cybersecurity"]),
     "fintech": ("Fintech", ["pagos", "payments", "banca digital", "financial technology"]),
-    "agro": ("Agro", ["agtech", "agritech", "agricultura", "agriculture", "agrifood", "agroindustria", "agricultura de precisión"]),
+    "agro": ("Agro", ["agtech", "agritech", "agricultura", "agriculture", "agrifood", "agroindustria", "agricultura de precisión", "wine tech", "viticultura", "vino", "enoturismo"]),
     "biotech": ("Biotech", ["biotecnología", "biotecnologia", "biotechnology", "biomateriales", "biotech research"]),
     "construccion": ("Construcción", ["construccion", "contech", "construction", "construction tech", "proptech", "obras"]),
     "cleantech": ("Cleantech", ["clean tech", "energía", "energia", "energy", "sustentabilidad", "ambiente", "environment", "climatetech"]),
@@ -52,6 +52,9 @@ RUBROS = {
     "videojuegos": ("Videojuegos", ["gaming", "games", "game dev", "esports"]),
     "consultoria": ("Consultoría", ["consultoria", "consulting", "servicios profesionales"]),
     "rrhh": ("RRHH", ["recursos humanos", "human resources", "HR", "hrtech", "talento"]),
+    "legal": ("Legal", ["legaltech", "legal tech", "estudios jurídicos", "estudio juridico", "derecho", "abogacía", "compliance"]),
+    "turismo": ("Turismo", ["turismo tech", "tourism", "travel tech", "viajes", "turismo receptivo"]),
+    "deportes": ("Deportes", ["sports tech", "sport tech", "sports", "deporte", "clubes deportivos"]),
 }
 
 VERTICALES = {k: nombre for k, (nombre, _) in RUBROS.items()}
@@ -103,6 +106,7 @@ STACK = {
     "microsoft": "Microsoft", "mikrotik": "MikroTik", "mobile": "Mobile", "odoo": "Odoo",
     "oil-gas": "Oil & gas", "postgresql": "PostgreSQL", "power-platform": "Power Platform", "qr": "QR", "react": "React",
     "redis": "Redis", "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
+    "satelital": "Internet satelital", "wifi": "WiFi", "sdn": "Redes SDN",
     "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
 }
 
@@ -2508,6 +2512,32 @@ def render_base(
     )
 
 
+def validar_personas_compartidas(data: dict) -> list[str]:
+    """Una persona con el mismo slug en varias fichas es la misma: sus enlaces no pueden diferir.
+
+    El slug une la identidad (y los vínculos del ecosistema la usan), pero cada ficha guarda su propio
+    registro con `rol`, `fuente` y `enlaces`: los datos no se heredan. Si una ficha la trae con LinkedIn y
+    otra sin él, la ficha muda queda a medias (así pasó con Zaragoza y Arce en Corpora y Corvus ERP). El rol
+    sí puede diferir —una persona puede ser CEO en una empresa y asesora en otra—; los enlaces, no.
+    """
+    errores: list[str] = []
+    vistos: dict[str, dict] = {}
+    for x in data.get("empresas") or []:
+        for p in x.get("personas") or []:
+            enlaces = tuple(sorted(r.get("url", "") for r in (p.get("enlaces") or [])))
+            slug = p.get("slug")
+            if not slug:
+                continue
+            if slug in vistos and enlaces != vistos[slug]["enlaces"]:
+                errores.append(
+                    f"persona {slug!r}: los enlaces no coinciden entre {vistos[slug]['ficha']!r} "
+                    f"({list(vistos[slug]['enlaces'])}) y {x.get('slug')!r} ({list(enlaces)}); "
+                    f"el slug es la misma persona y los enlaces se repiten en cada ficha")
+            else:
+                vistos.setdefault(slug, {"ficha": x.get("slug"), "enlaces": enlaces})
+    return errores
+
+
 def main() -> int:
     global LOGOS, AMIGOS
     data = cargar()
@@ -2517,7 +2547,7 @@ def main() -> int:
     publicadas = [x for x in todas if x.get("estado") == "publicada"]
     publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
 
-    errores = validar(todas) + validar_vinculos(data)
+    errores = validar(todas) + validar_vinculos(data) + validar_personas_compartidas(data)
     if errores:
         print("ERRORES DE VALIDACIÓN:")
         for err in errores:

@@ -10,7 +10,7 @@
         "software development",
         "IT services"
       ],
-      "empresas": 27,
+      "empresas": 29,
       "url": "https://techcuyo.ar/index.html?v=software"
     },
     {
@@ -22,7 +22,7 @@
         "suscripcion",
         "nube"
       ],
-      "empresas": 22,
+      "empresas": 23,
       "url": "https://techcuyo.ar/index.html?v=saas"
     },
     {
@@ -53,7 +53,7 @@
         "redes",
         "conectividad"
       ],
-      "empresas": 9,
+      "empresas": 11,
       "url": "https://techcuyo.ar/index.html?v=infraestructura"
     },
     {
@@ -89,7 +89,11 @@
         "agriculture",
         "agrifood",
         "agroindustria",
-        "agricultura de precisión"
+        "agricultura de precisión",
+        "wine tech",
+        "viticultura",
+        "vino",
+        "enoturismo"
       ],
       "empresas": 3,
       "url": "https://techcuyo.ar/index.html?v=agro"
@@ -117,7 +121,7 @@
         "proptech",
         "obras"
       ],
-      "empresas": 2,
+      "empresas": 3,
       "url": "https://techcuyo.ar/index.html?v=construccion"
     },
     {
@@ -133,7 +137,7 @@
         "environment",
         "climatetech"
       ],
-      "empresas": 2,
+      "empresas": 4,
       "url": "https://techcuyo.ar/index.html?v=cleantech"
     },
     {
@@ -155,7 +159,7 @@
         "salud digital",
         "healthcare"
       ],
-      "empresas": 4,
+      "empresas": 5,
       "url": "https://techcuyo.ar/index.html?v=salud"
     },
     {
@@ -180,7 +184,7 @@
         "edtech",
         "e-learning"
       ],
-      "empresas": 5,
+      "empresas": 6,
       "url": "https://techcuyo.ar/index.html?v=educacion"
     },
     {
@@ -242,6 +246,47 @@
       ],
       "empresas": 6,
       "url": "https://techcuyo.ar/index.html?v=rrhh"
+    },
+    {
+      "slug": "legal",
+      "nombre": "Legal",
+      "sinonimos": [
+        "legaltech",
+        "legal tech",
+        "estudios jurídicos",
+        "estudio juridico",
+        "derecho",
+        "abogacía",
+        "compliance"
+      ],
+      "empresas": 4,
+      "url": "https://techcuyo.ar/index.html?v=legal"
+    },
+    {
+      "slug": "turismo",
+      "nombre": "Turismo",
+      "sinonimos": [
+        "turismo tech",
+        "tourism",
+        "travel tech",
+        "viajes",
+        "turismo receptivo"
+      ],
+      "empresas": 1,
+      "url": "https://techcuyo.ar/index.html?v=turismo"
+    },
+    {
+      "slug": "deportes",
+      "nombre": "Deportes",
+      "sinonimos": [
+        "sports tech",
+        "sport tech",
+        "sports",
+        "deporte",
+        "clubes deportivos"
+      ],
+      "empresas": 2,
+      "url": "https://techcuyo.ar/index.html?v=deportes"
     }
   ]
 }
