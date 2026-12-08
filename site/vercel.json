@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/mapa.html",
+      "destination": "/mapa-empresas-tech-cuyo.html",
+      "statusCode": 301
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Lee datos/empresas.json y emite un sitio estático en site/:
   index.html            landing del directorio + listado con filtros
   empresa/<slug>.html   una ficha por empresa publicada
   ecosistema.html       cámaras, parques y universidades
-  mapa.html             mapa de mercado: todas las empresas por rubro, descargable como imagen
+  mapa-empresas-tech-cuyo.html  mapa de mercado: todas las empresas por rubro, descargable como imagen
   estilos.css
 
 Sin dependencias externas. Uso: python3 build.py
@@ -168,6 +168,11 @@ MESES =["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "n
 
 # Dominio público del sitio (ADR-016). Se usa para sitemap y canonical.
 SITIO_URL = "https://techcuyo.ar"
+
+# Ruta pública del mapa de mercado. Se nombra una sola vez porque la usan el build, los enlaces del
+# nav, el canonical, el JSON-LD, el sitemap y `llms.txt`: un slug escrito a mano en seis lugares es
+# un enlace muerto esperando. Antes era `mapa.html`; `REDIRECTS` conserva la URL vieja.
+PAGINA_MAPA = "mapa-empresas-tech-cuyo.html"
 
 # Google Analytics 4, cargado directo con gtag.js. Excepción documentada a la regla 4 (cero recursos
 # externos): es la única dependencia remota del sitio, decidida para medir audiencia.
@@ -2043,7 +2048,7 @@ def pagina_mapa(publicadas: list[dict], base: str) -> str:
         contenido=contenido,
         root="",
         activo="mapa",
-        ruta="mapa.html",
+        ruta=PAGINA_MAPA,
         jsonld=jsonld_mapa(total),
     )
 
@@ -2052,8 +2057,8 @@ def jsonld_mapa(total: int) -> str:
     """La página es otra vista del mismo directorio: se declara como colección, sin repetir la lista."""
     return json_ld([{
         "@type": "CollectionPage",
-        "@id": f"{SITIO_URL}/mapa.html",
-        "url": f"{SITIO_URL}/mapa.html",
+        "@id": f"{SITIO_URL}/{PAGINA_MAPA}",
+        "url": f"{SITIO_URL}/{PAGINA_MAPA}",
         "name": "Mapa del ecosistema tech de Cuyo",
         "description": f"Las {total} empresas del directorio agrupadas por rubro y provincia.",
         "inLanguage": "es-AR",
@@ -2066,7 +2071,7 @@ def sitemap(publicadas: list[dict]) -> str:
     urls = [
         (f"{SITIO_URL}/", max(x["ultima_revision"] for x in publicadas)),
         (f"{SITIO_URL}/ecosistema.html", max(x["ultima_revision"] for x in publicadas)),
-        (f"{SITIO_URL}/mapa.html", max(x["ultima_revision"] for x in publicadas)),
+        (f"{SITIO_URL}/{PAGINA_MAPA}", max(x["ultima_revision"] for x in publicadas)),
     ]
     urls += [(f"{SITIO_URL}/empresa/{x['slug']}.html", x["ultima_revision"]) for x in publicadas]
     filas = "\n".join(
@@ -2077,6 +2082,19 @@ def sitemap(publicadas: list[dict]) -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"{filas}\n</urlset>\n"
     )
+
+
+def redirects_vercel() -> str:
+    """301 de las rutas que cambiaron de nombre. Vercel lee `vercel.json` en `rootDirectory` (`site/`).
+
+    `/mapa.html` se publicó el 2026-12-08 y puede estar compartido por WhatsApp o LinkedIn: sin el
+    salto, ese enlace devolvería 404. Se escribe en cada build porque el build borra `site/`.
+    """
+    return json.dumps({
+        "redirects": [
+            {"source": "/mapa.html", "destination": f"/{PAGINA_MAPA}", "statusCode": 301},
+        ],
+    }, ensure_ascii=False, indent=2) + "\n"
 
 
 def robots(publicadas: list[dict]) -> str:
@@ -2203,7 +2221,7 @@ def llms_txt(publicadas: list[dict], data: dict) -> str:
 - [Directory]({SITIO_URL}/): the full listing, filterable by province, category and
   hiring. Profiles live at `{SITIO_URL}/empresa/<slug>.html`.
 - [Ecosystem]({SITIO_URL}/ecosistema.html): institutions and programs in the region.
-- [Market map]({SITIO_URL}/mapa.html): every company by category and province, linked
+- [Market map]({SITIO_URL}/{PAGINA_MAPA}): every company by category and province, linked
   to its profile and downloadable as an image.
 - [Sitemap]({SITIO_URL}/sitemap.xml): every URL with its `lastmod`.
 
@@ -2463,18 +2481,18 @@ def comprobar_mapa(sitio: Path, publicadas: list[dict]) -> list[str]:
     """
     errores = []
     try:
-        pagina = (sitio / "mapa.html").read_text(encoding="utf-8")
+        pagina = (sitio / PAGINA_MAPA).read_text(encoding="utf-8")
         crudo = re.search(r'<script type="application/json" id="mapa-datos">(.*?)</script>', pagina, re.S)
         datos = json.loads(crudo.group(1)) if crudo else {}
     except (OSError, json.JSONDecodeError) as err:
-        return [f"mapa.html ilegible ({err})"]
+        return [f"{PAGINA_MAPA} ilegible ({err})"]
     for x in publicadas:
         n = pagina.count(f'href="empresa/{x["slug"]}.html"')
         if n != 2:
-            errores.append(f"mapa.html: {x['slug']} enlazada {n} veces (se esperaban 2: rubro y provincia)")
+            errores.append(f"{PAGINA_MAPA}: {x['slug']} enlazada {n} veces (se esperaban 2: rubro y provincia)")
     en_datos = sorted(i["s"] for i in datos.get("empresas", []))
     if en_datos != sorted(x["slug"] for x in publicadas):
-        errores.append(f"mapa.html: los datos de la imagen tienen {len(en_datos)} empresas (se esperaban {len(publicadas)})")
+        errores.append(f"{PAGINA_MAPA}: los datos de la imagen tienen {len(en_datos)} empresas (se esperaban {len(publicadas)})")
     return errores
 
 
@@ -2569,13 +2587,14 @@ def main() -> int:
         shutil.copytree(DIR_LOGOS, SITIO / "logos")
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
-    (SITIO / "mapa.html").write_text(pagina_mapa(publicadas, base), encoding="utf-8")
+    (SITIO / PAGINA_MAPA).write_text(pagina_mapa(publicadas, base), encoding="utf-8")
     for x in publicadas:
         (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base), encoding="utf-8")
 
     (SITIO / "404.html").write_text(pagina_404(base, len(publicadas)), encoding="utf-8")
     (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (SITIO / "robots.txt").write_text(robots(publicadas), encoding="utf-8")
+    (SITIO / "vercel.json").write_text(redirects_vercel(), encoding="utf-8")
     (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
     (SITIO / "rubros.json").write_text(rubros_json(publicadas), encoding="utf-8")
 

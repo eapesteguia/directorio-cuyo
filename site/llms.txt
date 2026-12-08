@@ -17,7 +17,7 @@
 - [Directory](https://techcuyo.ar/): the full listing, filterable by province, category and
   hiring. Profiles live at `https://techcuyo.ar/empresa/<slug>.html`.
 - [Ecosystem](https://techcuyo.ar/ecosistema.html): institutions and programs in the region.
-- [Market map](https://techcuyo.ar/mapa.html): every company by category and province, linked
+- [Market map](https://techcuyo.ar/mapa-empresas-tech-cuyo.html): every company by category and province, linked
   to its profile and downloadable as an image.
 - [Sitemap](https://techcuyo.ar/sitemap.xml): every URL with its `lastmod`.
 
