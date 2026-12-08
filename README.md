@@ -18,6 +18,10 @@ Incluye además un **ecosistema** con las **30 organizaciones** que sostienen el
 —universidades, cámaras, parques, eventos, plataformas internacionales y **10 medios
 regionales**— para que la foto no sea sólo de empresas.
 
+El **mapa de mercado** (`mapa.html`) muestra todas las empresas en una vista, por rubro o por
+provincia, cada logo enlazado a su ficha. Se descarga como imagen (PNG en alta o SVG), en el
+modo claro u oscuro que se esté viendo, con la fecha de corte impresa: se regenera con cada build.
+
 Es un **sitio estático pre-renderizado**: sin backend, sin base de datos y sin JS de render.
 Se descubre por Google, se comparte por link y renderiza igual sin red. La única dependencia
 remota es la etiqueta de Google Analytics (gtag.js), que sólo agrega medición.

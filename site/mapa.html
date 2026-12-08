@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del ecosistema tech de Cuyo — todas las empresas por rubro · Tech Cuyo</title>
+<meta name="description" content="Las 136 empresas de software y tecnología de Mendoza, San Juan y San Luis en un mapa de mercado por rubro y provincia, con enlace a cada ficha. Descargable como imagen.">
+<link rel="canonical" href="https://techcuyo.ar/mapa.html">
+<meta property="og:url" content="https://techcuyo.ar/mapa.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://techcuyo.ar/mapa.html","url":"https://techcuyo.ar/mapa.html","name":"Mapa del ecosistema tech de Cuyo","description":"Las 136 empresas del directorio agrupadas por rubro y provincia.","inLanguage":"es-AR","isPartOf":{"@id":"https://techcuyo.ar/#sitio"}}]}</script>
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>(function(r){r.classList.replace('no-js','js');try{var t=localStorage.getItem('tc-tema');if(t==='claro'||t==='oscuro')r.setAttribute('data-tema',t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="estilos.css">
+<!-- Favicon: el ícono de la marca. SVG para los navegadores modernos (con variante oscura), ICO 16/32/48
+     para Safari y los clientes que piden /favicon.ico, y el touch de iOS. Los raster los genera
+     herramientas/iconos_marca.py desde la misma geometría. -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="index.html#directorio">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+        <li><a href="mapa.html" aria-current="page">Mapa</a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <button type="button" class="tema-boton solo-js" data-tema-boton aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="boton boton--chico" href="index.html#sumar">Sumá tu empresa</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<section class="hero hero--pagina" aria-labelledby="titulo-mapa">
+  <svg class="curvas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M919.9,420.0 L921.8,423.2 L922.9,426.5 L923.0,429.9 L921.7,433.2 L919.2,436.2 L915.6,438.9 L911.0,441.0 L905.9,442.6 L900.5,443.8 L895.3,444.7 L890.3,445.5 L885.8,446.3 L881.6,447.2 L877.5,448.3 L873.5,449.6 L869.3,450.9 L864.8,452.2 L860.0,453.2 L855.0,453.8 L849.8,454.0 L844.7,453.7 L839.7,452.9 L834.8,451.7 L830.2,450.3 L825.8,448.7 L821.6,447.0 L817.4,445.1 L813.4,443.0 L809.6,440.7 L806.3,438.2 L803.6,435.5 L801.8,432.5 L801.0,429.3 L801.2,426.1 L802.4,423.0 L804.3,420.0 L806.6,417.3 L809.1,414.7 L811.3,412.3 L813.1,410.0 L814.5,407.5 L815.5,404.9 L816.3,402.0 L817.3,398.9 L818.8,395.7 L821.0,392.6 L824.0,389.8 L828.0,387.4 L832.7,385.6 L838.0,384.4 L843.6,383.9 L849.2,384.0 L854.7,384.4 L860.0,385.2 L865.0,386.1 L869.9,387.0 L874.6,388.0 L879.2,389.0 L883.7,390.1 L888.0,391.4 L892.1,393.0 L895.9,394.9 L899.1,397.0 L901.9,399.3 L904.3,401.7 L906.4,404.2 L908.4,406.7 L910.4,409.2 L912.7,411.7 L915.1,414.3 L917.5,417.0Z"/><path d="M981.3,420.0 L982.9,426.3 L983.3,432.8 L982.1,439.2 L978.9,445.5 L973.7,451.2 L966.6,456.2 L957.9,460.3 L948.1,463.5 L938.0,465.9 L928.0,467.7 L918.6,469.2 L910.0,470.9 L902.0,473.0 L894.5,475.7 L886.8,478.9 L878.7,482.4 L869.8,486.0 L860.0,489.1 L849.4,491.3 L838.3,492.4 L827.2,492.1 L816.4,490.4 L806.5,487.5 L797.5,483.7 L789.6,479.2 L782.6,474.3 L776.3,469.2 L770.5,464.2 L765.2,459.1 L760.2,453.9 L755.8,448.6 L752.2,443.1 L749.6,437.4 L748.5,431.6 L748.6,425.7 L750.1,420.0 L752.6,414.5 L755.6,409.2 L758.8,404.0 L761.7,399.0 L764.2,393.7 L766.4,388.2 L768.5,382.3 L771.0,376.1 L774.5,369.7 L779.4,363.5 L786.0,357.8 L794.4,353.1 L804.3,349.8 L815.4,347.9 L827.0,347.5 L838.6,348.5 L849.7,350.5 L860.0,353.1 L869.5,355.8 L878.4,358.5 L887.0,360.7 L895.5,362.6 L904.2,364.3 L913.1,365.9 L922.2,367.8 L931.2,370.1 L939.8,373.1 L947.7,376.7 L954.6,381.1 L960.4,385.9 L965.3,391.1 L969.4,396.6 L973.0,402.2 L976.1,408.0 L979.0,413.9Z"/><path d="M1038.4,420.0 L1036.8,429.1 L1034.5,438.1 L1031.0,446.9 L1026.0,455.5 L1019.2,463.7 L1010.5,471.1 L1000.0,477.7 L988.0,483.2 L975.2,487.8 L962.1,491.6 L949.3,495.0 L937.0,498.5 L925.3,502.3 L913.7,506.8 L901.9,511.9 L889.2,517.5 L875.3,522.9 L860.0,527.8 L843.5,531.2 L826.2,532.8 L809.0,532.0 L792.6,528.9 L777.9,523.6 L765.3,516.5 L754.9,508.3 L746.6,499.5 L739.8,490.7 L733.8,482.3 L728.1,474.3 L722.2,466.8 L715.9,459.5 L709.4,452.2 L703.2,444.7 L697.8,436.8 L693.8,428.6 L691.6,420.0 L691.4,411.3 L692.9,402.7 L696.0,394.1 L700.1,385.8 L704.9,377.5 L710.2,369.1 L715.9,360.7 L722.4,352.1 L730.0,343.5 L739.2,335.3 L750.4,327.9 L763.6,321.8 L778.7,317.4 L795.1,315.1 L812.1,314.9 L829.0,316.6 L845.1,319.7 L860.0,323.8 L873.7,328.0 L886.4,331.9 L898.7,335.0 L911.2,337.2 L924.5,338.7 L938.7,339.8 L953.8,341.2 L969.5,343.2 L985.0,346.5 L999.5,351.2 L1012.2,357.3 L1022.5,364.8 L1030.2,373.3 L1035.3,382.5 L1038.2,391.9 L1039.3,401.4 L1039.3,410.8Z"/><path d="M1086.9,420.0 L1080.7,431.4 L1074.9,442.3 L1069.4,453.0 L1064.0,463.7 L1057.9,474.3 L1050.6,484.7 L1041.4,494.7 L1030.2,504.0 L1017.1,512.4 L1002.5,519.9 L986.8,526.5 L970.4,532.5 L953.7,538.3 L936.7,544.0 L919.2,549.9 L900.7,555.8 L881.0,561.3 L860.0,566.0 L837.8,569.0 L815.1,569.8 L792.7,567.8 L771.6,562.9 L752.8,555.3 L737.0,545.4 L724.4,533.9 L714.7,521.9 L707.2,509.9 L700.6,498.7 L694.0,488.4 L686.3,479.0 L677.1,470.2 L666.2,461.5 L654.5,452.4 L642.8,442.5 L632.4,431.7 L624.5,420.0 L620.1,407.7 L619.5,395.1 L622.8,382.6 L629.5,370.6 L638.8,359.3 L650.1,348.7 L662.6,338.7 L676.0,329.2 L690.2,320.1 L705.3,311.5 L721.6,303.7 L739.2,297.0 L758.3,291.7 L778.6,288.4 L799.5,287.1 L820.4,287.9 L840.7,290.4 L860.0,294.0 L878.1,298.1 L895.4,301.9 L912.3,305.1 L929.7,307.3 L948.2,308.8 L968.2,309.8 L989.6,311.1 L1011.9,313.5 L1034.1,317.6 L1054.9,323.8 L1072.8,332.4 L1086.8,343.0 L1096.1,355.2 L1100.8,368.5 L1101.1,382.0 L1098.1,395.3 L1093.0,408.0Z"/><path d="M1128.6,420.0 L1118.9,433.3 L1110.9,446.0 L1105.0,458.6 L1100.9,471.6 L1097.6,485.2 L1093.7,499.4 L1087.9,513.9 L1079.2,528.2 L1066.9,541.7 L1051.0,553.9 L1031.8,564.3 L1010.2,573.0 L986.8,580.0 L962.5,585.6 L937.5,590.2 L912.1,593.9 L886.3,596.9 L860.0,599.0 L833.3,599.7 L806.5,598.6 L780.2,595.2 L755.4,589.1 L732.8,580.4 L713.3,569.4 L697.2,556.8 L684.1,543.3 L673.5,529.7 L664.0,516.8 L654.3,504.7 L643.2,493.6 L629.8,483.1 L614.2,472.6 L596.9,461.5 L579.3,449.1 L563.3,435.3 L550.6,420.0 L543.1,403.7 L541.7,387.0 L546.7,370.6 L557.8,355.3 L573.7,341.5 L593.1,329.4 L614.5,318.9 L636.4,309.6 L658.2,301.3 L679.4,293.4 L700.3,285.8 L721.2,278.6 L742.6,271.9 L764.8,266.1 L787.9,261.7 L811.8,259.1 L835.9,258.2 L860.0,259.0 L883.6,261.0 L906.8,263.8 L929.8,266.7 L953.1,269.6 L977.1,272.3 L1002.3,275.0 L1028.7,278.3 L1055.7,282.8 L1082.2,289.3 L1106.8,298.2 L1127.8,309.7 L1143.7,323.6 L1153.7,339.4 L1157.3,356.3 L1155.2,373.5 L1148.6,390.1 L1139.1,405.6Z"/><path d="M1172.2,420.0 L1162.1,435.5 L1154.3,450.5 L1149.5,465.6 L1147.4,481.5 L1146.7,498.7 L1145.9,517.1 L1142.7,536.4 L1135.4,555.9 L1122.7,574.5 L1104.2,591.2 L1080.3,605.1 L1051.9,615.6 L1020.6,622.6 L987.7,626.4 L954.6,627.8 L922.1,627.3 L890.6,625.8 L860.0,623.8 L830.1,621.3 L800.6,618.1 L771.6,614.0 L743.4,608.4 L716.5,601.0 L691.6,591.6 L669.1,580.4 L649.3,567.7 L631.9,554.2 L616.1,540.4 L601.0,526.7 L585.3,513.3 L568.2,500.0 L549.5,486.5 L529.7,472.1 L509.9,456.3 L492.2,438.9 L478.6,420.0 L471.1,400.0 L471.2,379.7 L479.5,360.0 L495.6,342.0 L518.1,326.2 L545.2,313.1 L574.5,302.4 L604.0,293.7 L632.3,286.0 L658.4,278.7 L682.5,270.9 L705.1,262.2 L727.4,252.8 L750.5,243.0 L775.1,233.7 L801.7,225.5 L830.2,219.4 L860.0,215.8 L890.5,214.8 L921.0,216.3 L951.1,219.9 L980.6,225.0 L1009.6,231.2 L1038.4,238.3 L1066.9,246.2 L1095.1,255.2 L1122.3,265.7 L1147.5,278.1 L1169.1,292.7 L1185.9,309.3 L1196.8,327.6 L1201.3,346.9 L1199.6,366.5 L1193.0,385.5 L1183.2,403.4Z"/><path d="M1229.0,420.0 L1222.0,438.6 L1216.1,456.9 L1212.2,475.5 L1210.2,495.0 L1209.1,515.8 L1207.4,538.0 L1202.8,561.2 L1193.3,584.5 L1177.4,606.7 L1154.4,626.3 L1124.5,642.2 L1089.0,653.3 L1049.8,659.4 L1009.1,660.9 L968.7,658.7 L930.1,653.9 L893.9,648.0 L860.0,642.1 L827.7,637.0 L796.2,633.0 L764.5,629.7 L732.2,626.5 L699.5,622.5 L666.9,616.8 L635.2,608.9 L605.4,598.5 L578.2,585.8 L553.8,571.1 L532.1,555.1 L512.4,538.1 L493.9,520.4 L476.2,502.2 L459.0,483.2 L443.1,463.2 L429.4,442.2 L419.8,420.0 L415.9,397.1 L419.2,374.3 L430.6,352.3 L449.8,332.2 L475.8,314.6 L506.6,300.0 L539.9,288.2 L573.4,278.6 L605.2,270.1 L634.2,261.7 L660.3,252.3 L684.4,241.1 L707.8,228.0 L732.3,213.6 L759.3,198.9 L789.6,185.1 L823.4,173.8 L860.0,166.1 L898.2,162.8 L936.7,164.2 L973.9,169.9 L1009.0,179.2 L1041.5,191.1 L1071.5,204.5 L1099.3,218.9 L1125.5,233.8 L1150.4,249.2 L1173.7,265.2 L1194.9,282.0 L1213.1,300.1 L1227.3,319.3 L1236.6,339.4 L1240.7,360.0 L1240.0,380.6 L1235.6,400.7Z"/><path d="M1306.4,420.0 L1304.2,442.9 L1299.7,465.6 L1294.0,488.4 L1287.6,511.5 L1280.5,535.3 L1271.8,559.8 L1260.1,584.8 L1243.8,609.4 L1221.5,632.6 L1192.5,653.1 L1156.9,669.4 L1115.9,680.7 L1071.2,686.4 L1025.1,686.8 L979.7,682.9 L936.8,676.1 L896.9,668.2 L860.0,660.8 L825.0,655.2 L790.5,651.8 L755.0,650.5 L717.4,650.5 L677.4,650.4 L635.5,648.7 L593.2,644.1 L552.3,635.7 L514.5,623.2 L481.6,606.8 L454.4,587.1 L432.9,565.0 L416.6,541.6 L404.4,517.5 L395.3,493.2 L388.4,468.9 L383.7,444.5 L381.6,420.0 L382.9,395.4 L388.9,371.1 L400.7,347.6 L418.6,325.5 L442.3,305.4 L470.9,287.8 L502.5,272.8 L535.3,259.7 L567.6,248.0 L598.0,236.4 L626.5,223.8 L653.5,209.6 L680.3,193.4 L708.8,175.6 L740.4,157.4 L776.2,140.4 L816.3,126.3 L860.0,116.8 L905.6,113.2 L951.1,116.1 L994.3,125.1 L1033.7,139.3 L1068.2,157.4 L1097.9,177.6 L1123.6,198.5 L1146.7,219.0 L1168.5,238.5 L1190.1,257.1 L1211.9,275.0 L1233.8,293.0 L1254.7,311.7 L1273.4,331.5 L1288.6,352.5 L1299.2,374.4 L1305.0,397.1Z"/><path d="M1401.5,420.0 L1402.8,447.9 L1396.9,475.7 L1385.2,502.8 L1369.1,529.0 L1350.1,554.4 L1328.7,579.2 L1305.1,603.3 L1278.7,626.7 L1248.6,648.6 L1214.1,668.3 L1175.1,684.7 L1131.8,696.9 L1085.4,704.3 L1037.5,706.9 L990.0,705.4 L944.2,700.8 L900.9,694.8 L860.0,689.1 L820.6,684.9 L781.2,683.0 L740.0,683.5 L695.8,685.4 L648.2,687.2 L597.7,687.2 L546.1,683.7 L496.0,675.2 L450.1,661.1 L411.2,641.5 L381.1,617.3 L360.5,589.6 L349.0,560.2 L344.9,530.3 L346.1,501.0 L350.4,472.9 L355.7,446.0 L361.1,420.0 L366.4,394.6 L372.3,369.4 L380.2,344.4 L391.5,319.7 L407.2,295.8 L427.7,273.2 L452.9,252.3 L481.7,233.3 L512.9,215.8 L545.4,199.4 L578.3,183.4 L611.6,166.9 L645.7,149.7 L681.7,131.8 L720.7,114.2 L763.5,98.1 L810.2,85.1 L860.0,77.1 L911.3,75.2 L961.8,80.3 L1009.3,92.3 L1051.6,110.3 L1087.9,132.6 L1117.9,157.2 L1142.9,182.4 L1164.7,206.4 L1185.8,228.4 L1208.2,248.1 L1233.3,266.2 L1261.5,283.6 L1291.9,301.5 L1322.6,321.0 L1351.1,342.6 L1375.0,366.6 L1392.2,392.6Z"/><path d="M1500.4,420.0 L1501.7,453.0 L1491.0,485.4 L1469.8,516.1 L1440.9,544.4 L1407.0,570.0 L1370.7,593.4 L1333.8,615.1 L1297.0,635.7 L1260.1,655.4 L1222.6,674.2 L1183.3,691.6 L1141.6,706.9 L1097.3,719.3 L1050.7,728.3 L1002.8,733.5 L954.6,735.5 L906.9,735.1 L860.0,733.3 L813.7,731.5 L767.0,730.3 L718.8,730.0 L668.0,730.2 L614.4,729.9 L558.3,727.4 L501.6,721.0 L446.9,709.6 L397.4,692.1 L356.2,668.7 L325.6,640.1 L306.9,607.8 L299.7,573.7 L302.0,539.5 L311.0,506.5 L323.1,475.7 L335.0,447.0 L344.4,420.0 L350.1,393.8 L352.5,367.4 L353.2,340.1 L354.6,311.8 L359.3,282.7 L369.6,253.4 L386.8,225.1 L411.4,198.6 L442.7,174.5 L479.5,153.3 L520.3,134.6 L563.6,118.0 L608.7,103.0 L655.4,89.3 L703.6,76.7 L753.8,65.9 L806.1,57.7 L860.0,53.3 L914.4,54.0 L967.7,60.6 L1018.0,73.2 L1063.4,91.2 L1102.9,113.6 L1136.3,138.5 L1164.7,164.0 L1190.0,188.7 L1214.8,211.3 L1241.7,231.6 L1272.6,250.1 L1308.0,267.8 L1347.4,286.3 L1388.3,306.9 L1427.6,330.5 L1461.5,357.6 L1486.6,387.8Z"/><path d="M1583.2,420.0 L1581.1,457.1 L1563.9,493.0 L1533.5,526.1 L1493.0,555.5 L1446.7,580.9 L1398.3,602.8 L1351.1,622.3 L1307.0,640.6 L1266.5,659.1 L1228.7,678.5 L1191.9,698.8 L1154.1,719.7 L1113.5,739.8 L1069.2,758.1 L1020.8,773.1 L969.1,784.0 L915.1,790.7 L860.0,793.2 L804.6,792.5 L749.3,789.4 L693.9,784.6 L638.1,778.6 L581.7,771.1 L524.8,761.5 L468.5,748.9 L414.7,732.1 L366.1,710.6 L325.2,684.0 L294.5,652.9 L275.4,618.6 L267.7,582.5 L270.0,546.3 L279.2,511.5 L291.7,478.9 L303.5,448.6 L311.6,420.0 L314.3,391.9 L311.6,363.1 L305.2,332.6 L298.1,299.7 L294.2,264.8 L297.0,228.8 L309.5,193.2 L332.9,159.8 L367.3,130.2 L411.3,105.5 L462.6,86.1 L518.3,71.9 L576.1,61.9 L634.3,55.2 L691.7,50.6 L748.3,47.4 L804.3,45.5 L860.0,45.2 L915.4,47.4 L970.1,52.7 L1023.0,62.1 L1073.1,75.7 L1119.1,93.2 L1160.6,113.7 L1197.9,136.2 L1232.1,159.1 L1265.2,181.6 L1299.3,203.2 L1336.1,223.9 L1376.6,244.6 L1420.2,266.3 L1464.9,290.5 L1507.5,317.9 L1544.0,349.1 L1570.3,383.4Z"/><path d="M1633.7,420.0 L1627.4,459.5 L1606.2,497.4 L1571.5,532.1 L1526.5,562.7 L1475.2,588.7 L1422.0,610.9 L1370.9,630.4 L1324.3,649.2 L1283.2,668.9 L1246.5,691.0 L1212.2,715.9 L1177.3,743.3 L1138.8,771.7 L1094.7,799.3 L1043.9,823.6 L986.7,842.7 L924.7,855.0 L860.0,860.0 L794.9,857.9 L731.2,849.8 L670.0,837.1 L611.8,821.2 L556.2,803.3 L502.8,784.0 L451.3,763.3 L402.3,740.9 L356.7,716.1 L316.2,688.4 L282.7,657.8 L257.8,624.5 L242.0,589.5 L234.9,553.8 L234.8,518.5 L238.8,484.4 L243.7,451.7 L246.5,420.0 L245.5,388.4 L240.0,355.7 L231.6,320.9 L222.9,283.6 L217.9,243.9 L220.7,202.9 L234.6,162.4 L261.7,124.7 L302.3,91.9 L354.9,65.9 L416.6,47.5 L483.7,36.6 L552.6,32.2 L620.2,32.5 L684.8,35.4 L745.8,39.1 L803.8,42.1 L860.0,44.0 L915.8,45.0 L972.0,46.2 L1029.0,48.9 L1086.2,54.4 L1142.4,63.7 L1196.4,77.3 L1247.0,94.9 L1294.0,115.8 L1337.6,139.1 L1378.9,163.9 L1419.1,189.7 L1459.1,216.5 L1499.2,244.7 L1538.5,274.7 L1574.7,307.3 L1604.9,342.7 L1625.6,380.6Z"/><path d="M1648.7,420.0 L1641.4,460.2 L1622.5,499.1 L1592.5,535.5 L1553.1,568.4 L1507.1,597.5 L1458.2,623.1 L1409.8,646.5 L1364.5,669.0 L1323.5,692.7 L1286.3,718.9 L1250.8,748.3 L1214.1,780.8 L1173.0,814.8 L1124.8,848.0 L1068.5,877.7 L1004.1,900.9 L933.7,915.3 L860.0,919.8 L786.5,914.1 L716.3,899.4 L651.5,877.7 L593.0,851.5 L540.4,823.2 L492.2,794.7 L446.8,767.1 L402.7,740.6 L359.1,714.6 L316.2,688.4 L275.3,660.8 L238.2,631.2 L206.7,599.2 L182.1,565.1 L164.8,529.6 L154.2,493.2 L148.6,456.6 L145.9,420.0 L144.3,383.2 L142.6,345.6 L140.9,306.7 L140.9,266.0 L145.1,223.9 L156.7,181.1 L178.8,139.4 L213.3,100.8 L260.9,67.6 L320.3,41.7 L388.8,24.2 L462.7,15.2 L537.8,13.6 L610.9,17.4 L679.5,23.8 L743.2,30.3 L802.7,34.7 L860.0,35.8 L917.5,33.4 L977.3,28.8 L1040.5,23.8 L1107.0,20.8 L1175.5,22.1 L1243.6,29.1 L1308.8,43.0 L1368.7,63.4 L1421.7,89.6 L1467.4,120.2 L1506.3,153.8 L1539.6,189.2 L1568.7,225.6 L1594.3,262.8 L1616.4,300.8 L1634.2,339.7 L1645.7,379.6Z"/></g></svg>
+  <div class="envoltura">
+    <p class="sobretitulo aparece" style="--i:0">Mapa de mercado · Mendoza · San Juan · San Luis</p>
+    <h1 id="titulo-mapa" class="aparece" style="--i:1">Las empresas tech de Cuyo, <em>en un solo mapa.</em></h1>
+    <p class="bajada aparece" style="--i:2">Las 136 empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
+    <dl class="registro-linea aparece" style="--i:3"><div><dt>Empresas</dt><dd>136</dd></div><div><dt>Rubros</dt><dd>19</dd></div><div><dt>Mendoza</dt><dd>69</dd></div><div><dt>San Juan</dt><dd>56</dd></div><div><dt>San Luis</dt><dd>11</dd></div></dl>
+  </div>
+</section>
+
+<div class="mapa">
+  <div class="envoltura">
+    <div class="mapa-barra">
+      <div class="mapa-agrupar solo-js">
+        <span class="mapa-rotulo" id="rotulo-agrupar">Agrupar por</span>
+        <div class="segmentos" role="group" aria-labelledby="rotulo-agrupar">
+          <button type="button" data-agrupar="rubro" aria-pressed="true">Rubro</button>
+          <button type="button" data-agrupar="provincia" aria-pressed="false">Provincia</button>
+        </div>
+      </div>
+      <ul class="mapa-leyenda" role="list" aria-label="Siglas de provincia"><li><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span>Mendoza</li><li><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span>San Juan</li><li><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span>San Luis</li></ul>
+      <div class="mapa-descargas solo-js">
+        <button type="button" class="boton boton--chico boton--fantasma" data-descargar="svg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="vo">Descargar </span>SVG</button>
+        <button type="button" class="boton boton--chico" data-descargar="png"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar PNG</button>
+      </div>
+      <p class="mapa-estado solo-js" id="mapa-estado" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mapa-cajas" data-mapa-vista="rubro">
+    <section class="mapa-caja" aria-labelledby="r-software">
+      <div class="mapa-caja-cabecera"><h2 id="r-software"><a href="index.html?v=software#directorio">Software<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">27<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="14 de Mendoza, 10 de San Juan y 3 de San Luis"><span style="--p:var(--p-mza);flex:14 1 0"></span><span style="--p:var(--p-sj);flex:10 1 0"></span><span style="--p:var(--p-sl);flex:3 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/asf.html"><span class="mapa-placa" style="--w:54px"><img src="logos/asf.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aconcagua Software Factory</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/acp-sistemas.html"><span class="mapa-placa placa--oscura" style="--w:80px"><img src="logos/acp-sistemas.png" alt="" width="512" height="238" loading="lazy" decoding="async"></span><span class="mapa-nombre">ACP Ingeniería en Sistemas</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/artori.html"><span class="mapa-placa placa--oscura" style="--w:103px"><img src="logos/artori.png" alt="" width="912" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Artori Tech</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/case.html"><span class="mapa-placa placa--oscura" style="--w:102px"><img src="logos/case.png" alt="" width="977" height="281" loading="lazy" decoding="async"></span><span class="mapa-nombre">Case</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/ciclo.html"><span class="mapa-placa placa--oscura" style="--w:99px"><img src="logos/ciclo.png" alt="" width="634" height="194" loading="lazy" decoding="async"></span><span class="mapa-nombre">Ciclo</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/code-first-lab.html"><span class="mapa-placa" style="--w:54px"><img src="logos/code-first-lab.png" alt="" width="256" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Code First Lab</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/core-desarrollos.html"><span class="mapa-placa" style="--w:68px"><img src="logos/core-desarrollos.png" alt="" width="290" height="188" loading="lazy" decoding="async"></span><span class="mapa-nombre">Core Desarrollos</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/globalis.html"><span class="mapa-placa placa--oscura" style="--w:129px"><img src="logos/globalis.png" alt="" width="624" height="113" loading="lazy" decoding="async"></span><span class="mapa-nombre">Globalis</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/globant.html"><span class="mapa-placa" style="--w:123px"><img src="logos/globant.svg" alt="" width="249" height="49" loading="lazy" decoding="async"></span><span class="mapa-nombre">Globant</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/interbrain.html"><span class="mapa-placa placa--oscura" style="--w:123px"><img src="logos/interbrain.svg" alt="" width="231" height="46" loading="lazy" decoding="async"></span><span class="mapa-nombre">Interbrain</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mikant.html"><span class="mapa-placa" style="--w:55px"><img src="logos/mikant.png" alt="" width="321" height="314" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mikant</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/possumus.html"><span class="mapa-placa" style="--w:130px"><img src="logos/possumus.svg" alt="" width="181" height="32" loading="lazy" decoding="async"></span><span class="mapa-nombre">Possumus</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/smart-fusion.html"><span class="mapa-placa placa--oscura" style="--w:76px"><img src="logos/smart-fusion.png" alt="" width="1149" height="592" loading="lazy" decoding="async"></span><span class="mapa-nombre">Smart Fusion</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/solus.html"><span class="mapa-placa" style="--w:87px"><img src="logos/solus.svg" alt="" width="271" height="108" loading="lazy" decoding="async"></span><span class="mapa-nombre">Solus</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/abstic.html"><span class="mapa-placa" style="--w:41px"><img src="logos/abstic.png" alt="" width="388" height="517" loading="lazy" decoding="async"></span><span class="mapa-nombre">ABSTIC Tecnología</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/epicentro.html"><span class="mapa-placa placa--oscura" style="--w:106px"><img src="logos/epicentro.png" alt="" width="725" height="193" loading="lazy" decoding="async"></span><span class="mapa-nombre">Epicentro Digital</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/folcode.html"><span class="mapa-placa" style="--w:116px"><img src="logos/folcode.svg" alt="" width="5625" height="1250" loading="lazy" decoding="async"></span><span class="mapa-nombre">Folcode</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/hrdev.html"><span class="mapa-placa" style="--w:119px"><img src="logos/hrdev.png" alt="" width="1129" height="241" loading="lazy" decoding="async"></span><span class="mapa-nombre">HR.DEV</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/inmersivo.html"><span class="mapa-placa" style="--w:110px"><img src="logos/inmersivo.png" alt="" width="746" height="184" loading="lazy" decoding="async"></span><span class="mapa-nombre">Inmersivo</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/makers.html"><span class="mapa-placa" style="--w:49px"><img src="logos/makers.png" alt="" width="1220" height="1354" loading="lazy" decoding="async"></span><span class="mapa-nombre">Makers</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nubecode.html"><span class="mapa-placa" style="--w:151px"><img src="logos/nubecode.png" alt="" width="1787" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nubecode</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/quorum.html"><span class="mapa-placa" style="--w:109px"><img src="logos/quorum.svg" alt="" width="260" height="66" loading="lazy" decoding="async"></span><span class="mapa-nombre">Quorum Holding Tech</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/wes.html"><span class="mapa-placa" style="--w:101px"><img src="logos/wes.png" alt="" width="1024" height="304" loading="lazy" decoding="async"></span><span class="mapa-nombre">WES</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/yoca-tech.html"><span class="mapa-placa" style="--w:101px"><img src="logos/yoca-tech.png" alt="" width="1600" height="473" loading="lazy" decoding="async"></span><span class="mapa-nombre">Yoca Tech</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/arido-software.html"><span class="mapa-placa" style="--w:87px"><img src="logos/arido-software.svg" alt="" width="196" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Árido Software</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mercadolibre.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mercadolibre.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span class="mapa-nombre">MercadoLibre</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/runaid.html"><span class="mapa-placa placa--oscura" style="--w:111px"><img src="logos/runaid.png" alt="" width="500" height="121" loading="lazy" decoding="async"></span><span class="mapa-nombre">RunaID</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-saas">
+      <div class="mapa-caja-cabecera"><h2 id="r-saas"><a href="index.html?v=saas#directorio">SaaS<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">22<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="11 de Mendoza y 11 de San Juan"><span style="--p:var(--p-mza);flex:11 1 0"></span><span style="--p:var(--p-sj);flex:11 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/administranet.html"><span class="mapa-placa placa--oscura" style="--w:122px"><img src="logos/administranet.svg" alt="" width="200" height="40" loading="lazy" decoding="async"></span><span class="mapa-nombre">AdministraNET</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/aram.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/aram.svg" alt="" width="160" height="44" loading="lazy" decoding="async"></span><span class="mapa-nombre">ARAM</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/chaturno.html"><span class="mapa-placa" style="--w:54px"><img src="logos/chaturno.png" alt="" width="2048" height="2048" loading="lazy" decoding="async"></span><span class="mapa-nombre">Chaturno</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/circli.html"><span class="mapa-placa" style="--w:60px"><img src="logos/circli.svg" alt="" width="96" height="80" loading="lazy" decoding="async"></span><span class="mapa-nombre">Circli</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/corpora.html"><span class="mapa-placa" style="--w:54px"><img src="logos/corpora.png" alt="" width="59" height="59" loading="lazy" decoding="async"></span><span class="mapa-nombre">Corpora</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/kafe.html"><span class="mapa-placa" style="--w:90px"><img src="logos/kafe.png" alt="" width="2560" height="948" loading="lazy" decoding="async"></span><span class="mapa-nombre">Kafé Sistemas</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/metajuridico.html"><span class="mapa-placa placa--oscura" style="--w:126px"><img src="logos/metajuridico.svg" alt="" width="205" height="39" loading="lazy" decoding="async"></span><span class="mapa-nombre">MetaJurídico</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/pxsol.html"><span class="mapa-placa" style="--w:79px"><img src="logos/pxsol.png" alt="" width="378" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">PXSOL</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/quienvino.html"><span class="mapa-placa placa--oscura" style="--w:119px"><img src="logos/quienvino.svg" alt="" width="260" height="55" loading="lazy" decoding="async"></span><span class="mapa-nombre">QuienVino</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/tiemposoft.html"><span class="mapa-placa" style="--w:110px"><img src="logos/tiemposoft.png" alt="" width="200" height="50" loading="lazy" decoding="async"></span><span class="mapa-nombre">Tiemposoft</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/wispro.html"><span class="mapa-placa placa--oscura" style="--w:96px"><img src="logos/wispro.png" alt="" width="401" height="130" loading="lazy" decoding="async"></span><span class="mapa-nombre">Wispro</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cravel.html"><span class="mapa-placa" style="--w:99px"><img src="logos/cravel.png" alt="" width="312" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Cravel</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/emenube.html"><span class="mapa-placa" style="--w:62px"><img src="logos/emenube.png" alt="" width="192" height="150" loading="lazy" decoding="async"></span><span class="mapa-nombre">Emenube</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/encalle.html"><span class="mapa-placa" style="--w:53px"><img src="logos/encalle.svg" alt="" width="200" height="204" loading="lazy" decoding="async"></span><span class="mapa-nombre">Encalle</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/flitmo.html"><span class="mapa-placa" style="--w:54px"><img src="logos/flitmo.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Flitmo</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/genesys.html"><span class="mapa-placa" style="--w:54px"><img src="logos/genesys.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Genesys</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/infocontrol.html"><span class="mapa-placa placa--oscura" style="--w:114px"><img src="logos/infocontrol.png" alt="" width="2299" height="531" loading="lazy" decoding="async"></span><span class="mapa-nombre">Infocontrol</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/minexus.html"><span class="mapa-placa" style="--w:54px"><img src="logos/minexus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Minexus</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/obraq.html"><span class="mapa-placa" style="--w:101px"><img src="logos/obraq.svg" alt="" width="536" height="158" loading="lazy" decoding="async"></span><span class="mapa-nombre">Obraq</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/trazalog.html"><span class="mapa-placa placa--oscura" style="--w:56px"><img src="logos/trazalog.png" alt="" width="92" height="88" loading="lazy" decoding="async"></span><span class="mapa-nombre">Trazalog</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vib3.html"><span class="mapa-placa placa--oscura" style="--w:88px"><img src="logos/vib3.png" alt="" width="171" height="66" loading="lazy" decoding="async"></span><span class="mapa-nombre">VIB3</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/yendly.html"><span class="mapa-placa" style="--w:81px"><img src="logos/yendly.png" alt="" width="312" height="144" loading="lazy" decoding="async"></span><span class="mapa-nombre">Yendly</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-consultoria">
+      <div class="mapa-caja-cabecera"><h2 id="r-consultoria"><a href="index.html?v=consultoria#directorio">Consultoría<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">16<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="9 de Mendoza, 3 de San Juan y 4 de San Luis"><span style="--p:var(--p-mza);flex:9 1 0"></span><span style="--p:var(--p-sj);flex:3 1 0"></span><span style="--p:var(--p-sl);flex:4 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/agp-rod.html"><span class="mapa-placa" style="--w:86px"><img src="logos/agp-rod.png" alt="" width="484" height="197" loading="lazy" decoding="async"></span><span class="mapa-nombre">AGP &amp; ROD Servicios TI</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/eisplus.html"><span class="mapa-placa" style="--w:90px"><img src="logos/eisplus.png" alt="" width="640" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">EISPLUS</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/holos.html"><span class="mapa-placa" style="--w:100px"><img src="logos/holos.svg" alt="" width="992" height="295" loading="lazy" decoding="async"></span><span class="mapa-nombre">Holos</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/linkup.html"><span class="mapa-placa" style="--w:81px"><img src="logos/linkup.svg" alt="" width="178" height="82" loading="lazy" decoding="async"></span><span class="mapa-nombre">LinkUp</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/midas.html"><span class="mapa-placa" style="--w:102px"><img src="logos/midas.svg" alt="" width="121" height="35" loading="lazy" decoding="async"></span><span class="mapa-nombre">Midas Consultores</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nomade-soft.html"><span class="mapa-placa" style="--w:69px"><img src="logos/nomade-soft.svg" alt="" width="482" height="306" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nomade Soft</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/on-blocks.html"><span class="mapa-placa" style="--w:102px"><img src="logos/on-blocks.svg" alt="" width="448" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">On Blocks</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/powersis.html"><span class="mapa-placa" style="--w:138px"><img src="logos/powersis.png" alt="" width="500" height="79" loading="lazy" decoding="async"></span><span class="mapa-nombre">Powersis</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sercom.html"><span class="mapa-placa placa--oscura" style="--w:72px"><img src="logos/sercom.png" alt="" width="1257" height="730" loading="lazy" decoding="async"></span><span class="mapa-nombre">SERCOM</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gmo-solutions.html"><span class="mapa-placa" style="--w:148px"><img src="logos/gmo-solutions.png" alt="" width="1598" height="219" loading="lazy" decoding="async"></span><span class="mapa-nombre">GMO Solutions</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/industriafutura.html"><span class="mapa-placa" style="--w:54px"><img src="logos/industriafutura.png" alt="" width="512" height="512" loading="lazy" decoding="async"></span><span class="mapa-nombre">Industria Futura</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/novaris.html"><span class="mapa-placa placa--oscura" style="--w:109px"><img src="logos/novaris.png" alt="" width="558" height="141" loading="lazy" decoding="async"></span><span class="mapa-nombre">Novaris Tecnología</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cat-technologies.html"><span class="mapa-placa placa--oscura" style="--w:129px"><img src="logos/cat-technologies.png" alt="" width="531" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">CAT Technologies</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gestioo.html"><span class="mapa-placa placa--oscura" style="--w:124px"><img src="logos/gestioo.svg" alt="" width="557" height="109" loading="lazy" decoding="async"></span><span class="mapa-nombre">Gestioo</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gpf-soluciones.html"><span class="mapa-placa" style="--w:79px"><img src="logos/gpf-soluciones.png" alt="" width="100" height="48" loading="lazy" decoding="async"></span><span class="mapa-nombre">GPF Soluciones</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/raona.html"><span class="mapa-placa placa--oscura" style="--w:73px"><img src="logos/raona.png" alt="" width="2560" height="1440" loading="lazy" decoding="async"></span><span class="mapa-nombre">Raona</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-ecommerce">
+      <div class="mapa-caja-cabecera"><h2 id="r-ecommerce"><a href="index.html?v=ecommerce#directorio">E-commerce<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">12<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="4 de Mendoza y 8 de San Juan"><span style="--p:var(--p-mza);flex:4 1 0"></span><span style="--p:var(--p-sj);flex:8 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/bilder.html"><span class="mapa-placa placa--oscura" style="--w:97px"><img src="logos/bilder.svg" alt="" width="159" height="51" loading="lazy" decoding="async"></span><span class="mapa-nombre">Bilder</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/fluxs.html"><span class="mapa-placa placa--oscura" style="--w:60px"><img src="logos/fluxs.png" alt="" width="512" height="427" loading="lazy" decoding="async"></span><span class="mapa-nombre">FLUXs</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/rentennials.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/rentennials.svg" alt="" width="185" height="40" loading="lazy" decoding="async"></span><span class="mapa-nombre">Rentennials</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vinos-directos-de-bodegas.html"><span class="mapa-placa placa--oscura" style="--w:88px"><img src="logos/vinos-directos-de-bodegas.png" alt="" width="512" height="197" loading="lazy" decoding="async"></span><span class="mapa-nombre">Vinos Directos de Bodegas</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/avantti.html"><span class="mapa-placa" style="--w:121px"><img src="logos/avantti.png" alt="" width="390" height="80" loading="lazy" decoding="async"></span><span class="mapa-nombre">Avantti</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/compra-en-san-juan.html"><span class="mapa-placa placa--oscura" style="--w:90px"><img src="logos/compra-en-san-juan.png" alt="" width="127" height="47" loading="lazy" decoding="async"></span><span class="mapa-nombre">Comprá en San Juan</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cuyit.html"><span class="mapa-placa placa--oscura" style="--w:54px"><img src="logos/cuyit.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">CuyIT</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mercado-san-juan.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mercado-san-juan.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mercado San Juan</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/move-san-juan.html"><span class="mapa-placa" style="--w:77px"><img src="logos/move-san-juan.webp" alt="" width="352" height="179" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mové San Juan</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nexel.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/nexel.png" alt="" width="442" height="123" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nexel</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/por-aqui.html"><span class="mapa-placa" style="--w:54px"><img src="logos/por-aqui.png" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="mapa-nombre">Por Aquí</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/todo-envio.html"><span class="mapa-placa" style="--w:75px"><img src="logos/todo-envio.png" alt="" width="2904" height="1553" loading="lazy" decoding="async"></span><span class="mapa-nombre">Todo Envío</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-infraestructura">
+      <div class="mapa-caja-cabecera"><h2 id="r-infraestructura"><a href="index.html?v=infraestructura#directorio">Infraestructura<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">9<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza y 7 de San Juan"><span style="--p:var(--p-mza);flex:2 1 0"></span><span style="--p:var(--p-sj);flex:7 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/electrosof.html"><span class="mapa-placa" style="--w:95px"><img src="logos/electrosof.png" alt="" width="200" height="67" loading="lazy" decoding="async"></span><span class="mapa-nombre">Electrosof</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sequre.html"><span class="mapa-placa" style="--w:98px"><img src="logos/sequre.png" alt="" width="224" height="70" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sequre</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/alfa-digital.html"><span class="mapa-placa" style="--w:184px"><img src="logos/alfa-digital.png" alt="" width="642" height="57" loading="lazy" decoding="async"></span><span class="mapa-nombre">Alfa Digital</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/asistel.html"><span class="mapa-placa" style="--w:54px"><img src="logos/asistel.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Asistel</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/intersat.html"><span class="mapa-placa" style="--w:105px"><img src="logos/intersat.png" alt="" width="335" height="91" loading="lazy" decoding="async"></span><span class="mapa-nombre">InterSat</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/io-conexion-total.html"><span class="mapa-placa" style="--w:63px"><img src="logos/io-conexion-total.svg" alt="" width="926" height="702" loading="lazy" decoding="async"></span><span class="mapa-nombre">IO Conexión Total</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/onpower.html"><span class="mapa-placa" style="--w:97px"><img src="logos/onpower.png" alt="" width="380" height="122" loading="lazy" decoding="async"></span><span class="mapa-nombre">OnPower</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/promatix.html"><span class="mapa-placa" style="--w:81px"><img src="logos/promatix.svg" alt="" width="298" height="136" loading="lazy" decoding="async"></span><span class="mapa-nombre">ProMatix</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/toroide-it.html"><span class="mapa-placa" style="--w:73px"><img src="logos/toroide-it.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span><span class="mapa-nombre">Toroide IT</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-iot">
+      <div class="mapa-caja-cabecera"><h2 id="r-iot"><a href="index.html?v=iot#directorio">IoT<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">6<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="5 de Mendoza y 1 de San Luis"><span style="--p:var(--p-mza);flex:5 1 0"></span><span style="--p:var(--p-sl);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/col-sa.html"><span class="mapa-placa" style="--w:54px"><img src="logos/col-sa.png" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="mapa-nombre">COL S.A.</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cuencotech.html"><span class="mapa-placa placa--oscura" style="--w:82px"><img src="logos/cuencotech.png" alt="" width="153" height="69" loading="lazy" decoding="async"></span><span class="mapa-nombre">CuencoTech</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gpower.html"><span class="mapa-placa" style="--w:109px"><img src="logos/gpower.png" alt="" width="1401" height="356" loading="lazy" decoding="async"></span><span class="mapa-nombre">GPower</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mateware.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mateware.png" alt="" width="800" height="800" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mateware</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/omnitronic.html"><span class="mapa-placa placa--oscura" style="--w:105px"><img src="logos/omnitronic.png" alt="" width="275" height="75" loading="lazy" decoding="async"></span><span class="mapa-nombre">Omnitronic</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/coradir.html"><span class="mapa-placa placa--oscura" style="--w:122px"><img src="logos/coradir.png" alt="" width="344" height="69" loading="lazy" decoding="async"></span><span class="mapa-nombre">Coradir</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-marketing">
+      <div class="mapa-caja-cabecera"><h2 id="r-marketing"><a href="index.html?v=marketing#directorio">Marketing<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">6<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza y 4 de San Juan"><span style="--p:var(--p-mza);flex:2 1 0"></span><span style="--p:var(--p-sj);flex:4 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/mix-branding.html"><span class="mapa-placa" style="--w:68px"><img src="logos/mix-branding.png" alt="" width="100" height="64" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mix Branding</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/pinta.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/pinta.png" alt="" width="811" height="176" loading="lazy" decoding="async"></span><span class="mapa-nombre">Pinta</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/aserto.html"><span class="mapa-placa" style="--w:95px"><img src="logos/aserto.png" alt="" width="500" height="167" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aserto</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/elevate.html"><span class="mapa-placa placa--oscura" style="--w:164px"><img src="logos/elevate.svg" alt="" width="1554" height="174" loading="lazy" decoding="async"></span><span class="mapa-nombre">Elevate</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nitro2.html"><span class="mapa-placa placa--oscura" style="--w:124px"><img src="logos/nitro2.png" alt="" width="645" height="126" loading="lazy" decoding="async"></span><span class="mapa-nombre">NITRO2</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sammaweb.html"><span class="mapa-placa placa--oscura" style="--w:115px"><img src="logos/sammaweb.png" alt="" width="914" height="207" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sammaweb</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-rrhh">
+      <div class="mapa-caja-cabecera"><h2 id="r-rrhh"><a href="index.html?v=rrhh#directorio">RRHH<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">6<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza y 4 de San Juan"><span style="--p:var(--p-mza);flex:2 1 0"></span><span style="--p:var(--p-sj);flex:4 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/potencial-capital-humano.html"><span class="mapa-placa" style="--w:56px"><img src="logos/potencial-capital-humano.png" alt="" width="110" height="104" loading="lazy" decoding="async"></span><span class="mapa-nombre">Potencial Capital Humano</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/unicornios-humanos.html"><span class="mapa-placa" style="--w:98px"><img src="logos/unicornios-humanos.png" alt="" width="204" height="64" loading="lazy" decoding="async"></span><span class="mapa-nombre">unicornios humanos</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/domestique.html"><span class="mapa-placa" style="--w:88px"><img src="logos/domestique.png" alt="" width="284" height="110" loading="lazy" decoding="async"></span><span class="mapa-nombre">Domestique</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/leotta.html"><span class="mapa-placa" style="--w:158px"><img src="logos/leotta.png" alt="" width="447" height="54" loading="lazy" decoding="async"></span><span class="mapa-nombre">Fátima Leotta</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nexus-talento-humano.html"><span class="mapa-placa" style="--w:58px"><img src="logos/nexus-talento-humano.png" alt="" width="145" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nexus Talento Humano</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/origen-empresarial.html"><span class="mapa-placa" style="--w:98px"><img src="logos/origen-empresarial.png" alt="" width="420" height="132" loading="lazy" decoding="async"></span><span class="mapa-nombre">Origen Empresarial</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-educacion">
+      <div class="mapa-caja-cabecera"><h2 id="r-educacion"><a href="index.html?v=educacion#directorio">Educación<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">5<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="3 de Mendoza y 2 de San Juan"><span style="--p:var(--p-mza);flex:3 1 0"></span><span style="--p:var(--p-sj);flex:2 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/cerebro-curioso.html"><span class="mapa-placa placa--oscura" style="--w:94px"><img src="logos/cerebro-curioso.png" alt="" width="501" height="170" loading="lazy" decoding="async"></span><span class="mapa-nombre">Cerebro Curioso</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/goschool.html"><span class="mapa-placa placa--oscura" style="--w:81px"><img src="logos/goschool.svg" alt="" width="209" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">GoSchool</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/underc0de.html"><span class="mapa-placa placa--oscura" style="--w:53px"><img src="logos/underc0de.png" alt="" width="4961" height="5079" loading="lazy" decoding="async"></span><span class="mapa-nombre">Underc0de</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/auplit.html"><span class="mapa-placa" style="--w:93px"><img src="logos/auplit.png" alt="" width="740" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Auplit</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vinciu.html"><span class="mapa-placa placa--oscura" style="--w:116px"><img src="logos/vinciu.svg" alt="" width="575" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">VinciU</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-mineria">
+      <div class="mapa-caja-cabecera"><h2 id="r-mineria"><a href="index.html?v=mineria#directorio">Minería<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="3 de San Juan y 1 de San Luis"><span style="--p:var(--p-sj);flex:3 1 0"></span><span style="--p:var(--p-sl);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/dams.html"><span class="mapa-placa placa--oscura" style="--w:54px"><img src="logos/dams.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span><span class="mapa-nombre">DAMS</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mineracatch.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mineracatch.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">MineraCatch</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nodos.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/nodos.png" alt="" width="2021" height="432" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nodos</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/srk-consulting.html"><span class="mapa-placa" style="--w:104px"><img src="logos/srk-consulting.png" alt="" width="410" height="114" loading="lazy" decoding="async"></span><span class="mapa-nombre">SRK Consulting</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-salud">
+      <div class="mapa-caja-cabecera"><h2 id="r-salud"><a href="index.html?v=salud#directorio">Salud<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="3 de Mendoza y 1 de San Juan"><span style="--p:var(--p-mza);flex:3 1 0"></span><span style="--p:var(--p-sj);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/biobox.html"><span class="mapa-placa" style="--w:62px"><img src="logos/biobox.png" alt="" width="512" height="403" loading="lazy" decoding="async"></span><span class="mapa-nombre">BioBox</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/itc-soluciones.html"><span class="mapa-placa" style="--w:63px"><img src="logos/itc-soluciones.png" alt="" width="284" height="216" loading="lazy" decoding="async"></span><span class="mapa-nombre">ITC Soluciones</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/plataforma-ras.html"><span class="mapa-placa placa--oscura" style="--w:92px"><img src="logos/plataforma-ras.png" alt="" width="512" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Plataforma RAS</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/kahu.html"><span class="mapa-placa" style="--w:54px"><img src="logos/kahu.png" alt="" width="500" height="500" loading="lazy" decoding="async"></span><span class="mapa-nombre">Kahu</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-fintech">
+      <div class="mapa-caja-cabecera"><h2 id="r-fintech"><a href="index.html?v=fintech#directorio">Fintech<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="1 de Mendoza, 1 de San Juan y 1 de San Luis"><span style="--p:var(--p-mza);flex:1 1 0"></span><span style="--p:var(--p-sj);flex:1 1 0"></span><span style="--p:var(--p-sl);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/debi.html"><span class="mapa-placa placa--oscura" style="--w:98px"><img src="logos/debi.svg" alt="" width="561" height="176" loading="lazy" decoding="async"></span><span class="mapa-nombre">Debi</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/investmining.html"><span class="mapa-placa placa--oscura" style="--w:156px"><img src="logos/investmining.png" alt="" width="630" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Invest Mining</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/beclever.html"><span class="mapa-placa" style="--w:85px"><img src="logos/beclever.svg" alt="" width="263" height="110" loading="lazy" decoding="async"></span><span class="mapa-nombre">BeClever</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-agro">
+      <div class="mapa-caja-cabecera"><h2 id="r-agro"><a href="index.html?v=agro#directorio">Agro<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza y 1 de San Juan"><span style="--p:var(--p-mza);flex:2 1 0"></span><span style="--p:var(--p-sj);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/agrovants.html"><span class="mapa-placa" style="--w:91px"><img src="logos/agrovants.png" alt="" width="1366" height="493" loading="lazy" decoding="async"></span><span class="mapa-nombre">Agrovants</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/ecoagsus.html"><span class="mapa-placa" style="--w:54px"><img src="logos/ecoagsus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">EcoAgsus</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/agritech.html"><span class="mapa-placa" style="--w:54px"><img src="logos/agritech.png" alt="" width="2048" height="2048" loading="lazy" decoding="async"></span><span class="mapa-nombre">AgriTech</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-biotech">
+      <div class="mapa-caja-cabecera"><h2 id="r-biotech"><a href="index.html?v=biotech#directorio">Biotech<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="3 de Mendoza"><span style="--p:var(--p-mza);flex:3 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/4m3-bio.html"><span class="mapa-placa placa--oscura" style="--w:96px"><img src="logos/4m3-bio.svg" alt="" width="143" height="47" loading="lazy" decoding="async"></span><span class="mapa-nombre">4m3.bio</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/bioeleven.html"><span class="mapa-placa placa--oscura" style="--w:98px"><img src="logos/bioeleven.svg" alt="" width="137" height="43" loading="lazy" decoding="async"></span><span class="mapa-nombre">Bioeleven</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/zavia-bio.html"><span class="mapa-placa" style="--w:118px"><img src="logos/zavia-bio.svg" alt="" width="10965" height="2360" loading="lazy" decoding="async"></span><span class="mapa-nombre">Zavia Bio</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-datos">
+      <div class="mapa-caja-cabecera"><h2 id="r-datos"><a href="index.html?v=datos#directorio">Datos<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="1 de Mendoza y 1 de San Luis"><span style="--p:var(--p-mza);flex:1 1 0"></span><span style="--p:var(--p-sl);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/aureoinnova.html"><span class="mapa-placa placa--oscura" style="--w:144px"><img src="logos/aureoinnova.png" alt="" width="747" height="108" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aureo Innova</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/alantia.html"><span class="mapa-placa placa--oscura" style="--w:80px"><img src="logos/alantia.png" alt="" width="2359" height="1119" loading="lazy" decoding="async"></span><span class="mapa-nombre">Alantia</span><span class="sigla" style="--p:var(--p-sl)" aria-hidden="true">SL</span><span class="vo">, San Luis</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-seguridad">
+      <div class="mapa-caja-cabecera"><h2 id="r-seguridad"><a href="index.html?v=seguridad#directorio">Seguridad<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="1 de Mendoza y 1 de San Juan"><span style="--p:var(--p-mza);flex:1 1 0"></span><span style="--p:var(--p-sj);flex:1 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/acaciasec.html"><span class="mapa-placa placa--oscura" style="--w:136px"><img src="logos/acaciasec.png" alt="" width="3585" height="582" loading="lazy" decoding="async"></span><span class="mapa-nombre">AcaciaSec</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/thorus.html"><span class="mapa-placa" style="--w:59px"><img src="logos/thorus.png" alt="" width="90" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Thorus</span><span class="sigla" style="--p:var(--p-sj)" aria-hidden="true">SJ</span><span class="vo">, San Juan</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-construccion">
+      <div class="mapa-caja-cabecera"><h2 id="r-construccion"><a href="index.html?v=construccion#directorio">Construcción<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza"><span style="--p:var(--p-mza);flex:2 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/coef-digital.html"><span class="mapa-placa" style="--w:110px"><img src="logos/coef-digital.png" alt="" width="1343" height="336" loading="lazy" decoding="async"></span><span class="mapa-nombre">Coef Digital</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/escala-contech.html"><span class="mapa-placa" style="--w:54px"><img src="logos/escala-contech.png" alt="" width="144" height="144" loading="lazy" decoding="async"></span><span class="mapa-nombre">Escala ConTech</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-cleantech">
+      <div class="mapa-caja-cabecera"><h2 id="r-cleantech"><a href="index.html?v=cleantech#directorio">Cleantech<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza"><span style="--p:var(--p-mza);flex:2 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/sentinel.html"><span class="mapa-placa placa--oscura" style="--w:109px"><img src="logos/sentinel.svg" alt="" width="930" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sentinel</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/splight.html"><span class="mapa-placa placa--oscura" style="--w:132px"><img src="logos/splight.svg" alt="" width="706" height="121" loading="lazy" decoding="async"></span><span class="mapa-nombre">Splight</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="r-videojuegos">
+      <div class="mapa-caja-cabecera"><h2 id="r-videojuegos"><a href="index.html?v=videojuegos#directorio">Videojuegos<span class="vo">, ver en el directorio</span></a></h2><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-reparto" role="img" aria-label="2 de Mendoza"><span style="--p:var(--p-mza);flex:2 1 0"></span></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/mimic-games.html"><span class="mapa-placa" style="--w:89px"><img src="logos/mimic-games.png" alt="" width="172" height="65" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mimic Games</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+        <li><a class="mapa-logo" href="empresa/scubalight-studios.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/scubalight-studios.png" alt="" width="962" height="267" loading="lazy" decoding="async"></span><span class="mapa-nombre">Scubalight Studios</span><span class="sigla" style="--p:var(--p-mza)" aria-hidden="true">MZA</span><span class="vo">, Mendoza</span></a></li>
+      </ul>
+    </section>
+    </div>
+    <div data-mapa-vista="provincia" hidden>
+  <section class="mapa-provincia" aria-labelledby="mp-mza" style="--p:var(--p-mza)">
+    <div class="mapa-provincia-cabecera"><h2 id="mp-mza"><a href="index.html?p=mendoza#directorio">Mendoza<span class="vo">, ver en el directorio</span></a></h2><p>69 empresas · 51% del directorio</p></div>
+    <div class="mapa-cajas">
+    <section class="mapa-caja" aria-labelledby="p-mza-software">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-software"><a href="index.html?p=mendoza&amp;v=software#directorio">Software<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">14<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/asf.html"><span class="mapa-placa" style="--w:54px"><img src="logos/asf.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aconcagua Software Factory</span></a></li>
+        <li><a class="mapa-logo" href="empresa/acp-sistemas.html"><span class="mapa-placa placa--oscura" style="--w:80px"><img src="logos/acp-sistemas.png" alt="" width="512" height="238" loading="lazy" decoding="async"></span><span class="mapa-nombre">ACP Ingeniería en Sistemas</span></a></li>
+        <li><a class="mapa-logo" href="empresa/artori.html"><span class="mapa-placa placa--oscura" style="--w:103px"><img src="logos/artori.png" alt="" width="912" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Artori Tech</span></a></li>
+        <li><a class="mapa-logo" href="empresa/case.html"><span class="mapa-placa placa--oscura" style="--w:102px"><img src="logos/case.png" alt="" width="977" height="281" loading="lazy" decoding="async"></span><span class="mapa-nombre">Case</span></a></li>
+        <li><a class="mapa-logo" href="empresa/ciclo.html"><span class="mapa-placa placa--oscura" style="--w:99px"><img src="logos/ciclo.png" alt="" width="634" height="194" loading="lazy" decoding="async"></span><span class="mapa-nombre">Ciclo</span></a></li>
+        <li><a class="mapa-logo" href="empresa/code-first-lab.html"><span class="mapa-placa" style="--w:54px"><img src="logos/code-first-lab.png" alt="" width="256" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Code First Lab</span></a></li>
+        <li><a class="mapa-logo" href="empresa/core-desarrollos.html"><span class="mapa-placa" style="--w:68px"><img src="logos/core-desarrollos.png" alt="" width="290" height="188" loading="lazy" decoding="async"></span><span class="mapa-nombre">Core Desarrollos</span></a></li>
+        <li><a class="mapa-logo" href="empresa/globalis.html"><span class="mapa-placa placa--oscura" style="--w:129px"><img src="logos/globalis.png" alt="" width="624" height="113" loading="lazy" decoding="async"></span><span class="mapa-nombre">Globalis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/globant.html"><span class="mapa-placa" style="--w:123px"><img src="logos/globant.svg" alt="" width="249" height="49" loading="lazy" decoding="async"></span><span class="mapa-nombre">Globant</span></a></li>
+        <li><a class="mapa-logo" href="empresa/interbrain.html"><span class="mapa-placa placa--oscura" style="--w:123px"><img src="logos/interbrain.svg" alt="" width="231" height="46" loading="lazy" decoding="async"></span><span class="mapa-nombre">Interbrain</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mikant.html"><span class="mapa-placa" style="--w:55px"><img src="logos/mikant.png" alt="" width="321" height="314" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mikant</span></a></li>
+        <li><a class="mapa-logo" href="empresa/possumus.html"><span class="mapa-placa" style="--w:130px"><img src="logos/possumus.svg" alt="" width="181" height="32" loading="lazy" decoding="async"></span><span class="mapa-nombre">Possumus</span></a></li>
+        <li><a class="mapa-logo" href="empresa/smart-fusion.html"><span class="mapa-placa placa--oscura" style="--w:76px"><img src="logos/smart-fusion.png" alt="" width="1149" height="592" loading="lazy" decoding="async"></span><span class="mapa-nombre">Smart Fusion</span></a></li>
+        <li><a class="mapa-logo" href="empresa/solus.html"><span class="mapa-placa" style="--w:87px"><img src="logos/solus.svg" alt="" width="271" height="108" loading="lazy" decoding="async"></span><span class="mapa-nombre">Solus</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-saas">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-saas"><a href="index.html?p=mendoza&amp;v=saas#directorio">SaaS<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">11<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/administranet.html"><span class="mapa-placa placa--oscura" style="--w:122px"><img src="logos/administranet.svg" alt="" width="200" height="40" loading="lazy" decoding="async"></span><span class="mapa-nombre">AdministraNET</span></a></li>
+        <li><a class="mapa-logo" href="empresa/aram.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/aram.svg" alt="" width="160" height="44" loading="lazy" decoding="async"></span><span class="mapa-nombre">ARAM</span></a></li>
+        <li><a class="mapa-logo" href="empresa/chaturno.html"><span class="mapa-placa" style="--w:54px"><img src="logos/chaturno.png" alt="" width="2048" height="2048" loading="lazy" decoding="async"></span><span class="mapa-nombre">Chaturno</span></a></li>
+        <li><a class="mapa-logo" href="empresa/circli.html"><span class="mapa-placa" style="--w:60px"><img src="logos/circli.svg" alt="" width="96" height="80" loading="lazy" decoding="async"></span><span class="mapa-nombre">Circli</span></a></li>
+        <li><a class="mapa-logo" href="empresa/corpora.html"><span class="mapa-placa" style="--w:54px"><img src="logos/corpora.png" alt="" width="59" height="59" loading="lazy" decoding="async"></span><span class="mapa-nombre">Corpora</span></a></li>
+        <li><a class="mapa-logo" href="empresa/kafe.html"><span class="mapa-placa" style="--w:90px"><img src="logos/kafe.png" alt="" width="2560" height="948" loading="lazy" decoding="async"></span><span class="mapa-nombre">Kafé Sistemas</span></a></li>
+        <li><a class="mapa-logo" href="empresa/metajuridico.html"><span class="mapa-placa placa--oscura" style="--w:126px"><img src="logos/metajuridico.svg" alt="" width="205" height="39" loading="lazy" decoding="async"></span><span class="mapa-nombre">MetaJurídico</span></a></li>
+        <li><a class="mapa-logo" href="empresa/pxsol.html"><span class="mapa-placa" style="--w:79px"><img src="logos/pxsol.png" alt="" width="378" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">PXSOL</span></a></li>
+        <li><a class="mapa-logo" href="empresa/quienvino.html"><span class="mapa-placa placa--oscura" style="--w:119px"><img src="logos/quienvino.svg" alt="" width="260" height="55" loading="lazy" decoding="async"></span><span class="mapa-nombre">QuienVino</span></a></li>
+        <li><a class="mapa-logo" href="empresa/tiemposoft.html"><span class="mapa-placa" style="--w:110px"><img src="logos/tiemposoft.png" alt="" width="200" height="50" loading="lazy" decoding="async"></span><span class="mapa-nombre">Tiemposoft</span></a></li>
+        <li><a class="mapa-logo" href="empresa/wispro.html"><span class="mapa-placa placa--oscura" style="--w:96px"><img src="logos/wispro.png" alt="" width="401" height="130" loading="lazy" decoding="async"></span><span class="mapa-nombre">Wispro</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-consultoria">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-consultoria"><a href="index.html?p=mendoza&amp;v=consultoria#directorio">Consultoría<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">9<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/agp-rod.html"><span class="mapa-placa" style="--w:86px"><img src="logos/agp-rod.png" alt="" width="484" height="197" loading="lazy" decoding="async"></span><span class="mapa-nombre">AGP &amp; ROD Servicios TI</span></a></li>
+        <li><a class="mapa-logo" href="empresa/eisplus.html"><span class="mapa-placa" style="--w:90px"><img src="logos/eisplus.png" alt="" width="640" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">EISPLUS</span></a></li>
+        <li><a class="mapa-logo" href="empresa/holos.html"><span class="mapa-placa" style="--w:100px"><img src="logos/holos.svg" alt="" width="992" height="295" loading="lazy" decoding="async"></span><span class="mapa-nombre">Holos</span></a></li>
+        <li><a class="mapa-logo" href="empresa/linkup.html"><span class="mapa-placa" style="--w:81px"><img src="logos/linkup.svg" alt="" width="178" height="82" loading="lazy" decoding="async"></span><span class="mapa-nombre">LinkUp</span></a></li>
+        <li><a class="mapa-logo" href="empresa/midas.html"><span class="mapa-placa" style="--w:102px"><img src="logos/midas.svg" alt="" width="121" height="35" loading="lazy" decoding="async"></span><span class="mapa-nombre">Midas Consultores</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nomade-soft.html"><span class="mapa-placa" style="--w:69px"><img src="logos/nomade-soft.svg" alt="" width="482" height="306" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nomade Soft</span></a></li>
+        <li><a class="mapa-logo" href="empresa/on-blocks.html"><span class="mapa-placa" style="--w:102px"><img src="logos/on-blocks.svg" alt="" width="448" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">On Blocks</span></a></li>
+        <li><a class="mapa-logo" href="empresa/powersis.html"><span class="mapa-placa" style="--w:138px"><img src="logos/powersis.png" alt="" width="500" height="79" loading="lazy" decoding="async"></span><span class="mapa-nombre">Powersis</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sercom.html"><span class="mapa-placa placa--oscura" style="--w:72px"><img src="logos/sercom.png" alt="" width="1257" height="730" loading="lazy" decoding="async"></span><span class="mapa-nombre">SERCOM</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-iot">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-iot"><a href="index.html?p=mendoza&amp;v=iot#directorio">IoT<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">5<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/col-sa.html"><span class="mapa-placa" style="--w:54px"><img src="logos/col-sa.png" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="mapa-nombre">COL S.A.</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cuencotech.html"><span class="mapa-placa placa--oscura" style="--w:82px"><img src="logos/cuencotech.png" alt="" width="153" height="69" loading="lazy" decoding="async"></span><span class="mapa-nombre">CuencoTech</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gpower.html"><span class="mapa-placa" style="--w:109px"><img src="logos/gpower.png" alt="" width="1401" height="356" loading="lazy" decoding="async"></span><span class="mapa-nombre">GPower</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mateware.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mateware.png" alt="" width="800" height="800" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mateware</span></a></li>
+        <li><a class="mapa-logo" href="empresa/omnitronic.html"><span class="mapa-placa placa--oscura" style="--w:105px"><img src="logos/omnitronic.png" alt="" width="275" height="75" loading="lazy" decoding="async"></span><span class="mapa-nombre">Omnitronic</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-ecommerce">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-ecommerce"><a href="index.html?p=mendoza&amp;v=ecommerce#directorio">E-commerce<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/bilder.html"><span class="mapa-placa placa--oscura" style="--w:97px"><img src="logos/bilder.svg" alt="" width="159" height="51" loading="lazy" decoding="async"></span><span class="mapa-nombre">Bilder</span></a></li>
+        <li><a class="mapa-logo" href="empresa/fluxs.html"><span class="mapa-placa placa--oscura" style="--w:60px"><img src="logos/fluxs.png" alt="" width="512" height="427" loading="lazy" decoding="async"></span><span class="mapa-nombre">FLUXs</span></a></li>
+        <li><a class="mapa-logo" href="empresa/rentennials.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/rentennials.svg" alt="" width="185" height="40" loading="lazy" decoding="async"></span><span class="mapa-nombre">Rentennials</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vinos-directos-de-bodegas.html"><span class="mapa-placa placa--oscura" style="--w:88px"><img src="logos/vinos-directos-de-bodegas.png" alt="" width="512" height="197" loading="lazy" decoding="async"></span><span class="mapa-nombre">Vinos Directos de Bodegas</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-biotech">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-biotech"><a href="index.html?p=mendoza&amp;v=biotech#directorio">Biotech<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/4m3-bio.html"><span class="mapa-placa placa--oscura" style="--w:96px"><img src="logos/4m3-bio.svg" alt="" width="143" height="47" loading="lazy" decoding="async"></span><span class="mapa-nombre">4m3.bio</span></a></li>
+        <li><a class="mapa-logo" href="empresa/bioeleven.html"><span class="mapa-placa placa--oscura" style="--w:98px"><img src="logos/bioeleven.svg" alt="" width="137" height="43" loading="lazy" decoding="async"></span><span class="mapa-nombre">Bioeleven</span></a></li>
+        <li><a class="mapa-logo" href="empresa/zavia-bio.html"><span class="mapa-placa" style="--w:118px"><img src="logos/zavia-bio.svg" alt="" width="10965" height="2360" loading="lazy" decoding="async"></span><span class="mapa-nombre">Zavia Bio</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-salud">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-salud"><a href="index.html?p=mendoza&amp;v=salud#directorio">Salud<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/biobox.html"><span class="mapa-placa" style="--w:62px"><img src="logos/biobox.png" alt="" width="512" height="403" loading="lazy" decoding="async"></span><span class="mapa-nombre">BioBox</span></a></li>
+        <li><a class="mapa-logo" href="empresa/itc-soluciones.html"><span class="mapa-placa" style="--w:63px"><img src="logos/itc-soluciones.png" alt="" width="284" height="216" loading="lazy" decoding="async"></span><span class="mapa-nombre">ITC Soluciones</span></a></li>
+        <li><a class="mapa-logo" href="empresa/plataforma-ras.html"><span class="mapa-placa placa--oscura" style="--w:92px"><img src="logos/plataforma-ras.png" alt="" width="512" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Plataforma RAS</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-educacion">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-educacion"><a href="index.html?p=mendoza&amp;v=educacion#directorio">Educación<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/cerebro-curioso.html"><span class="mapa-placa placa--oscura" style="--w:94px"><img src="logos/cerebro-curioso.png" alt="" width="501" height="170" loading="lazy" decoding="async"></span><span class="mapa-nombre">Cerebro Curioso</span></a></li>
+        <li><a class="mapa-logo" href="empresa/goschool.html"><span class="mapa-placa placa--oscura" style="--w:81px"><img src="logos/goschool.svg" alt="" width="209" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">GoSchool</span></a></li>
+        <li><a class="mapa-logo" href="empresa/underc0de.html"><span class="mapa-placa placa--oscura" style="--w:53px"><img src="logos/underc0de.png" alt="" width="4961" height="5079" loading="lazy" decoding="async"></span><span class="mapa-nombre">Underc0de</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-infraestructura">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-infraestructura"><a href="index.html?p=mendoza&amp;v=infraestructura#directorio">Infraestructura<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/electrosof.html"><span class="mapa-placa" style="--w:95px"><img src="logos/electrosof.png" alt="" width="200" height="67" loading="lazy" decoding="async"></span><span class="mapa-nombre">Electrosof</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sequre.html"><span class="mapa-placa" style="--w:98px"><img src="logos/sequre.png" alt="" width="224" height="70" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sequre</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-agro">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-agro"><a href="index.html?p=mendoza&amp;v=agro#directorio">Agro<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/agrovants.html"><span class="mapa-placa" style="--w:91px"><img src="logos/agrovants.png" alt="" width="1366" height="493" loading="lazy" decoding="async"></span><span class="mapa-nombre">Agrovants</span></a></li>
+        <li><a class="mapa-logo" href="empresa/ecoagsus.html"><span class="mapa-placa" style="--w:54px"><img src="logos/ecoagsus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">EcoAgsus</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-construccion">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-construccion"><a href="index.html?p=mendoza&amp;v=construccion#directorio">Construcción<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/coef-digital.html"><span class="mapa-placa" style="--w:110px"><img src="logos/coef-digital.png" alt="" width="1343" height="336" loading="lazy" decoding="async"></span><span class="mapa-nombre">Coef Digital</span></a></li>
+        <li><a class="mapa-logo" href="empresa/escala-contech.html"><span class="mapa-placa" style="--w:54px"><img src="logos/escala-contech.png" alt="" width="144" height="144" loading="lazy" decoding="async"></span><span class="mapa-nombre">Escala ConTech</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-cleantech">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-cleantech"><a href="index.html?p=mendoza&amp;v=cleantech#directorio">Cleantech<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/sentinel.html"><span class="mapa-placa placa--oscura" style="--w:109px"><img src="logos/sentinel.svg" alt="" width="930" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sentinel</span></a></li>
+        <li><a class="mapa-logo" href="empresa/splight.html"><span class="mapa-placa placa--oscura" style="--w:132px"><img src="logos/splight.svg" alt="" width="706" height="121" loading="lazy" decoding="async"></span><span class="mapa-nombre">Splight</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-marketing">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-marketing"><a href="index.html?p=mendoza&amp;v=marketing#directorio">Marketing<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/mix-branding.html"><span class="mapa-placa" style="--w:68px"><img src="logos/mix-branding.png" alt="" width="100" height="64" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mix Branding</span></a></li>
+        <li><a class="mapa-logo" href="empresa/pinta.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/pinta.png" alt="" width="811" height="176" loading="lazy" decoding="async"></span><span class="mapa-nombre">Pinta</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-videojuegos">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-videojuegos"><a href="index.html?p=mendoza&amp;v=videojuegos#directorio">Videojuegos<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/mimic-games.html"><span class="mapa-placa" style="--w:89px"><img src="logos/mimic-games.png" alt="" width="172" height="65" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mimic Games</span></a></li>
+        <li><a class="mapa-logo" href="empresa/scubalight-studios.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/scubalight-studios.png" alt="" width="962" height="267" loading="lazy" decoding="async"></span><span class="mapa-nombre">Scubalight Studios</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-rrhh">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-rrhh"><a href="index.html?p=mendoza&amp;v=rrhh#directorio">RRHH<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/potencial-capital-humano.html"><span class="mapa-placa" style="--w:56px"><img src="logos/potencial-capital-humano.png" alt="" width="110" height="104" loading="lazy" decoding="async"></span><span class="mapa-nombre">Potencial Capital Humano</span></a></li>
+        <li><a class="mapa-logo" href="empresa/unicornios-humanos.html"><span class="mapa-placa" style="--w:98px"><img src="logos/unicornios-humanos.png" alt="" width="204" height="64" loading="lazy" decoding="async"></span><span class="mapa-nombre">unicornios humanos</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-datos">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-datos"><a href="index.html?p=mendoza&amp;v=datos#directorio">Datos<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/aureoinnova.html"><span class="mapa-placa placa--oscura" style="--w:144px"><img src="logos/aureoinnova.png" alt="" width="747" height="108" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aureo Innova</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-seguridad">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-seguridad"><a href="index.html?p=mendoza&amp;v=seguridad#directorio">Seguridad<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/acaciasec.html"><span class="mapa-placa placa--oscura" style="--w:136px"><img src="logos/acaciasec.png" alt="" width="3585" height="582" loading="lazy" decoding="async"></span><span class="mapa-nombre">AcaciaSec</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-mza-fintech">
+      <div class="mapa-caja-cabecera"><h3 id="p-mza-fintech"><a href="index.html?p=mendoza&amp;v=fintech#directorio">Fintech<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/debi.html"><span class="mapa-placa placa--oscura" style="--w:98px"><img src="logos/debi.svg" alt="" width="561" height="176" loading="lazy" decoding="async"></span><span class="mapa-nombre">Debi</span></a></li>
+      </ul>
+    </section>
+    </div>
+  </section>
+  <section class="mapa-provincia" aria-labelledby="mp-sj" style="--p:var(--p-sj)">
+    <div class="mapa-provincia-cabecera"><h2 id="mp-sj"><a href="index.html?p=san-juan#directorio">San Juan<span class="vo">, ver en el directorio</span></a></h2><p>56 empresas · 41% del directorio</p></div>
+    <div class="mapa-cajas">
+    <section class="mapa-caja" aria-labelledby="p-sj-saas">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-saas"><a href="index.html?p=san-juan&amp;v=saas#directorio">SaaS<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">11<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/cravel.html"><span class="mapa-placa" style="--w:99px"><img src="logos/cravel.png" alt="" width="312" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Cravel</span></a></li>
+        <li><a class="mapa-logo" href="empresa/emenube.html"><span class="mapa-placa" style="--w:62px"><img src="logos/emenube.png" alt="" width="192" height="150" loading="lazy" decoding="async"></span><span class="mapa-nombre">Emenube</span></a></li>
+        <li><a class="mapa-logo" href="empresa/encalle.html"><span class="mapa-placa" style="--w:53px"><img src="logos/encalle.svg" alt="" width="200" height="204" loading="lazy" decoding="async"></span><span class="mapa-nombre">Encalle</span></a></li>
+        <li><a class="mapa-logo" href="empresa/flitmo.html"><span class="mapa-placa" style="--w:54px"><img src="logos/flitmo.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Flitmo</span></a></li>
+        <li><a class="mapa-logo" href="empresa/genesys.html"><span class="mapa-placa" style="--w:54px"><img src="logos/genesys.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Genesys</span></a></li>
+        <li><a class="mapa-logo" href="empresa/infocontrol.html"><span class="mapa-placa placa--oscura" style="--w:114px"><img src="logos/infocontrol.png" alt="" width="2299" height="531" loading="lazy" decoding="async"></span><span class="mapa-nombre">Infocontrol</span></a></li>
+        <li><a class="mapa-logo" href="empresa/minexus.html"><span class="mapa-placa" style="--w:54px"><img src="logos/minexus.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Minexus</span></a></li>
+        <li><a class="mapa-logo" href="empresa/obraq.html"><span class="mapa-placa" style="--w:101px"><img src="logos/obraq.svg" alt="" width="536" height="158" loading="lazy" decoding="async"></span><span class="mapa-nombre">Obraq</span></a></li>
+        <li><a class="mapa-logo" href="empresa/trazalog.html"><span class="mapa-placa placa--oscura" style="--w:56px"><img src="logos/trazalog.png" alt="" width="92" height="88" loading="lazy" decoding="async"></span><span class="mapa-nombre">Trazalog</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vib3.html"><span class="mapa-placa placa--oscura" style="--w:88px"><img src="logos/vib3.png" alt="" width="171" height="66" loading="lazy" decoding="async"></span><span class="mapa-nombre">VIB3</span></a></li>
+        <li><a class="mapa-logo" href="empresa/yendly.html"><span class="mapa-placa" style="--w:81px"><img src="logos/yendly.png" alt="" width="312" height="144" loading="lazy" decoding="async"></span><span class="mapa-nombre">Yendly</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-software">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-software"><a href="index.html?p=san-juan&amp;v=software#directorio">Software<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">10<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/abstic.html"><span class="mapa-placa" style="--w:41px"><img src="logos/abstic.png" alt="" width="388" height="517" loading="lazy" decoding="async"></span><span class="mapa-nombre">ABSTIC Tecnología</span></a></li>
+        <li><a class="mapa-logo" href="empresa/epicentro.html"><span class="mapa-placa placa--oscura" style="--w:106px"><img src="logos/epicentro.png" alt="" width="725" height="193" loading="lazy" decoding="async"></span><span class="mapa-nombre">Epicentro Digital</span></a></li>
+        <li><a class="mapa-logo" href="empresa/folcode.html"><span class="mapa-placa" style="--w:116px"><img src="logos/folcode.svg" alt="" width="5625" height="1250" loading="lazy" decoding="async"></span><span class="mapa-nombre">Folcode</span></a></li>
+        <li><a class="mapa-logo" href="empresa/hrdev.html"><span class="mapa-placa" style="--w:119px"><img src="logos/hrdev.png" alt="" width="1129" height="241" loading="lazy" decoding="async"></span><span class="mapa-nombre">HR.DEV</span></a></li>
+        <li><a class="mapa-logo" href="empresa/inmersivo.html"><span class="mapa-placa" style="--w:110px"><img src="logos/inmersivo.png" alt="" width="746" height="184" loading="lazy" decoding="async"></span><span class="mapa-nombre">Inmersivo</span></a></li>
+        <li><a class="mapa-logo" href="empresa/makers.html"><span class="mapa-placa" style="--w:49px"><img src="logos/makers.png" alt="" width="1220" height="1354" loading="lazy" decoding="async"></span><span class="mapa-nombre">Makers</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nubecode.html"><span class="mapa-placa" style="--w:151px"><img src="logos/nubecode.png" alt="" width="1787" height="235" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nubecode</span></a></li>
+        <li><a class="mapa-logo" href="empresa/quorum.html"><span class="mapa-placa" style="--w:109px"><img src="logos/quorum.svg" alt="" width="260" height="66" loading="lazy" decoding="async"></span><span class="mapa-nombre">Quorum Holding Tech</span></a></li>
+        <li><a class="mapa-logo" href="empresa/wes.html"><span class="mapa-placa" style="--w:101px"><img src="logos/wes.png" alt="" width="1024" height="304" loading="lazy" decoding="async"></span><span class="mapa-nombre">WES</span></a></li>
+        <li><a class="mapa-logo" href="empresa/yoca-tech.html"><span class="mapa-placa" style="--w:101px"><img src="logos/yoca-tech.png" alt="" width="1600" height="473" loading="lazy" decoding="async"></span><span class="mapa-nombre">Yoca Tech</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-ecommerce">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-ecommerce"><a href="index.html?p=san-juan&amp;v=ecommerce#directorio">E-commerce<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">8<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/avantti.html"><span class="mapa-placa" style="--w:121px"><img src="logos/avantti.png" alt="" width="390" height="80" loading="lazy" decoding="async"></span><span class="mapa-nombre">Avantti</span></a></li>
+        <li><a class="mapa-logo" href="empresa/compra-en-san-juan.html"><span class="mapa-placa placa--oscura" style="--w:90px"><img src="logos/compra-en-san-juan.png" alt="" width="127" height="47" loading="lazy" decoding="async"></span><span class="mapa-nombre">Comprá en San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/cuyit.html"><span class="mapa-placa placa--oscura" style="--w:54px"><img src="logos/cuyit.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">CuyIT</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mercado-san-juan.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mercado-san-juan.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mercado San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/move-san-juan.html"><span class="mapa-placa" style="--w:77px"><img src="logos/move-san-juan.webp" alt="" width="352" height="179" loading="lazy" decoding="async"></span><span class="mapa-nombre">Mové San Juan</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nexel.html"><span class="mapa-placa placa--oscura" style="--w:104px"><img src="logos/nexel.png" alt="" width="442" height="123" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nexel</span></a></li>
+        <li><a class="mapa-logo" href="empresa/por-aqui.html"><span class="mapa-placa" style="--w:54px"><img src="logos/por-aqui.png" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="mapa-nombre">Por Aquí</span></a></li>
+        <li><a class="mapa-logo" href="empresa/todo-envio.html"><span class="mapa-placa" style="--w:75px"><img src="logos/todo-envio.png" alt="" width="2904" height="1553" loading="lazy" decoding="async"></span><span class="mapa-nombre">Todo Envío</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-infraestructura">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-infraestructura"><a href="index.html?p=san-juan&amp;v=infraestructura#directorio">Infraestructura<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">7<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/alfa-digital.html"><span class="mapa-placa" style="--w:184px"><img src="logos/alfa-digital.png" alt="" width="642" height="57" loading="lazy" decoding="async"></span><span class="mapa-nombre">Alfa Digital</span></a></li>
+        <li><a class="mapa-logo" href="empresa/asistel.html"><span class="mapa-placa" style="--w:54px"><img src="logos/asistel.png" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="mapa-nombre">Asistel</span></a></li>
+        <li><a class="mapa-logo" href="empresa/intersat.html"><span class="mapa-placa" style="--w:105px"><img src="logos/intersat.png" alt="" width="335" height="91" loading="lazy" decoding="async"></span><span class="mapa-nombre">InterSat</span></a></li>
+        <li><a class="mapa-logo" href="empresa/io-conexion-total.html"><span class="mapa-placa" style="--w:63px"><img src="logos/io-conexion-total.svg" alt="" width="926" height="702" loading="lazy" decoding="async"></span><span class="mapa-nombre">IO Conexión Total</span></a></li>
+        <li><a class="mapa-logo" href="empresa/onpower.html"><span class="mapa-placa" style="--w:97px"><img src="logos/onpower.png" alt="" width="380" height="122" loading="lazy" decoding="async"></span><span class="mapa-nombre">OnPower</span></a></li>
+        <li><a class="mapa-logo" href="empresa/promatix.html"><span class="mapa-placa" style="--w:81px"><img src="logos/promatix.svg" alt="" width="298" height="136" loading="lazy" decoding="async"></span><span class="mapa-nombre">ProMatix</span></a></li>
+        <li><a class="mapa-logo" href="empresa/toroide-it.html"><span class="mapa-placa" style="--w:73px"><img src="logos/toroide-it.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span><span class="mapa-nombre">Toroide IT</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-marketing">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-marketing"><a href="index.html?p=san-juan&amp;v=marketing#directorio">Marketing<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/aserto.html"><span class="mapa-placa" style="--w:95px"><img src="logos/aserto.png" alt="" width="500" height="167" loading="lazy" decoding="async"></span><span class="mapa-nombre">Aserto</span></a></li>
+        <li><a class="mapa-logo" href="empresa/elevate.html"><span class="mapa-placa placa--oscura" style="--w:164px"><img src="logos/elevate.svg" alt="" width="1554" height="174" loading="lazy" decoding="async"></span><span class="mapa-nombre">Elevate</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nitro2.html"><span class="mapa-placa placa--oscura" style="--w:124px"><img src="logos/nitro2.png" alt="" width="645" height="126" loading="lazy" decoding="async"></span><span class="mapa-nombre">NITRO2</span></a></li>
+        <li><a class="mapa-logo" href="empresa/sammaweb.html"><span class="mapa-placa placa--oscura" style="--w:115px"><img src="logos/sammaweb.png" alt="" width="914" height="207" loading="lazy" decoding="async"></span><span class="mapa-nombre">Sammaweb</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-rrhh">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-rrhh"><a href="index.html?p=san-juan&amp;v=rrhh#directorio">RRHH<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/domestique.html"><span class="mapa-placa" style="--w:88px"><img src="logos/domestique.png" alt="" width="284" height="110" loading="lazy" decoding="async"></span><span class="mapa-nombre">Domestique</span></a></li>
+        <li><a class="mapa-logo" href="empresa/leotta.html"><span class="mapa-placa" style="--w:158px"><img src="logos/leotta.png" alt="" width="447" height="54" loading="lazy" decoding="async"></span><span class="mapa-nombre">Fátima Leotta</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nexus-talento-humano.html"><span class="mapa-placa" style="--w:58px"><img src="logos/nexus-talento-humano.png" alt="" width="145" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nexus Talento Humano</span></a></li>
+        <li><a class="mapa-logo" href="empresa/origen-empresarial.html"><span class="mapa-placa" style="--w:98px"><img src="logos/origen-empresarial.png" alt="" width="420" height="132" loading="lazy" decoding="async"></span><span class="mapa-nombre">Origen Empresarial</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-mineria">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-mineria"><a href="index.html?p=san-juan&amp;v=mineria#directorio">Minería<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/dams.html"><span class="mapa-placa placa--oscura" style="--w:54px"><img src="logos/dams.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span><span class="mapa-nombre">DAMS</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mineracatch.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mineracatch.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">MineraCatch</span></a></li>
+        <li><a class="mapa-logo" href="empresa/nodos.html"><span class="mapa-placa placa--oscura" style="--w:118px"><img src="logos/nodos.png" alt="" width="2021" height="432" loading="lazy" decoding="async"></span><span class="mapa-nombre">Nodos</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-consultoria">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-consultoria"><a href="index.html?p=san-juan&amp;v=consultoria#directorio">Consultoría<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/gmo-solutions.html"><span class="mapa-placa" style="--w:148px"><img src="logos/gmo-solutions.png" alt="" width="1598" height="219" loading="lazy" decoding="async"></span><span class="mapa-nombre">GMO Solutions</span></a></li>
+        <li><a class="mapa-logo" href="empresa/industriafutura.html"><span class="mapa-placa" style="--w:54px"><img src="logos/industriafutura.png" alt="" width="512" height="512" loading="lazy" decoding="async"></span><span class="mapa-nombre">Industria Futura</span></a></li>
+        <li><a class="mapa-logo" href="empresa/novaris.html"><span class="mapa-placa placa--oscura" style="--w:109px"><img src="logos/novaris.png" alt="" width="558" height="141" loading="lazy" decoding="async"></span><span class="mapa-nombre">Novaris Tecnología</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-educacion">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-educacion"><a href="index.html?p=san-juan&amp;v=educacion#directorio">Educación<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">2<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/auplit.html"><span class="mapa-placa" style="--w:93px"><img src="logos/auplit.png" alt="" width="740" height="256" loading="lazy" decoding="async"></span><span class="mapa-nombre">Auplit</span></a></li>
+        <li><a class="mapa-logo" href="empresa/vinciu.html"><span class="mapa-placa placa--oscura" style="--w:116px"><img src="logos/vinciu.svg" alt="" width="575" height="128" loading="lazy" decoding="async"></span><span class="mapa-nombre">VinciU</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-seguridad">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-seguridad"><a href="index.html?p=san-juan&amp;v=seguridad#directorio">Seguridad<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/thorus.html"><span class="mapa-placa" style="--w:59px"><img src="logos/thorus.png" alt="" width="90" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Thorus</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-fintech">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-fintech"><a href="index.html?p=san-juan&amp;v=fintech#directorio">Fintech<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/investmining.html"><span class="mapa-placa placa--oscura" style="--w:156px"><img src="logos/investmining.png" alt="" width="630" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Invest Mining</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-agro">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-agro"><a href="index.html?p=san-juan&amp;v=agro#directorio">Agro<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/agritech.html"><span class="mapa-placa" style="--w:54px"><img src="logos/agritech.png" alt="" width="2048" height="2048" loading="lazy" decoding="async"></span><span class="mapa-nombre">AgriTech</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sj-salud">
+      <div class="mapa-caja-cabecera"><h3 id="p-sj-salud"><a href="index.html?p=san-juan&amp;v=salud#directorio">Salud<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/kahu.html"><span class="mapa-placa" style="--w:54px"><img src="logos/kahu.png" alt="" width="500" height="500" loading="lazy" decoding="async"></span><span class="mapa-nombre">Kahu</span></a></li>
+      </ul>
+    </section>
+    </div>
+  </section>
+  <section class="mapa-provincia" aria-labelledby="mp-sl" style="--p:var(--p-sl)">
+    <div class="mapa-provincia-cabecera"><h2 id="mp-sl"><a href="index.html?p=san-luis#directorio">San Luis<span class="vo">, ver en el directorio</span></a></h2><p>11 empresas · 8% del directorio</p></div>
+    <div class="mapa-cajas">
+    <section class="mapa-caja" aria-labelledby="p-sl-consultoria">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-consultoria"><a href="index.html?p=san-luis&amp;v=consultoria#directorio">Consultoría<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">4<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/cat-technologies.html"><span class="mapa-placa placa--oscura" style="--w:129px"><img src="logos/cat-technologies.png" alt="" width="531" height="96" loading="lazy" decoding="async"></span><span class="mapa-nombre">CAT Technologies</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gestioo.html"><span class="mapa-placa placa--oscura" style="--w:124px"><img src="logos/gestioo.svg" alt="" width="557" height="109" loading="lazy" decoding="async"></span><span class="mapa-nombre">Gestioo</span></a></li>
+        <li><a class="mapa-logo" href="empresa/gpf-soluciones.html"><span class="mapa-placa" style="--w:79px"><img src="logos/gpf-soluciones.png" alt="" width="100" height="48" loading="lazy" decoding="async"></span><span class="mapa-nombre">GPF Soluciones</span></a></li>
+        <li><a class="mapa-logo" href="empresa/raona.html"><span class="mapa-placa placa--oscura" style="--w:73px"><img src="logos/raona.png" alt="" width="2560" height="1440" loading="lazy" decoding="async"></span><span class="mapa-nombre">Raona</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sl-software">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-software"><a href="index.html?p=san-luis&amp;v=software#directorio">Software<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">3<span class="vo"> empresas</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/arido-software.html"><span class="mapa-placa" style="--w:87px"><img src="logos/arido-software.svg" alt="" width="196" height="78" loading="lazy" decoding="async"></span><span class="mapa-nombre">Árido Software</span></a></li>
+        <li><a class="mapa-logo" href="empresa/mercadolibre.html"><span class="mapa-placa" style="--w:54px"><img src="logos/mercadolibre.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span class="mapa-nombre">MercadoLibre</span></a></li>
+        <li><a class="mapa-logo" href="empresa/runaid.html"><span class="mapa-placa placa--oscura" style="--w:111px"><img src="logos/runaid.png" alt="" width="500" height="121" loading="lazy" decoding="async"></span><span class="mapa-nombre">RunaID</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sl-datos">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-datos"><a href="index.html?p=san-luis&amp;v=datos#directorio">Datos<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/alantia.html"><span class="mapa-placa placa--oscura" style="--w:80px"><img src="logos/alantia.png" alt="" width="2359" height="1119" loading="lazy" decoding="async"></span><span class="mapa-nombre">Alantia</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sl-fintech">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-fintech"><a href="index.html?p=san-luis&amp;v=fintech#directorio">Fintech<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/beclever.html"><span class="mapa-placa" style="--w:85px"><img src="logos/beclever.svg" alt="" width="263" height="110" loading="lazy" decoding="async"></span><span class="mapa-nombre">BeClever</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sl-mineria">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-mineria"><a href="index.html?p=san-luis&amp;v=mineria#directorio">Minería<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/srk-consulting.html"><span class="mapa-placa" style="--w:104px"><img src="logos/srk-consulting.png" alt="" width="410" height="114" loading="lazy" decoding="async"></span><span class="mapa-nombre">SRK Consulting</span></a></li>
+      </ul>
+    </section>
+    <section class="mapa-caja" aria-labelledby="p-sl-iot">
+      <div class="mapa-caja-cabecera"><h3 id="p-sl-iot"><a href="index.html?p=san-luis&amp;v=iot#directorio">IoT<span class="vo">, ver en el directorio</span></a></h3><span class="mapa-n">1<span class="vo"> empresa</span></span></div>
+      <div class="mapa-filete"></div>
+      <ul class="mapa-logos" role="list">
+        <li><a class="mapa-logo" href="empresa/coradir.html"><span class="mapa-placa placa--oscura" style="--w:122px"><img src="logos/coradir.png" alt="" width="344" height="69" loading="lazy" decoding="async"></span><span class="mapa-nombre">Coradir</span></a></li>
+      </ul>
+    </section>
+    </div>
+  </section>
+    </div>
+    <p class="mapa-pie">Fichas publicadas al 8 dic 2026. La imagen se descarga con la agrupación elegida y en el modo que estés viendo: claro para un informe, oscuro para redes. Logos de uso nominativo, tomados del sitio de cada empresa.</p>
+  </div>
+</div>
+<script type="application/json" id="mapa-datos">{"url":"https://techcuyo.ar","fecha":"8 dic 2026","provincias":[{"id":"Mendoza","sigla":"MZA"},{"id":"San Juan","sigla":"SJ"},{"id":"San Luis","sigla":"SL"}],"rubros":{"software":"Software","saas":"SaaS","datos":"Datos","infraestructura":"Infraestructura","seguridad":"Seguridad","fintech":"Fintech","agro":"Agro","biotech":"Biotech","construccion":"Construcción","cleantech":"Cleantech","mineria":"Minería","salud":"Salud","iot":"IoT","educacion":"Educación","ecommerce":"E-commerce","marketing":"Marketing","videojuegos":"Videojuegos","consultoria":"Consultoría","rrhh":"RRHH"},"empresas":[{"s":"4m3-bio","n":"4m3.bio","p":"Mendoza","r":"biotech","l":"logos/4m3-bio.svg","w":143,"h":47,"o":true},{"s":"acp-sistemas","n":"ACP Ingeniería en Sistemas","p":"Mendoza","r":"software","l":"logos/acp-sistemas.png","w":512,"h":238,"o":true},{"s":"agp-rod","n":"AGP & ROD Servicios TI","p":"Mendoza","r":"consultoria","l":"logos/agp-rod.png","w":484,"h":197,"o":false},{"s":"aram","n":"ARAM","p":"Mendoza","r":"saas","l":"logos/aram.svg","w":160,"h":44,"o":true},{"s":"acaciasec","n":"AcaciaSec","p":"Mendoza","r":"seguridad","l":"logos/acaciasec.png","w":3585,"h":582,"o":true},{"s":"asf","n":"Aconcagua Software Factory","p":"Mendoza","r":"software","l":"logos/asf.png","w":180,"h":180,"o":false},{"s":"administranet","n":"AdministraNET","p":"Mendoza","r":"saas","l":"logos/administranet.svg","w":200,"h":40,"o":true},{"s":"agrovants","n":"Agrovants","p":"Mendoza","r":"agro","l":"logos/agrovants.png","w":1366,"h":493,"o":false},{"s":"artori","n":"Artori Tech","p":"Mendoza","r":"software","l":"logos/artori.png","w":912,"h":256,"o":true},{"s":"aureoinnova","n":"Aureo Innova","p":"Mendoza","r":"datos","l":"logos/aureoinnova.png","w":747,"h":108,"o":true},{"s":"bilder","n":"Bilder","p":"Mendoza","r":"ecommerce","l":"logos/bilder.svg","w":159,"h":51,"o":true},{"s":"biobox","n":"BioBox","p":"Mendoza","r":"salud","l":"logos/biobox.png","w":512,"h":403,"o":false},{"s":"bioeleven","n":"Bioeleven","p":"Mendoza","r":"biotech","l":"logos/bioeleven.svg","w":137,"h":43,"o":true},{"s":"col-sa","n":"COL S.A.","p":"Mendoza","r":"iot","l":"logos/col-sa.png","w":192,"h":192,"o":false},{"s":"case","n":"Case","p":"Mendoza","r":"software","l":"logos/case.png","w":977,"h":281,"o":true},{"s":"cerebro-curioso","n":"Cerebro Curioso","p":"Mendoza","r":"educacion","l":"logos/cerebro-curioso.png","w":501,"h":170,"o":true},{"s":"chaturno","n":"Chaturno","p":"Mendoza","r":"saas","l":"logos/chaturno.png","w":2048,"h":2048,"o":false},{"s":"ciclo","n":"Ciclo","p":"Mendoza","r":"software","l":"logos/ciclo.png","w":634,"h":194,"o":true},{"s":"circli","n":"Circli","p":"Mendoza","r":"saas","l":"logos/circli.svg","w":96,"h":80,"o":false},{"s":"code-first-lab","n":"Code First Lab","p":"Mendoza","r":"software","l":"logos/code-first-lab.png","w":256,"h":256,"o":false},{"s":"coef-digital","n":"Coef Digital","p":"Mendoza","r":"construccion","l":"logos/coef-digital.png","w":1343,"h":336,"o":false},{"s":"core-desarrollos","n":"Core Desarrollos","p":"Mendoza","r":"software","l":"logos/core-desarrollos.png","w":290,"h":188,"o":false},{"s":"corpora","n":"Corpora","p":"Mendoza","r":"saas","l":"logos/corpora.png","w":59,"h":59,"o":false},{"s":"cuencotech","n":"CuencoTech","p":"Mendoza","r":"iot","l":"logos/cuencotech.png","w":153,"h":69,"o":true},{"s":"debi","n":"Debi","p":"Mendoza","r":"fintech","l":"logos/debi.svg","w":561,"h":176,"o":true},{"s":"eisplus","n":"EISPLUS","p":"Mendoza","r":"consultoria","l":"logos/eisplus.png","w":640,"h":235,"o":false},{"s":"ecoagsus","n":"EcoAgsus","p":"Mendoza","r":"agro","l":"logos/ecoagsus.png","w":180,"h":180,"o":false},{"s":"electrosof","n":"Electrosof","p":"Mendoza","r":"infraestructura","l":"logos/electrosof.png","w":200,"h":67,"o":false},{"s":"escala-contech","n":"Escala ConTech","p":"Mendoza","r":"construccion","l":"logos/escala-contech.png","w":144,"h":144,"o":false},{"s":"fluxs","n":"FLUXs","p":"Mendoza","r":"ecommerce","l":"logos/fluxs.png","w":512,"h":427,"o":true},{"s":"gpower","n":"GPower","p":"Mendoza","r":"iot","l":"logos/gpower.png","w":1401,"h":356,"o":false},{"s":"globalis","n":"Globalis","p":"Mendoza","r":"software","l":"logos/globalis.png","w":624,"h":113,"o":true},{"s":"globant","n":"Globant","p":"Mendoza","r":"software","l":"logos/globant.svg","w":249,"h":49,"o":false},{"s":"goschool","n":"GoSchool","p":"Mendoza","r":"educacion","l":"logos/goschool.svg","w":209,"h":96,"o":true},{"s":"holos","n":"Holos","p":"Mendoza","r":"consultoria","l":"logos/holos.svg","w":992,"h":295,"o":false},{"s":"itc-soluciones","n":"ITC Soluciones","p":"Mendoza","r":"salud","l":"logos/itc-soluciones.png","w":284,"h":216,"o":false},{"s":"interbrain","n":"Interbrain","p":"Mendoza","r":"software","l":"logos/interbrain.svg","w":231,"h":46,"o":true},{"s":"kafe","n":"Kafé Sistemas","p":"Mendoza","r":"saas","l":"logos/kafe.png","w":2560,"h":948,"o":false},{"s":"linkup","n":"LinkUp","p":"Mendoza","r":"consultoria","l":"logos/linkup.svg","w":178,"h":82,"o":false},{"s":"mateware","n":"Mateware","p":"Mendoza","r":"iot","l":"logos/mateware.png","w":800,"h":800,"o":false},{"s":"metajuridico","n":"MetaJurídico","p":"Mendoza","r":"saas","l":"logos/metajuridico.svg","w":205,"h":39,"o":true},{"s":"midas","n":"Midas Consultores","p":"Mendoza","r":"consultoria","l":"logos/midas.svg","w":121,"h":35,"o":false},{"s":"mikant","n":"Mikant","p":"Mendoza","r":"software","l":"logos/mikant.png","w":321,"h":314,"o":false},{"s":"mimic-games","n":"Mimic Games","p":"Mendoza","r":"videojuegos","l":"logos/mimic-games.png","w":172,"h":65,"o":false},{"s":"mix-branding","n":"Mix Branding","p":"Mendoza","r":"marketing","l":"logos/mix-branding.png","w":100,"h":64,"o":false},{"s":"nomade-soft","n":"Nomade Soft","p":"Mendoza","r":"consultoria","l":"logos/nomade-soft.svg","w":482,"h":306,"o":false},{"s":"omnitronic","n":"Omnitronic","p":"Mendoza","r":"iot","l":"logos/omnitronic.png","w":275,"h":75,"o":true},{"s":"on-blocks","n":"On Blocks","p":"Mendoza","r":"consultoria","l":"logos/on-blocks.svg","w":448,"h":128,"o":false},{"s":"pxsol","n":"PXSOL","p":"Mendoza","r":"saas","l":"logos/pxsol.png","w":378,"h":180,"o":false},{"s":"pinta","n":"Pinta","p":"Mendoza","r":"marketing","l":"logos/pinta.png","w":811,"h":176,"o":true},{"s":"plataforma-ras","n":"Plataforma RAS","p":"Mendoza","r":"salud","l":"logos/plataforma-ras.png","w":512,"h":180,"o":true},{"s":"possumus","n":"Possumus","p":"Mendoza","r":"software","l":"logos/possumus.svg","w":181,"h":32,"o":false},{"s":"potencial-capital-humano","n":"Potencial Capital Humano","p":"Mendoza","r":"rrhh","l":"logos/potencial-capital-humano.png","w":110,"h":104,"o":false},{"s":"powersis","n":"Powersis","p":"Mendoza","r":"consultoria","l":"logos/powersis.png","w":500,"h":79,"o":false},{"s":"quienvino","n":"QuienVino","p":"Mendoza","r":"saas","l":"logos/quienvino.svg","w":260,"h":55,"o":true},{"s":"rentennials","n":"Rentennials","p":"Mendoza","r":"ecommerce","l":"logos/rentennials.svg","w":185,"h":40,"o":true},{"s":"sercom","n":"SERCOM","p":"Mendoza","r":"consultoria","l":"logos/sercom.png","w":1257,"h":730,"o":true},{"s":"scubalight-studios","n":"Scubalight Studios","p":"Mendoza","r":"videojuegos","l":"logos/scubalight-studios.png","w":962,"h":267,"o":true},{"s":"sentinel","n":"Sentinel","p":"Mendoza","r":"cleantech","l":"logos/sentinel.svg","w":930,"h":235,"o":true},{"s":"sequre","n":"Sequre","p":"Mendoza","r":"infraestructura","l":"logos/sequre.png","w":224,"h":70,"o":false},{"s":"smart-fusion","n":"Smart Fusion","p":"Mendoza","r":"software","l":"logos/smart-fusion.png","w":1149,"h":592,"o":true},{"s":"solus","n":"Solus","p":"Mendoza","r":"software","l":"logos/solus.svg","w":271,"h":108,"o":false},{"s":"splight","n":"Splight","p":"Mendoza","r":"cleantech","l":"logos/splight.svg","w":706,"h":121,"o":true},{"s":"tiemposoft","n":"Tiemposoft","p":"Mendoza","r":"saas","l":"logos/tiemposoft.png","w":200,"h":50,"o":false},{"s":"underc0de","n":"Underc0de","p":"Mendoza","r":"educacion","l":"logos/underc0de.png","w":4961,"h":5079,"o":true},{"s":"vinos-directos-de-bodegas","n":"Vinos Directos de Bodegas","p":"Mendoza","r":"ecommerce","l":"logos/vinos-directos-de-bodegas.png","w":512,"h":197,"o":true},{"s":"wispro","n":"Wispro","p":"Mendoza","r":"saas","l":"logos/wispro.png","w":401,"h":130,"o":true},{"s":"zavia-bio","n":"Zavia Bio","p":"Mendoza","r":"biotech","l":"logos/zavia-bio.svg","w":10965,"h":2360,"o":false},{"s":"unicornios-humanos","n":"unicornios humanos","p":"Mendoza","r":"rrhh","l":"logos/unicornios-humanos.png","w":204,"h":64,"o":false},{"s":"abstic","n":"ABSTIC Tecnología","p":"San Juan","r":"software","l":"logos/abstic.png","w":388,"h":517,"o":false},{"s":"agritech","n":"AgriTech","p":"San Juan","r":"agro","l":"logos/agritech.png","w":2048,"h":2048,"o":false},{"s":"alfa-digital","n":"Alfa Digital","p":"San Juan","r":"infraestructura","l":"logos/alfa-digital.png","w":642,"h":57,"o":false},{"s":"aserto","n":"Aserto","p":"San Juan","r":"marketing","l":"logos/aserto.png","w":500,"h":167,"o":false},{"s":"asistel","n":"Asistel","p":"San Juan","r":"infraestructura","l":"logos/asistel.png","w":180,"h":180,"o":false},{"s":"auplit","n":"Auplit","p":"San Juan","r":"educacion","l":"logos/auplit.png","w":740,"h":256,"o":false},{"s":"avantti","n":"Avantti","p":"San Juan","r":"ecommerce","l":"logos/avantti.png","w":390,"h":80,"o":false},{"s":"compra-en-san-juan","n":"Comprá en San Juan","p":"San Juan","r":"ecommerce","l":"logos/compra-en-san-juan.png","w":127,"h":47,"o":true},{"s":"cravel","n":"Cravel","p":"San Juan","r":"saas","l":"logos/cravel.png","w":312,"h":96,"o":false},{"s":"cuyit","n":"CuyIT","p":"San Juan","r":"ecommerce","l":"logos/cuyit.png","w":180,"h":180,"o":true},{"s":"dams","n":"DAMS","p":"San Juan","r":"mineria","l":"logos/dams.png","w":1080,"h":1080,"o":true},{"s":"domestique","n":"Domestique","p":"San Juan","r":"rrhh","l":"logos/domestique.png","w":284,"h":110,"o":false},{"s":"elevate","n":"Elevate","p":"San Juan","r":"marketing","l":"logos/elevate.svg","w":1554,"h":174,"o":true},{"s":"emenube","n":"Emenube","p":"San Juan","r":"saas","l":"logos/emenube.png","w":192,"h":150,"o":false},{"s":"encalle","n":"Encalle","p":"San Juan","r":"saas","l":"logos/encalle.svg","w":200,"h":204,"o":false},{"s":"epicentro","n":"Epicentro Digital","p":"San Juan","r":"software","l":"logos/epicentro.png","w":725,"h":193,"o":true},{"s":"flitmo","n":"Flitmo","p":"San Juan","r":"saas","l":"logos/flitmo.png","w":180,"h":180,"o":false},{"s":"folcode","n":"Folcode","p":"San Juan","r":"software","l":"logos/folcode.svg","w":5625,"h":1250,"o":false},{"s":"leotta","n":"Fátima Leotta","p":"San Juan","r":"rrhh","l":"logos/leotta.png","w":447,"h":54,"o":false},{"s":"gmo-solutions","n":"GMO Solutions","p":"San Juan","r":"consultoria","l":"logos/gmo-solutions.png","w":1598,"h":219,"o":false},{"s":"genesys","n":"Genesys","p":"San Juan","r":"saas","l":"logos/genesys.png","w":96,"h":96,"o":false},{"s":"hrdev","n":"HR.DEV","p":"San Juan","r":"software","l":"logos/hrdev.png","w":1129,"h":241,"o":false},{"s":"io-conexion-total","n":"IO Conexión Total","p":"San Juan","r":"infraestructura","l":"logos/io-conexion-total.svg","w":926,"h":702,"o":false},{"s":"industriafutura","n":"Industria Futura","p":"San Juan","r":"consultoria","l":"logos/industriafutura.png","w":512,"h":512,"o":false},{"s":"infocontrol","n":"Infocontrol","p":"San Juan","r":"saas","l":"logos/infocontrol.png","w":2299,"h":531,"o":true},{"s":"inmersivo","n":"Inmersivo","p":"San Juan","r":"software","l":"logos/inmersivo.png","w":746,"h":184,"o":false},{"s":"intersat","n":"InterSat","p":"San Juan","r":"infraestructura","l":"logos/intersat.png","w":335,"h":91,"o":false},{"s":"investmining","n":"Invest Mining","p":"San Juan","r":"fintech","l":"logos/investmining.png","w":630,"h":78,"o":true},{"s":"kahu","n":"Kahu","p":"San Juan","r":"salud","l":"logos/kahu.png","w":500,"h":500,"o":false},{"s":"makers","n":"Makers","p":"San Juan","r":"software","l":"logos/makers.png","w":1220,"h":1354,"o":false},{"s":"mercado-san-juan","n":"Mercado San Juan","p":"San Juan","r":"ecommerce","l":"logos/mercado-san-juan.png","w":96,"h":96,"o":false},{"s":"mineracatch","n":"MineraCatch","p":"San Juan","r":"mineria","l":"logos/mineracatch.png","w":96,"h":96,"o":false},{"s":"minexus","n":"Minexus","p":"San Juan","r":"saas","l":"logos/minexus.png","w":180,"h":180,"o":false},{"s":"move-san-juan","n":"Mové San Juan","p":"San Juan","r":"ecommerce","l":"logos/move-san-juan.webp","w":352,"h":179,"o":false},{"s":"nitro2","n":"NITRO2","p":"San Juan","r":"marketing","l":"logos/nitro2.png","w":645,"h":126,"o":true},{"s":"nexel","n":"Nexel","p":"San Juan","r":"ecommerce","l":"logos/nexel.png","w":442,"h":123,"o":true},{"s":"nexus-talento-humano","n":"Nexus Talento Humano","p":"San Juan","r":"rrhh","l":"logos/nexus-talento-humano.png","w":145,"h":128,"o":false},{"s":"nodos","n":"Nodos","p":"San Juan","r":"mineria","l":"logos/nodos.png","w":2021,"h":432,"o":true},{"s":"novaris","n":"Novaris Tecnología","p":"San Juan","r":"consultoria","l":"logos/novaris.png","w":558,"h":141,"o":true},{"s":"nubecode","n":"Nubecode","p":"San Juan","r":"software","l":"logos/nubecode.png","w":1787,"h":235,"o":false},{"s":"obraq","n":"Obraq","p":"San Juan","r":"saas","l":"logos/obraq.svg","w":536,"h":158,"o":false},{"s":"onpower","n":"OnPower","p":"San Juan","r":"infraestructura","l":"logos/onpower.png","w":380,"h":122,"o":false},{"s":"origen-empresarial","n":"Origen Empresarial","p":"San Juan","r":"rrhh","l":"logos/origen-empresarial.png","w":420,"h":132,"o":false},{"s":"por-aqui","n":"Por Aquí","p":"San Juan","r":"ecommerce","l":"logos/por-aqui.png","w":192,"h":192,"o":false},{"s":"promatix","n":"ProMatix","p":"San Juan","r":"infraestructura","l":"logos/promatix.svg","w":298,"h":136,"o":false},{"s":"quorum","n":"Quorum Holding Tech","p":"San Juan","r":"software","l":"logos/quorum.svg","w":260,"h":66,"o":false},{"s":"sammaweb","n":"Sammaweb","p":"San Juan","r":"marketing","l":"logos/sammaweb.png","w":914,"h":207,"o":true},{"s":"thorus","n":"Thorus","p":"San Juan","r":"seguridad","l":"logos/thorus.png","w":90,"h":78,"o":false},{"s":"todo-envio","n":"Todo Envío","p":"San Juan","r":"ecommerce","l":"logos/todo-envio.png","w":2904,"h":1553,"o":false},{"s":"toroide-it","n":"Toroide IT","p":"San Juan","r":"infraestructura","l":"logos/toroide-it.png","w":1920,"h":1080,"o":false},{"s":"trazalog","n":"Trazalog","p":"San Juan","r":"saas","l":"logos/trazalog.png","w":92,"h":88,"o":true},{"s":"vib3","n":"VIB3","p":"San Juan","r":"saas","l":"logos/vib3.png","w":171,"h":66,"o":true},{"s":"vinciu","n":"VinciU","p":"San Juan","r":"educacion","l":"logos/vinciu.svg","w":575,"h":128,"o":true},{"s":"wes","n":"WES","p":"San Juan","r":"software","l":"logos/wes.png","w":1024,"h":304,"o":false},{"s":"yendly","n":"Yendly","p":"San Juan","r":"saas","l":"logos/yendly.png","w":312,"h":144,"o":false},{"s":"yoca-tech","n":"Yoca Tech","p":"San Juan","r":"software","l":"logos/yoca-tech.png","w":1600,"h":473,"o":false},{"s":"alantia","n":"Alantia","p":"San Luis","r":"datos","l":"logos/alantia.png","w":2359,"h":1119,"o":true},{"s":"beclever","n":"BeClever","p":"San Luis","r":"fintech","l":"logos/beclever.svg","w":263,"h":110,"o":false},{"s":"cat-technologies","n":"CAT Technologies","p":"San Luis","r":"consultoria","l":"logos/cat-technologies.png","w":531,"h":96,"o":true},{"s":"coradir","n":"Coradir","p":"San Luis","r":"iot","l":"logos/coradir.png","w":344,"h":69,"o":true},{"s":"gpf-soluciones","n":"GPF Soluciones","p":"San Luis","r":"consultoria","l":"logos/gpf-soluciones.png","w":100,"h":48,"o":false},{"s":"gestioo","n":"Gestioo","p":"San Luis","r":"consultoria","l":"logos/gestioo.svg","w":557,"h":109,"o":true},{"s":"mercadolibre","n":"MercadoLibre","p":"San Luis","r":"software","l":"logos/mercadolibre.png","w":200,"h":200,"o":false},{"s":"raona","n":"Raona","p":"San Luis","r":"consultoria","l":"logos/raona.png","w":2560,"h":1440,"o":true},{"s":"runaid","n":"RunaID","p":"San Luis","r":"software","l":"logos/runaid.png","w":500,"h":121,"o":true},{"s":"srk-consulting","n":"SRK Consulting","p":"San Luis","r":"mineria","l":"logos/srk-consulting.png","w":410,"h":114,"o":false},{"s":"arido-software","n":"Árido Software","p":"San Luis","r":"software","l":"logos/arido-software.svg","w":196,"h":78,"o":false}]}</script>
+<script>
+(() => {
+  const d = document, raiz = d.documentElement;
+  const datos = JSON.parse(d.getElementById('mapa-datos').textContent);
+
+  // Agrupar por rubro o por provincia: las dos vistas vienen hechas, el botón muestra una.
+  const botones = [...d.querySelectorAll('[data-agrupar]')];
+  const vistas = [...d.querySelectorAll('[data-mapa-vista]')];
+  const agrupado = d.getElementById('mapa-agrupado');
+  let modo = 'rubro';
+  botones.forEach(b => b.addEventListener('click', () => {
+    modo = b.dataset.agrupar;
+    botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    vistas.forEach(v => { v.hidden = v.dataset.mapaVista !== modo; });
+    // La bajada del encabezado dice cómo está agrupado lo que se ve.
+    agrupado.textContent = modo === 'rubro' ? 'por rubro' : 'por provincia';
+  }));
+
+  // ---- Afiche descargable: el mismo mapa en SVG, en el modo que se ve en pantalla.
+  // Las medidas son las de la propuesta aprobada: 2400 px de ancho, 6 columnas, cajas de rubro
+  // en mampostería (las de más de 15 empresas ocupan dos columnas).
+  const W = 2400, M = 80, COLS = 6, CG = 26, COLW = (W - 2 * M - (COLS - 1) * CG) / COLS;
+  const PAD = 14, TW = (COLW - 2 * PAD - 2 * 10) / 3, TG = 10, PLATE = 50, TH = PLATE + 22, HEAD = 58;
+  const PROVS = datos.provincias.map(p => p.id);
+  const SIGLA = Object.fromEntries(datos.provincias.map(p => [p.id, p.sigla]));
+  const empresas = datos.empresas;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const porNombre = (a, b) => a.n.localeCompare(b.n, 'es');
+  const oscuro = () => (raiz.getAttribute('data-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro')) === 'oscuro';
+  let T, F;
+
+  // Colores y fuentes salen de los tokens de estilos.css: una sola fuente de verdad para página y afiche.
+  function leerTema() {
+    const c = getComputedStyle(raiz), v = k => c.getPropertyValue(k).trim();
+    T = {bg: v('--papel'), box: v('--superficie'), ink: v('--tinta'), ink2: v('--tinta-2'), rule: v('--linea'),
+      accent: v('--ocre'), plate: v('--placa'), plateDark: v('--placa-oscura'), onProv: v('--sobre-p'),
+      prov: Object.fromEntries(PROVS.map(p => [p, v('--p-' + SIGLA[p].toLowerCase())]))};
+    F = {d: v('--f-display'), t: v('--f-texto'), m: v('--f-datos')};
+  }
+
+  const ctx = d.createElement('canvas').getContext('2d');
+  function recortar(texto, max, fuente) {
+    ctx.font = fuente;
+    if (ctx.measureText(texto).width <= max) return texto;
+    let t = texto;
+    while (t.length > 1 && ctx.measureText(t + '…').width > max) t = t.slice(0, -1);
+    return t.trimEnd() + '…';
+  }
+
+  // Mampostería: cada caja va a la columna (o par de columnas) donde termina más arriba.
+  function mamposteria(cajas) {
+    const alturas = new Array(COLS).fill(0), salida = [];
+    cajas.forEach(b => {
+      let mejor = null;
+      for (let c = 0; c + b.span <= COLS; c++) {
+        const y = Math.max(...alturas.slice(c, c + b.span));
+        if (!mejor || y < mejor.y - .5) mejor = {c, y};
+      }
+      salida.push({...b, col: mejor.c, y: mejor.y});
+      for (let c = mejor.c; c < mejor.c + b.span; c++) alturas[c] = mejor.y + b.h + CG;
+    });
+    return {cajas: salida, alto: Math.max(...alturas) - CG};
+  }
+  function caja(rubro, lista, conReparto) {
+    const span = lista.length > 15 ? 2 : 1, per = span * 3, filas = Math.ceil(lista.length / per);
+    return {rubro, lista, span, per, conReparto, h: HEAD + filas * TH + (filas - 1) * TG + PAD};
+  }
+  function porRubro(lista, orden, conReparto) {
+    return Object.keys(datos.rubros).map(r => lista.filter(c => c.r === r)).filter(l => l.length)
+      .map(l => caja(l[0].r, l.sort(orden), conReparto))
+      .sort((a, b) => b.lista.length - a.lista.length);
+  }
+
+  function logo(c, x, y, conSigla, uris) {
+    const uri = uris[c.s];
+    let s = `<a href="${esc(datos.url)}/empresa/${esc(c.s)}.html" target="_blank"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
+    s += `<rect width="${TW.toFixed(1)}" height="${PLATE}" rx="7" fill="${c.o ? T.plateDark : T.plate}" stroke="${c.o ? T.plateDark : T.rule}"/>`;
+    if (uri) {
+      // Misma superficie de tinta para todos los logos (como en las tarjetas), con tope en la placa.
+      const asp = c.w / c.h, maxW = TW - 20, maxH = PLATE - 18;
+      let w = Math.sqrt(1500 * asp), h = w / asp;
+      if (h > maxH) { h = maxH; w = h * asp; }
+      if (w > maxW) { w = maxW; h = w / asp; }
+      s += `<image href="${uri}" x="${((TW - w) / 2).toFixed(1)}" y="${((PLATE - h) / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:${c.o ? 'screen' : 'multiply'}"/>`;
+    } else {
+      s += `<text x="${TW / 2}" y="${PLATE / 2 + 6}" text-anchor="middle" class="m-monograma">${esc(recortar(c.n, TW - 14, `600 15px ${F.d}`))}</text>`;
+    }
+    if (conSigla) {
+      const sg = SIGLA[c.p], pw = sg.length * 7 + 10;
+      s += `<rect x="${(TW - pw - 4).toFixed(1)}" y="-5" width="${pw}" height="15" rx="7.5" fill="${T.prov[c.p]}" stroke="${T.box}" stroke-width="2"/>`;
+      s += `<text x="${(TW - 4 - pw / 2).toFixed(1)}" y="6.2" text-anchor="middle" class="m-sigla">${sg}</text>`;
+    }
+    s += `<text x="${TW / 2}" y="${PLATE + 16}" text-anchor="middle" class="m-nombre">${esc(recortar(c.n, TW - 2, `500 12.5px ${F.t}`))}</text>`;
+    return s + '</g></a>';
+  }
+  function dibujarCaja(b, x0, y0, uris) {
+    const w = b.span * COLW + (b.span - 1) * CG;
+    let s = `<g transform="translate(${x0.toFixed(1)} ${y0.toFixed(1)})">`;
+    s += `<rect width="${w.toFixed(1)}" height="${b.h.toFixed(1)}" rx="14" fill="${T.box}" stroke="${T.rule}"/>`;
+    s += `<text x="${PAD}" y="31" class="m-caja">${esc(datos.rubros[b.rubro])}</text>`;
+    s += `<text x="${(w - PAD).toFixed(1)}" y="31" text-anchor="end" class="m-cuenta">${b.lista.length}</text>`;
+    if (b.conReparto) {
+      // Reparto por provincia: un tramo por provincia, con 2 px de separación entre tramos.
+      const ancho = w - 2 * PAD, tramos = PROVS.map(p => [p, b.lista.filter(c => c.p === p).length]).filter(([, n]) => n);
+      let x = PAD;
+      const util = ancho - (tramos.length - 1) * 2;
+      tramos.forEach(([p, n]) => {
+        const tw = util * n / b.lista.length;
+        s += `<rect x="${x.toFixed(1)}" y="40" width="${Math.max(tw, 3).toFixed(1)}" height="6" rx="3" fill="${T.prov[p]}"/>`;
+        x += tw + 2;
+      });
+    } else {
+      s += `<rect x="${PAD}" y="40" width="${(w - 2 * PAD).toFixed(1)}" height="1" fill="${T.rule}"/>`;
+    }
+    const gap = (w - 2 * PAD - b.per * TW) / (b.per - 1);
+    b.lista.forEach((c, i) => {
+      s += logo(c, PAD + (i % b.per) * (TW + gap), HEAD + Math.floor(i / b.per) * (TH + TG), b.conReparto, uris);
+    });
+    return s + '</g>';
+  }
+
+  function afiche(uris) {
+    leerTema();
+    const total = empresas.length;
+    let cuerpo = '', y = 300;
+    if (modo === 'rubro') {
+      const orden = (a, b) => PROVS.indexOf(a.p) - PROVS.indexOf(b.p) || porNombre(a, b);
+      const m = mamposteria(porRubro(empresas, orden, true));
+      m.cajas.forEach(b => { cuerpo += dibujarCaja(b, M + b.col * (COLW + CG), y + b.y, uris); });
+      y += m.alto;
+    } else {
+      PROVS.forEach((p, k) => {
+        const lista = empresas.filter(c => c.p === p);
+        if (!lista.length) return;
+        cuerpo += `<text x="${M}" y="${y + 40}" class="m-banda">${esc(p)}</text>`;
+        cuerpo += `<text x="${M}" y="${y + 70}" class="m-banda-sub">${lista.length} empresas · ${Math.round(lista.length * 100 / total)}% del directorio</text>`;
+        cuerpo += `<rect x="${M}" y="${y + 84}" width="${W - 2 * M}" height="3" rx="1.5" fill="${T.prov[p]}"/>`;
+        y += 110;
+        const m = mamposteria(porRubro(lista, porNombre, false));
+        m.cajas.forEach(b => { cuerpo += dibujarCaja(b, M + b.col * (COLW + CG), y + b.y, uris); });
+        y += m.alto + (k < PROVS.length - 1 ? 60 : 0);
+      });
+    }
+    const H = Math.ceil(y + 150);
+    const leyenda = PROVS.map((p, i) => {
+      const sg = SIGLA[p], pw = sg.length * 9 + 16, x = W - M - (PROVS.length - i) * 230 + 20;
+      const n = empresas.filter(c => c.p === p).length;
+      return `<g transform="translate(${x} 150)"><rect width="${pw}" height="24" rx="12" fill="${T.prov[p]}"/>` +
+        `<text x="${pw / 2}" y="16.5" text-anchor="middle" class="m-sigla-l">${sg}</text>` +
+        `<text x="${pw + 10}" y="17" class="m-ley">${esc(p)}</text>` +
+        `<text x="${pw + 10}" y="44" class="m-ley-n">${n} empresas</text></g>`;
+    }).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<title>El ecosistema tech de Cuyo · Tech Cuyo</title>
+<style>
+text{font-family:${F.t}}
+.m-titulo{font:600 76px ${F.d};fill:${T.ink};letter-spacing:-1px}
+.m-sub{font:400 28px ${F.t};fill:${T.ink2}}
+.m-ojo{font:700 18px ${F.m};fill:${T.accent};letter-spacing:3px}
+.m-caja{font:600 23px ${F.d};fill:${T.ink}}
+.m-cuenta{font:600 20px ${F.m};fill:${T.ink2}}
+.m-nombre{font:500 12.5px ${F.t};fill:${T.ink2}}
+.m-monograma{font:600 15px ${F.d};fill:${T.ink}}
+.m-sigla{font:700 9.5px ${F.m};fill:${T.onProv}}
+.m-sigla-l{font:700 13px ${F.m};fill:${T.onProv}}
+.m-ley{font:600 22px ${F.t};fill:${T.ink}}
+.m-ley-n{font:400 18px ${F.m};fill:${T.ink2}}
+.m-banda{font:600 44px ${F.d};fill:${T.ink}}
+.m-banda-sub{font:400 21px ${F.m};fill:${T.ink2}}
+.m-pie{font:400 17px ${F.t};fill:${T.ink2}}
+.m-pie-b{font:600 19px ${F.d};fill:${T.ink}}
+</style>
+<rect width="${W}" height="${H}" fill="${T.bg}"/>
+<text x="${M}" y="96" class="m-ojo">TECH CUYO · ${modo === 'rubro' ? 'MAPA DE MERCADO' : 'MAPA POR PROVINCIA'}</text>
+<text x="${M}" y="178" class="m-titulo">El ecosistema tech de Cuyo</text>
+<text x="${M}" y="228" class="m-sub">${total} empresas de software y tecnología de Mendoza, San Juan y San Luis${modo === 'rubro' ? ', por rubro' : ''}</text>
+${leyenda}
+<rect x="${M}" y="262" width="${W - 2 * M}" height="1" fill="${T.rule}"/>
+${cuerpo}
+<rect x="${M}" y="${H - 104}" width="${W - 2 * M}" height="1" fill="${T.rule}"/>
+<text x="${M}" y="${H - 62}" class="m-pie-b">techcuyo.ar</text>
+<text x="${M + 140}" y="${H - 62}" class="m-pie">Directorio verificado de empresas de tecnología de Cuyo · Fichas publicadas al ${esc(datos.fecha)} · Logos de uso nominativo, tomados del sitio de cada empresa.</text>
+</svg>`;
+  }
+
+  // Los logos se incrustan como data URI: un SVG que se rasteriza como imagen no carga archivos
+  // externos, y así el SVG descargado también se ve completo fuera del sitio. Los de mapa de bits
+  // se achican antes (en el afiche miden ~80 px), para que el archivo no pese de más.
+  const cache = {};
+  async function uriDe(c) {
+    const r = await fetch(c.l);
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    if (/\.svg$/i.test(c.l)) return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await blob.text());
+    const bmp = await createImageBitmap(blob);
+    const k = Math.min(1, 320 / bmp.width, 96 / bmp.height);
+    const cv = d.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bmp.width * k));
+    cv.height = Math.max(1, Math.round(bmp.height * k));
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/png');
+  }
+  async function logos(avisar) {
+    const conLogo = empresas.filter(c => c.l);
+    let listos = conLogo.filter(c => c.s in cache).length;
+    await Promise.all(conLogo.filter(c => !(c.s in cache)).map(async c => {
+      try { cache[c.s] = await uriDe(c); } catch (err) { cache[c.s] = null; }
+      avisar(`Preparando los logos… ${++listos} de ${conLogo.length}`);
+    }));
+    return cache;
+  }
+
+  const estado = d.getElementById('mapa-estado');
+  const descargas = [...d.querySelectorAll('[data-descargar]')];
+  const nombreArchivo = ext => `mapa-tech-cuyo-por-${modo}${oscuro() ? '-oscuro' : ''}.${ext}`;
+  function guardar(blob, nombre) {
+    const a = d.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    d.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function png(svg) {
+    return new Promise((ok, mal) => {
+      const W0 = W, H0 = +svg.match(/height="(\d+)"/)[1];
+      // 2x para pantallas densas, con tope de 16 megapíxeles (el límite de canvas de Safari en iOS).
+      const k = Math.min(2, Math.sqrt(16e6 / (W0 * H0)));
+      const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+      const img = new Image();
+      img.onload = () => setTimeout(() => {
+        const cv = d.createElement('canvas');
+        cv.width = Math.round(W0 * k);
+        cv.height = Math.round(H0 * k);
+        const c2 = cv.getContext('2d');
+        c2.scale(k, k);
+        c2.drawImage(img, 0, 0, W0, H0);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => (b ? ok({blob: b, w: cv.width, h: cv.height}) : mal()), 'image/png');
+      }, 150);
+      img.onerror = () => { URL.revokeObjectURL(url); mal(); };
+      img.src = url;
+    });
+  }
+  descargas.forEach(b => b.addEventListener('click', async () => {
+    const tipo = b.dataset.descargar;
+    descargas.forEach(x => { x.disabled = true; });
+    try {
+      const svg = afiche(await logos(t => { estado.textContent = t; }));
+      if (tipo === 'svg') {
+        guardar(new Blob([svg], {type: 'image/svg+xml'}), nombreArchivo('svg'));
+        estado.textContent = 'Listo: SVG descargado.';
+      } else {
+        estado.textContent = 'Generando la imagen…';
+        const r = await png(svg);
+        guardar(r.blob, nombreArchivo('png'));
+        estado.textContent = `Listo: PNG de ${r.w} × ${r.h} px.`;
+      }
+    } catch (err) {
+      estado.textContent = 'No se pudo generar la imagen en este navegador. Probá con el SVG.';
+    } finally {
+      descargas.forEach(x => { x.disabled = false; });
+    }
+  }));
+})();
+</script>
+</main>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio verificado de empresas de tecnología de Mendoza, San Juan y San Luis.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="index.html#directorio">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
+    </nav>
+    <section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
+      <ul>
+        <li><a href="https://rosariostartups.com?ref=techcuyo.ar" target="_blank" rel="noopener">Rosario Startups<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.instagram.com/enlasnubes.stream?ref=techcuyo.ar" target="_blank" rel="noopener">En las Nubes, San Juan<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </section>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza/" target="_blank" rel="noopener">Juanma</a></p>
+  </div>
+</footer>
+<script>
+// Botón de tema: alterna claro/oscuro y guarda la elección. Sin elección guardada manda el sistema.
+(function () {
+  var r = document.documentElement;
+  var b = document.querySelector('[data-tema-boton]');
+  if (!b) return;
+  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function actual() { return r.getAttribute('data-tema') || (sistemaOscuro.matches ? 'oscuro' : 'claro'); }
+  function sincronizar() {
+    var texto = actual() === 'oscuro' ? 'Usar modo claro' : 'Usar modo oscuro';
+    b.setAttribute('aria-label', texto);
+    b.title = texto;
+    var papel = getComputedStyle(r).getPropertyValue('--papel').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', papel); });
+  }
+  b.addEventListener('click', function () {
+    var t = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    r.setAttribute('data-tema', t);
+    try { localStorage.setItem('tc-tema', t); } catch (e) {}
+    sincronizar();
+  });
+  if (sistemaOscuro.addEventListener) sistemaOscuro.addEventListener('change', sincronizar);
+  sincronizar();
+})();
+</script>
+</body>
+</html>

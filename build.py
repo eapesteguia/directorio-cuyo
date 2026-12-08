@@ -5,6 +5,7 @@ Lee datos/empresas.json y emite un sitio estático en site/:
   index.html            landing del directorio + listado con filtros
   empresa/<slug>.html   una ficha por empresa publicada
   ecosistema.html       cámaras, parques y universidades
+  mapa.html             mapa de mercado: todas las empresas por rubro, descargable como imagen
   estilos.css
 
 Sin dependencias externas. Uso: python3 build.py
@@ -574,6 +575,7 @@ ICONO = {
     "instagram": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'
                     '<path d="M17.2 6.8v.01"/>', "0 0 24 24", 1.7),
     "x": svg('<path d="M4 4l16 16M20 4L4 20"/>', "0 0 24 24", 1.8),
+    "descargar": svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', grosor=2),
 }
 ESTADO_ICONO = {"verificada": ICONO["check"], "declarada": ICONO["declarada"], "inferida": ICONO["inferida"]}
 
@@ -1596,11 +1598,469 @@ def pagina_ecosistema(data: dict, base: str) -> str:
     )
 
 
+# ---------- Mapa de mercado ----------
+# Todas las empresas en una vista, agrupadas por rubro o por provincia, cada logo enlazado a su
+# ficha. La página es HTML (se lee y se toca en cualquier ancho, y anda sin JS); la imagen
+# descargable es el mismo mapa dibujado como afiche en el navegador (JS_MAPA), con los colores del
+# modo en pantalla. Diseño aprobado: odd/referencia/mapa-src/generar.py (propuesta 2).
+
+# Sigla de cada provincia. Su color es un token de estilos.css (--p-mza, --p-sj, --p-sl), validado
+# como paleta categórica en los dos modos; la sigla va escrita para no depender solo del color.
+PROV_SIGLA = {"Mendoza": "MZA", "San Juan": "SJ", "San Luis": "SL"}
+
+
+def color_prov(p: str) -> str:
+    return f"var(--p-{PROV_SIGLA[p].lower()})"
+
+
+def enumerar(partes: list[str]) -> str:
+    """'a', 'a y b', 'a, b y c'."""
+    return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1]
+
+
+def por_rubro(empresas: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Rubros con empresas, del más poblado al menos; los empates siguen el orden de RUBROS."""
+    grupos = [(k, [x for x in empresas if x["vertical"] == k]) for k in VERTICALES]
+    return sorted([g for g in grupos if g[1]], key=lambda g: -len(g[1]))
+
+
+def mapa_logo(x: dict, con_sigla: bool) -> str:
+    """Placa chica con el logo y el nombre abajo; todo es un enlace a la ficha."""
+    lg = logo_de(x)
+    if lg:
+        oscura = " placa--oscura" if lg["oscura"] else ""
+        placa_html = (f'<span class="mapa-placa{oscura}" style="--w:{lg["ancho"]}px">'
+                      f'<img src="logos/{e(lg["archivo"])}" alt="" width="{lg["w"]}" height="{lg["h"]}" '
+                      f'loading="lazy" decoding="async"></span>')
+    else:
+        placa_html = (f'<span class="mapa-placa"><span class="monograma" aria-hidden="true">'
+                      f'{e(inicial(x["nombre"]))}</span></span>')
+    sigla = ""
+    if con_sigla:
+        p = x["provincia"]
+        sigla = (f'<span class="sigla" style="--p:{color_prov(p)}" aria-hidden="true">{PROV_SIGLA[p]}</span>'
+                 f'<span class="vo">, {e(p)}</span>')
+    return (f'<li><a class="mapa-logo" href="empresa/{e(x["slug"])}.html">{placa_html}'
+            f'<span class="mapa-nombre">{e(x["nombre"])}</span>{sigla}</a></li>')
+
+
+def mapa_caja(rubro: str, empresas: list[dict], nivel: int, prefijo: str, provincia: str = "") -> str:
+    """Caja de un rubro: nombre (enlace al directorio filtrado), cantidad y logos.
+
+    En la vista por rubro (`provincia` vacía) la barrita muestra el reparto entre provincias y
+    cada logo lleva su sigla; dentro de una provincia eso sobra y queda un filete.
+    """
+    n = len(empresas)
+    filtro = f"p={PROV_SLUG[provincia]}&amp;v={rubro}" if provincia else f"v={rubro}"
+    if provincia:
+        empresas = sorted(empresas, key=lambda x: normalizar(x["nombre"]))
+        guia = '<div class="mapa-filete"></div>'
+    else:
+        empresas = sorted(empresas, key=lambda x: (PROVINCIAS.index(x["provincia"]), normalizar(x["nombre"])))
+        partes = [(p, sum(1 for x in empresas if x["provincia"] == p)) for p in PROVINCIAS]
+        partes = [(p, k) for p, k in partes if k]
+        barras = "".join(f'<span style="--p:{color_prov(p)};flex:{k} 1 0"></span>' for p, k in partes)
+        texto = enumerar([f"{k} de {p}" for p, k in partes])
+        guia = f'<div class="mapa-reparto" role="img" aria-label="{e(texto)}">{barras}</div>'
+    logos = "\n".join(f"        {mapa_logo(x, not provincia)}" for x in empresas)
+    ident = f"{prefijo}-{rubro}"
+    unidad = "empresa" if n == 1 else "empresas"
+    return f"""    <section class="mapa-caja" aria-labelledby="{ident}">
+      <div class="mapa-caja-cabecera"><h{nivel} id="{ident}"><a href="index.html?{filtro}#directorio">{e(VERTICALES[rubro])}<span class="vo">, ver en el directorio</span></a></h{nivel}><span class="mapa-n">{n}<span class="vo"> {unidad}</span></span></div>
+      {guia}
+      <ul class="mapa-logos" role="list">
+{logos}
+      </ul>
+    </section>"""
+
+
+def datos_mapa(publicadas: list[dict], corte: str) -> str:
+    """Lo mínimo para dibujar el afiche en el navegador, como JSON seguro dentro de <script>."""
+    empresas = []
+    for x in publicadas:
+        item = {"s": x["slug"], "n": x["nombre"], "p": x["provincia"], "r": x["vertical"]}
+        lg = logo_de(x)
+        if lg:
+            item.update({"l": f"logos/{lg['archivo']}", "w": lg["w"], "h": lg["h"], "o": lg["oscura"]})
+        empresas.append(item)
+    datos = {
+        "url": SITIO_URL,
+        "fecha": fecha_corta(corte),
+        "provincias": [{"id": p, "sigla": PROV_SIGLA[p]} for p in PROVINCIAS],
+        "rubros": VERTICALES,
+        "empresas": empresas,
+    }
+    return json_en_script(datos)
+
+
+JS_MAPA = r"""<script>
+(() => {
+  const d = document, raiz = d.documentElement;
+  const datos = JSON.parse(d.getElementById('mapa-datos').textContent);
+
+  // Agrupar por rubro o por provincia: las dos vistas vienen hechas, el botón muestra una.
+  const botones = [...d.querySelectorAll('[data-agrupar]')];
+  const vistas = [...d.querySelectorAll('[data-mapa-vista]')];
+  const agrupado = d.getElementById('mapa-agrupado');
+  let modo = 'rubro';
+  botones.forEach(b => b.addEventListener('click', () => {
+    modo = b.dataset.agrupar;
+    botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    vistas.forEach(v => { v.hidden = v.dataset.mapaVista !== modo; });
+    // La bajada del encabezado dice cómo está agrupado lo que se ve.
+    agrupado.textContent = modo === 'rubro' ? 'por rubro' : 'por provincia';
+  }));
+
+  // ---- Afiche descargable: el mismo mapa en SVG, en el modo que se ve en pantalla.
+  // Las medidas son las de la propuesta aprobada: 2400 px de ancho, 6 columnas, cajas de rubro
+  // en mampostería (las de más de 15 empresas ocupan dos columnas).
+  const W = 2400, M = 80, COLS = 6, CG = 26, COLW = (W - 2 * M - (COLS - 1) * CG) / COLS;
+  const PAD = 14, TW = (COLW - 2 * PAD - 2 * 10) / 3, TG = 10, PLATE = 50, TH = PLATE + 22, HEAD = 58;
+  const PROVS = datos.provincias.map(p => p.id);
+  const SIGLA = Object.fromEntries(datos.provincias.map(p => [p.id, p.sigla]));
+  const empresas = datos.empresas;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const porNombre = (a, b) => a.n.localeCompare(b.n, 'es');
+  const oscuro = () => (raiz.getAttribute('data-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro')) === 'oscuro';
+  let T, F;
+
+  // Colores y fuentes salen de los tokens de estilos.css: una sola fuente de verdad para página y afiche.
+  function leerTema() {
+    const c = getComputedStyle(raiz), v = k => c.getPropertyValue(k).trim();
+    T = {bg: v('--papel'), box: v('--superficie'), ink: v('--tinta'), ink2: v('--tinta-2'), rule: v('--linea'),
+      accent: v('--ocre'), plate: v('--placa'), plateDark: v('--placa-oscura'), onProv: v('--sobre-p'),
+      prov: Object.fromEntries(PROVS.map(p => [p, v('--p-' + SIGLA[p].toLowerCase())]))};
+    F = {d: v('--f-display'), t: v('--f-texto'), m: v('--f-datos')};
+  }
+
+  const ctx = d.createElement('canvas').getContext('2d');
+  function recortar(texto, max, fuente) {
+    ctx.font = fuente;
+    if (ctx.measureText(texto).width <= max) return texto;
+    let t = texto;
+    while (t.length > 1 && ctx.measureText(t + '…').width > max) t = t.slice(0, -1);
+    return t.trimEnd() + '…';
+  }
+
+  // Mampostería: cada caja va a la columna (o par de columnas) donde termina más arriba.
+  function mamposteria(cajas) {
+    const alturas = new Array(COLS).fill(0), salida = [];
+    cajas.forEach(b => {
+      let mejor = null;
+      for (let c = 0; c + b.span <= COLS; c++) {
+        const y = Math.max(...alturas.slice(c, c + b.span));
+        if (!mejor || y < mejor.y - .5) mejor = {c, y};
+      }
+      salida.push({...b, col: mejor.c, y: mejor.y});
+      for (let c = mejor.c; c < mejor.c + b.span; c++) alturas[c] = mejor.y + b.h + CG;
+    });
+    return {cajas: salida, alto: Math.max(...alturas) - CG};
+  }
+  function caja(rubro, lista, conReparto) {
+    const span = lista.length > 15 ? 2 : 1, per = span * 3, filas = Math.ceil(lista.length / per);
+    return {rubro, lista, span, per, conReparto, h: HEAD + filas * TH + (filas - 1) * TG + PAD};
+  }
+  function porRubro(lista, orden, conReparto) {
+    return Object.keys(datos.rubros).map(r => lista.filter(c => c.r === r)).filter(l => l.length)
+      .map(l => caja(l[0].r, l.sort(orden), conReparto))
+      .sort((a, b) => b.lista.length - a.lista.length);
+  }
+
+  function logo(c, x, y, conSigla, uris) {
+    const uri = uris[c.s];
+    let s = `<a href="${esc(datos.url)}/empresa/${esc(c.s)}.html" target="_blank"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
+    s += `<rect width="${TW.toFixed(1)}" height="${PLATE}" rx="7" fill="${c.o ? T.plateDark : T.plate}" stroke="${c.o ? T.plateDark : T.rule}"/>`;
+    if (uri) {
+      // Misma superficie de tinta para todos los logos (como en las tarjetas), con tope en la placa.
+      const asp = c.w / c.h, maxW = TW - 20, maxH = PLATE - 18;
+      let w = Math.sqrt(1500 * asp), h = w / asp;
+      if (h > maxH) { h = maxH; w = h * asp; }
+      if (w > maxW) { w = maxW; h = w / asp; }
+      s += `<image href="${uri}" x="${((TW - w) / 2).toFixed(1)}" y="${((PLATE - h) / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:${c.o ? 'screen' : 'multiply'}"/>`;
+    } else {
+      s += `<text x="${TW / 2}" y="${PLATE / 2 + 6}" text-anchor="middle" class="m-monograma">${esc(recortar(c.n, TW - 14, `600 15px ${F.d}`))}</text>`;
+    }
+    if (conSigla) {
+      const sg = SIGLA[c.p], pw = sg.length * 7 + 10;
+      s += `<rect x="${(TW - pw - 4).toFixed(1)}" y="-5" width="${pw}" height="15" rx="7.5" fill="${T.prov[c.p]}" stroke="${T.box}" stroke-width="2"/>`;
+      s += `<text x="${(TW - 4 - pw / 2).toFixed(1)}" y="6.2" text-anchor="middle" class="m-sigla">${sg}</text>`;
+    }
+    s += `<text x="${TW / 2}" y="${PLATE + 16}" text-anchor="middle" class="m-nombre">${esc(recortar(c.n, TW - 2, `500 12.5px ${F.t}`))}</text>`;
+    return s + '</g></a>';
+  }
+  function dibujarCaja(b, x0, y0, uris) {
+    const w = b.span * COLW + (b.span - 1) * CG;
+    let s = `<g transform="translate(${x0.toFixed(1)} ${y0.toFixed(1)})">`;
+    s += `<rect width="${w.toFixed(1)}" height="${b.h.toFixed(1)}" rx="14" fill="${T.box}" stroke="${T.rule}"/>`;
+    s += `<text x="${PAD}" y="31" class="m-caja">${esc(datos.rubros[b.rubro])}</text>`;
+    s += `<text x="${(w - PAD).toFixed(1)}" y="31" text-anchor="end" class="m-cuenta">${b.lista.length}</text>`;
+    if (b.conReparto) {
+      // Reparto por provincia: un tramo por provincia, con 2 px de separación entre tramos.
+      const ancho = w - 2 * PAD, tramos = PROVS.map(p => [p, b.lista.filter(c => c.p === p).length]).filter(([, n]) => n);
+      let x = PAD;
+      const util = ancho - (tramos.length - 1) * 2;
+      tramos.forEach(([p, n]) => {
+        const tw = util * n / b.lista.length;
+        s += `<rect x="${x.toFixed(1)}" y="40" width="${Math.max(tw, 3).toFixed(1)}" height="6" rx="3" fill="${T.prov[p]}"/>`;
+        x += tw + 2;
+      });
+    } else {
+      s += `<rect x="${PAD}" y="40" width="${(w - 2 * PAD).toFixed(1)}" height="1" fill="${T.rule}"/>`;
+    }
+    const gap = (w - 2 * PAD - b.per * TW) / (b.per - 1);
+    b.lista.forEach((c, i) => {
+      s += logo(c, PAD + (i % b.per) * (TW + gap), HEAD + Math.floor(i / b.per) * (TH + TG), b.conReparto, uris);
+    });
+    return s + '</g>';
+  }
+
+  function afiche(uris) {
+    leerTema();
+    const total = empresas.length;
+    let cuerpo = '', y = 300;
+    if (modo === 'rubro') {
+      const orden = (a, b) => PROVS.indexOf(a.p) - PROVS.indexOf(b.p) || porNombre(a, b);
+      const m = mamposteria(porRubro(empresas, orden, true));
+      m.cajas.forEach(b => { cuerpo += dibujarCaja(b, M + b.col * (COLW + CG), y + b.y, uris); });
+      y += m.alto;
+    } else {
+      PROVS.forEach((p, k) => {
+        const lista = empresas.filter(c => c.p === p);
+        if (!lista.length) return;
+        cuerpo += `<text x="${M}" y="${y + 40}" class="m-banda">${esc(p)}</text>`;
+        cuerpo += `<text x="${M}" y="${y + 70}" class="m-banda-sub">${lista.length} empresas · ${Math.round(lista.length * 100 / total)}% del directorio</text>`;
+        cuerpo += `<rect x="${M}" y="${y + 84}" width="${W - 2 * M}" height="3" rx="1.5" fill="${T.prov[p]}"/>`;
+        y += 110;
+        const m = mamposteria(porRubro(lista, porNombre, false));
+        m.cajas.forEach(b => { cuerpo += dibujarCaja(b, M + b.col * (COLW + CG), y + b.y, uris); });
+        y += m.alto + (k < PROVS.length - 1 ? 60 : 0);
+      });
+    }
+    const H = Math.ceil(y + 150);
+    const leyenda = PROVS.map((p, i) => {
+      const sg = SIGLA[p], pw = sg.length * 9 + 16, x = W - M - (PROVS.length - i) * 230 + 20;
+      const n = empresas.filter(c => c.p === p).length;
+      return `<g transform="translate(${x} 150)"><rect width="${pw}" height="24" rx="12" fill="${T.prov[p]}"/>` +
+        `<text x="${pw / 2}" y="16.5" text-anchor="middle" class="m-sigla-l">${sg}</text>` +
+        `<text x="${pw + 10}" y="17" class="m-ley">${esc(p)}</text>` +
+        `<text x="${pw + 10}" y="44" class="m-ley-n">${n} empresas</text></g>`;
+    }).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<title>El ecosistema tech de Cuyo · Tech Cuyo</title>
+<style>
+text{font-family:${F.t}}
+.m-titulo{font:600 76px ${F.d};fill:${T.ink};letter-spacing:-1px}
+.m-sub{font:400 28px ${F.t};fill:${T.ink2}}
+.m-ojo{font:700 18px ${F.m};fill:${T.accent};letter-spacing:3px}
+.m-caja{font:600 23px ${F.d};fill:${T.ink}}
+.m-cuenta{font:600 20px ${F.m};fill:${T.ink2}}
+.m-nombre{font:500 12.5px ${F.t};fill:${T.ink2}}
+.m-monograma{font:600 15px ${F.d};fill:${T.ink}}
+.m-sigla{font:700 9.5px ${F.m};fill:${T.onProv}}
+.m-sigla-l{font:700 13px ${F.m};fill:${T.onProv}}
+.m-ley{font:600 22px ${F.t};fill:${T.ink}}
+.m-ley-n{font:400 18px ${F.m};fill:${T.ink2}}
+.m-banda{font:600 44px ${F.d};fill:${T.ink}}
+.m-banda-sub{font:400 21px ${F.m};fill:${T.ink2}}
+.m-pie{font:400 17px ${F.t};fill:${T.ink2}}
+.m-pie-b{font:600 19px ${F.d};fill:${T.ink}}
+</style>
+<rect width="${W}" height="${H}" fill="${T.bg}"/>
+<text x="${M}" y="96" class="m-ojo">TECH CUYO · ${modo === 'rubro' ? 'MAPA DE MERCADO' : 'MAPA POR PROVINCIA'}</text>
+<text x="${M}" y="178" class="m-titulo">El ecosistema tech de Cuyo</text>
+<text x="${M}" y="228" class="m-sub">${total} empresas de software y tecnología de Mendoza, San Juan y San Luis${modo === 'rubro' ? ', por rubro' : ''}</text>
+${leyenda}
+<rect x="${M}" y="262" width="${W - 2 * M}" height="1" fill="${T.rule}"/>
+${cuerpo}
+<rect x="${M}" y="${H - 104}" width="${W - 2 * M}" height="1" fill="${T.rule}"/>
+<text x="${M}" y="${H - 62}" class="m-pie-b">techcuyo.ar</text>
+<text x="${M + 140}" y="${H - 62}" class="m-pie">Directorio verificado de empresas de tecnología de Cuyo · Fichas publicadas al ${esc(datos.fecha)} · Logos de uso nominativo, tomados del sitio de cada empresa.</text>
+</svg>`;
+  }
+
+  // Los logos se incrustan como data URI: un SVG que se rasteriza como imagen no carga archivos
+  // externos, y así el SVG descargado también se ve completo fuera del sitio. Los de mapa de bits
+  // se achican antes (en el afiche miden ~80 px), para que el archivo no pese de más.
+  const cache = {};
+  async function uriDe(c) {
+    const r = await fetch(c.l);
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    if (/\.svg$/i.test(c.l)) return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await blob.text());
+    const bmp = await createImageBitmap(blob);
+    const k = Math.min(1, 320 / bmp.width, 96 / bmp.height);
+    const cv = d.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bmp.width * k));
+    cv.height = Math.max(1, Math.round(bmp.height * k));
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/png');
+  }
+  async function logos(avisar) {
+    const conLogo = empresas.filter(c => c.l);
+    let listos = conLogo.filter(c => c.s in cache).length;
+    await Promise.all(conLogo.filter(c => !(c.s in cache)).map(async c => {
+      try { cache[c.s] = await uriDe(c); } catch (err) { cache[c.s] = null; }
+      avisar(`Preparando los logos… ${++listos} de ${conLogo.length}`);
+    }));
+    return cache;
+  }
+
+  const estado = d.getElementById('mapa-estado');
+  const descargas = [...d.querySelectorAll('[data-descargar]')];
+  const nombreArchivo = ext => `mapa-tech-cuyo-por-${modo}${oscuro() ? '-oscuro' : ''}.${ext}`;
+  function guardar(blob, nombre) {
+    const a = d.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    d.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function png(svg) {
+    return new Promise((ok, mal) => {
+      const W0 = W, H0 = +svg.match(/height="(\d+)"/)[1];
+      // 2x para pantallas densas, con tope de 16 megapíxeles (el límite de canvas de Safari en iOS).
+      const k = Math.min(2, Math.sqrt(16e6 / (W0 * H0)));
+      const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+      const img = new Image();
+      img.onload = () => setTimeout(() => {
+        const cv = d.createElement('canvas');
+        cv.width = Math.round(W0 * k);
+        cv.height = Math.round(H0 * k);
+        const c2 = cv.getContext('2d');
+        c2.scale(k, k);
+        c2.drawImage(img, 0, 0, W0, H0);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => (b ? ok({blob: b, w: cv.width, h: cv.height}) : mal()), 'image/png');
+      }, 150);
+      img.onerror = () => { URL.revokeObjectURL(url); mal(); };
+      img.src = url;
+    });
+  }
+  descargas.forEach(b => b.addEventListener('click', async () => {
+    const tipo = b.dataset.descargar;
+    descargas.forEach(x => { x.disabled = true; });
+    try {
+      const svg = afiche(await logos(t => { estado.textContent = t; }));
+      if (tipo === 'svg') {
+        guardar(new Blob([svg], {type: 'image/svg+xml'}), nombreArchivo('svg'));
+        estado.textContent = 'Listo: SVG descargado.';
+      } else {
+        estado.textContent = 'Generando la imagen…';
+        const r = await png(svg);
+        guardar(r.blob, nombreArchivo('png'));
+        estado.textContent = `Listo: PNG de ${r.w} × ${r.h} px.`;
+      }
+    } catch (err) {
+      estado.textContent = 'No se pudo generar la imagen en este navegador. Probá con el SVG.';
+    } finally {
+      descargas.forEach(x => { x.disabled = false; });
+    }
+  }));
+})();
+</script>"""
+
+
+def pagina_mapa(publicadas: list[dict], base: str) -> str:
+    total = len(publicadas)
+    corte = max(x["ultima_revision"] for x in publicadas)
+    rubros = por_rubro(publicadas)
+
+    vista_rubro = "\n".join(mapa_caja(r, lista, 2, "r") for r, lista in rubros)
+    bloques_prov = []
+    for p in PROVINCIAS:
+        de_p = [x for x in publicadas if x["provincia"] == p]
+        if not de_p:
+            continue
+        sig = PROV_SIGLA[p].lower()
+        cajas = "\n".join(mapa_caja(r, lista, 3, f"p-{sig}", p) for r, lista in por_rubro(de_p))
+        bloques_prov.append(f"""  <section class="mapa-provincia" aria-labelledby="mp-{sig}" style="--p:{color_prov(p)}">
+    <div class="mapa-provincia-cabecera"><h2 id="mp-{sig}"><a href="index.html?p={PROV_SLUG[p]}#directorio">{e(p)}<span class="vo">, ver en el directorio</span></a></h2><p>{len(de_p)} empresas · {round(len(de_p) * 100 / total)}% del directorio</p></div>
+    <div class="mapa-cajas">
+{cajas}
+    </div>
+  </section>""")
+
+    registro = [("Empresas", total), ("Rubros", len(rubros))]
+    registro += [(p, sum(1 for x in publicadas if x["provincia"] == p)) for p in PROVINCIAS]
+    registro_html = "".join(f"<div><dt>{e(t)}</dt><dd>{n}</dd></div>" for t, n in registro)
+    leyenda = "".join(
+        f'<li><span class="sigla" style="--p:{color_prov(p)}" aria-hidden="true">{PROV_SIGLA[p]}</span>{e(p)}</li>'
+        for p in PROVINCIAS
+    )
+    bajar = ICONO["descargar"]
+
+    contenido = f"""<section class="hero hero--pagina" aria-labelledby="titulo-mapa">
+  {curvas()}
+  <div class="envoltura">
+    <p class="sobretitulo aparece" style="--i:0">Mapa de mercado · Mendoza · San Juan · San Luis</p>
+    <h1 id="titulo-mapa" class="aparece" style="--i:1">Las empresas tech de Cuyo, <em>en un solo mapa.</em></h1>
+    <p class="bajada aparece" style="--i:2">Las {total} empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
+    <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
+  </div>
+</section>
+
+<div class="mapa">
+  <div class="envoltura">
+    <div class="mapa-barra">
+      <div class="mapa-agrupar solo-js">
+        <span class="mapa-rotulo" id="rotulo-agrupar">Agrupar por</span>
+        <div class="segmentos" role="group" aria-labelledby="rotulo-agrupar">
+          <button type="button" data-agrupar="rubro" aria-pressed="true">Rubro</button>
+          <button type="button" data-agrupar="provincia" aria-pressed="false">Provincia</button>
+        </div>
+      </div>
+      <ul class="mapa-leyenda" role="list" aria-label="Siglas de provincia">{leyenda}</ul>
+      <div class="mapa-descargas solo-js">
+        <button type="button" class="boton boton--chico boton--fantasma" data-descargar="svg">{bajar}<span class="vo">Descargar </span>SVG</button>
+        <button type="button" class="boton boton--chico" data-descargar="png">{bajar}Descargar PNG</button>
+      </div>
+      <p class="mapa-estado solo-js" id="mapa-estado" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mapa-cajas" data-mapa-vista="rubro">
+{vista_rubro}
+    </div>
+    <div data-mapa-vista="provincia" hidden>
+{chr(10).join(bloques_prov)}
+    </div>
+    <p class="mapa-pie">Fichas publicadas al {fecha_corta(corte)}. La imagen se descarga con la agrupación elegida y en el modo que estés viendo: claro para un informe, oscuro para redes. Logos de uso nominativo, tomados del sitio de cada empresa.</p>
+  </div>
+</div>
+<script type="application/json" id="mapa-datos">{datos_mapa(publicadas, corte)}</script>
+{JS_MAPA}"""
+
+    return render_base(
+        base,
+        titulo="Mapa del ecosistema tech de Cuyo — todas las empresas por rubro · Tech Cuyo",
+        descripcion=f"Las {total} empresas de software y tecnología de Mendoza, San Juan y San Luis en un mapa de mercado por rubro y provincia, con enlace a cada ficha. Descargable como imagen.",
+        contenido=contenido,
+        root="",
+        activo="mapa",
+        ruta="mapa.html",
+        jsonld=jsonld_mapa(total),
+    )
+
+
+def jsonld_mapa(total: int) -> str:
+    """La página es otra vista del mismo directorio: se declara como colección, sin repetir la lista."""
+    return json_ld([{
+        "@type": "CollectionPage",
+        "@id": f"{SITIO_URL}/mapa.html",
+        "url": f"{SITIO_URL}/mapa.html",
+        "name": "Mapa del ecosistema tech de Cuyo",
+        "description": f"Las {total} empresas del directorio agrupadas por rubro y provincia.",
+        "inLanguage": "es-AR",
+        "isPartOf": {"@id": ID_SITIO},
+    }])
+
+
 def sitemap(publicadas: list[dict]) -> str:
     """El directorio se descubre por Google: sin sitemap, las 31 fichas tardan meses."""
     urls = [
         (f"{SITIO_URL}/", max(x["ultima_revision"] for x in publicadas)),
         (f"{SITIO_URL}/ecosistema.html", max(x["ultima_revision"] for x in publicadas)),
+        (f"{SITIO_URL}/mapa.html", max(x["ultima_revision"] for x in publicadas)),
     ]
     urls += [(f"{SITIO_URL}/empresa/{x['slug']}.html", x["ultima_revision"]) for x in publicadas]
     filas = "\n".join(
@@ -1737,6 +2197,8 @@ def llms_txt(publicadas: list[dict], data: dict) -> str:
 - [Directory]({SITIO_URL}/): the full listing, filterable by province, category and
   hiring. Profiles live at `{SITIO_URL}/empresa/<slug>.html`.
 - [Ecosystem]({SITIO_URL}/ecosistema.html): institutions and programs in the region.
+- [Market map]({SITIO_URL}/mapa.html): every company by category and province, linked
+  to its profile and downloadable as an image.
 - [Sitemap]({SITIO_URL}/sitemap.xml): every URL with its `lastmod`.
 
 ## How to cite
@@ -1804,15 +2266,20 @@ def bloque_sitios_amigos() -> str:
 ID_SITIO = f"{SITIO_URL}/#sitio"
 
 
+def json_en_script(obj) -> str:
+    r"""JSON listo para ir dentro de un <script>: todo `<` sale como `<`.
+
+    Un "</script>" dentro de un texto (una descripción, un nombre) cerraría el bloque, y un
+    "<!--<script" lo dejaría abierto hasta el final de la página. JSON acepta el escape en
+    cualquier string, así que el dato que se lee es el mismo.
+    """
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def json_ld(bloques: list[dict]) -> str:
-    """Un solo <script> con @graph. Se escapa `</` porque un "</script>" dentro de un texto
-    (una descripción, un nombre) cerraría el bloque y rompería la página."""
-    cuerpo = json.dumps(
-        {"@context": "https://schema.org", "@graph": bloques},
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
-    return f'<script type="application/ld+json">{cuerpo.replace("</", "<\\/")}</script>'
+    """Un solo <script> con @graph."""
+    cuerpo = json_en_script({"@context": "https://schema.org", "@graph": bloques})
+    return f'<script type="application/ld+json">{cuerpo}</script>'
 
 
 def organizacion(x: dict) -> dict:
@@ -1982,6 +2449,29 @@ def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[di
     return errores
 
 
+def comprobar_mapa(sitio: Path, publicadas: list[dict]) -> list[str]:
+    """El mapa promete todas las empresas, cada una enlazada a su ficha: si una se cae, frena el build.
+
+    Cada ficha aparece dos veces (vista por rubro y vista por provincia) y una vez en los datos
+    con los que el navegador dibuja la imagen descargable.
+    """
+    errores = []
+    try:
+        pagina = (sitio / "mapa.html").read_text(encoding="utf-8")
+        crudo = re.search(r'<script type="application/json" id="mapa-datos">(.*?)</script>', pagina, re.S)
+        datos = json.loads(crudo.group(1)) if crudo else {}
+    except (OSError, json.JSONDecodeError) as err:
+        return [f"mapa.html ilegible ({err})"]
+    for x in publicadas:
+        n = pagina.count(f'href="empresa/{x["slug"]}.html"')
+        if n != 2:
+            errores.append(f"mapa.html: {x['slug']} enlazada {n} veces (se esperaban 2: rubro y provincia)")
+    en_datos = sorted(i["s"] for i in datos.get("empresas", []))
+    if en_datos != sorted(x["slug"] for x in publicadas):
+        errores.append(f"mapa.html: los datos de la imagen tienen {len(en_datos)} empresas (se esperaban {len(publicadas)})")
+    return errores
+
+
 def render_base(
     base: str, *, titulo: str, descripcion: str, contenido: str, root: str, activo: str,
     ruta: str | None, jsonld: str = ""
@@ -2014,6 +2504,7 @@ def render_base(
         # El valor trae su espacio inicial porque el marcador va pegado al href en base.html.
         .replace("__NAV_INICIO__", ' aria-current="true"' if activo == "inicio" else "")
         .replace("__NAV_ECO__", ' aria-current="page"' if activo == "eco" else "")
+        .replace("__NAV_MAPA__", ' aria-current="page"' if activo == "mapa" else "")
     )
 
 
@@ -2046,6 +2537,7 @@ def main() -> int:
         shutil.copytree(DIR_LOGOS, SITIO / "logos")
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
+    (SITIO / "mapa.html").write_text(pagina_mapa(publicadas, base), encoding="utf-8")
     for x in publicadas:
         (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base), encoding="utf-8")
 
@@ -2055,18 +2547,33 @@ def main() -> int:
     (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
     (SITIO / "rubros.json").write_text(rubros_json(publicadas), encoding="utf-8")
 
-    pendientes = []
+    pendientes, json_crudo = [], []
     for archivo in SITIO.rglob("*.html"):
-        if re.search(r"__[A-Z_]+__", archivo.read_text(encoding="utf-8")):
+        texto = archivo.read_text(encoding="utf-8")
+        if re.search(r"__[A-Z_]+__", texto):
             pendientes.append(archivo.relative_to(SITIO).as_posix())
+        # Todo JSON embebido pasa por json_en_script: un `<` crudo puede cerrar o romper el bloque.
+        bloques = re.findall(r'<script type="application/(?:ld\+)?json"[^>]*>(.*?)</script>', texto, re.S)
+        if any("<" in b for b in bloques):
+            json_crudo.append(archivo.relative_to(SITIO).as_posix())
     if pendientes:
         print("ERROR: placeholders sin reemplazar en:", ", ".join(pendientes))
+        return 1
+    if json_crudo:
+        print("ERROR: JSON embebido con '<' sin escapar en:", ", ".join(json_crudo))
         return 1
 
     errores_ld = comprobar_jsonld(SITIO, publicadas, data.get("instituciones") or [])
     if errores_ld:
         print("ERROR: JSON-LD inconsistente con la página:")
         for err in errores_ld:
+            print("  ✗", err)
+        return 1
+
+    errores_mapa = comprobar_mapa(SITIO, publicadas)
+    if errores_mapa:
+        print("ERROR: el mapa no coincide con las fichas publicadas:")
+        for err in errores_mapa:
             print("  ✗", err)
         return 1
 
@@ -2081,7 +2588,8 @@ def main() -> int:
     print(f"   logos propios: {sum(1 for x in publicadas if x['slug'] in LOGOS)} de {len(publicadas)}")
     print(f"   sitios amigos: {len(AMIGOS)}")
     print(f"   JSON-LD: {len(publicadas)} fichas + índice + ecosistema verificados")
-    print(f"   páginas: {len(publicadas) + 3} html (incluye 404) + sitemap + robots")
+    print(f"   mapa: {len(publicadas)} empresas enlazadas en las dos vistas, verificado")
+    print(f"   páginas: {len(publicadas) + 4} html (incluye mapa y 404) + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0
 
