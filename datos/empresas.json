@@ -7432,7 +7432,7 @@
         },
         {
           "nombre": "Thomas Vadora",
-          "rol": "Cofundador",
+          "rol": "Cofundador y CTO",
           "sello": "Fundador",
           "fuente": "LinkedIn",
           "fuente_url": "https://www.linkedin.com/in/thvadora",
@@ -7450,13 +7450,7 @@
           "sello": "Fundador",
           "fuente": "Ecocuyo",
           "fuente_url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
-          "slug": "carlos-caldart",
-          "enlaces": [
-            {
-              "tipo": "linkedin",
-              "url": "https://www.linkedin.com/in/carloscaldart"
-            }
-          ]
+          "slug": "carlos-caldart"
         }
       ],
       "confianza": {
@@ -7504,7 +7498,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
-      "notas_internas": "Alta 2026-12-08. Sede central en San Francisco (LinkedIn, founded 2021, 51-200); Fernando Llaver nació en Rivadavia (Ecocuyo, 22/07/2026) y es CEO. Se publica con `origen: fundador`: la ficha dice «Nacida en Mendoza», no que hoy opere en Cuyo. Sin email publicado: el sitio es una SPA y no expone canal de contacto, así que la ficha queda sin contacto. Rubro: `energia` (antes `cleantech`), por pedido de Eze del 2026-12-08: nombra el sector real de la empresa —red de transmisión eléctrica— en vez de una etiqueta de moda. Perfiles: Fernando Llaver, Thomas Vadora y Carlos Caldart enlazados a LinkedIn."
+      "notas_internas": "Alta 2026-12-08. Sede central en San Francisco (LinkedIn, founded 2021, 51-200); Fernando Llaver nació en Rivadavia (Ecocuyo, 22/07/2026) y es CEO. Se publica con `origen: fundador`: la ficha dice «Nacida en Mendoza», no que hoy opere en Cuyo. Sin email publicado: el sitio es una SPA y no expone canal de contacto, así que la ficha queda sin contacto. Rubro: `energia` (antes `cleantech`), por pedido de Eze del 2026-12-08: nombra el sector real de la empresa —red de transmisión eléctrica— en vez de una etiqueta de moda. Perfiles: Fernando Llaver, Thomas Vadora y Carlos Caldart enlazados a LinkedIn. Perfiles revisados el 2026-12-08: linkedin.com/in/fernando-llaver (CEO desde 2024) y /in/thvadora (Co-Founder y CTO desde 2021) corresponden; el usuario `carloscaldart` es otra persona (docente en Brooklyn), así que Carlos Caldart queda sin enlace y con la nota de Ecocuyo como única fuente."
     },
     {
       "slug": "bioeleven",
