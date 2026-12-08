@@ -24,6 +24,12 @@
   --ocre-lavado:#f7e8dd;
   --placa:#f3f0ea;
   --placa-oscura:#171b1f;
+  /* Provincias del mapa: paleta categórica validada (separación con daltonismo, croma y contraste
+     sobre las superficies); --sobre-p es la tinta de la sigla encima del color y pasa AA. */
+  --p-mza:#00806b;
+  --p-sj:#a6461d;
+  --p-sl:#4a55a2;
+  --sobre-p:#ffffff;
   --foco:#0f766e;
   --sombra-1:0 1px 2px rgb(19 24 29 / .06);
   --sombra-2:0 18px 40px -20px rgb(19 24 29 / .30), 0 2px 6px -2px rgb(19 24 29 / .08);
@@ -60,6 +66,10 @@
   --ocre-lavado:#3b2318;
   --placa:#ebe7df;
   --placa-oscura:#0a0d0f;
+  --p-mza:#2ea897;
+  --p-sj:#d97a4f;
+  --p-sl:#7f8ae0;
+  --sobre-p:#0e1215;
   --foco:#5fcabd;
   --sombra-1:0 1px 2px rgb(0 0 0 / .45);
   --sombra-2:0 18px 40px -18px rgb(0 0 0 / .75), 0 2px 6px -2px rgb(0 0 0 / .5);
@@ -83,6 +93,10 @@
     --ocre-lavado:#3b2318;
     --placa:#ebe7df;
     --placa-oscura:#0a0d0f;
+    --p-mza:#2ea897;
+    --p-sj:#d97a4f;
+    --p-sl:#7f8ae0;
+    --sobre-p:#0e1215;
     --foco:#5fcabd;
     --sombra-1:0 1px 2px rgb(0 0 0 / .45);
     --sombra-2:0 18px 40px -18px rgb(0 0 0 / .75), 0 2px 6px -2px rgb(0 0 0 / .5);
@@ -508,6 +522,56 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 .conjunto-cabecera h2{font-size:var(--t-2xl)}
 .conjunto-n{margin-top:var(--e-2);font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
 @media (max-width:819px){.conjunto{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Mapa de mercado ----------
+   Cajas por rubro en columnas (mampostería con CSS columns), cada una con su cantidad, el reparto
+   por provincia y los logos. Cada logo es un enlace a la ficha. La sigla de provincia es texto
+   sobre el color de la provincia (--p), así la identidad nunca depende solo del color. */
+.mapa{padding-block:var(--e-5) var(--e-8);background:var(--superficie-2)}
+.mapa-barra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3) var(--e-5);margin-bottom:var(--e-5)}
+.mapa-agrupar{display:flex;align-items:center;gap:var(--e-3)}
+.mapa-rotulo{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.segmentos{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--linea);border-radius:var(--r-pill);background:var(--superficie)}
+.segmentos button{min-height:36px;padding:0 var(--e-4);border:0;border-radius:var(--r-pill);background:transparent;color:var(--tinta-2);font-size:var(--t-sm);font-weight:600;cursor:pointer}
+.segmentos button:hover{color:var(--tinta);background:var(--superficie-2)}
+.segmentos button[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.mapa-leyenda{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-4);font-size:var(--t-sm)}
+.mapa-leyenda li{display:inline-flex;align-items:center;gap:var(--e-2)}
+.sigla{display:inline-grid;place-items:center;min-width:2.5em;height:18px;padding:0 6px;border-radius:var(--r-pill);background:var(--p);color:var(--sobre-p);font:700 10px/1 var(--f-datos);letter-spacing:.04em}
+.mapa-descargas{margin-left:auto;display:flex;flex-wrap:wrap;gap:var(--e-2)}
+.mapa-descargas .boton[disabled]{opacity:.6;cursor:progress}
+.mapa-estado{flex-basis:100%;min-height:1.4em;margin-top:calc(var(--e-2) * -1);text-align:right;font:var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2)}
+.mapa-estado:empty{display:none}
+.mapa-cajas{columns:280px 4;column-gap:var(--e-4)}
+.mapa-caja{break-inside:avoid;margin-bottom:var(--e-4);padding:var(--e-4);background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-3)}
+.mapa-caja-cabecera{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e-3)}
+.mapa-caja h2,.mapa-caja h3{font-size:var(--t-xl)}
+.mapa-caja h2 a,.mapa-caja h3 a,.mapa-provincia h2 a{text-decoration:none}
+.mapa-caja h2 a:hover,.mapa-caja h3 a:hover,.mapa-provincia h2 a:hover{text-decoration:underline}
+.mapa-n{font:600 var(--t-sm)/1 var(--f-datos);color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.mapa-reparto{display:flex;gap:2px;height:6px;margin:var(--e-2) 0 var(--e-4)}
+.mapa-reparto span{min-width:4px;border-radius:3px;background:var(--p)}
+.mapa-filete{height:1px;margin:var(--e-2) 0 var(--e-4);background:var(--linea)}
+.mapa-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e-3) var(--e-2)}
+.mapa-logo{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.mapa-placa{display:grid;place-items:center;height:52px;padding:6px;border:1px solid var(--linea);border-radius:var(--r-1);background:var(--placa);transition:border-color .15s,box-shadow .15s}
+.mapa-placa img{width:min(calc(var(--w,120px) * .5),88%);height:auto;max-height:34px;object-fit:contain;mix-blend-mode:multiply}
+.mapa-placa.placa--oscura{background:var(--placa-oscura);border-color:var(--placa-oscura)}
+.mapa-placa.placa--oscura img{mix-blend-mode:screen}
+.mapa-placa .monograma{width:30px;height:30px;font-size:var(--t-md)}
+.mapa-nombre{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:var(--t-xs);line-height:1.3;text-align:center;color:var(--tinta-2)}
+.mapa-logo:hover .mapa-placa{border-color:var(--linea-fuerte);box-shadow:var(--sombra-1)}
+.mapa-logo:hover .mapa-nombre{color:var(--tinta);text-decoration:underline}
+.mapa-logo .sigla{position:absolute;top:-6px;right:-4px;height:16px;min-width:0;padding:0 5px;font-size:9px;box-shadow:0 0 0 2px var(--superficie)}
+.mapa-provincia + .mapa-provincia{margin-top:var(--e-7)}
+.mapa-provincia-cabecera{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--e-2) var(--e-4);padding-bottom:var(--e-3);margin-bottom:var(--e-5);border-bottom:3px solid var(--p)}
+.mapa-provincia-cabecera h2{font-size:var(--t-3xl)}
+.mapa-provincia-cabecera p{font:500 var(--t-sm)/1.4 var(--f-datos);color:var(--tinta-2)}
+.mapa-pie{max-width:72ch;margin-top:var(--e-4);font-size:var(--t-sm);color:var(--tinta-2);text-wrap:pretty}
+@media (max-width:719px){
+  .mapa-descargas{margin-left:0}
+  .mapa-estado{text-align:left}
+}
 
 /* ---------- 404 ---------- */
 /* Sin borde inferior: la sección toca el pie, que ya trae su filete. */
