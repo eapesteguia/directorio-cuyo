@@ -2208,6 +2208,186 @@
         0.013,
         0.042
       ]
+    },
+    "debi": {
+      "slug": "debi",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "debi.svg",
+      "url": "https://debi.pro/mkt/_nuxt/logo-incupo.B4Cs-81P.svg",
+      "motivo": "img-logo-svg",
+      "w": 390,
+      "h": 129,
+      "fmt": "svg",
+      "puntos": 74,
+      "fondo": "claro",
+      "tinta": [
+        0.116,
+        0.114
+      ]
+    },
+    "splight": {
+      "slug": "splight",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "splight.svg",
+      "url": "https://cdn.prod.website-files.com/6aa2abf79b43e7c126abd5d4/6aaaeac45e4ab9984bc4d60a_splight.svg",
+      "motivo": "img-logo-svg",
+      "w": 706,
+      "h": 121,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.056
+      ]
+    },
+    "bioeleven": {
+      "slug": "bioeleven",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "bioeleven.svg",
+      "url": "https://bioeleven.com.ar/wp-content/uploads/2026/03/logo-bioeleven-header.svg",
+      "motivo": "img-logo-svg",
+      "w": 137,
+      "h": 43,
+      "fmt": "svg",
+      "puntos": 88,
+      "fondo": "oscuro",
+      "tinta": [
+        0.034,
+        0.089
+      ]
+    },
+    "ecoagsus": {
+      "slug": "ecoagsus",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "ecoagsus.png",
+      "url": "https://static.wixstatic.com/media/764102_83ae6bfde87944f7b27b9ec35b2107bd%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/764102_83ae6bfde87944f7b27b9ec35b2107bd%7Emv2.png",
+      "motivo": "apple-touch",
+      "w": 180,
+      "h": 180,
+      "fmt": "png",
+      "puntos": 46,
+      "fondo": "claro",
+      "tinta": [
+        0.347,
+        0.9
+      ]
+    },
+    "agrovants": {
+      "slug": "agrovants",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "agrovants.png",
+      "url": "https://agrovants.com/wp-content/uploads/2023/09/cropped-logo-2023-1.png",
+      "motivo": "json-ld",
+      "w": 1366,
+      "h": 493,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.138,
+        0.143
+      ]
+    },
+    "escala-contech": {
+      "slug": "escala-contech",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "escala-contech.png",
+      "url": "https://somoscontech.com/brand/logo-escala-144.png",
+      "motivo": "manual",
+      "w": 144,
+      "h": 144,
+      "fmt": "png",
+      "puntos": 1020,
+      "fondo": "claro",
+      "tinta": [
+        0.858,
+        0.922
+      ]
+    },
+    "chaturno": {
+      "slug": "chaturno",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "chaturno.png",
+      "url": "https://chaturno.io/logo2026.png",
+      "motivo": "json-ld",
+      "w": 2048,
+      "h": 2048,
+      "fmt": "png",
+      "puntos": 60,
+      "fondo": "claro",
+      "tinta": [
+        0.657,
+        0.136
+      ]
+    },
+    "rentennials": {
+      "slug": "rentennials",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "rentennials.svg",
+      "url": "https://www.rentennials.app/_next/static/media/Logo_Rentennials_Top.a3da4f3d.svg",
+      "motivo": "img-logo-svg",
+      "w": 185,
+      "h": 40,
+      "fmt": "svg",
+      "puntos": 113,
+      "fondo": "oscuro",
+      "tinta": [
+        0.0,
+        0.075
+      ]
+    },
+    "sentinel": {
+      "slug": "sentinel",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "sentinel.png",
+      "url": "https://www.sentineltech.com.ar/",
+      "motivo": "render",
+      "w": 132,
+      "h": 135,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.941,
+        0.61
+      ]
+    },
+    "ciclo": {
+      "slug": "ciclo",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "ciclo.png",
+      "url": "https://www.ciclosoluciones.com/",
+      "motivo": "render",
+      "w": 450,
+      "h": 144,
+      "fmt": "png",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "tinta": [
+        0.085,
+        0.135
+      ]
     }
   },
   "sin_logo": []

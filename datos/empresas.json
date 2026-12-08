@@ -1506,7 +1506,7 @@
       "razon_social": "Core Desarrollos S.A.S.",
       "tipo_entidad": "empresa",
       "provincia": "Mendoza",
-      "ciudad": "Guaymallén",
+      "ciudad": "Godoy Cruz",
       "web": "www.coredes.com.ar",
       "linkedin": "linkedin.com/company/core-desarrollos",
       "descripcion": "Software a medida, consultoría IT y productos propios como ARAM, su plataforma de gestión operativa.",
@@ -1546,7 +1546,7 @@
       "estado": "publicada",
       "ultima_revision": "2026-12-01",
       "fuente_alta": "camara",
-      "notas_internas": "Sólo responde con www (el dominio sin www no conecta, por eso la web queda con www). Domicilio legal en Gobernador Videla 2299, San José, Guaymallén (Boletín Oficial). Producto propio ARAM: aram.com.ar. 2026-12-08: aram.com.ar publica «ARAM es el producto de Core Desarrollos» y la sede en Rafael Cubillos 2056 (Mendoza TIC Parque Tecnológico, Godoy Cruz); se sumó la ficha `aram` y la relación `desarrolla`/`desarrollado_por`."
+      "notas_internas": "Sólo responde con www (el dominio sin www no conecta, por eso la web queda con www). Domicilio legal en Gobernador Videla 2299, San José, Guaymallén (Boletín Oficial). Producto propio ARAM: aram.com.ar. 2026-12-08: aram.com.ar publica «ARAM es el producto de Core Desarrollos» y la sede en Rafael Cubillos 2056 (Mendoza TIC Parque Tecnológico, Godoy Cruz); se sumó la ficha `aram` y la relación `desarrolla`/`desarrollado_por`. 2026-12-08: la ciudad pasa a Godoy Cruz porque su página de LinkedIn declara «Headquarters Godoy Cruz, Mendoza» con dirección «Rafael Cubillos 20256» (sic, un dígito de más) y aram.com.ar publica Rafael Cubillos 2056, Parque Tecnológico Mendoza (predio en Godoy Cruz, mendoza.gov.ar). El domicilio legal del Boletín Oficial (Gobernador Videla 2299, San José, Guaymallén) queda como dato histórico en esta nota. coredes.com.ar no publica dirección: sólo info@coredes.com.ar y +54 9 2612 45-4144, y /contacto devuelve 404."
     },
     {
       "tipo_entidad": "empresa",
@@ -7275,6 +7275,756 @@
       "ultima_revision": "2026-12-08",
       "fuente_alta": "propia",
       "notas_internas": "Alta 2026-12-08 a pedido de Eze. **Es el producto de Core Desarrollos** (aram.com.ar: «ARAM es el producto de Core Desarrollos», más «Core Desarrollos S.A.S · Mendoza, Argentina»); la relación se guarda en `desarrollado_por` y en `desarrolla` de la madre. Seis verticales declaradas (logística y distribución, agroindustria, procesadoras y manufactura, freight forwarder, última milla, energía/oil & gas/minería y expediciones mineras); módulos de trazabilidad GPS+IoT, flota, analítica, workflows, integraciones ERP/WMS/TMS y asistente IA; go-live declarado en menos de 2 semanas. Sede publicada: Rafael Cubillos 2056, Mendoza TIC Parque Tecnológico, Godoy Cruz (el predio está en Godoy Cruz según mendoza.gov.ar; la ficha de la madre mantiene el domicilio legal en Guaymallén). Contacto publicado: info@coredes.com.ar, WhatsApp e Instagram @aram.cd. Logo en `assets/logo.svg` del sitio."
+    },
+    {
+      "slug": "debi",
+      "nombre": "Debi",
+      "razon_social": "TUCUOTA SAS",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "debi.pro",
+      "linkedin": "linkedin.com/company/debi-pro",
+      "descripcion": "Orquesta cobros recurrentes y recupera débitos rechazados: captura, reintentos y seguimiento automático de la cobranza B2B.",
+      "vertical": "fintech",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "api",
+        "cloud"
+      ],
+      "anio_fundacion": 2019,
+      "tamano": "11-50",
+      "contacto": {
+        "email": "hola@debi.pro"
+      },
+      "personas": [
+        {
+          "nombre": "Santiago del Peral",
+          "rol": "CEO y cofundador",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/santiagodelperal"
+            }
+          ],
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "slug": "santiago-del-peral"
+        },
+        {
+          "nombre": "Fernando del Peral",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "slug": "fernando-del-peral"
+        },
+        {
+          "nombre": "Juan Pablo del Peral",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "slug": "juan-pablo-del-peral"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada",
+        "razon_social": "verificada",
+        "anio_fundacion": "verificada",
+        "tamano": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://debi.pro/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://debi.pro/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://debi.pro/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/debi",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/debi-pro",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08 (tanda de 10 sobre los leads de Mendoza Tech Archive; verificación propia). Llegó por el archivo de Lucas; la ficha se armó contra el sitio y el registro de Cancillería (Next from Argentina), que declara razón social TUCUOTA SAS, FinTech, staff 12, fundación 2019, Mendoza capital y modelo B2B. LinkedIn: 11-50 empleados, HQ Mendoza. Ex TuCuota."
+    },
+    {
+      "slug": "splight",
+      "nombre": "Splight",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Rivadavia",
+      "web": "splight.com",
+      "linkedin": "linkedin.com/company/splight",
+      "origen": "fundador",
+      "descripcion": "Aumenta la capacidad de transmisión eléctrica con IA y datos en tiempo real: monitoreo y control de red para operadores y generadores.",
+      "vertical": "cleantech",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "datos",
+        "cloud",
+        "api"
+      ],
+      "anio_fundacion": 2021,
+      "tamano": "51-200",
+      "personas": [
+        {
+          "nombre": "Fernando Llaver",
+          "rol": "CEO y cofundador",
+          "sello": "Fundador",
+          "fuente": "Ecocuyo",
+          "fuente_url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
+          "slug": "fernando-llaver"
+        },
+        {
+          "nombre": "Thomas Vadora",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/thvadora",
+          "slug": "thomas-vadora"
+        },
+        {
+          "nombre": "Carlos Caldart",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Ecocuyo",
+          "fuente_url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
+          "slug": "carlos-caldart"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "personas": "verificada",
+        "origen": "verificada",
+        "anio_fundacion": "verificada",
+        "tamano": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.splight.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "origen",
+          "url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://ecocuyo.com/nota/150322/es-mendocino-creo-una-solucion-global-para-el-sector-energ",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.splight.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/splight",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://www.linkedin.com/company/splight",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. Sede central en San Francisco (LinkedIn, founded 2021, 51-200); Fernando Llaver nació en Rivadavia (Ecocuyo, 22/07/2026) y es CEO. Se publica con `origen: fundador`: la ficha dice «Nacida en Mendoza», no que hoy opere en Cuyo. Sin email publicado: el sitio es una SPA y no expone canal de contacto, así que la ficha queda sin contacto."
+    },
+    {
+      "slug": "bioeleven",
+      "nombre": "Bioeleven",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "bioeleven.com.ar",
+      "linkedin": "linkedin.com/company/bioeleven-biomateriales",
+      "descripcion": "Convierte orujo de uva, bagazo de tomate y chala de ajo en biomateriales y biotextiles simil cuero para indumentaria y objetos.",
+      "vertical": "biotech",
+      "tipo_oferta": "producto",
+      "contacto": {
+        "email": "hola@bioeleven.com.ar"
+      },
+      "personas": [
+        {
+          "nombre": "Analía Funes Peleitay",
+          "rol": "Cofundadora y CEO",
+          "sello": "Fundadora",
+          "fuente": "Los Andes",
+          "fuente_url": "https://www.losandes.com.ar/economia/analia-funes-peleitay-el-desafio-esta-dar-el-salto-escala-y-convertirlo-un-proceso-industrial-n6013371",
+          "slug": "analia-funes-peleitay"
+        },
+        {
+          "nombre": "Gabriela Negri",
+          "rol": "Fundadora",
+          "sello": "Fundadora",
+          "fuente": "Portal educativo Mendoza",
+          "fuente_url": "https://hportal.mendoza.edu.ar/reconocimiento-de-nivel-superior-a-profesionales-por-sus-huellas-creativas/",
+          "slug": "gabriela-negri"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.bioeleven.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.bioeleven.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.bioeleven.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.losandes.com.ar/economia/analia-funes-peleitay-el-desafio-esta-dar-el-salto-escala-y-convertirlo-un-proceso-industrial-n6013371",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. El sitio dice «MENDOZA - ARGENTINA» y «Bioeleven nace en 2023 en Mendoza»; LinkedIn declara HQ Mendoza, 2-10 empleados, fundada 2023. Ex ReviD/Letherbio. El rubro `biotech` se abrió en la taxonomía para esta tanda."
+    },
+    {
+      "slug": "ecoagsus",
+      "nombre": "EcoAgsus",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Luján de Cuyo",
+      "web": "ecoagsus.com",
+      "descripcion": "Ecoanalítica para viñedos y cultivos: balances hídricos, imágenes satelitales y drones para detectar estrés, plagas y pérdidas.",
+      "vertical": "agtech",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "drones",
+        "datos",
+        "ia"
+      ],
+      "anio_fundacion": 2023,
+      "contacto": {
+        "email": "a.miner@ecoagsus.com"
+      },
+      "personas": [
+        {
+          "nombre": "Anahí Miner Vega",
+          "rol": "CEO y cofundadora",
+          "sello": "Fundadora",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/anahi-miner-vega-ecoagsus"
+            }
+          ],
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/anahi-miner-vega-ecoagsus",
+          "slug": "anahi-miner-vega"
+        },
+        {
+          "nombre": "Lenín Henríquez",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Sitio de EcoAgsus",
+          "fuente_url": "https://www.ecoagsus.com/",
+          "slug": "lenin-henriquez"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.ecoagsus.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.ecoagsus.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.ecoagsus.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.ecoagsus.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.f6s.com/company/ecoagsus",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. El sitio cuenta que «los cofundadores de EcoAgsus, Anahí y Lenín, se conocieron en una maestría en Valencia» y que Anahí es de Mendoza; LinkedIn la ubica en Luján de Cuyo como CEO. F6S declara Luján de Cuyo y fundación 2023. Sin teléfono publicado (los del sitio vienen enmascarados)."
+    },
+    {
+      "slug": "agrovants",
+      "nombre": "Agrovants",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "agrovants.com",
+      "linkedin": "linkedin.com/company/agrovants",
+      "descripcion": "Agricultura de precisión con drones: pulverización, fertilización y monitoreo multiespectral de cultivos en Mendoza.",
+      "vertical": "agtech",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "drones",
+        "iot",
+        "datos"
+      ],
+      "anio_fundacion": 2017,
+      "contacto": {
+        "email": "info@agrovants.com",
+        "telefono": "+54 9 261 650 8470"
+      },
+      "personas": [
+        {
+          "nombre": "Oscar Irusta",
+          "rol": "CEO y fundador",
+          "sello": "Fundador",
+          "enlaces": [
+            {
+              "tipo": "linkedin",
+              "url": "https://www.linkedin.com/in/oscar-irusta-03350213"
+            }
+          ],
+          "fuente": "LinkedIn",
+          "fuente_url": "https://www.linkedin.com/in/oscar-irusta-03350213",
+          "slug": "oscar-irusta"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada",
+        "anio_fundacion": "declarada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://agrovants.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://agrovants.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://agrovants.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://www.linkedin.com/in/oscar-irusta-03350213",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://www.linkedin.com/company/agrovants",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. El sitio publica «Ubicación: Francisco Moyano 3035 – CP5500 Mendoza» y teléfono 261; LinkedIn de la empresa: Founded 2017, 1-10 empleados, Mendoza. Oscar Irusta se declara «CEO & Fundador» en su perfil y Los Andes lo entrevista como referente del agro mendocino."
+    },
+    {
+      "slug": "escala-contech",
+      "nombre": "Escala ConTech",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "somoscontech.com",
+      "descripcion": "SaaS para obras: partes diarios, asistencia, materiales, certificaciones y avance de cada obra en un solo tablero.",
+      "vertical": "contech",
+      "tipo_oferta": "producto",
+      "stack": [
+        "saas",
+        "mobile",
+        "api"
+      ],
+      "contacto": {
+        "email": "escala@somoscontech.com"
+      },
+      "personas": [
+        {
+          "nombre": "Emanuel Ricaldi",
+          "rol": "Fundador",
+          "sello": "Fundador",
+          "fuente": "Ecocuyo",
+          "fuente_url": "https://ecocuyo.com/nota/150446/de-la-facultad-a-la-obra-dos-estudiantes-mendocinos-crearon-una",
+          "slug": "emanuel-ricaldi"
+        },
+        {
+          "nombre": "Sebastián Zaragoza",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Ecocuyo",
+          "fuente_url": "https://ecocuyo.com/nota/150446/de-la-facultad-a-la-obra-dos-estudiantes-mendocinos-crearon-una",
+          "slug": "sebastian-zaragoza"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://somoscontech.com/es",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://somoscontech.com/es",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://somoscontech.com/es",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://ecocuyo.com/nota/150446/de-la-facultad-a-la-obra-dos-estudiantes-mendocinos-crearon-una",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda."
+    },
+    {
+      "slug": "chaturno",
+      "nombre": "Chaturno",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "chaturno.io",
+      "linkedin": "linkedin.com/company/chaturno",
+      "descripcion": "Turnos por WhatsApp con IA: responde, ofrece los horarios que existen, cobra la seña y deja el turno confirmado.",
+      "vertical": "saas",
+      "tipo_oferta": "producto",
+      "stack": [
+        "ia",
+        "chatbots",
+        "api"
+      ],
+      "contacto": {
+        "email": "info@chaturno.io"
+      },
+      "personas": [
+        {
+          "nombre": "Gastón Fenske",
+          "rol": "Fundador",
+          "sello": "Fundador",
+          "fuente": "Sitio de Chaturno (JSON-LD)",
+          "fuente_url": "https://chaturno.io/",
+          "slug": "gaston-fenske"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://chaturno.io/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://chaturno.io/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://chaturno.io/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://chaturno.io/",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. El JSON-LD del sitio declara `founder: Gastón Fenske` y el pie dice «© 2026 Chaturno · Hecho en Mendoza Argentina». Sin teléfono ni domicilio publicados."
+    },
+    {
+      "slug": "rentennials",
+      "nombre": "Rentennials",
+      "razon_social": "Rentennials S.A.S",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "rentennials.app",
+      "linkedin": "linkedin.com/company/rentennials",
+      "descripcion": "Alquiler de autos entre particulares: anfitriones locales publican su vehículo y el viajero reserva online.",
+      "vertical": "ecommerce",
+      "tipo_oferta": "producto",
+      "stack": [
+        "mobile",
+        "api"
+      ],
+      "anio_fundacion": 2023,
+      "tamano": "1-10",
+      "contacto": {
+        "email": "ayuda@rentennials.app",
+        "telefono": "+54 9 261 701-4716"
+      },
+      "personas": [
+        {
+          "nombre": "Gerardo Germanó",
+          "rol": "CEO y fundador",
+          "sello": "Fundador",
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "slug": "gerardo-germano"
+        },
+        {
+          "nombre": "Andrés Puebla",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "slug": "andres-puebla"
+        },
+        {
+          "nombre": "Gerardo Stella",
+          "rol": "Cofundador",
+          "sello": "Fundador",
+          "fuente": "Cancillería, Next from Argentina",
+          "fuente_url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "slug": "gerardo-stella"
+        }
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada",
+        "personas": "verificada",
+        "razon_social": "verificada",
+        "anio_fundacion": "verificada",
+        "tamano": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.rentennials.app/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.rentennials.app/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.rentennials.app/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "personas",
+          "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "razon_social",
+          "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "anio_fundacion",
+          "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "tamano",
+          "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/rentennials",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. Cancillería (Next from Argentina) declara Rentennials S.A.S, TurismoTech, staff 7, fundación 2023, Mendoza capital, B2C, con Germanó, Puebla y Stella como CEO/Founder. Forbes Argentina la cubrió como startup mendocina de movilidad. Sin domicilio publicado. Rubro `ecommerce` (marketplace de alquiler), mismo criterio que los clasificados de San Juan."
+    },
+    {
+      "slug": "sentinel",
+      "nombre": "Sentinel",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "San Rafael",
+      "web": "sentineltech.com.ar",
+      "descripcion": "Detección temprana de incendios forestales con drones, visión térmica, mapeo 3D e IA; nació en la UTN San Rafael.",
+      "vertical": "cleantech",
+      "tipo_oferta": "producto",
+      "stack": [
+        "drones",
+        "ia",
+        "datos"
+      ],
+      "contacto": {
+        "email": "sentinelproyecto@gmail.com"
+      },
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada",
+        "contacto": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.sentineltech.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "contacto",
+          "url": "https://www.sentineltech.com.ar/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.sentineltech.com.ar/",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. Panel de personas incompleto a propósito: la prensa los presenta como «estudiantes» de la UTN San Rafael (Franco Garino, Martín Toledano y Lautaro Silva, sanrafaelinos, junto a Franco Riquero, de Catriel, Río Negro) y no publica cargos; sin cargo no entra persona. Fuente de ese dato: https://diariosanrafael.com.ar/sentinel-innovacion-sanrafaelina-que-usa-drones-e-ia-para-detectar-incendios-forestales-en-sus-primeros-minutos. El sitio lista premios (ILAN 2025, JIJE, Sadosky) y cobertura de Mediamendoza y Diario San Rafael. Rubro `cleantech` abierto en esta tanda."
+    },
+    {
+      "slug": "ciclo",
+      "nombre": "Ciclo",
+      "tipo_entidad": "empresa",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "web": "ciclosoluciones.com",
+      "descripcion": "Estudio mendocino de software a medida: sistemas, apps híbridas, e-commerce y landings, con proyectos para construcción.",
+      "vertical": "software",
+      "tipo_oferta": "servicios",
+      "stack": [
+        "mobile",
+        "ecommerce",
+        "api"
+      ],
+      "confianza": {
+        "descripcion": "verificada",
+        "sitio": "verificada",
+        "vertical": "verificada",
+        "tipo_oferta": "verificada"
+      },
+      "fuentes": [
+        {
+          "campo": "sitio",
+          "url": "https://www.ciclosoluciones.com/",
+          "fecha": "2026-12-08"
+        },
+        {
+          "campo": "descripcion",
+          "url": "https://www.ciclosoluciones.com/",
+          "fecha": "2026-12-08"
+        }
+      ],
+      "estado": "publicada",
+      "ultima_revision": "2026-12-08",
+      "fuente_alta": "propia",
+      "notas_internas": "Alta 2026-12-08. Radicación por evidencia indirecta y explícita en el sitio: «seleccionada por Embarca Aceleradora en la convocatoria de Mendoza Emprende Preacelera» y un premio de la línea «Mendoza TECLAB 2021». Sin email ni teléfono publicados (sólo Instagram @ciclo.software) y sin fundadores publicados: la ficha va sin contacto y sin panel de personas. Es el más flojo de la tanda; si aparece un canal, se completa."
     }
   ],
   "instituciones": [
