@@ -1077,7 +1077,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     <div class="porque-grilla">
       <article class="porque-item"><span class="porque-num" aria-hidden="true">01</span><h3>Fichas comparables</h3><p>Cada ficha responde lo mismo: rubro, tipo de oferta, stack, mercados y contacto. Se pueden comparar sin abrir veinte sitios distintos.</p></article>
       <article class="porque-item"><span class="porque-num" aria-hidden="true">02</span><h3>Datos chequeables</h3><p>Contrastamos contra el sitio de la empresa. Cada ficha muestra sus fuentes, la fecha de revisión y qué tan verificado está cada dato.</p></article>
-      <article class="porque-item"><span class="porque-num" aria-hidden="true">03</span><h3>El filtro vive en la URL</h3><p>Provincia, rubro, tipo de oferta, exportación y búsqueda libre. El filtro queda en la URL, así se comparte un enlace concreto.</p></article>
+      <article class="porque-item"><span class="porque-num" aria-hidden="true">03</span><h3>Fácil de compartir</h3><p>El filtro por provincia, rubro, tipo de oferta, exportación o una búsqueda queda en la URL, así compartís un enlace concreto.</p></article>
     </div>
   </div>
 </section>
