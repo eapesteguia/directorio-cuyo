@@ -148,6 +148,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav-principal ul{display:flex;gap:var(--e-1)}
 .nav-principal a{display:block;padding:var(--e-2) var(--e-3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:500;text-decoration:none;color:var(--tinta-2);white-space:nowrap}
 .nav-principal a:hover,.nav-principal a[aria-current]{color:var(--tinta);background:var(--superficie-2)}
+/* El link al mapa estrena la página: lleva la pastilla .sello (misma familia que las fichas,
+   más apretada para la cabecera). */
+.nav-principal a.nav-mapa{display:inline-flex;align-items:center;gap:6px}
+.nav-principal .sello{padding:1px 7px}
+.nav-mapa-corto{display:none}
+/* Debajo de 480px el texto largo no entra en la fila de navegación (que scrollea en horizontal):
+   el link se acorta a "Mapa" y el sello queda como la marca de novedad. */
+@media (max-width:479px){.nav-mapa-largo{display:none}.nav-mapa-corto{display:inline}}
 .cabecera-acciones{margin-left:auto;display:flex;align-items:center;gap:var(--e-2)}
 /* Botón de tema: solo existe con JS (.solo-js), porque sin script no puede guardar la elección. */
 .tema-boton{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:var(--r-pill);border:1px solid var(--linea-fuerte);background:transparent;color:var(--tinta-2);cursor:pointer;transition:background-color .15s,color .15s}
@@ -161,7 +169,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .nav-principal{order:3;width:100%;margin-inline:calc(var(--e-3) * -1)}
   .nav-principal ul{overflow-x:auto;padding-bottom:var(--e-2)}
 }
-@media (max-width:380px){.cabecera-acciones .boton{padding:0 var(--e-3)}}
+/* Bajo 380px los tres links ya no entran en una fila con el sello del mapa: la navegación
+   envuelve en dos líneas en vez de recortar el link a la derecha. */
+@media (max-width:380px){
+  .nav-principal ul{flex-wrap:wrap;overflow-x:visible}
+  .cabecera-acciones .boton{padding:0 var(--e-3)}
+}
 
 /* ---------- Pie ---------- */
 .pie{padding-block:var(--e-7) var(--e-6);border-top:1px solid var(--linea);font-size:var(--t-sm);color:var(--tinta-2)}
@@ -207,6 +220,13 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .atajos{margin-top:var(--e-4);display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);font-size:var(--t-sm);color:var(--tinta-2)}
 .atajos a{padding:4px 12px;border:1px solid var(--linea-fuerte);border-radius:var(--r-pill);text-decoration:none;color:var(--tinta);background:var(--superficie);transition:border-color .15s,color .15s}
 .atajos a:hover{border-color:var(--marca);color:var(--marca-tinta)}
+/* Bajo 381px la etiqueta "Atajos:" deja de ocupar lugar (sigue para lectores de pantalla):
+   con ella, los tres atajos se partían en dos líneas en los teléfonos de 360px. */
+@media (max-width:380px){
+  .atajos-etiqueta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* A 320px las tres pastillas no entran por 3px: se aprieta el relleno en lugar de partir la fila. */
+@media (max-width:340px){.atajos a{padding-inline:10px}}
 
 /* Cordillera: una sola serie (empresas por provincia), alturas proporcionales sobre una base común. */
 .cordillera{margin:0;position:relative}

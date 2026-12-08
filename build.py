@@ -1032,8 +1032,10 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
     orden = sorted(empresas, key=lambda x: normalizar(x["nombre"]))
     tarjetas = "\n".join(tarjeta(x, "", i) for i, x in enumerate(orden))
     filas = "\n".join(fila(x, "") for x in orden)
+    # Tres atajos y no cuatro: en mobile la fila entra en una sola línea. El tercero es
+    # Exportadoras (corte por mercado) en lugar del tercer rubro.
     atajos = "".join(
-        f'<a href="?v={k}#directorio" data-atajo>{e(VERTICALES[k])}</a>' for k, _ in por_cantidad(c_vert)[:3]
+        f'<a href="?v={k}#directorio" data-atajo>{e(VERTICALES[k])}</a>' for k, _ in por_cantidad(c_vert)[:2]
     ) + '<a href="?x=1#directorio" data-atajo>Exportadoras</a>'
 
     # Solo cifras que el JSON sostiene: nada de "tecnologías" contadas a ojo ni provincias obvias.
@@ -1060,7 +1062,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
           <label for="q-hero">Buscá por empresa, tecnología o rubro</label>
           <div class="buscador-campo">{ICONO["lupa"]}<input id="q-hero" name="q" type="search" placeholder="Ej.: .NET, IoT, minería, San Juan" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><button class="boton" type="submit">Buscar</button></div>
         </form>
-        <p class="atajos aparece solo-js" style="--i:4"><span>Atajos:</span>{atajos}</p>
+        <p class="atajos aparece solo-js" style="--i:4"><span class="atajos-etiqueta">Atajos:</span>{atajos}</p>
       </div>
       {cordillera(c_prov)}
     </div>
@@ -2000,7 +2002,7 @@ def pagina_mapa(publicadas: list[dict], base: str) -> str:
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">Mapa de mercado · Mendoza · San Juan · San Luis</p>
     <h1 id="titulo-mapa" class="aparece" style="--i:1">Las empresas tech de Cuyo, <em>en un solo mapa.</em></h1>
-    <p class="bajada aparece" style="--i:2">Las {total} empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo.</p>
+    <p class="bajada aparece" style="--i:2">Las {total} empresas del directorio agrupadas <span id="mapa-agrupado">por rubro</span>, cada una con su logo y su provincia. Tocá un logo para abrir su ficha, o descargá el mapa como imagen para compartirlo =)</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
