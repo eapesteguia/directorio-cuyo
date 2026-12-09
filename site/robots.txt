@@ -1,5 +1,5 @@
 # Tech Cuyo - AI usage policy
-# Contact: techcuyo@gmail.com | Last updated: 2026-12-08
+# Contact: techcuyo@gmail.com | Last updated: 2026-12-09
 #
 # Allowed: indexing, quoting and summarizing with a link back to the profile.
 # Not allowed: republishing the directory in whole or in substantial part,

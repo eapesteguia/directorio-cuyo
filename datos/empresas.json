@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generado": "2026-12-08",
+ "generado": "2026-12-09",
  "empresas": [
   {
    "slug": "abstic",
@@ -309,6 +309,9 @@
      "segundo": 1648,
      "persona": "Maira Mateo"
     }
+   ],
+   "desarrolla": [
+    "tulum-riego"
    ]
   },
   {
@@ -687,7 +690,8 @@
     "personas": "verificada",
     "videos": "verificada",
     "contacto": "verificada",
-    "razon_social": "verificada"
+    "razon_social": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -709,12 +713,17 @@
      "campo": "razon_social",
      "url": "https://auplit.com/politicas-de-privacidad",
      "fecha": "2026-12-06"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-06",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Auplit y Flitmo son marcas de GAJO S.A.S. (política de privacidad de Auplit + pie de Flitmo): una sola ficha. Premios Sadosky 2024: Startup del Año.",
+   "notas_internas": "Auplit y Flitmo son marcas de GAJO S.A.S. (política de privacidad de Auplit + pie de Flitmo): una sola ficha. Premios Sadosky 2024: Startup del Año. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Start Up del Año (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
    "personas": [
     {
      "nombre": "Jorge Aguilera",
@@ -742,7 +751,18 @@
      "persona": "Jorge Aguilera"
     }
    ],
-   "razon_social": "GAJO S.A.S."
+   "razon_social": "GAJO S.A.S.",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2024,
+     "titulo": "Finalista de los Premios Sadosky 2024 en Start Up del Año",
+     "fuente": {
+      "nombre": "ITSitio",
+      "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/"
+     }
+    }
+   ]
   },
   {
    "slug": "aureoinnova",
@@ -901,19 +921,36 @@
     "LATAM"
    ],
    "confianza": {
-    "descripcion": "verificada"
+    "descripcion": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
      "campo": "sitio",
      "url": "https://beclevercorp.com",
      "fecha": "2026-11-27"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.itsitio.com/software/quienes-son-los-finalistas-de-la-17a-edicion-de-los-premios-sadosky/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-11-27",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "camara",
-   "notas_internas": "Ubicación con respaldo débil (registrado el 2026-11-30): su sitio no publica dirección en ninguna página y LinkedIn declara la sede en Acassuso, Buenos Aires. Lo que la ata a San Luis es la membresía de CISTIC y una nota propia de 2018 («En San Luis, hay equipo», beclevercorp.com/novedades). Se deja publicada como presencia comercial en Cuyo, pero si el criterio es sede principal, corresponde archivarla."
+   "notas_internas": "Ubicación con respaldo débil (registrado el 2026-11-30): su sitio no publica dirección en ninguna página y LinkedIn declara la sede en Acassuso, Buenos Aires. Lo que la ata a San Luis es la membresía de CISTIC y una nota propia de 2018 («En San Luis, hay equipo», beclevercorp.com/novedades). Se deja publicada como presencia comercial en Cuyo, pero si el criterio es sede principal, corresponde archivarla. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2021 en Compromiso con la Calidad (2021, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2021,
+     "titulo": "Finalista de los Premios Sadosky 2021 en Compromiso con la Calidad",
+     "fuente": {
+      "nombre": "ITSitio",
+      "url": "https://www.itsitio.com/software/quienes-son-los-finalistas-de-la-17a-edicion-de-los-premios-sadosky/"
+     }
+    }
+   ]
   },
   {
    "slug": "belatrix",
@@ -1267,7 +1304,8 @@
     "descripcion": "verificada",
     "contacto": "verificada",
     "stack": "inferida",
-    "sitio": "verificada"
+    "sitio": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -1279,12 +1317,28 @@
      "campo": "contacto",
      "url": "https://cerebrocurioso.com.ar/contacto/",
      "fecha": "2026-12-01"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-01",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "camara",
-   "notas_internas": "La home declara «Ciudad de Mendoza». El mail está ofuscado en el HTML ([email protected]): se pide por el sitio. Servicio educativo, no fábrica de software."
+   "notas_internas": "La home declara «Ciudad de Mendoza». El mail está ofuscado en el HTML ([email protected]): se pide por el sitio. Servicio educativo, no fábrica de software. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Innovación en la Formación de Talento (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2024,
+     "titulo": "Finalista de los Premios Sadosky 2024 en Innovación en la Formación de Talento",
+     "fuente": {
+      "nombre": "ITSitio",
+      "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/"
+     }
+    }
+   ]
   },
   {
    "slug": "circli",
@@ -1306,18 +1360,36 @@
    },
    "confianza": {
     "descripcion": "verificada",
-    "contacto": "verificada"
+    "contacto": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
      "campo": "sitio",
      "url": "https://circli.app",
      "fecha": "2026-11-27"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.losandes.com.ar/sociedad/mendoza-llega-fuerza-los-premios-sadosky-2026-tres-finalistas-y-tres-jurados-del-ecosistema-local-n6009786",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-11-27",
-   "fuente_alta": "camara"
+   "ultima_revision": "2026-12-09",
+   "fuente_alta": "camara",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Finalista de los Premios Sadosky 2026 en Empresa Start Up del Año",
+     "fuente": {
+      "nombre": "Los Andes",
+      "url": "https://www.losandes.com.ar/sociedad/mendoza-llega-fuerza-los-premios-sadosky-2026-tres-finalistas-y-tres-jurados-del-ecosistema-local-n6009786"
+     }
+    }
+   ],
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2026 en Empresa Start Up del Año (2026, Los Andes). Revisión a mano pendiente en el frontend (verificación doble)."
   },
   {
    "tipo_entidad": "empresa",
@@ -3363,18 +3435,36 @@
    },
    "confianza": {
     "descripcion": "verificada",
-    "contacto": "verificada"
+    "contacto": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
      "campo": "sitio",
      "url": "https://interbrainco.com",
      "fecha": "2026-11-27"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-11-27",
-   "fuente_alta": "camara"
+   "ultima_revision": "2026-12-09",
+   "fuente_alta": "camara",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2024,
+     "titulo": "Finalista de los Premios Sadosky 2024 en Scale Up del Año e Innovación Transformadora",
+     "fuente": {
+      "nombre": "ITSitio",
+      "url": "https://www.itsitio.com/ar/noticias/cessi-presenta-a-los-finalistas-de-la-20-edicion-de-los-premios-sadosky/"
+     }
+    }
+   ],
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Scale Up del Año e Innovación Transformadora (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble)."
   },
   {
    "slug": "intersat",
@@ -3593,7 +3683,8 @@
     "contacto": "verificada",
     "anio_fundacion": "declarada",
     "personas": "verificada",
-    "videos": "verificada"
+    "videos": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -3620,12 +3711,17 @@
      "campo": "videos",
      "url": "https://www.youtube.com/watch?v=2nxkjrSbmRc&t=4380s",
      "fecha": "2026-06-17"
+    },
+    {
+     "campo": "logros",
+     "url": "https://conlagente.com.ar/una-startup-sanjuanina-fue-seleccionada-por-endeavor-para-representar-a-la-provincia",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-03",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Diario Huarpe y del Sur Diario: app sanjuanina. LinkedIn «Kahuapp»: fundada en 2023, San Juan. Producto: KahuApp + KahuTag + Kahu Partners.",
+   "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Diario Huarpe y del Sur Diario: app sanjuanina. LinkedIn «Kahuapp»: fundada en 2023, San Juan. Producto: KahuApp + KahuTag + Kahu Partners. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por HIT Endeavor 2026 para representar a San Juan (2026, Con la Gente). Revisión a mano pendiente en el frontend (verificación doble).",
    "personas": [
     {
      "nombre": "Juan Ignacio Olivares Chicahuala",
@@ -3651,6 +3747,17 @@
      "fecha": "2026-06-17",
      "segundo": 4380,
      "persona": "Juan Ignacio Olivares Chicahuala"
+    }
+   ],
+   "logros": [
+    {
+     "tipo": "programa",
+     "anio": 2026,
+     "titulo": "Seleccionada por HIT Endeavor 2026 para representar a San Juan",
+     "fuente": {
+      "nombre": "Con la Gente",
+      "url": "https://conlagente.com.ar/una-startup-sanjuanina-fue-seleccionada-por-endeavor-para-representar-a-la-provincia"
+     }
     }
    ]
   },
@@ -3909,18 +4016,36 @@
    },
    "confianza": {
     "descripcion": "verificada",
-    "contacto": "verificada"
+    "contacto": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
      "campo": "sitio",
      "url": "https://mateware.com.ar",
      "fecha": "2026-11-27"
+    },
+    {
+     "campo": "logros",
+     "url": "https://prensa.mendoza.gob.ar/pilares-tech-reconocio-a-las-startups-mendocinas-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-11-27",
-   "fuente_alta": "camara"
+   "ultima_revision": "2026-12-09",
+   "fuente_alta": "camara",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Ganador del Premio Pilares Startup Challenge en Logística e Industria 4.0",
+     "fuente": {
+      "nombre": "Gobierno de Mendoza",
+      "url": "https://prensa.mendoza.gob.ar/pilares-tech-reconocio-a-las-startups-mendocinas-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico/"
+     }
+    }
+   ],
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Logística e Industria 4.0 (2026, Gobierno de Mendoza). Revisión a mano pendiente en el frontend (verificación doble)."
   },
   {
    "slug": "mercado-san-juan",
@@ -7150,7 +7275,8 @@
     "mercados": "verificada",
     "anio_fundacion": "declarada",
     "tamano": "declarada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -7212,12 +7338,17 @@
      "campo": "personas",
      "url": "https://frant.dev/",
      "fecha": "2026-12-07"
+    },
+    {
+     "campo": "logros",
+     "url": "https://ecocuyo.com/nota/145239/cuales-fueron-los-12-emprendimientos-mendocinos-del-2022-segun-endea",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-07",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. Editorial virtual que convierte colegios K-12 en escuelas de educación técnica: programación web, modelado 3D, edición multimedia y robótica, con plataforma 24/7, capacitación docente y panel para familias. Colegios en Ecuador, Argentina, México, Guatemala y Perú (declarado en el sitio) → `exporta: si`, mercados LATAM. Fundada en 2021 (JSON-LD del sitio y LinkedIn); LinkedIn declara 2 empleados. Su home muestra el apoyo de Start-Up Chile (BIG4) y CORFO, Endeavor, San Juan Lab y el MIT TR35 LatAm —no se cargan como campos porque el modelo de ficha no tiene «aceleradoras»—. El CECI trae contacto@vinciu.com y el 264 672-3180; se publica sólo hola@vinciu.com, que es el que está en su sitio. Logo: wordmark SVG inline del encabezado (`app-logo`, currentColor), extraído y fijado en blanco, con placa oscura. Personas: **Francisco Domínguez**, fundador y CEO (el JSON-LD del sitio lo declara `founder` y su LinkedIn dice «CEO & Founder at VinciU»). **Cristian Lucero** va como COO —cargo que declara el LinkedIn de la empresa— y sin sello: La Nación (20/06/2022) cuenta que se sumó como socio junto a Franco Terenti, no como fundador. Los otros dos fundadores que menciona esa nota no están nombrados: no se completan por deducción. **Franco Terenti** entra el 2026-12-07 como **ex cofundador**: su sitio declara «VinciU 2019-2024, CTO & Co-Founder», y va con `desde`/`hasta`, al final del panel y con el estado «Ya no está» —criterio de Eze: la ficha mapea personas y vínculos, no sólo la plantilla actual—. Los años son los que declara su sitio; LinkedIn dice CTO desde 2021 y la nota de La Nación lo cuenta como socio que se sumó, así que la relación es de cofundador con período, no de cargo vigente.",
+   "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. Editorial virtual que convierte colegios K-12 en escuelas de educación técnica: programación web, modelado 3D, edición multimedia y robótica, con plataforma 24/7, capacitación docente y panel para familias. Colegios en Ecuador, Argentina, México, Guatemala y Perú (declarado en el sitio) → `exporta: si`, mercados LATAM. Fundada en 2021 (JSON-LD del sitio y LinkedIn); LinkedIn declara 2 empleados. Su home muestra el apoyo de Start-Up Chile (BIG4) y CORFO, Endeavor, San Juan Lab y el MIT TR35 LatAm —no se cargan como campos porque el modelo de ficha no tiene «aceleradoras»—. El CECI trae contacto@vinciu.com y el 264 672-3180; se publica sólo hola@vinciu.com, que es el que está en su sitio. Logo: wordmark SVG inline del encabezado (`app-logo`, currentColor), extraído y fijado en blanco, con placa oscura. Personas: **Francisco Domínguez**, fundador y CEO (el JSON-LD del sitio lo declara `founder` y su LinkedIn dice «CEO & Founder at VinciU»). **Cristian Lucero** va como COO —cargo que declara el LinkedIn de la empresa— y sin sello: La Nación (20/06/2022) cuenta que se sumó como socio junto a Franco Terenti, no como fundador. Los otros dos fundadores que menciona esa nota no están nombrados: no se completan por deducción. **Franco Terenti** entra el 2026-12-07 como **ex cofundador**: su sitio declara «VinciU 2019-2024, CTO & Co-Founder», y va con `desde`/`hasta`, al final del panel y con el estado «Ya no está» —criterio de Eze: la ficha mapea personas y vínculos, no sólo la plantilla actual—. Los años son los que declara su sitio; LinkedIn dice CTO desde 2021 y la nota de La Nación lo cuenta como socio que se sumó, así que la relación es de cofundador con período, no de cargo vigente. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por Start-Up Chile (2022, EcoCuyo). Revisión a mano pendiente en el frontend (verificación doble).",
    "personas": [
     {
      "nombre": "Francisco Domínguez",
@@ -7265,6 +7396,17 @@
      "fuente": "frant.dev",
      "fuente_url": "https://frant.dev/",
      "slug": "franco-terenti"
+    }
+   ],
+   "logros": [
+    {
+     "tipo": "programa",
+     "anio": 2022,
+     "titulo": "Seleccionada por Start-Up Chile",
+     "fuente": {
+      "nombre": "EcoCuyo",
+      "url": "https://ecocuyo.com/nota/145239/cuales-fueron-los-12-emprendimientos-mendocinos-del-2022-segun-endea"
+     }
     }
    ]
   },
@@ -7851,7 +7993,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -7878,13 +8021,29 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/escala-contech",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.hcdmza.gob.ar/site/noticias/10695-la-camara-de-diputados-reconocio-a-los-jovenes-mendoci",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda. Rubro: `construccion` (antes `contech`), por pedido de Eze del 2026-12-08: el rubro se nombra como el sector —construcción— y no con el anglicismo.",
-   "linkedin": "linkedin.com/company/escala-contech"
+   "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda. Rubro: `construccion` (antes `contech`), por pedido de Eze del 2026-12-08: el rubro se nombra como el sector —construcción— y no con el anglicismo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en Emprende U 2026, categoría Universitarios (2026, Cámara de Diputados de Mendoza). Revisión a mano pendiente en el frontend (verificación doble).",
+   "linkedin": "linkedin.com/company/escala-contech",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Primer puesto en Emprende U 2026, categoría Universitarios",
+     "fuente": {
+      "nombre": "Cámara de Diputados de Mendoza",
+      "url": "https://www.hcdmza.gob.ar/site/noticias/10695-la-camara-de-diputados-reconocio-a-los-jovenes-mendoci"
+     }
+    }
+   ]
   },
   {
    "slug": "chaturno",
@@ -8099,7 +8258,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -8121,12 +8281,22 @@
      "campo": "personas",
      "url": "https://www.sentineltech.com.ar/#equipo",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://inversorlatam.com/premios-sadosky-2025-los-ganadores-de-la-industria-del-software/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "logros",
+     "url": "https://premiosverdes.org/en/repositorio/ranking",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08, corregida el mismo día. El panel de personas sale de la sección «Quiénes somos» del sitio: «Somos cuatro ingenieros de la Patagonia… Empezamos Sentinel en la universidad», con cargo y LinkedIn de cada uno (Lautaro Silva CEO, Franco Riquero CDO, Alexis Ramundo CTO, Martín Toledano CFO). Rubro: `cleantech` por criterio de Eze —el negocio es el ambiente y la prevención, no el hardware que lo mide—; `iot` quedó como sinónimo secundario y los perfiles se verificaron contra el headline antes de enlazarlos. LinkedIn de la empresa: linkedin.com/company/sentinel-technologies-1a7a87362 (1-10 empleados, fundada 2025).",
+   "notas_internas": "Alta 2026-12-08, corregida el mismo día. El panel de personas sale de la sección «Quiénes somos» del sitio: «Somos cuatro ingenieros de la Patagonia… Empezamos Sentinel en la universidad», con cargo y LinkedIn de cada uno (Lautaro Silva CEO, Franco Riquero CDO, Alexis Ramundo CTO, Martín Toledano CFO). Rubro: `cleantech` por criterio de Eze —el negocio es el ambiente y la prevención, no el hardware que lo mide—; `iot` quedó como sinónimo secundario y los perfiles se verificaron contra el headline antes de enlazarlos. LinkedIn de la empresa: linkedin.com/company/sentinel-technologies-1a7a87362 (1-10 empleados, fundada 2025). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador de los Premios Sadosky 2025 en Innovación Transformadora (2025, Inversor Latam); Finalista de los Premios Verdes 2026 en Green Tech (2026, Premios Verdes). Revisión a mano pendiente en el frontend (verificación doble).",
    "linkedin": "linkedin.com/company/sentinel-technologies-1a7a87362",
    "personas": [
     {
@@ -8184,6 +8354,26 @@
      "fuente": "Sitio de Sentinel, sección Equipo",
      "fuente_url": "https://www.sentineltech.com.ar/#equipo",
      "slug": "martin-toledano"
+    }
+   ],
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2025,
+     "titulo": "Ganador de los Premios Sadosky 2025 en Innovación Transformadora",
+     "fuente": {
+      "nombre": "Inversor Latam",
+      "url": "https://inversorlatam.com/premios-sadosky-2025-los-ganadores-de-la-industria-del-software/"
+     }
+    },
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Finalista de los Premios Verdes 2026 en Green Tech",
+     "fuente": {
+      "nombre": "Premios Verdes",
+      "url": "https://premiosverdes.org/en/repositorio/ranking"
+     }
     }
    ]
   },
@@ -8243,7 +8433,8 @@
     "sitio": "verificada",
     "vertical": "verificada",
     "tipo_oferta": "verificada",
-    "contacto": "verificada"
+    "contacto": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -8265,13 +8456,29 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/4m3bio",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://enolife.com.ar/es/inventaron-biocajas-para-vinos-con-residuos-de-poda-y-hongos-y-se-ganaron-un-viaje-a-francia/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08 (tanda 2), corregida el mismo día. Su LinkedIn declara la sede principal en Mendoza (con oficinas en Luján de Cuyo y Bahía Blanca), así que la ficha deja `origen: prensa` y pasa a radicación simple por «verificada»: la empresa opera desde Mendoza. Rubro: Biotechnology research en LinkedIn. Panel de personas vacío a propósito: la prensa nombra al equipo —María José Laciar, Kevin Alcalde, Laura Hidalgo, Desiree Lepori y Mike «Tango» Bravo— pero no publica cargos.",
-   "linkedin": "linkedin.com/company/4m3bio"
+   "notas_internas": "Alta 2026-12-08 (tanda 2), corregida el mismo día. Su LinkedIn declara la sede principal en Mendoza (con oficinas en Luján de Cuyo y Bahía Blanca), así que la ficha deja `origen: prensa` y pasa a radicación simple por «verificada»: la empresa opera desde Mendoza. Rubro: Biotechnology research en LinkedIn. Panel de personas vacío a propósito: la prensa nombra al equipo —María José Laciar, Kevin Alcalde, Laura Hidalgo, Desiree Lepori y Mike «Tango» Bravo— pero no publica cargos. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Desafío Vino la Idea de Wines of Argentina (2024, Enolife). Revisión a mano pendiente en el frontend (verificación doble).",
+   "linkedin": "linkedin.com/company/4m3bio",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2024,
+     "titulo": "Ganador del Desafío Vino la Idea de Wines of Argentina",
+     "fuente": {
+      "nombre": "Enolife",
+      "url": "https://enolife.com.ar/es/inventaron-biocajas-para-vinos-con-residuos-de-poda-y-hongos-y-se-ganaron-un-viaje-a-francia/"
+     }
+    }
+   ]
   },
   {
    "slug": "zavia-bio",
@@ -8307,7 +8514,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -8334,13 +8542,29 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/zaviabio",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.elsol.com.ar/mendoza/dos-mendocinos-ganaron-un-premio-internacional-por-sus-innovaciones",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08 (tanda 2). La Facultad de Ciencias Agrarias de la UNCuyo publica que la start-up se radicó en sus laboratorios (Chacras de Coria, Luján de Cuyo) y que Paz Álvarez, nacida en Mendoza, es cofundadora y CEO; la empresa se mudó desde Rosario a Mendoza en 2023. El sitio no publica domicilio: la ciudad queda en Mendoza y la dirección real de la sede (FCA) vive en esta nota. Sin teléfono. Su perfil de LinkedIn confirma «CEO & Cofounder at Zavia Bio» y el de la empresa es linkedin.com/company/zaviabio (1-10 empleados).",
-   "linkedin": "linkedin.com/company/zaviabio"
+   "notas_internas": "Alta 2026-12-08 (tanda 2). La Facultad de Ciencias Agrarias de la UNCuyo publica que la start-up se radicó en sus laboratorios (Chacras de Coria, Luján de Cuyo) y que Paz Álvarez, nacida en Mendoza, es cofundadora y CEO; la empresa se mudó desde Rosario a Mendoza en 2023. El sitio no publica domicilio: la ciudad queda en Mendoza y la dirección real de la sede (FCA) vive en esta nota. Sin teléfono. Su perfil de LinkedIn confirma «CEO & Cofounder at Zavia Bio» y el de la empresa es linkedin.com/company/zaviabio (1-10 empleados). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Innovadores menores de 35 de Latinoamérica 2023 de MIT Technology Review (2023, El Sol). Revisión a mano pendiente en el frontend (verificación doble).",
+   "linkedin": "linkedin.com/company/zaviabio",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2023,
+     "titulo": "Innovadores menores de 35 de Latinoamérica 2023 de MIT Technology Review",
+     "fuente": {
+      "nombre": "El Sol",
+      "url": "https://www.elsol.com.ar/mendoza/dos-mendocinos-ganaron-un-premio-internacional-por-sus-innovaciones"
+     }
+    }
+   ]
   },
   {
    "slug": "coef-digital",
@@ -8470,7 +8694,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -8497,12 +8722,42 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/empujon-educativo",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://portaltic.com.ar/mendoza-distinguio-a-los-proyectos-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "logros",
+     "url": "https://ecobiz.com.ar/nota/1221-Startup-que-da-un-empujon-educativo-gano-premio-al-impacto-y-ahora-va-por-inve",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3, insumo Mendoza Tech Archive). Radicación mendocina en tres fuentes propias: LinkedIn de la empresa («Mendoza, Mendoza»), el sitio («Oficinas: Rodríguez Peña 1710, Luzuriaga, Maipú, Mendoza») y LinkedIn de la CEO. El domicilio fiscal de la página de equipo (Dumesnil 1465, Córdoba) quedó fuera de la ficha: la ciudad es la oficina que la empresa declara como operativa. El sitio es una SPA: la descripción y el panel de personas se leyeron en Chromium renderizado, no en el HTML. Ezequiel Gatti y Fredo Landaveri van sin LinkedIn porque no se confirmó que el perfil encontrado sea el suyo."
+   "notas_internas": "Alta 2026-12-08 (tanda 3, insumo Mendoza Tech Archive). Radicación mendocina en tres fuentes propias: LinkedIn de la empresa («Mendoza, Mendoza»), el sitio («Oficinas: Rodríguez Peña 1710, Luzuriaga, Maipú, Mendoza») y LinkedIn de la CEO. El domicilio fiscal de la página de equipo (Dumesnil 1465, Córdoba) quedó fuera de la ficha: la ciudad es la oficina que la empresa declara como operativa. El sitio es una SPA: la descripción y el panel de personas se leyeron en Chromium renderizado, no en el HTML. Ezequiel Gatti y Fredo Landaveri van sin LinkedIn porque no se confirmó que el perfil encontrado sea el suyo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en los Premios a la Innovación de Mendoza, en Innovación Tecnológica (2026, Portal TIC); Ganador de Escalar el Impacto, el programa de Banco Galicia y Mayma (2025, EcoBiz). Revisión a mano pendiente en el frontend (verificación doble).",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Primer puesto en los Premios a la Innovación de Mendoza, en Innovación Tecnológica",
+     "fuente": {
+      "nombre": "Portal TIC",
+      "url": "https://portaltic.com.ar/mendoza-distinguio-a-los-proyectos-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico"
+     }
+    },
+    {
+     "tipo": "premio",
+     "anio": 2025,
+     "titulo": "Ganador de Escalar el Impacto, el programa de Banco Galicia y Mayma",
+     "fuente": {
+      "nombre": "EcoBiz",
+      "url": "https://ecobiz.com.ar/nota/1221-Startup-que-da-un-empujon-educativo-gano-premio-al-impacto-y-ahora-va-por-inve"
+     }
+    }
+   ]
   },
   {
    "slug": "imi-health",
@@ -8545,7 +8800,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -8572,12 +8828,28 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/imi-health-ai",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://prensa.mendoza.gob.ar/pilares-tech-reconocio-a-las-startups-mendocinas-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3). Radicación: LinkedIn de la empresa («Maipu, Mendoza»). El teléfono que publica el sitio (261 555 1234) es el número de la demo y no se carga. Premios declarados en el sitio: Premio Polo TIC 2026 (empresa privada con mayor impacto) y Pilares Startup Challenge 2026 (health tech)."
+   "notas_internas": "Alta 2026-12-08 (tanda 3). Radicación: LinkedIn de la empresa («Maipu, Mendoza»). El teléfono que publica el sitio (261 555 1234) es el número de la demo y no se carga. Premios declarados en el sitio: Premio Polo TIC 2026 (empresa privada con mayor impacto) y Pilares Startup Challenge 2026 (health tech). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Health Tech (2026, Gobierno de Mendoza). Revisión a mano pendiente en el frontend (verificación doble).",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2026,
+     "titulo": "Ganador del Premio Pilares Startup Challenge en Health Tech",
+     "fuente": {
+      "nombre": "Gobierno de Mendoza",
+      "url": "https://prensa.mendoza.gob.ar/pilares-tech-reconocio-a-las-startups-mendocinas-que-impulsan-la-innovacion-y-el-desarrollo-tecnologico/"
+     }
+    }
+   ]
   },
   {
    "slug": "kairox-lab",
@@ -9383,7 +9655,8 @@
     "vertical": "verificada",
     "tipo_oferta": "verificada",
     "contacto": "verificada",
-    "personas": "verificada"
+    "personas": "verificada",
+    "logros": "verificada"
    },
    "fuentes": [
     {
@@ -9410,12 +9683,28 @@
      "campo": "linkedin",
      "url": "https://www.linkedin.com/company/innovaducate",
      "fecha": "2026-12-08"
+    },
+    {
+     "campo": "logros",
+     "url": "https://www.mendozapost.com/sociedad/innovaducate-plataforma-sergio-marquez-mendoza/",
+     "fecha": "2026-12-09"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-12-08",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3). El archivo traía «PREDETECT AI (Innovaducate LABS + BioBoxMed)»: PREDETECT es el producto de lectura de mamografías con IA que ganó el 2º puesto del premio de la Fundación UNCuyo, pero no tiene sitio propio (§2.1.5), así que la ficha es de la empresa. Radicación: LinkedIn de Innovaducate («mendoza, mendoza, argentina», 2022) y prensa provincial (Mendoza Post, mendoza.edu.ar)."
+   "notas_internas": "Alta 2026-12-08 (tanda 3). El archivo traía «PREDETECT AI (Innovaducate LABS + BioBoxMed)»: PREDETECT es el producto de lectura de mamografías con IA que ganó el 2º puesto del premio de la Fundación UNCuyo, pero no tiene sitio propio (§2.1.5), así que la ficha es de la empresa. Radicación: LinkedIn de Innovaducate («mendoza, mendoza, argentina», 2022) y prensa provincial (Mendoza Post, mendoza.edu.ar). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Distinción de la Cámara de Senadores de Mendoza por su aporte a la formación docente en IA (2024, Mendoza Post). Revisión a mano pendiente en el frontend (verificación doble).",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2024,
+     "titulo": "Distinción de la Cámara de Senadores de Mendoza por su aporte a la formación docente en IA",
+     "fuente": {
+      "nombre": "Mendoza Post",
+      "url": "https://www.mendozapost.com/sociedad/innovaducate-plataforma-sergio-marquez-mendoza/"
+     }
+    }
+   ]
   },
   {
    "slug": "thinkconnect-ia",
@@ -9648,6 +9937,138 @@
        "url": "https://www.linkedin.com/in/santiagotrentacoste"
       }
      ]
+    }
+   ]
+  },
+  {
+   "slug": "tulum-riego",
+   "nombre": "Tulum Riego",
+   "tipo_entidad": "empresa",
+   "provincia": "San Juan",
+   "ciudad": "San Juan",
+   "web": "tulumriego.com",
+   "descripcion": "Plataforma de riego de precisión de AgriTech: estima la demanda hídrica por lote con datos de suelo, cultivo y clima.",
+   "vertical": "agro",
+   "tipo_oferta": "producto",
+   "stack": [
+    "datos",
+    "sensores"
+   ],
+   "desarrollado_por": "agritech",
+   "contacto": {
+    "email": "contacto@agritech.ar",
+    "telefono": "+54 264 415-5014"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "videos": "verificada",
+    "logros": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://tulumriego.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://tulumriego.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://agritech.ar/es/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://es.linkedin.com/posts/maira-mateo_agritech-soluciones-activity-7434930295184707584-yvsZ",
+     "fecha": "2026-05-20"
+    },
+    {
+     "campo": "videos",
+     "url": "https://www.youtube.com/watch?v=tV7RaA6qzHQ&t=2940s",
+     "fecha": "2026-05-20"
+    },
+    {
+     "campo": "logros",
+     "url": "https://sisanjuan.gob.ar/23-produccion/2025-12-11/65399-se-realizo-la-primera-edicion-del-premio-provincial-a-la-innovacion",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "logros",
+     "url": "https://sisanjuan.gob.ar/23-produccion/2026-05-13/67507-comenzo-un-nuevo-proceso-de-preincubacion-para-proyectos-de-innovacion",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "logros",
+     "url": "https://tulumriego.com/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "fuente_alta": "propia",
+   "notas_internas": "Alta 2026-12-09 a pedido de Eze. **Es un producto de AgriTech** (el pie publica «Powered By Agritech Soluciones» y el header enlaza a agritech.ar/es); la relación se guarda en `desarrollado_por` y en `desarrolla` de la madre. 2.º puesto del Premio Provincial a la Innovación San Juan 2025, categoría Servicio Innovador (diariodecuyo.com.ar, 10-12-2025; sisanjuan.gob.ar, 11-12-2025) y seleccionada para la preincubación de la Secretaría de Ciencia, Tecnología e Innovación (sisanjuan.gob.ar, 13-05-2026). El sitio no publica domicilio ni equipo, y su formulario de prueba piloto tiene los campos de mail y teléfono como placeholders («nombre@empresa.com», «+54 9 264 000 0000»); **el contacto cargado es el de la madre** (`contacto@agritech.ar`, +54 264 415-5014, publicados en agritech.ar/es) por pedido explícito de Eze del 2026-12-09. Los `logros` de la banda salen de las tres fuentes enlazadas: el premio y la preincubación en sisanjuan.gob.ar, la alianza con la UNSJ en el sitio del producto (es lo que la empresa declara). Ciudad San Juan por la sede de la madre (su ficha publica «San Juan, Argentina») y porque el producto habla de «nuestra provincia» y de los suelos de San Juan. Plataforma en app.tulumriego.com; integra la red de estaciones meteorológicas y los modelos del programa de Gestión Integral de Cuencas Hidrográficas de la UNSJ (unsjcuencas.com.ar). Stack: `sensores` y `datos` salen del balance hídrico con datos de clima, suelo y cultivo en tiempo real; el sitio no publica lenguajes ni plataformas. Logo: SVG del header (export de Figma que envuelve un PNG), recortado al bbox de tinta y reducido a 241×320. Personas y video salen de la ficha madre: Maira Mateo es cofundadora de AgriTech (LinkedIn) y en el mismo episodio de «En las Nubes #3» (tV7RaA6qzHQ, 2026-05-20) el bloque de Tulum Riego arranca en 49:00 (2940 s), después del bloque de AgriTech que la madre cita en 27:28. El rol se escribe «Cofundadora de AgriTech» para que en la ficha del producto no se lea como si hubiera fundado Tulum.",
+   "logros": [
+    {
+     "tipo": "premio",
+     "anio": 2025,
+     "titulo": "2.º puesto en el Premio Provincial a la Innovación San Juan 2025",
+     "fuente": {
+      "nombre": "Gobierno de San Juan",
+      "url": "https://sisanjuan.gob.ar/23-produccion/2025-12-11/65399-se-realizo-la-primera-edicion-del-premio-provincial-a-la-innovacion"
+     }
+    },
+    {
+     "tipo": "programa",
+     "anio": 2026,
+     "titulo": "Seleccionada para la preincubación provincial de innovación",
+     "fuente": {
+      "nombre": "Gobierno de San Juan",
+      "url": "https://sisanjuan.gob.ar/23-produccion/2026-05-13/67507-comenzo-un-nuevo-proceso-de-preincubacion-para-proyectos-de-innovacion"
+     }
+    },
+    {
+     "tipo": "alianza",
+     "anio": null,
+     "titulo": "Integra la red de cuencas de la UNSJ",
+     "fuente": {
+      "nombre": "Tulum Riego",
+      "url": "https://tulumriego.com/"
+     }
+    }
+   ],
+   "personas": [
+    {
+     "nombre": "Maira Mateo",
+     "rol": "Cofundadora de AgriTech",
+     "sello": "Fundadora",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/maira-mateo"
+      }
+     ],
+     "fuente": "LinkedIn",
+     "fuente_url": "https://es.linkedin.com/posts/maira-mateo_agritech-soluciones-activity-7434930295184707584-yvsZ",
+     "slug": "maira-mateo"
+    }
+   ],
+   "videos": [
+    {
+     "youtube": "tV7RaA6qzHQ",
+     "programa": "En las Nubes",
+     "canal": "Dame Teve",
+     "titulo": "En las Nubes #3",
+     "fecha": "2026-05-20",
+     "segundo": 2940,
+     "persona": "Maira Mateo"
     }
    ]
   }

@@ -130,6 +130,7 @@ CONFIANZA_CAMPOS = {
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
     "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
     "origen": "Origen en Cuyo",
+    "logros": "Reconocimientos",
     "personas": "Personas", "videos": "Video", "linkedin": "LinkedIn de la empresa",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
@@ -436,6 +437,17 @@ def validar(empresas: list[dict]) -> list[str]:
                 errores.append(f"{x.get('slug')}: id de YouTube inválido {v.get('youtube')!r}")
             if not isinstance(v.get("segundo"), int):
                 errores.append(f"{x.get('slug')}: video sin segundo de arranque ({v.get('youtube')})")
+        for i, lg in enumerate(x.get("logros") or [], 1):
+            if not (lg.get("titulo") or "").strip():
+                errores.append(f"{x.get('slug')}: logro {i} sin título")
+            if lg.get("tipo") not in TIPOS_LOGRO:
+                errores.append(f"{x.get('slug')}: logro {i} con tipo desconocido {lg.get('tipo')!r} "
+                               f"(usar {', '.join(TIPOS_LOGRO)})")
+            if lg.get("anio") is not None and not (isinstance(lg["anio"], int) and 1900 <= lg["anio"] <= 2100):
+                errores.append(f"{x.get('slug')}: logro {i} con año inválido {lg.get('anio')!r}")
+            url_fuente = (lg.get("fuente") or {}).get("url") or ""
+            if not re.match(r"https?://", url_fuente, re.I):
+                errores.append(f"{x.get('slug')}: logro {i} sin fuente (no se publica)")
         for campo, estado in (x.get("confianza") or {}).items():
             if campo not in CONFIANZA_CAMPOS:
                 errores.append(f"{x.get('slug')}: confianza de un campo desconocido {campo!r} (agregalo a CONFIANZA_CAMPOS)")
@@ -585,8 +597,20 @@ ICONO = {
                     '<path d="M17.2 6.8v.01"/>', "0 0 24 24", 1.7),
     "x": svg('<path d="M4 4l16 16M20 4L4 20"/>', "0 0 24 24", 1.8),
     "descargar": svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', grosor=2),
+    # Logros: el ícono lo elige el tipo. Medalla para premios, estrella para hitos, red para alianzas.
+    "medalla": svg('<circle cx="12" cy="9" r="6"/><path d="m8.6 14.2-1.6 7.8 5-3 5 3-1.6-7.8"/>'),
+    "estrella": svg('<path d="m12 3.5 2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.7l6-.7z"/>'),
+    "red": svg('<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/>'
+               '<path d="m8.4 10.7 7.2-3.4M8.4 13.3l7.2 3.4"/>'),
 }
 ESTADO_ICONO = {"verificada": ICONO["check"], "declarada": ICONO["declarada"], "inferida": ICONO["inferida"]}
+
+# Un logro se publica con tipo y fuente: el tipo elige ícono y etiqueta, la fuente es la prueba.
+TIPOS_LOGRO = {
+    "premio": {"etiqueta": "Premio", "icono": ICONO["medalla"]},
+    "programa": {"etiqueta": "Programa", "icono": ICONO["estrella"]},
+    "alianza": {"etiqueta": "Alianza", "icono": ICONO["red"]},
+}
 
 ILUSTRACION_VACIO = svg('<path d="M2 50 22 18l10 15 7-9 17 26"/><circle cx="58" cy="22" r="10"/><path d="m65 29 9 9"/>',
                         "0 0 80 56", 2)
@@ -679,6 +703,9 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
         sello += '<span class="sello sello--parque">PIC</span>'
     if x.get("adquirida_por"):
         sello += f'<span class="sello sello--adquirida" title="Adquirida por {e(x["adquirida_por"])}">{ICONO["adquirida"]}Adquirida</span>'
+    if any(lg.get("tipo") == "premio" for lg in x.get("logros") or []):
+        sello += (f'<span class="sello sello--logros" title="Tiene un reconocimiento: el detalle y la fuente están en la ficha">'
+                  f'{ICONO["medalla"]}Reconocida</span>')
     return f"""          <li class="ficha aparece" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
             {placa(x, root)}
             <div class="ficha-cuerpo">
@@ -702,7 +729,7 @@ def fila(x: dict, root: str) -> str:
     else:
         exporta = '<span class="t-dato">Sin declarar</span>'
     return f"""              <tr data-slug="{e(x['slug'])}">
-                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a>{'<span class="sello sello--parque">PIC</span>' if x.get("radicada_en") == "PIC" else ''}{'<span class="sello sello--adquirida" title="Adquirida por ' + e(x["adquirida_por"]) + '">Adquirida</span>' if x.get("adquirida_por") else ''}</div></td>
+                <td><div class="t-empresa">{placa(x, root, "mini-placa", "span")}<a href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a>{'<span class="sello sello--parque">PIC</span>' if x.get("radicada_en") == "PIC" else ''}{'<span class="sello sello--adquirida" title="Adquirida por ' + e(x["adquirida_por"]) + '">Adquirida</span>' if x.get("adquirida_por") else ''}{'<span class="sello sello--logros">Reconocida</span>' if any(lg.get("tipo") == "premio" for lg in x.get("logros") or []) else ''}</div></td>
                 <td>{e(VERTICALES[x['vertical']])}</td>
                 <td>{e(OFERTAS[x['tipo_oferta']])}</td>
                 <td>{e(lugar(x))}</td>
@@ -1216,6 +1243,8 @@ def etiquetas_empresa(x: dict, root: str) -> str:
         etiquetas.append(f'<li><span class="etiqueta etiqueta--adquirida">Adquirida por {e(x["adquirida_por"])}</span></li>')
     if x.get("exporta") == "si":
         etiquetas.append(f'<li><span class="etiqueta etiqueta--ocre">{ICONO["exporta"]}Exporta</span></li>')
+    if any(lg.get("tipo") == "premio" for lg in x.get("logros") or []):
+        etiquetas.append(f'<li><span class="etiqueta etiqueta--logros">{ICONO["medalla"]}Reconocida</span></li>')
     return "".join(etiquetas)
 
 
@@ -1460,6 +1489,30 @@ def similares_empresa(x: dict, publicadas: list[dict], root: str) -> str:
     </section>"""
 
 
+def logros_empresa(x: dict) -> str:
+    """Panel de logros: tipo, año, título y la fuente. Un logro sin enlace a la evidencia no se publica."""
+    logros = x.get("logros") or []
+    if not logros:
+        return ""
+    # Cronológico inverso: lo más nuevo arriba y los que no tienen año al final (orden del JSON, estable).
+    logros = sorted(logros, key=lambda lg: (lg.get("anio") is None, -(lg.get("anio") or 0)))
+    items = []
+    for lg in logros:
+        fuente = lg["fuente"]
+        tipo = TIPOS_LOGRO[lg["tipo"]]
+        meta = " · ".join(p for p in (tipo["etiqueta"], str(lg["anio"]) if lg.get("anio") else "") if p)
+        ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
+        items.append(
+            f'<li class="logro"><span class="logro-icono" aria-hidden="true">{tipo["icono"]}</span>'
+            f'<div class="logro-cuerpo"><p class="logro-meta">{e(meta)}</p>'
+            f'<p class="logro-titulo">{e(lg["titulo"])}</p></div>'
+            f'<a class="logro-fuente" href="{e(url_con_ref(fuente["url"]))}"{ATRIBUTOS_EXTERNO}>'
+            f'{e(fuente.get("nombre") or dominio(fuente["url"]))}{ir}{VO}</a></li>')
+    return (f'<section class="panel panel--logros" aria-labelledby="t-logros">'
+            f'<h2 id="t-logros">Logros y reconocimientos</h2>'
+            f'<ul class="logros">{"".join(items)}</ul></section>')
+
+
 def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     root = "../"
     contacto = x.get("contacto") or {}
@@ -1468,6 +1521,9 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
                   if razon and normalizar(razon) != normalizar(x["nombre"]) else "")
     escribir = (f'<a class="boton boton--fantasma" href="mailto:{e(contacto["email"])}">{ICONO["mail"]}Escribir</a>'
                 if contacto.get("email") else "")
+    # El bloque trae su propio salto: una línea vacía en la f-string regeneraría las 154 fichas por nada.
+    logros = logros_empresa(x)
+    logros_html = f"\n        {logros}" if logros else ""
 
     contenido = f"""<div class="ficha-pagina">
   <div class="envoltura">
@@ -1497,7 +1553,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
 
     <div class="ficha-grilla">
       <div class="ficha-principal">
-        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root, {y["slug"]: y for y in publicadas})}</dl></section>
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos">{datos_empresa(x, root, {y["slug"]: y for y in publicadas})}</dl></section>{logros_html}
         {stack_empresa(x)}
         {personas_empresa(x)}
         {videos_empresa(x)}

@@ -2750,6 +2750,24 @@
         0.078,
         0.058
       ]
+    },
+    "tulum-riego": {
+      "slug": "tulum-riego",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "tulum-riego.png",
+      "url": "https://tulumriego.com/logo_tulumriego_sin_fondo.svg",
+      "motivo": "manual",
+      "w": 241,
+      "h": 320,
+      "fmt": "png",
+      "puntos": 0,
+      "fondo": "claro",
+      "tinta": [
+        0.401,
+        0.371
+      ]
     }
   },
   "sin_logo": []
