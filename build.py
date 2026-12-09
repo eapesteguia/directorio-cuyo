@@ -1105,7 +1105,7 @@ def pagina_index(empresas: list[dict], data: dict, base: str) -> str:
 <section class="porque" aria-labelledby="titulo-porque">
   <div class="envoltura">
     <div class="seccion-cabecera">
-      <h2 id="titulo-porque">Un mapa para conocernos, conectar y hacer negocios</h2>
+      <h2 id="titulo-porque">Un mapa para conectar y hacer negocios</h2>
       <p>Mendoza tiene su polo. San Juan su consorcio. San Luis su parque. Necesitábamos algo mejor.</p>
     </div>
     <div class="porque-grilla">
