@@ -11854,6 +11854,39 @@
    "web": "https://www.uncuyo.edu.ar/incubadora/",
    "detalle": "Incuba emprendimientos de base científica y tecnológica con validación de ideas, mentorías, formación y convocatorias anuales.",
    "vinculos": []
+  },
+  {
+   "nombre": "CuyoConnect",
+   "tipo": "comunidad",
+   "web": "https://cuyoconnect.com/",
+   "detalle": "Comunidad tech nacida en Cuyo en 2025: conecta personas, ideas y proyectos de Mendoza y la región con encuentros y una red de miembros.",
+   "vinculos": []
+  },
+  {
+   "nombre": "MEGA",
+   "tipo": "comunidad",
+   "web": "https://mendozagames.itch.io/",
+   "detalle": "Mendoza Game Devs: la comunidad de desarrolladores de videojuegos de Mendoza, con la MEGA JAM, los Videojueves y jams de Godot.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Underc0de",
+   "tipo": "comunidad",
+   "web": "https://underc0de.org/",
+   "detalle": "Fundación y comunidad nacida en Mendoza en 2011: ciberseguridad, testing, programación y hardware, con cursos y pasantías.",
+   "vinculos": [
+    {
+     "tipo": "representa",
+     "empresa": "underc0de"
+    }
+   ]
+  },
+  {
+   "nombre": "Clubhacker",
+   "tipo": "comunidad",
+   "web": "https://clubhacker.org/",
+   "detalle": "El hacklab de Underc0de en Mendoza, desde 2025: talleres de hacking ético, redes y radiofrecuencia, CTFs y un catálogo de más de 20 herramientas.",
+   "vinculos": []
   }
  ]
 }

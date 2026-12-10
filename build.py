@@ -161,7 +161,8 @@ TIPOS_VINCULO = {
     "acelera": "la aceleró o la incubó",           # programa → empresa
     "apoya": "la respaldó como institución",       # red/programa → empresa
     "socia": "la empresa es socia",                # cámara → empresa
-    "dirige": "una persona ocupa un cargo",        # organización → persona
+    "representa": "es la cara institucional de la empresa",  # organización → la empresa de la que es fundación/brazo
+    "dirige": "una persona ocupa un cargo",         # organización → persona
 }
 UNIVERSO_ORIGEN = (None,) + tuple(sorted(ORIGEN_MOTIVOS))
 
@@ -1639,7 +1640,8 @@ def nota_contacto_historica(x: dict) -> str:
             'o querés corregir la ficha, <a href="mailto:techcuyo@gmail.com">escribinos</a>.')
 
 
-def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
+def pagina_ficha(x: dict, publicadas: list[dict], base: str,
+                 instituciones: list[dict] | None = None) -> str:
     root = "../"
     contacto = x.get("contacto") or {}
     razon = x.get("razon_social")
@@ -1650,6 +1652,8 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     # El bloque trae su propio salto: una línea vacía en la f-string regeneraría las 154 fichas por nada.
     logros = logros_empresa(x)
     logros_html = f"\n        {logros}" if logros else ""
+    eco = panel_ecosistema(x, instituciones or [], root)
+    ecosistema_html = f"        {eco}" if eco else ""
     historica = x.get("estado") == "historica"
 
     # La ficha histórica no pide datos ni recomienda vecinas: no hay a quién contactar y no
@@ -1699,6 +1703,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
         {stack_empresa(x)}
         {personas_empresa(x)}
         {videos_empresa(x)}
+{ecosistema_html}
         {faltante if faltante else ''}
       </div>
       <aside class="ficha-lateral" aria-label="Contacto y confianza">
@@ -1780,6 +1785,47 @@ def pagina_archivo(historicas: list[dict], publicadas: list[dict], base: str) ->
     )
 
 
+def ident_institucion(i: dict) -> str:
+    """Ancla de la tarjeta del ecosistema: el nombre normalizado, porque `instituciones` no tiene slug.
+
+    Los paréntesis de «Parque de la Industria del Conocimiento (PIC)» no sirven en un `id` ni en el
+    `href` que lo busca: todo lo que no sea letra o número se colapsa en un guion.
+    """
+    return "org-" + re.sub(r"[^a-z0-9]+", "-", normalizar(i["nombre"])).strip("-")
+
+
+# El mismo vínculo se lee desde los dos lados, y cada lado es el sujeto de su frase: en la ficha manda
+# la empresa («Radica en…»), en la tarjeta manda la organización («6 empresas radican acá»). No es una
+# etiqueta repetida: al revés, decir «radica» en la tarjeta del parque no dice nada.
+VINCULO_EMPRESA = {
+    "cubre": "La cubrió",   # pasado: la nota ya salió
+    "radica": "Radica en",
+    "acelera": "La aceleró",
+    "apoya": "La respaldó",
+    "socia": "Es socia de",
+    "representa": "Su cara institucional es",
+}
+
+
+def vinculos_a_empresa(empresa: str, instituciones: list[dict]) -> list[tuple[dict, dict]]:
+    """Las aristas que apuntan a esta empresa, en el orden del registro (organización, vínculo)."""
+    return [(i, v) for i in instituciones for v in (i.get("vinculos") or []) if v.get("empresa") == empresa]
+
+
+def panel_ecosistema(x: dict, instituciones: list[dict], root: str) -> str:
+    """Lo que el ecosistema dice de esta empresa: dónde radica, quién la cubre, quién la aceleró."""
+    aristas = vinculos_a_empresa(x["slug"], instituciones)
+    if not aristas:
+        return ""
+    items = []
+    for org, v in aristas:
+        desde = f' <span class="vinculo-desde">desde {e(str(v["desde"]))}</span>' if v.get("desde") else ""
+        items.append(f'<li><span class="vinculo-tipo">{e(VINCULO_EMPRESA[v["tipo"]])}</span>'
+                     f'<a href="{root}ecosistema.html#{e(ident_institucion(org))}">{e(org["nombre"])}</a>{desde}</li>')
+    return (f'<section class="panel" aria-labelledby="t-eco"><h2 id="t-eco">Ecosistema</h2>'
+            f'<ul class="vinculos">{"".join(items)}</ul></section>')
+
+
 def institucion(i: dict) -> str:
     """Tarjeta de institución: la misma .ficha de las empresas, sin placa (no hay logos de instituciones).
 
@@ -1791,11 +1837,12 @@ def institucion(i: dict) -> str:
     """
     fuente = i.get("fuente") or {}
     destino = i.get("web") or fuente.get("url")
+    ancla = f' id="{e(ident_institucion(i))}"'
     if not destino:
-        return (f'<li class="ficha ficha--estatica"><div class="ficha-cuerpo"><h3 class="ficha-nombre">{e(i["nombre"])}</h3>'
+        return (f'<li class="ficha ficha--estatica"{ancla}><div class="ficha-cuerpo"><h3 class="ficha-nombre">{e(i["nombre"])}</h3>'
                 f'<p class="ficha-desc">{e(i["detalle"])}</p></div></li>')
     pie_txt = dominio(i["web"]) if i.get("web") else f'Fuente: {fuente.get("nombre") or dominio(destino)}'
-    return (f'<li class="ficha"><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
+    return (f'<li class="ficha"{ancla}><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
             f'<a class="ficha-enlace" href="{e(url_con_ref(destino))}"{ATRIBUTOS_EXTERNO}>'
             f'{e(i["nombre"])}{VO}</a></h3>'
             f'<p class="ficha-desc">{e(i["detalle"])}</p></div>'
@@ -1809,6 +1856,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
         ("consorcio", "Consorcios"),
         ("parque", "Parques tecnológicos"),
         ("ecosistema", "Programas y redes"),
+        ("comunidad", "Comunidades"),
         ("evento", "Eventos"),
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
@@ -1836,7 +1884,9 @@ def pagina_ecosistema(data: dict, base: str) -> str:
     camaras = sum(1 for i in inst if i.get("tipo") == "cámara")
     universidades = sum(1 for i in inst if i.get("tipo") == "universidad")
     medios = sum(1 for i in inst if i.get("tipo") == "medio")
-    registro = [("Organizaciones", len(inst)), ("Cámaras", camaras), ("Universidades", universidades), ("Medios", medios)]
+    comunidades = sum(1 for i in inst if i.get("tipo") == "comunidad")
+    registro = [("Organizaciones", len(inst)), ("Cámaras", camaras), ("Universidades", universidades),
+                ("Comunidades", comunidades), ("Medios", medios)]
     registro_html = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for t, n in registro)
 
     contenido = f"""<section class="hero hero--pagina" aria-labelledby="titulo-eco">
@@ -1844,7 +1894,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">El ecosistema · Mendoza · San Juan · San Luis</p>
     <h1 id="titulo-eco" class="aparece" style="--i:1">Las organizaciones del <em>ecosistema tech de Cuyo.</em></h1>
-    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas, universidades y medios de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
+    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas, comunidades, universidades y medios de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
@@ -1857,8 +1907,8 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     return render_base(
         base,
-        titulo="Ecosistema tech de Cuyo — cámaras, parques, universidades y medios · Tech Cuyo",
-        descripcion="Cámaras, consorcios, parques tecnológicos, programas, universidades, medios y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
+        titulo="Ecosistema tech de Cuyo — cámaras, parques, comunidades, universidades y medios · Tech Cuyo",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas, comunidades, universidades, medios y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",
@@ -2493,7 +2543,7 @@ def llms_txt(publicadas: list[dict], data: dict, historicas: list[dict] | None =
   hiring. Profiles live at `{SITIO_URL}/empresa/<slug>.html`.
 - [Archive]({SITIO_URL}/{PAGINA_ARCHIVO}): companies that no longer operate, with the date
   and source of each closure. Counted separately from the {n} active companies.
-- [Ecosystem]({SITIO_URL}/ecosistema.html): institutions and programs in the region.
+- [Ecosystem]({SITIO_URL}/ecosistema.html): institutions, programs and communities in the region.
 - [Market map]({SITIO_URL}/{PAGINA_MAPA}): every company by category and province, linked
   to its profile and downloadable as an image.
 - [Sitemap]({SITIO_URL}/sitemap.xml): every URL with its `lastmod`.
@@ -2881,7 +2931,7 @@ def main() -> int:
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
     (SITIO / PAGINA_MAPA).write_text(pagina_mapa(publicadas, base), encoding="utf-8")
     for x in publicadas + historicas:
-        (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base), encoding="utf-8")
+        (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base, data.get("instituciones", [])), encoding="utf-8")
     if historicas:
         (SITIO / PAGINA_ARCHIVO).write_text(pagina_archivo(historicas, publicadas, base), encoding="utf-8")
 

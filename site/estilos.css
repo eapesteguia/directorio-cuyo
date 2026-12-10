@@ -162,8 +162,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .tema-boton:hover{color:var(--tinta);background:var(--superficie-2)}
 .tema-boton svg{width:18px;height:18px}
 /* En mobile la cabecera deja de ser fija y la navegación baja a una segunda fila;
-   "Sumá tu empresa" queda visible en la primera, al lado de la marca. */
-@media (max-width:719px){
+   "Sumá tu empresa" queda visible en la primera, al lado de la marca.
+   El corte va en 859 y no en 719: entre 720 y 859 las tres piezas de una fila (marca, navegación
+   y acciones) suman más que el ancho disponible y la página se corría 69px a la derecha. */
+@media (max-width:859px){
   .cabecera{position:relative}
   .cabecera-fila{flex-wrap:wrap;gap:0 var(--e-3);padding-top:var(--e-2)}
   .nav-principal{order:3;width:100%;margin-inline:calc(var(--e-3) * -1)}
@@ -366,6 +368,17 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .stack li{padding:1px 8px;border:1px solid var(--linea);border-radius:var(--r-1);font:500 var(--t-xs)/1.6 var(--f-datos);color:var(--tinta-2);background:var(--superficie)}
 .ficha-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e-2);min-height:44px;padding:var(--e-2) var(--e-4);border-top:1px dashed var(--linea);font:var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2)}
 .dominio{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Vínculos del ecosistema: se ven en la ficha de la empresa (panel «Ecosistema»), no en la tarjeta de la
+   organización —ahí viven sólo en el modelo—; el ancla sirve para llegar a esa tarjeta desde la ficha. */
+.ficha:target{outline:3px solid var(--foco);outline-offset:2px}
+/* Al llegar por ancla, la tarjeta no queda debajo de la cabecera fija (65 px) ni pegada al borde. */
+li.ficha[id]{scroll-margin-top:88px}
+.vinculos{display:grid;margin:0;padding:0;list-style:none}
+.vinculos li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--e-1) var(--e-3);padding-block:var(--e-3);border-top:1px solid var(--linea)}
+.vinculos li:first-child{border-top:0}
+.vinculo-tipo{font:500 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.vinculos a{color:var(--marca-tinta);font-weight:500}
+.vinculo-desde{font:var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2)}
 .sello{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 9px;border-radius:var(--r-pill);background:var(--ocre-lavado);color:var(--ocre);font:600 var(--t-xs)/1.6 var(--f-texto)}
 .sello svg{width:12px;height:12px}
 .sello--parque{background:var(--marca-lavado);color:var(--marca-tinta)}
