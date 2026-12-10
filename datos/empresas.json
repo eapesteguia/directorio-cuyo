@@ -10988,6 +10988,97 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "linkedin": "https://www.linkedin.com/company/vitto-tech/"
+  },
+  {
+   "slug": "clouding",
+   "nombre": "Clouding",
+   "tipo_entidad": "empresa",
+   "provincia": "San Juan",
+   "ciudad": "San Juan",
+   "web": "clouding.com.ar",
+   "descripcion": "Consultora cloud y DevOps: migraciones y arquitectura en AWS, Azure y GCP, infraestructura como código, CI/CD y seguridad.",
+   "vertical": "infraestructura",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "cloud",
+    "aws",
+    "azure",
+    "gcp",
+    "devops",
+    "datos"
+   ],
+   "exporta": "si",
+   "mercados": [
+    "EE. UU.",
+    "Europa",
+    "LATAM"
+   ],
+   "contacto": {
+    "email": "info@clouding.com.ar",
+    "telefono": "+54 9 264 661-0606"
+   },
+   "personas": [
+    {
+     "nombre": "Rodrigo Pereira Clementoni",
+     "slug": "rodrigo-pereira-clementoni",
+     "rol": "Fundador",
+     "sello": "Fundador",
+     "fuente": "Declarado por la empresa",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/rodrigopereiraclementoni"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "stack": "verificada",
+    "contacto": "verificada",
+    "exporta": "declarada",
+    "mercados": "declarada",
+    "personas": "declarada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "stack",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "exporta",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "mercados",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "estado": "publicada",
+   "ultima_revision": "2026-12-10",
+   "fuente_alta": "referido",
+   "notas_internas": "Alta 2026-12-10. Llegó por un comentario en LinkedIn de Rodrigo Pereira Clementoni pidiendo «habilitar la categoría IaaS con Clouding». No es un proveedor IaaS (no opera nube propia): vende consultoría e implementación sobre AWS, Azure y GCP, así que va en Infraestructura, que suma «IaaS», «infraestructura como servicio» y «DevOps» como sinónimos (?v=iaas resuelve acá). Radicación: el sitio dice «Fundada en la provincia de San Juan» y publica la oficina en Av. José Ignacio de la Roza Oeste 123, San Juan. Exportación declarada en el FAQ del sitio (clientes en Latinoamérica, Estados Unidos y Europa). El sitio declara «50+ proyectos» y «15+ expertos certificados»; sin año de fundación. También ofrece datos y analytics, RPA y PMO as a Service. Sin LinkedIn de empresa: el sitio enlaza linkedin.com/company/clouding-ti, pero esa página no existe (confirmado 2026-12-10); el enlace del sitio es un resto de plantilla. Rodrigo Pereira Clementoni es el fundador (dato confirmado 2026-12-10; el sitio no publica equipo). Su LinkedIn (linkedin.com/in/rodrigopereiraclementoni) lo aportó el usuario el 2026-12-10; el perfil pide login y no se abrió, por eso la fuente del cargo sigue siendo «Declarado por la empresa»."
   }
  ],
  "instituciones": [

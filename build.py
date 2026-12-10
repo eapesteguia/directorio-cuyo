@@ -36,7 +36,7 @@ RUBROS = {
     "software": ("Software", ["software a medida", "software factory", "desarrollo de software", "software development", "IT services"]),
     "saas": ("SaaS", ["software as a service", "suscripción", "suscripcion", "nube"]),
     "datos": ("Datos", ["data", "analytics", "business intelligence", "BI", "big data", "data science", "inteligencia artificial", "AI"]),
-    "infraestructura": ("Infraestructura", ["infrastructure", "ISP", "datacenter", "hosting", "cloud", "redes", "conectividad"]),
+    "infraestructura": ("Infraestructura", ["infrastructure", "ISP", "datacenter", "hosting", "cloud", "IaaS", "infraestructura como servicio", "infrastructure as a service", "DevOps", "redes", "conectividad"]),
     "seguridad": ("Seguridad", ["security", "ciberseguridad", "cybersecurity"]),
     "fintech": ("Fintech", ["pagos", "payments", "banca digital", "financial technology"]),
     "agro": ("Agro", ["agtech", "agritech", "agricultura", "agriculture", "agrifood", "agroindustria", "agricultura de precisión", "wine tech", "viticultura", "vino", "enoturismo"]),
@@ -96,9 +96,10 @@ OFERTAS = {
 # Etiquetas del stack. Igual que las verticales: un slug que no está acá rompe el build, así
 # ninguna tarjeta muestra un slug crudo. Para sumar una tecnología nueva, se agrega acá primero.
 STACK = {
-    "3d": "3D", "api": "APIs", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
+    "3d": "3D", "api": "APIs", "aws": "AWS", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
     "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
-    "datos": "Datos", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
+    "datos": "Datos", "devops": "DevOps", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
+    "gcp": "Google Cloud",
     "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
     "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "govtech": "GovTech",
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
@@ -116,7 +117,7 @@ STACK["nodejs"] = "Node.js"
 
 # En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
 # ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
-TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
+TECNOLOGIAS = {"aws", "azure", "gcp", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
                "postgresql", "power-platform", "react", "redis", "sap", "totvs", "cloud", "api", "firmware"}
 if TECNOLOGIAS - STACK.keys():
     raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")
