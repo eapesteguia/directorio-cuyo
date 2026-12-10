@@ -2948,6 +2948,20 @@
         0.179
       ],
       "fondo": "claro"
+    },
+    "clouding": {
+      "slug": "clouding",
+      "estado": "ok",
+      "claro": true,
+      "archivo": "clouding.svg",
+      "url": "https://www.clouding.com.ar/",
+      "motivo": "manual",
+      "w": 194,
+      "h": 40,
+      "fmt": "svg",
+      "puntos": 1000.0,
+      "fondo": "claro",
+      "nota": "Wordmark SVG inline del encabezado (isotipo de nube con gradiente + texto «Clouding.» con fill=currentColor): se extrajo del HTML renderizado, se fijó el color en #0F172A (slate-900, el del sitio), se recortó el viewBox a la tinta y se guardó además en `datos/Logos originales/clouding.svg`. El texto queda como <text> con Inter y fuentes de respaldo. herramientas/logos.py elegía la og:image (una foto de la Tierra de noche), que no es el logo."
     }
   },
   "sin_logo": []
