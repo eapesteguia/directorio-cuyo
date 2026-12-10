@@ -96,9 +96,9 @@ OFERTAS = {
 # Etiquetas del stack. Igual que las verticales: un slug que no está acá rompe el build, así
 # ninguna tarjeta muestra un slug crudo. Para sumar una tecnología nueva, se agrega acá primero.
 STACK = {
-    "3d": "3D", "api": "APIs", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
+    "3d": "3D", "api": "APIs", "aws": "AWS", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
     "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
-    "datos": "Datos", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
+    "datos": "Datos", "devops": "DevOps", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
     "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
     "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "godot": "Godot", "govtech": "GovTech",
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
@@ -107,7 +107,7 @@ STACK = {
     "oil-gas": "Oil & gas", "postgresql": "PostgreSQL", "power-platform": "Power Platform", "qr": "QR", "react": "React",
     "redis": "Redis", "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
     "satelital": "Internet satelital", "wifi": "WiFi", "sdn": "Redes SDN",
-    "sensores": "Sensores", "totvs": "TOTVS", "unity": "Unity", "vr": "Realidad virtual",
+    "sensores": "Sensores", "seguridad": "Seguridad", "totvs": "TOTVS", "unity": "Unity", "vr": "Realidad virtual",
 }
 
 # Node.js se muestra como «Node.js» y no como «Node»: en un directorio el nombre solo no dice
@@ -116,7 +116,7 @@ STACK["nodejs"] = "Node.js"
 
 # En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
 # ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
-TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "godot", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
+TECNOLOGIAS = {"aws", "azure", "blockchain", "dotnet", "genexus", "godot", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
                "postgresql", "power-platform", "react", "redis", "sap", "totvs", "unity", "cloud", "api", "firmware"}
 if TECNOLOGIAS - STACK.keys():
     raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")

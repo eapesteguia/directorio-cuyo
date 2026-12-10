@@ -11430,9 +11430,12 @@
    "vertical": "infraestructura",
    "tipo_oferta": "servicios",
    "stack": [
-    "cloud",
+    "aws",
     "azure",
-    "datos"
+    "cloud",
+    "datos",
+    "devops",
+    "seguridad"
    ],
    "contacto": {
     "email": "info@clouding.com.ar",
@@ -11474,7 +11477,7 @@
     }
    ],
    "fuente_alta": "referido",
-   "notas_internas": "Alta 2026-12-10: llegó referida —Rodrigo, su dueño, contactó a Juanma para sumar la empresa—. Radicación en el sitio: «Innovation from San Juan to the world», «Team based in San Juan, Argentina» y la oficina central en Av. José Ignacio de la Roza Oeste 123, San Juan (no se publica la calle: sólo ciudad y provincia, como el resto de las fichas con domicilio). Contacto: info@clouding.com.ar y +54 9 264 661 0606. Servicios: AWS, Azure, GCP, Data & Analytics, RPA, Infrastructure as Code (Terraform, Ansible), DevOps y CI/CD, Cloud Security y PMO as a Service; declara 50+ proyectos y 15+ ingenieros certificados. | SIN PANEL DE PERSONAS: Eze nombra a Rodrigo como dueño, pero el sitio no publica equipo y no hay perfil que lo vincule a Clouding —el «Rodrigo G.» de LinkedIn que aparece en la búsqueda trabaja en Dept y es de Quilmes—. El panel se llena cuando la empresa o él lo confirmen; no se inventa. | El sitio está en inglés y no publica CUIT ni razón social: queda como `Clouding`, sin `razon_social`.",
+   "notas_internas": "Alta 2026-12-10: llegó referida —Rodrigo, su dueño, contactó a Juanma para sumar la empresa—. Radicación en el sitio: «Innovation from San Juan to the world», «Team based in San Juan, Argentina» y la oficina central en Av. José Ignacio de la Roza Oeste 123, San Juan (no se publica la calle: sólo ciudad y provincia, como el resto de las fichas con domicilio). Contacto: info@clouding.com.ar y +54 9 264 661 0606. Servicios: AWS, Azure, GCP, Data & Analytics, RPA, Infrastructure as Code (Terraform, Ansible), DevOps y CI/CD, Cloud Security y PMO as a Service; declara 50+ proyectos y 15+ ingenieros certificados. | SIN PANEL DE PERSONAS: Eze nombra a Rodrigo como dueño, pero el sitio no publica equipo y no hay perfil que lo vincule a Clouding —el «Rodrigo G.» de LinkedIn que aparece en la búsqueda trabaja en Dept y es de Quilmes—. El panel se llena cuando la empresa o él lo confirmen; no se inventa. | El sitio está en inglés y no publica CUIT ni razón social: queda como `Clouding`, sin `razon_social`. | Stack revisado el 2026-12-10 a pedido de Eze: AWS entra como tecnología (el sitio lo pone primero en su oferta, con migraciones, serverless y Well-Architected Framework), junto a Azure y Cloud; DevOps y Seguridad van como capacidades —son prácticas, no plataformas— y Datos ya estaba como capacidad por Data & Analytics (Big Data, ETL y tableros). Terraform, Ansible, RPA y PMaaS no tienen etiqueta en el stack cerrado y no se cargan.",
    "estado": "publicada",
    "ultima_revision": "2026-12-10"
   }
@@ -11844,6 +11847,13 @@
     "nombre": "Los Andes",
     "url": "https://www.losandes.com.ar/sociedad/videojuegos-mendoza-da-un-salto-la-industria-presento-su-cluster-y-se-consolida-como-polo-desarrollo-n5973379"
    }
+  },
+  {
+   "nombre": "Incubadora de Empresas UNCUYO",
+   "tipo": "ecosistema",
+   "web": "https://www.uncuyo.edu.ar/incubadora/",
+   "detalle": "Incuba emprendimientos de base científica y tecnológica con validación de ideas, mentorías, formación y convocatorias anuales.",
+   "vinculos": []
   }
  ]
 }
