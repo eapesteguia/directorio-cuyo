@@ -46,6 +46,8 @@
       "nombre": "Infraestructura",
       "sinonimos": [
         "infrastructure",
+        "IaaS",
+        "infrastructure as a service",
         "ISP",
         "datacenter",
         "hosting",
@@ -53,7 +55,7 @@
         "redes",
         "conectividad"
       ],
-      "empresas": 11,
+      "empresas": 12,
       "url": "https://techcuyo.ar/index.html?v=infraestructura"
     },
     {
@@ -221,7 +223,7 @@
         "game dev",
         "esports"
       ],
-      "empresas": 2,
+      "empresas": 5,
       "url": "https://techcuyo.ar/index.html?v=videojuegos"
     },
     {

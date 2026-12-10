@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generado": "2026-12-09",
+ "generado": "2026-12-10",
  "empresas": [
   {
    "slug": "abstic",
@@ -5995,10 +5995,12 @@
     "descripcion": "verificada",
     "sitio": "verificada",
     "contacto": "verificada",
-    "anio_fundacion": "declarada"
+    "anio_fundacion": "declarada",
+    "personas": "verificada",
+    "linkedin": "verificada"
    },
    "estado": "publicada",
-   "ultima_revision": "2026-12-02",
+   "ultima_revision": "2026-12-10",
    "fuente_alta": "camara",
    "slug": "scubalight-studios",
    "nombre": "Scubalight Studios",
@@ -6024,9 +6026,111 @@
      "campo": "contacto",
      "url": "https://scubalightstudios.com/#contacto",
      "fecha": "2026-12-02"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/scubalight-studios/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://scubalightstudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/federico-agostino-0197208a/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/florenciafole/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/davor-agni%C4%87-2774181b7",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/debora-agostino-a1657954/",
+     "fecha": "2026-12-10"
     }
    ],
-   "notas_internas": "Se autodefine «Latin American Creative Tech hub since 2017» y su portafolio incluye un juego propio (Don't Kill Rumble, en Steam) además de ingeniería full stack, arte y animación por encargo. Va a la vertical `videojuegos` (nueva el 2026-12-02): el negocio es el juego y la animación, no el sistema de un cliente. El ecosistema la sostiene: Mendoza Game Hub agrupa a los estudios de la provincia y hay dos candidatas más a ficha (Mimic Games en Mendoza y Tartas Studio en Santa Lucía, San Juan)."
+   "notas_internas": "Se autodefine «Latin American Creative Tech hub since 2017» y su portafolio incluye un juego propio (Don't Kill Rumble, en Steam) además de ingeniería full stack, arte y animación por encargo. Va a la vertical `videojuegos` (nueva el 2026-12-02): el negocio es el juego y la animación, no el sistema de un cliente. El ecosistema la sostiene: Mendoza Game Hub agrupa a los estudios de la provincia y hay dos candidatas más a ficha (Mimic Games en Mendoza y Tartas Studio en Santa Lucía, San Juan). | Actualizada el 2026-12-10 a pedido de Eze: se cargó el LinkedIn de la empresa y el equipo de liderazgo con sus perfiles. El sitio publica cinco cargos (Federico Agostino CEO, Leandro Agostino Creative Director, Florencia Fole CBO, Davor Agnic CTO, Debora Agostino Studio Manager); los roles se publican como los dice cada fuente: LinkedIn de Federico («CEO & Co-Founder», julio 2016 → sello Fundador y `desde 2016`), LinkedIn de Florencia («Chief Business Officer & Partner», noviembre 2022) y de Debora («General Manager and Legal Advisor»), y el de Davor («Technical Leader & Partner», marzo 2022) con el CTO que le da el sitio. Leandro no tiene cargo en su perfil de LinkedIn (la extracción no devuelve experiencia), así que el rol sale del sitio y queda sin `desde`. Nadie más lleva sello de fundador: Florencia y Davor son *partner*, que no es fundador, y Debora entró como gerenta. | Año: el sitio dice «since 2017» y la ficha publica 2017, pero el LinkedIn de la empresa dice «founded 2016» y el perfil de Federico arranca en julio de 2016; la discrepancia queda acá. | Equipo: LinkedIn declara 14 empleados y el About del sitio habla de 20 personas; no se publica tamaño. Contacto de negocios que el sitio y el LinkedIn dan: flor@scubalightstudios.com (Florencia Fole).",
+   "linkedin": "https://www.linkedin.com/company/scubalight-studios/",
+   "personas": [
+    {
+     "nombre": "Federico Agostino",
+     "slug": "federico-agostino",
+     "rol": "CEO y cofundador",
+     "fuente": "Sitio (equipo de liderazgo) y LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/federico-agostino-0197208a/",
+     "sello": "Fundador",
+     "desde": 2016,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/federico-agostino-0197208a/"
+      }
+     ]
+    },
+    {
+     "nombre": "Leandro Agostino",
+     "slug": "leandro-agostino",
+     "rol": "Director creativo",
+     "fuente": "Sitio (equipo de liderazgo)",
+     "fuente_url": "https://scubalightstudios.com/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/leandro-agostino/"
+      }
+     ]
+    },
+    {
+     "nombre": "Florencia Fole",
+     "slug": "florencia-fole",
+     "rol": "Chief Business Officer y socia",
+     "fuente": "Sitio (equipo de liderazgo) y LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/florenciafole/",
+     "desde": 2022,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/florenciafole/"
+      }
+     ]
+    },
+    {
+     "nombre": "Davor Agnic",
+     "slug": "davor-agnic",
+     "rol": "CTO y socio",
+     "fuente": "Sitio (equipo de liderazgo) y LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/davor-agni%C4%87-2774181b7",
+     "desde": 2022,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/davor-agni%C4%87-2774181b7"
+      }
+     ]
+    },
+    {
+     "nombre": "Debora Agostino",
+     "slug": "debora-agostino",
+     "rol": "Gerenta general y asesora legal",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/debora-agostino-a1657954/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/debora-agostino-a1657954/"
+      }
+     ]
+    }
+   ]
   },
   {
    "tipo_entidad": "empresa",
@@ -10988,6 +11092,391 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "linkedin": "https://www.linkedin.com/company/vitto-tech/"
+  },
+  {
+   "slug": "el-zorro-azul",
+   "nombre": "El Zorro Azul",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "elzorroazul.studio",
+   "descripcion": "Productora de audio para videojuegos y experiencias inmersivas: diseño sonoro, música original, foley e implementación en Unity y Unreal.",
+   "vertical": "videojuegos",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "3d",
+    "ia",
+    "vr"
+   ],
+   "anio_fundacion": 2013,
+   "contacto": {
+    "email": "elzorroazuldicehola@gmail.com",
+    "telefono": "+54 9 261 656-3458"
+   },
+   "linkedin": "https://www.linkedin.com/company/el-zorro-azul/",
+   "personas": [
+    {
+     "nombre": "Julián Micic de Rosas",
+     "slug": "julian-micic-de-rosas",
+     "rol": "Director y fundador",
+     "fuente": "LinkedIn y Los Andes, «Conocé el videojuego mendocino para no videntes»",
+     "fuente_url": "https://www.linkedin.com/in/julianmicicderosas",
+     "sello": "Fundador",
+     "desde": 2013,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/julianmicicderosas"
+      }
+     ]
+    },
+    {
+     "nombre": "Germán Sartori",
+     "slug": "german-sartori",
+     "rol": "Audio para videojuegos",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/german-sartori",
+     "desde": 2017,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/german-sartori"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "anio_fundacion": "declarada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://elzorroazul.studio/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://elzorroazul.studio/about-us/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://elzorroazul.studio/about-us/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://elzorroazul.studio/contact/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/julianmicicderosas",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.losandes.com.ar/un-videojuegos-para-no-videntes-revoluciono-la-peatonal",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/company/el-zorro-azul/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/el-zorro-azul/",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "fuente_alta": "propia",
+   "notas_internas": "Alta 2026-12-10 a pedido de Eze (pasó sitio, LinkedIn, Instagram y los dos perfiles). Radicación: el About dice «based in Mendoza, Argentina» y el LinkedIn de la empresa pone la sede en Ciudad de Mendoza; el sitio no publica calle. Oferta: grabaciones, composiciones originales, conceptualización, foley/SFX e implementación de audio interactivo en Unity y Unreal Engine; además dicta la capacitación «Modelado 3D + IA + Entornos Inmersivos» con la Universidad Champagnat y desarrolla el FLAT. Rubro `videojuegos` porque su About se define como «video game and interactive experience studio». | FOUNDERS: Eze preguntó si los fundadores son Julián Micic de Rosas y Germán Sartori. **Julián sí**: su LinkedIn dice «Director, El Zorro Azul, marzo 2013 - presente» y Los Andes lo llama «creador de la productora El Zorro Azul». **Germán no figura como fundador en ninguna fuente**: su LinkedIn lo lista como «Audio para videojuegos» desde marzo 2017, cuatro años después de la fundación, y su sello de cofundador es del Centro de Experimentación y Estudios Sonoros (CEES), no de El Zorro Azul. Se publica como referente del equipo, sin sello. | Año: LinkedIn (empresa y Julián) dicen 2013; el About del sitio dice «Since 2014». Se publica 2013 con confianza `declarada` y la discrepancia queda acá.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-10"
+  },
+  {
+   "slug": "boby-studios",
+   "nombre": "Boby Studios",
+   "razon_social": "BOBY STUDIOS SAS",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Luján de Cuyo",
+   "web": "bobystudios.com",
+   "descripcion": "Estudio de dos personas que hace juegos chicos sobre sistemas grandes: estrategia económica y de gestión, publicados en Steam.",
+   "vertical": "videojuegos",
+   "tipo_oferta": "producto",
+   "stack": [
+    "godot"
+   ],
+   "anio_fundacion": 2024,
+   "contacto": {
+    "email": "contact@bobystudios.com"
+   },
+   "personas": [
+    {
+     "nombre": "Juan Ignacio Roby",
+     "slug": "juan-ignacio-roby",
+     "rol": "Fundador",
+     "fuente": "Sitio («Nacho, founder»)",
+     "fuente_url": "https://bobystudios.com/",
+     "sello": "Fundador",
+     "desde": 2024
+    },
+    {
+     "nombre": "Lucía Delvalle",
+     "slug": "lucia-delvalle",
+     "rol": "Artista 2D",
+     "fuente": "Los Andes, «Mendoza busca posicionarse como un hub de la industria de videojuegos» y el sitio («Luci»)",
+     "fuente_url": "https://www.losandes.com.ar/economia/mendoza-busca-posicionarse-como-un-hub-la-industria-videojuegos-n5961323"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "razon_social": "verificada",
+    "anio_fundacion": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://bobystudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://bobystudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://bobystudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "stack",
+     "url": "https://bobystudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://bobystudios.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.losandes.com.ar/economia/mendoza-busca-posicionarse-como-un-hub-la-industria-videojuegos-n5961323",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://boe.mendoza.gov.ar/default/public/publico/verpdf/32216",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://boe.mendoza.gov.ar/default/public/publico/verpdf/32216",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://boe.mendoza.gov.ar/default/public/publico/verpdf/32216",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "fuente_alta": "propia",
+   "notas_internas": "Alta 2026-12-10 a pedido de Eze (sitio y cuenta de X). El sitio se define como «a two-person studio» y publica «Mendoza, Argentina» en el pie; la sede social del Boletín Oficial (edición 32216, constitución del 18/10/2024) es Benito de San Martín 1089, Luján de Cuyo, Mendoza —de ahí sale la ciudad y la razón social—. Sin calle publicada: no se carga dirección. Producto: Market Fit (demo en Steam desde el 24/11/2026, salida Q1 2027) y Wild Space (gratis en Steam). `producto` porque vende juegos propios; el stack es Godot, que declaran en el sitio. | Personas: el sitio lista a Nacho («Fundador») y a Luci («Lead 2D artist»); el LinkedIn de Nacho Roby confirma «Fundador, Boby Studios, noviembre 2024» y ADVA lo publica como vocal regional que fundó el estudio en 2023; el artículo de Los Andes identifica a Luci como Lucía Delvalle, arte 2D, hermana del fundador. No se cargan los otros nombres del artículo (Julián Giamportone, Germán Ortega, Nicoletta Busto, Lautaro Gómez) porque el sitio hoy declara un estudio de dos personas y sus perfiles no coinciden entre sí (el de Ortega dice «presente», el de Gómez termina en febrero de 2026). | El estudio NO tiene página de LinkedIn: se buscó y no existe (las que aparecen son Banobby, Boba y Bobos, de otros países). Queda sin `linkedin` hasta que la abra. | Actualizada el 2026-12-10: Eze avisó que el LinkedIn de Juan Ignacio Roby no resuelve, así que se sacó el enlace del panel y la fuente de la persona pasa a ser el sitio («Nacho, founder»). La persona y el sello de fundador se mantienen: los sostienen el sitio, el Boletín Oficial (Juan Ignacio Roby como socio fundador de BOBY STUDIOS SAS) y ADVA (lo publica como vocal regional que fundó el estudio).",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-10"
+  },
+  {
+   "slug": "xowen-studio",
+   "nombre": "Xowen Studio",
+   "razon_social": "XOWEN STUDIO S.A.S.",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "xowenstudio.com",
+   "descripcion": "Estudio de videojuegos y realidad virtual: juegos narrativos, simulaciones inmersivas y su propia plataforma para publicar escenas VR.",
+   "vertical": "videojuegos",
+   "tipo_oferta": "mixto",
+   "stack": [
+    "3d",
+    "unity",
+    "vr"
+   ],
+   "anio_fundacion": 2023,
+   "contacto": {
+    "email": "info@xowenstudio.com"
+   },
+   "linkedin": "https://www.linkedin.com/company/xowenstudio",
+   "personas": [
+    {
+     "nombre": "Alfredo Cabaña",
+     "slug": "alfredo-cabana",
+     "rol": "Cofundador, productor y co-director creativo",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/alfredocaba%C3%B1a/",
+     "sello": "Fundador",
+     "desde": 2020,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/alfredocaba%C3%B1a/"
+      }
+     ]
+    },
+    {
+     "nombre": "Guillermo Nuñez",
+     "slug": "guillermo-nunez",
+     "rol": "Cofundador",
+     "fuente": "Sitio y LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/guinunez/",
+     "sello": "Fundador",
+     "desde": 2022,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/guinunez/"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "declarada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "razon_social": "verificada",
+    "anio_fundacion": "verificada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/guinunez/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/alfredocaba%C3%B1a/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.xowenstudio.com/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/xowenstudio",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "fuente_alta": "propia",
+   "notas_internas": "Alta 2026-12-10 a pedido de Eze (sitio, LinkedIn, Instagram y los dos perfiles). El pie del sitio publica «MENDOZA, ARGENTINA · XOWEN STUDIO S.A.S. · EST. 2023»: de ahí salen razón social, ciudad y año. El Instagram de marzo de 2026 habla del «tercer aniversario», que cierra con 2023; el LinkedIn de la empresa dice «founded 2020» y el de Alfredo Cabaña arranca en noviembre de 2020, pero Guillermo Nuñez documenta que Bitr Studio pasó a ser Xowen Studio: 2020 es el origen de Bitr, no de Xowen. Gana el sitio y la discrepancia queda acá. Productos: Locus Dilemma, FORRO, Naturaleza Maldita, Seamos Libres (VR educativa) y Bu y Bu; la Plataforma Xowen captura, edita y publica escenas VR con Gaussian Splatting. Convenio con CONICET (Iluminación Natural Sustentable) y programa Pre-Enlace Plus con el Ministerio de Producción. `mixto`: juegos propios más producción para terceros (VR, AR, producciones virtuales). | Email: `info@xowenstudio.com` no se ve en la página (el formulario lo usa por detrás); sale del bundle del sitio, por eso la confianza es `declarada` y no `verificada`. | Personas: el sitio publica a los dos como COFUNDADOR, con foto y nombre completo.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-10"
+  },
+  {
+   "slug": "clouding",
+   "nombre": "Clouding",
+   "tipo_entidad": "empresa",
+   "provincia": "San Juan",
+   "ciudad": "San Juan",
+   "web": "clouding.com.ar",
+   "descripcion": "Consultora cloud y DevOps de San Juan: arquitecturas en AWS, Azure y GCP, automatización, seguridad y gestión de proyectos.",
+   "vertical": "infraestructura",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "cloud",
+    "azure",
+    "datos"
+   ],
+   "contacto": {
+    "email": "info@clouding.com.ar",
+    "telefono": "+54 9 264 661 0606"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "stack": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    },
+    {
+     "campo": "stack",
+     "url": "https://www.clouding.com.ar/",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "fuente_alta": "referido",
+   "notas_internas": "Alta 2026-12-10: llegó referida —Rodrigo, su dueño, contactó a Juanma para sumar la empresa—. Radicación en el sitio: «Innovation from San Juan to the world», «Team based in San Juan, Argentina» y la oficina central en Av. José Ignacio de la Roza Oeste 123, San Juan (no se publica la calle: sólo ciudad y provincia, como el resto de las fichas con domicilio). Contacto: info@clouding.com.ar y +54 9 264 661 0606. Servicios: AWS, Azure, GCP, Data & Analytics, RPA, Infrastructure as Code (Terraform, Ansible), DevOps y CI/CD, Cloud Security y PMO as a Service; declara 50+ proyectos y 15+ ingenieros certificados. | SIN PANEL DE PERSONAS: Eze nombra a Rodrigo como dueño, pero el sitio no publica equipo y no hay perfil que lo vincule a Clouding —el «Rodrigo G.» de LinkedIn que aparece en la búsqueda trabaja en Dept y es de Quilmes—. El panel se llena cuando la empresa o él lo confirmen; no se inventa. | El sitio está en inglés y no publica CUIT ni razón social: queda como `Clouding`, sin `razon_social`.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-10"
   }
  ],
  "instituciones": [
@@ -11318,6 +11807,43 @@
      "empresa": "coradir"
     }
    ]
+  },
+  {
+   "nombre": "Mendoza Game Hub",
+   "tipo": "ecosistema",
+   "web": "",
+   "detalle": "Primer clúster de videojuegos del país: nuclea estudios, instituciones y profesionales del sector y articula con la Agencia de Innovación de Mendoza.",
+   "vinculos": [
+    {
+     "tipo": "socia",
+     "empresa": "boby-studios",
+     "desde": 2024
+    },
+    {
+     "tipo": "socia",
+     "empresa": "el-zorro-azul",
+     "desde": 2024
+    },
+    {
+     "tipo": "socia",
+     "empresa": "scubalight-studios",
+     "desde": 2024
+    },
+    {
+     "tipo": "socia",
+     "empresa": "xowen-studio",
+     "desde": 2024
+    },
+    {
+     "tipo": "dirige",
+     "persona": "debora-agostino",
+     "rol": "Presidenta del Clúster de Videojuegos de Mendoza"
+    }
+   ],
+   "fuente": {
+    "nombre": "Los Andes",
+    "url": "https://www.losandes.com.ar/sociedad/videojuegos-mendoza-da-un-salto-la-industria-presento-su-cluster-y-se-consolida-como-polo-desarrollo-n5973379"
+   }
   }
  ]
 }

@@ -36,7 +36,7 @@ RUBROS = {
     "software": ("Software", ["software a medida", "software factory", "desarrollo de software", "software development", "IT services"]),
     "saas": ("SaaS", ["software as a service", "suscripción", "suscripcion", "nube"]),
     "datos": ("Datos", ["data", "analytics", "business intelligence", "BI", "big data", "data science", "inteligencia artificial", "AI"]),
-    "infraestructura": ("Infraestructura", ["infrastructure", "ISP", "datacenter", "hosting", "cloud", "redes", "conectividad"]),
+    "infraestructura": ("Infraestructura", ["infrastructure", "IaaS", "infrastructure as a service", "ISP", "datacenter", "hosting", "cloud", "redes", "conectividad"]),
     "seguridad": ("Seguridad", ["security", "ciberseguridad", "cybersecurity"]),
     "fintech": ("Fintech", ["pagos", "payments", "banca digital", "financial technology"]),
     "agro": ("Agro", ["agtech", "agritech", "agricultura", "agriculture", "agrifood", "agroindustria", "agricultura de precisión", "wine tech", "viticultura", "vino", "enoturismo"]),
@@ -100,14 +100,14 @@ STACK = {
     "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
     "datos": "Datos", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
     "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
-    "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "govtech": "GovTech",
+    "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "godot": "Godot", "govtech": "GovTech",
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
     "iot": "IoT", "isp": "ISP", "java": "Java", "low-code": "Low-code", "machine-learning": "Machine learning",
     "microsoft": "Microsoft", "mikrotik": "MikroTik", "mobile": "Mobile", "odoo": "Odoo",
     "oil-gas": "Oil & gas", "postgresql": "PostgreSQL", "power-platform": "Power Platform", "qr": "QR", "react": "React",
     "redis": "Redis", "redes": "Redes", "robotica": "Robótica", "saas": "SaaS", "sap": "SAP", "seguridad-electronica": "Seguridad electrónica",
     "satelital": "Internet satelital", "wifi": "WiFi", "sdn": "Redes SDN",
-    "sensores": "Sensores", "totvs": "TOTVS", "vr": "Realidad virtual",
+    "sensores": "Sensores", "totvs": "TOTVS", "unity": "Unity", "vr": "Realidad virtual",
 }
 
 # Node.js se muestra como «Node.js» y no como «Node»: en un directorio el nombre solo no dice
@@ -116,8 +116,8 @@ STACK["nodejs"] = "Node.js"
 
 # En la página de empresa el stack se parte en dos: plataformas, lenguajes y productos concretos
 # ("Tecnologías") y todo lo demás ("Capacidades y sectores"). Cada slug de acá tiene que existir en STACK.
-TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
-               "postgresql", "power-platform", "react", "redis", "sap", "totvs", "cloud", "api", "firmware"}
+TECNOLOGIAS = {"azure", "blockchain", "dotnet", "genexus", "godot", "java", "low-code", "microsoft", "mikrotik", "nodejs", "odoo",
+               "postgresql", "power-platform", "react", "redis", "sap", "totvs", "unity", "cloud", "api", "firmware"}
 if TECNOLOGIAS - STACK.keys():
     raise SystemExit(f"TECNOLOGIAS con slugs que no están en STACK: {sorted(TECNOLOGIAS - STACK.keys())}")
 
@@ -564,6 +564,10 @@ def validar_vinculos(data: dict) -> list[str]:
                     errores.append(f"{donde}: {campo} del vínculo {clave} tiene que ser un año")
             if isinstance(v.get("desde"), int) and isinstance(v.get("hasta"), int) and v["desde"] > v["hasta"]:
                 errores.append(f"{donde}: el vínculo {clave} termina antes de empezar")
+        # La fuente de una institución sin sitio propio: sin nombre y URL no se publica el pie.
+        fuente = i.get("fuente") or {}
+        if fuente and (not (fuente.get("url") or "").startswith("http") or not (fuente.get("nombre") or "").strip()):
+            errores.append(f"institución {i.get('nombre')!r}: la fuente necesita nombre y URL")
     return errores
 
 
@@ -669,6 +673,9 @@ ICONO = {
                '<path d="m8.4 10.7 7.2-3.4M8.4 13.3l7.2 3.4"/>'),
 }
 ESTADO_ICONO = {"verificada": ICONO["check"], "declarada": ICONO["declarada"], "inferida": ICONO["inferida"]}
+
+# Ícono de «sale del sitio» para el pie de las tarjetas de institución (con web o con fuente).
+IR = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
 
 # Un logro se publica con tipo y fuente: el tipo elige ícono y etiqueta, la fuente es la prueba.
 TIPOS_LOGRO = {
@@ -1777,17 +1784,22 @@ def institucion(i: dict) -> str:
     """Tarjeta de institución: la misma .ficha de las empresas, sin placa (no hay logos de instituciones).
 
     Con web, el nombre es el único enlace y su ::after estira el clic a toda la tarjeta, como en el
-    directorio; el dominio va al pie. Sin web no hay enlace ni pie, y la tarjeta no reacciona al hover.
+    directorio; el dominio va al pie. Sin web pero con **fuente**, la tarjeta se comporta igual —el destino
+    es la nota que la sostiene— y el pie dice de dónde sale en lugar del dominio: la institución no tiene
+    sitio propio, pero el lector tiene que poder verificar el dato con el mismo gesto que en las demás.
+    Sin web ni fuente, la tarjeta no reacciona al hover.
     """
-    if not i.get("web"):
+    fuente = i.get("fuente") or {}
+    destino = i.get("web") or fuente.get("url")
+    if not destino:
         return (f'<li class="ficha ficha--estatica"><div class="ficha-cuerpo"><h3 class="ficha-nombre">{e(i["nombre"])}</h3>'
                 f'<p class="ficha-desc">{e(i["detalle"])}</p></div></li>')
-    ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
+    pie_txt = dominio(i["web"]) if i.get("web") else f'Fuente: {fuente.get("nombre") or dominio(destino)}'
     return (f'<li class="ficha"><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
-            f'<a class="ficha-enlace" href="{e(url_con_ref(i["web"]))}"{ATRIBUTOS_EXTERNO}>'
+            f'<a class="ficha-enlace" href="{e(url_con_ref(destino))}"{ATRIBUTOS_EXTERNO}>'
             f'{e(i["nombre"])}{VO}</a></h3>'
             f'<p class="ficha-desc">{e(i["detalle"])}</p></div>'
-            f'<div class="ficha-pie"><span class="dominio">{e(dominio(i["web"]))}</span>{ir}</div></li>')
+            f'<div class="ficha-pie"><span class="dominio">{e(pie_txt)}</span>{IR}</div></li>')
 
 
 def pagina_ecosistema(data: dict, base: str) -> str:
