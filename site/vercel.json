@@ -4,6 +4,11 @@
       "source": "/mapa.html",
       "destination": "/mapa-empresas-tech-cuyo.html",
       "statusCode": 301
+    },
+    {
+      "source": "/archivo.html",
+      "destination": "/archivo-empresas-tech-cuyo.html",
+      "statusCode": 301
     }
   ]
 }

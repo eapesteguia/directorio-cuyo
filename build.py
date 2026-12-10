@@ -130,6 +130,7 @@ CONFIANZA_CAMPOS = {
     "tamano": "Tamaño", "radicada_en": "Oficina en el PIC",
     "adquirida_por": "Empresa adquirente", "adquirida_en": "Año de la adquisición",
     "origen": "Origen en Cuyo",
+    "cierre": "Cierre",
     "logros": "Reconocimientos",
     "personas": "Personas", "videos": "Video", "linkedin": "LinkedIn de la empresa",
 }
@@ -140,6 +141,16 @@ ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 # la etiqueta de provincia por «Nacida en <provincia>» y suma una línea al panel
 # de confianza. Sin este campo la provincia se sigue leyendo como sede actual.
 ORIGEN_MOTIVOS = {"fundador", "prensa", "padron"}
+
+# Motivos de cierre de una ficha histórica. Cerrado, igual que los rubros: el build frena si
+# aparece uno que no está acá, para que la ficha no muestre un motivo inventado.
+CIERRES = {
+    "cerro": "Cerró sus operaciones",
+    "absorbida": "Fue absorbida por otra empresa",
+    "sin_actividad": "Dejó de operar",
+}
+# Rótulo corto para contar el archivo por motivo («absorbida: 1»), no para la ficha.
+CIERRES_CORTO = {"cerro": "cerró", "absorbida": "absorbida", "sin_actividad": "sin actividad"}
 
 # Vínculos entre una organización del ecosistema y una empresa o una persona del directorio.
 # Es el dato que sostiene el mapa: sin tipo cerrado, cada relación es una frase suelta en `detalle`.
@@ -174,6 +185,10 @@ SITIO_URL = "https://techcuyo.ar"
 # nav, el canonical, el JSON-LD, el sitemap y `llms.txt`: un slug escrito a mano en seis lugares es
 # un enlace muerto esperando. Antes era `mapa.html`; `REDIRECTS` conserva la URL vieja.
 PAGINA_MAPA = "mapa-empresas-tech-cuyo.html"
+
+# El archivo se llama como se busca, igual que el mapa: tipo de página + sujeto + lugar. El
+# nombre corto `archivo.html` queda como 301 en vercel.json para los enlaces ya compartidos.
+PAGINA_ARCHIVO = "archivo-empresas-tech-cuyo.html"
 
 # Google Analytics 4, cargado directo con gtag.js. Excepción documentada a la regla 4 (cero recursos
 # externos): es la única dependencia remota del sitio, decidida para medir audiencia.
@@ -334,6 +349,11 @@ LOGOS: dict[str, dict] = {}
 AMIGOS: list[dict] = []
 MAX_AMIGOS = 6
 
+# El archivo solo existe cuando hay fichas históricas: el enlace del pie se emite desde main()
+# y nunca se publica una página vacía.
+HAY_ARCHIVO = False
+CH_ARCHIVO = ""
+
 
 # Ancho óptico de los logos en la tarjeta: misma área de tinta para todos, no misma altura.
 # Con la misma altura, un wordmark 11:1 queda como una línea y un isotipo cuadrado, como un bloque.
@@ -468,6 +488,47 @@ def validar(empresas: list[dict]) -> list[str]:
     return errores
 
 
+def validar_historica(empresas: list[dict]) -> list[str]:
+    """Una ficha histórica se publica igual que las demás, pero con el cierre probado.
+
+    Sin año, motivo y fuente no hay ficha: «dejó de operar» es un dato, no una impresión.
+    Web no es obligatorio justamente porque la empresa puede haber apagado su sitio.
+    """
+    errores, slugs = [], set()
+    for x in empresas:
+        if x.get("estado") != "historica":
+            continue
+        for campo in ("nombre", "provincia", "ciudad", "vertical", "tipo_oferta", "descripcion", "ultima_revision"):
+            if not x.get(campo):
+                errores.append(f"{x.get('slug','?')} (histórica): falta {campo}")
+        if x.get("slug") in slugs:
+            errores.append(f"{x.get('slug')} (histórica): slug duplicado")
+        slugs.add(x.get("slug"))
+        if x.get("descripcion") and len(x["descripcion"]) > MAX_DESC:
+            errores.append(f"{x.get('slug')} (histórica): descripcion {len(x['descripcion'])}>{MAX_DESC}")
+        if x.get("vertical") and not rubro_de(x["vertical"]):
+            errores.append(f"{x.get('slug')} (histórica): vertical desconocida {x['vertical']}")
+        if x.get("tipo_oferta") and x["tipo_oferta"] not in OFERTAS:
+            errores.append(f"{x.get('slug')} (histórica): tipo_oferta desconocida {x['tipo_oferta']}")
+        for s in x.get("stack") or []:
+            if s not in STACK:
+                errores.append(f"{x.get('slug')} (histórica): stack desconocido {s!r}")
+        cierre = x.get("cierre") or {}
+        if not (isinstance(cierre.get("anio"), int) and 1900 <= cierre["anio"] <= 2100):
+            errores.append(f"{x.get('slug')} (histórica): cierre sin año válido")
+        if cierre.get("motivo") not in CIERRES:
+            errores.append(f"{x.get('slug')} (histórica): motivo de cierre desconocido {cierre.get('motivo')!r} "
+                           f"(usar {', '.join(CIERRES)})")
+        if cierre.get("motivo") == "absorbida" and not x.get("adquirida_por"):
+            errores.append(f"{x.get('slug')} (histórica): absorbida sin adquirida_por")
+        fuente = cierre.get("fuente") or {}
+        if not (fuente.get("url") or "").startswith("http") or not fuente.get("nombre"):
+            errores.append(f"{x.get('slug')} (histórica): el cierre no tiene fuente (nombre + URL)")
+        if x.get("provincia") not in PROVINCIAS:
+            errores.append(f"{x.get('slug')} (histórica): provincia inválida")
+    return errores
+
+
 def validar_vinculos(data: dict) -> list[str]:
     """Los vínculos del ecosistema son datos, no copy: un slug roto o un tipo inventado frena el build."""
     errores: list[str] = []
@@ -583,6 +644,10 @@ ICONO = {
     "tabla": svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
     "filtro": svg('<path d="M4 6h16M7 12h10M10 18h4"/>', grosor=2),
     "adquirida": svg('<path d="M4 21V6a2 2 0 0 1 2-2h5v17M13 21V11h4a2 2 0 0 1 2 2v8M6.5 8h2M6.5 12h2M6.5 16h2"/>', "0 0 24 24", 1.8),
+    # Tumba: la marca del archivo. Lápida con cruz y dos líneas de inscripción; el RIP va en texto,
+    # no dibujado, para que se lea a 12 px.
+    "tumba": svg('<path d="M7 20V10a5 5 0 0 1 10 0v10"/><path d="M4.5 20h15"/>'
+                 '<path d="M10.9 6.2h2.2M12 5.1v2.2"/><path d="M9.3 12.4h5.4M9.3 15.3h5.4"/>'),
     "exporta": svg('<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/>', "0 0 16 16", 1.5),
     "externo": svg('<path d="M6 3h7v7M13 3 4 12"/>', "0 0 16 16", 1.7),
     "telefono": svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
@@ -706,7 +771,12 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
     if any(lg.get("tipo") == "premio" for lg in x.get("logros") or []):
         sello += (f'<span class="sello sello--logros" title="Tiene un reconocimiento: el detalle y la fuente están en la ficha">'
                   f'{ICONO["medalla"]}Reconocida</span>')
-    return f"""          <li class="ficha aparece" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
+    historica = x.get("estado") == "historica"
+    if historica:
+        sello += f'<span class="sello sello--historica">{ICONO["tumba"]}Histórica</span>'
+    clase = "ficha aparece ficha--historica" if historica else "ficha aparece"
+    pie = (f'<span class="dominio">{e(dominio(x["web"]))}</span>' if x.get("web") else "<span></span>")
+    return f"""          <li class="{clase}" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
             {placa(x, root)}
             <div class="ficha-cuerpo">
               <p class="ficha-meta"><span class="rubro">{e(VERTICALES[x['vertical']])}</span><span aria-hidden="true">·</span><span>{e(lugar(x))}</span></p>
@@ -714,7 +784,7 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
               <p class="ficha-desc">{e(x['descripcion'])}</p>
               {stack}
             </div>
-            <div class="ficha-pie"><span class="dominio">{e(dominio(x['web']))}</span>{sello}</div>
+            <div class="ficha-pie">{pie}{sello}</div>
           </li>"""
 
 
@@ -1240,7 +1310,9 @@ def etiquetas_empresa(x: dict, root: str) -> str:
     if x.get("radicada_en") == "PIC":
         etiquetas.append('<li><span class="etiqueta">PIC</span></li>')
     if x.get("adquirida_por"):
-        etiquetas.append(f'<li><span class="etiqueta etiqueta--adquirida">Adquirida por {e(x["adquirida_por"])}</span></li>')
+        absorcion = (x.get("cierre") or {}).get("motivo") == "absorbida"
+        etiquetas.append(f'<li><span class="etiqueta etiqueta--adquirida">'
+                         f'{"Absorbida" if absorcion else "Adquirida"} por {e(x["adquirida_por"])}</span></li>')
     if x.get("exporta") == "si":
         etiquetas.append(f'<li><span class="etiqueta etiqueta--ocre">{ICONO["exporta"]}Exporta</span></li>')
     if any(lg.get("tipo") == "premio" for lg in x.get("logros") or []):
@@ -1255,7 +1327,7 @@ def datos_empresa(x: dict, root: str, por_slug: dict[str, dict] | None = None) -
         ("Rubro", f'<a href="{root}index.html?v={e(x["vertical"])}#directorio">{e(VERTICALES[x["vertical"]])}</a>'),
         ("Tipo de oferta", e(OFERTAS[x["tipo_oferta"]])),
         (("Origen", e(lugar(x))) if x.get("origen")
-         else ("Ubicación", e(lugar(x)))),
+         else (("Última sede" if x.get("estado") == "historica" else "Ubicación"), e(lugar(x)))),
     ]
     def enlace_ficha(slug: str) -> str:
         return f'<a href="{root}empresa/{e(slug)}.html">{e(por_slug[slug]["nombre"])}</a>'
@@ -1271,7 +1343,15 @@ def datos_empresa(x: dict, root: str, por_slug: dict[str, dict] | None = None) -
         filas.append(("Oficina en el PIC", f'<a href="{e(url_con_ref("https://pic.ulp.edu.ar"))}"{ATRIBUTOS_EXTERNO}>Parque de la Industria del Conocimiento</a>'))
     if x.get("adquirida_por"):
         anio = x.get("adquirida_en")
-        filas.append(("Adquirida por", e(x["adquirida_por"]) + (f" ({anio})" if anio else "")))
+        filas.append((("Absorbida por" if (x.get("cierre") or {}).get("motivo") == "absorbida" else "Adquirida por"),
+                      e(x["adquirida_por"]) + (f" ({anio})" if anio else "")))
+    cierre = x.get("cierre") or {}
+    if cierre.get("anio"):
+        detalle = f"{cierre['anio']} · {CIERRES.get(cierre['motivo'], '')}"
+        if (cierre.get("fuente") or {}).get("url"):
+            filas.append(("Cierre", f'<a href="{e(cierre["fuente"]["url"])}"{ATRIBUTOS_EXTERNO}>{e(detalle)}</a>'))
+        else:
+            filas.append(("Cierre", e(detalle)))
     if x.get("exporta") == "si":
         mercados = ", ".join(x.get("mercados") or [])
         filas.append(("Exporta", "Sí" + (f" · {e(mercados)}" if mercados else "")))
@@ -1415,7 +1495,10 @@ def faltante_empresa(x: dict) -> str:
 def contactos_empresa(x: dict) -> str:
     """Cada contacto es una acción: sitio, mailto:, tel: (solo dígitos y + en el href), LinkedIn y formulario."""
     c = x.get("contacto") or {}
-    items = [(ICONO["globo"], "Sitio web", dominio(x["web"]), url_con_ref(x["web"]), True)]
+    items = []
+    if x.get("web"):
+        items.append((ICONO["globo"], "Sitio web" if x.get("estado") != "historica" else "Sitio histórico",
+                      dominio(x["web"]), url_con_ref(x["web"]), True))
     if c.get("email"):
         items.append((ICONO["mail"], "Email", c["email"], "mailto:" + c["email"], False))
     if c.get("telefono"):
@@ -1513,6 +1596,42 @@ def logros_empresa(x: dict) -> str:
             f'<ul class="logros">{"".join(items)}</ul></section>')
 
 
+def frase_cierre(x: dict) -> str:
+    """«Belatrix fue absorbida por Globant en 2019»: frase armada con los datos del cierre."""
+    cierre = x.get("cierre") or {}
+    anio = cierre.get("anio")
+    motivo = cierre.get("motivo")
+    cuando = f" en {anio}" if anio else ""
+    if motivo == "absorbida":
+        quien = x.get("adquirida_por")
+        return f"fue absorbida por {quien}{cuando}" if quien else f"fue absorbida{cuando}"
+    if motivo == "cerro":
+        return f"cerró sus operaciones{cuando}"
+    return f"dejó de operar{cuando}"
+
+
+def aviso_historica(x: dict, root: str) -> str:
+    """Banda de la ficha histórica. Dice qué pasó, desde cuándo y con qué fuente, en una sola lectura."""
+    if x.get("estado") != "historica":
+        return ""
+    cierre = x.get("cierre") or {}
+    fuente = cierre.get("fuente") or {}
+    enlace_fuente = (f'<a href="{e(fuente["url"])}"{ATRIBUTOS_EXTERNO}>{e(fuente.get("nombre", "Fuente"))}</a>'
+                     if fuente.get("url") else "")
+    return f"""<aside class="aviso-historica" role="note">
+      <p class="aviso-historica__titulo">{ICONO["tumba"]}Ficha histórica</p>
+      <p>{e(x['nombre'])} {e(frase_cierre(x))}. La ficha se conserva como registro del ecosistema: los datos son los de su
+      última revisión, {e(fecha_corta(x['ultima_revision']))}, y ya no se actualizan.</p>
+      <p class="aviso-historica__pies">{'Fuente del cierre: ' + enlace_fuente + ' · ' if enlace_fuente else ''}<a href="{root}{PAGINA_ARCHIVO}">Ver todo el archivo</a></p>
+    </aside>"""
+
+
+def nota_contacto_historica(x: dict) -> str:
+    """Sin contacto no se deja el panel vacío: se explica por qué no hay a quién escribir."""
+    return ('La empresa ya no opera, así que no publicamos un canal de contacto. Si tenés un dato del cierre '
+            'o querés corregir la ficha, <a href="mailto:techcuyo@gmail.com">escribinos</a>.')
+
+
 def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     root = "../"
     contacto = x.get("contacto") or {}
@@ -1524,17 +1643,36 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
     # El bloque trae su propio salto: una línea vacía en la f-string regeneraría las 154 fichas por nada.
     logros = logros_empresa(x)
     logros_html = f"\n        {logros}" if logros else ""
+    historica = x.get("estado") == "historica"
 
-    contenido = f"""<div class="ficha-pagina">
+    # La ficha histórica no pide datos ni recomienda vecinas: no hay a quién contactar y no
+    # corresponde ofrecer una empresa muerta al lado de una viva.
+    lista_contactos = contactos_empresa(x)
+    # El panel de contacto es una lista de canales; cuando no hay ninguno es una nota en prosa,
+    # no un `<li>`: `.contactos a` es un grid de 3 columnas y rompería el enlace dentro del texto.
+    panel_contacto = (f'<ul class="contactos">{lista_contactos}</ul>' if lista_contactos
+                      else f'<p class="contacto-nota">{nota_contacto_historica(x)}</p>')
+    faltante = "" if historica else faltante_empresa(x)
+    similares = "" if historica else similares_empresa(x, publicadas, root)
+
+    acciones = ""
+    if not historica and (contacto.get("email") or x.get("web")):
+        acciones = ('<div class="ficha-acciones">'
+                    + (f'<a class="boton" href="{e(url_con_ref(x["web"]))}"{ATRIBUTOS_EXTERNO}>Visitar sitio{ICONO["externo"]}{VO}</a>'
+                       if x.get("web") else "")
+                    + escribir + "</div>")
+
+    contenido = f"""<div class="ficha-pagina{' ficha-pagina--historica' if x.get('estado') == 'historica' else ''}">
   <div class="envoltura">
     <nav class="migas" aria-label="Migas de pan">
       <ol>
-        <li><a href="{root}index.html#directorio">Directorio</a></li>
+        <li><a href="{root}{PAGINA_ARCHIVO if x.get('estado') == 'historica' else 'index.html#directorio'}">{'Archivo' if x.get('estado') == 'historica' else 'Directorio'}</a></li>
         <li><a href="{root}index.html?v={e(x['vertical'])}#directorio">{e(VERTICALES[x['vertical']])}</a></li>
         <li aria-current="page">{e(x['nombre'])}</li>
       </ol>
     </nav>
-    <a class="volver" id="volver" href="{root}index.html#directorio">{ICONO["volver"]}Volver a los resultados</a>
+    <a class="volver" id="volver" href="{root}{PAGINA_ARCHIVO if x.get('estado') == 'historica' else 'index.html#directorio'}">{ICONO["volver"]}{'Volver al archivo' if x.get('estado') == 'historica' else 'Volver a los resultados'}</a>
+{aviso_historica(x, root)}
 
     <header class="ficha-cabecera">
       {placa(x, root, "placa placa--grande", perezoso=False)}
@@ -1543,10 +1681,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
         {razon_html}
         <ul class="etiquetas">{etiquetas_empresa(x, root)}</ul>
       </div>
-      <div class="ficha-acciones">
-        <a class="boton" href="{e(url_con_ref(x['web']))}"{ATRIBUTOS_EXTERNO}>Visitar sitio{ICONO["externo"]}{VO}</a>
-        {escribir}
-      </div>
+      {acciones if acciones else ''}
     </header>
 
     <p class="ficha-lead">{e(x['descripcion'])}</p>
@@ -1557,20 +1692,22 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
         {stack_empresa(x)}
         {personas_empresa(x)}
         {videos_empresa(x)}
-        {faltante_empresa(x)}
+        {faltante if faltante else ''}
       </div>
       <aside class="ficha-lateral" aria-label="Contacto y confianza">
-        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">Contacto</h2><ul class="contactos">{contactos_empresa(x)}</ul></section>
+        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">{'Contacto' if lista_contactos else 'Sobre el cierre'}</h2>{panel_contacto}</section>
         {confianza_empresa(x)}
       </aside>
     </div>
-    {similares_empresa(x, publicadas, root)}
+    {similares}
   </div>
 </div>
 {JS_VIDEO if x.get('videos') else ''}
 {JS_VOLVER}"""
 
     titulo = f"{x['nombre']} — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo"
+    if historica:
+        titulo = f"{x['nombre']} (ficha histórica) — {VERTICALES[x['vertical']]} en {x['provincia']} · Tech Cuyo"
     return render_base(
         base,
         titulo=titulo,
@@ -1580,6 +1717,59 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str) -> str:
         activo="inicio",
         ruta=f"empresa/{x['slug']}.html",
         jsonld=jsonld_ficha(x, titulo),
+    )
+
+
+def pagina_archivo(historicas: list[dict], publicadas: list[dict], base: str) -> str:
+    """El archivo: las empresas que pasaron por el directorio y dejaron de operar.
+
+    No es una lista de descartes —esas no se publican— sino el registro de lo que existió.
+    """
+    root = ""
+    orden = sorted(historicas, key=lambda x: (-((x.get("cierre") or {}).get("anio") or 0), normalizar(x["nombre"])))
+    tarjetas = "\n".join(tarjeta(x, root, i) for i, x in enumerate(orden))
+    cuenta = {k: 0 for k in CIERRES}
+    for x in historicas:
+        m = (x.get("cierre") or {}).get("motivo")
+        if m in cuenta:
+            cuenta[m] += 1
+    detalle = " · ".join(f"{CIERRES_CORTO[k]}: {n}" for k, n in cuenta.items() if n)
+    contenido = f"""<section class="archivo" aria-labelledby="titulo-archivo">
+  <div class="envoltura">
+    <p class="sobretitulo">{ICONO["tumba"]}{len(historicas)} ficha{'s' if len(historicas) != 1 else ''} · archivo del ecosistema</p>
+    <h1 id="titulo-archivo">Archivo</h1>
+    <p class="archivo-bajada">Empresas que tuvieron ficha en el directorio y dejaron de operar. No son descartes: son
+    registro. La ficha se conserva con los datos de su última revisión para que el ecosistema no pierda la memoria de
+    quién estuvo —y quién aprendió qué— y para que un agente que busca una empresa que ya no existe encuentre la
+    respuesta en vez de un 404.</p>
+    <p class="archivo-meta">{e(detalle)} · Las {len(publicadas)} empresas activas están en el
+    <a href="{root}index.html#directorio">directorio</a>.</p>
+    <ul class="fichas" role="list">
+{tarjetas}
+    </ul>
+    <p class="archivo-pie">¿Conocés una empresa de Cuyo que cerró y no está acá? <a href="mailto:techcuyo@gmail.com">Escribinos</a>.</p>
+  </div>
+</section>
+"""
+    titulo = "Empresas de tecnología de Cuyo que cerraron — Archivo · Tech Cuyo"
+    return render_base(
+        base,
+        titulo=titulo,
+        descripcion=f"Archivo del directorio: {len(historicas)} empresas de tecnología de Cuyo que dejaron de operar, con la ficha y la fuente del cierre.",
+        contenido=contenido,
+        root=root,
+        activo="inicio",
+        ruta=PAGINA_ARCHIVO,
+        jsonld=json_ld([{
+            "@type": "CollectionPage",
+            "@id": f"{SITIO_URL}/{PAGINA_ARCHIVO}",
+            "url": f"{SITIO_URL}/{PAGINA_ARCHIVO}",
+            "name": titulo,
+            "inLanguage": "es-AR",
+            "about": "Empresas de tecnología de Cuyo que dejaron de operar",
+            "hasPart": [{"@type": "Organization", "@id": f"{SITIO_URL}/empresa/{x['slug']}.html#organizacion",
+                         "name": x["nombre"]} for x in orden],
+        }]),
     )
 
 
@@ -2122,14 +2312,21 @@ def jsonld_mapa(total: int) -> str:
     }])
 
 
-def sitemap(publicadas: list[dict]) -> str:
-    """El directorio se descubre por Google: sin sitemap, las 31 fichas tardan meses."""
+def sitemap(publicadas: list[dict], historicas: list[dict] | None = None) -> str:
+    """El directorio se descubre por Google: sin sitemap, las 31 fichas tardan meses.
+
+    Las históricas entran: «¿existe X?» es una búsqueda real y la ficha es la única respuesta honesta.
+    """
+    historicas = historicas or []
+    corte = max(x["ultima_revision"] for x in publicadas + historicas)
     urls = [
-        (f"{SITIO_URL}/", max(x["ultima_revision"] for x in publicadas)),
-        (f"{SITIO_URL}/ecosistema.html", max(x["ultima_revision"] for x in publicadas)),
-        (f"{SITIO_URL}/{PAGINA_MAPA}", max(x["ultima_revision"] for x in publicadas)),
+        (f"{SITIO_URL}/", corte),
+        (f"{SITIO_URL}/ecosistema.html", corte),
+        (f"{SITIO_URL}/{PAGINA_MAPA}", corte),
     ]
-    urls += [(f"{SITIO_URL}/empresa/{x['slug']}.html", x["ultima_revision"]) for x in publicadas]
+    if historicas:
+        urls.append((f"{SITIO_URL}/{PAGINA_ARCHIVO}", max((x["ultima_revision"] for x in historicas), default=corte)))
+    urls += [(f"{SITIO_URL}/empresa/{x['slug']}.html", x["ultima_revision"]) for x in publicadas + historicas]
     filas = "\n".join(
         f"  <url><loc>{e(u)}</loc><lastmod>{e(f)}</lastmod></url>" for u, f in urls
     )
@@ -2145,10 +2342,13 @@ def redirects_vercel() -> str:
 
     `/mapa.html` se publicó el 2026-12-08 y puede estar compartido por WhatsApp o LinkedIn: sin el
     salto, ese enlace devolvería 404. Se escribe en cada build porque el build borra `site/`.
+    Igual con `/archivo.html`: la página existe desde el 2026-12-09 con nombre corto y el slug SEO
+    entró el mismo día.
     """
     return json.dumps({
         "redirects": [
             {"source": "/mapa.html", "destination": f"/{PAGINA_MAPA}", "statusCode": 301},
+            {"source": "/archivo.html", "destination": f"/{PAGINA_ARCHIVO}", "statusCode": 301},
         ],
     }, ensure_ascii=False, indent=2) + "\n"
 
@@ -2247,7 +2447,7 @@ def rubros_json(publicadas: list[dict]) -> str:
     return json.dumps({"rubros": filas}, ensure_ascii=False, indent=2) + "\n"
 
 
-def llms_txt(publicadas: list[dict], data: dict) -> str:
+def llms_txt(publicadas: list[dict], data: dict, historicas: list[dict] | None = None) -> str:
     """Mapa del sitio para agentes, en el formato llms.txt.
 
     A propósito **no** lista las fichas una por una: un archivo con las 108
@@ -2256,8 +2456,11 @@ def llms_txt(publicadas: list[dict], data: dict) -> str:
     quiera el dato entra a la ficha (y ahí sí queda el log).
     """
     n = len(publicadas)
+    historicas = historicas or []
     instituciones = data.get("instituciones", [])
     provincias = " · ".join(f"{p} {sum(1 for x in publicadas if x['provincia'] == p)}" for p in PROVINCIAS)
+    linea_archivo = (f"- {len(historicas)} historical profiles: companies that had a profile and no longer\n"
+                     f"  operate, kept as a record with the date and source of closure.\n" if historicas else "")
     return f"""# Tech Cuyo
 
 > Verified directory of technology companies in Mendoza, San Juan and San Luis
@@ -2269,13 +2472,15 @@ def llms_txt(publicadas: list[dict], data: dict) -> str:
 
 - {n} technology companies from the region: what they do, size, stack, city, whether
   they export and whether they are hiring. Coverage: {provincias}.
-- {len(instituciones)} ecosystem organizations: chambers, clusters, tech hubs, public
+{linea_archivo}- {len(instituciones)} ecosystem organizations: chambers, clusters, tech hubs, public
   programs, universities and events.
 
 ## Main pages
 
 - [Directory]({SITIO_URL}/): the full listing, filterable by province, category and
   hiring. Profiles live at `{SITIO_URL}/empresa/<slug>.html`.
+- [Archive]({SITIO_URL}/{PAGINA_ARCHIVO}): companies that no longer operate, with the date
+  and source of each closure. Counted separately from the {n} active companies.
 - [Ecosystem]({SITIO_URL}/ecosistema.html): institutions and programs in the region.
 - [Market map]({SITIO_URL}/{PAGINA_MAPA}): every company by category and province, linked
   to its profile and downloadable as an image.
@@ -2370,7 +2575,6 @@ def organizacion(x: dict) -> dict:
         "@type": "Organization",
         "@id": f"{ficha}#organizacion",
         "name": x["nombre"],
-        "url": url_externa(x["web"]),
         "description": x["descripcion"],
         "address": {
             "@type": "PostalAddress",
@@ -2384,12 +2588,21 @@ def organizacion(x: dict) -> dict:
         )),
     }
     razon = x.get("razon_social")
+    if x.get("web"):
+        nodo["url"] = url_externa(x["web"])
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         nodo["alternateName"] = razon
     if x.get("linkedin"):
         nodo["sameAs"] = [url_externa(x["linkedin"])]
     if x.get("anio_fundacion"):
         nodo["foundingDate"] = str(x["anio_fundacion"])
+    # Ficha histórica: la organización ya no existe, y schema.org tiene el campo para decirlo.
+    # Sin `dissolutionDate` el JSON-LD afirmaría que la empresa sigue activa.
+    if x.get("estado") == "historica":
+        cierre = x.get("cierre") or {}
+        if cierre.get("anio"):
+            nodo["dissolutionDate"] = str(cierre["anio"])
+        nodo["description"] = f"{x['descripcion']} (Empresa histórica: {frase_cierre(x)}.)"
     return nodo
 
 
@@ -2484,7 +2697,8 @@ def jsonld_ecosistema(data: dict) -> str:
     }])
 
 
-def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[dict]) -> list[str]:
+def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[dict],
+                     historicas: list[dict] | None = None) -> list[str]:
     """Un JSON-LD que no parsea o que dice algo distinto de la página es peor que no tenerlo:
     Google lo trata como dato estructurado inconsistente. La validación vive en el build (regla 3)."""
     errores = []
@@ -2496,7 +2710,7 @@ def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[di
             raise ValueError(f"{len(bloques)} bloques JSON-LD (se esperaba 1)")
         return {n["@type"]: n for n in json.loads(bloques[0])["@graph"]}
 
-    for x in publicadas:
+    for x in publicadas + (historicas or []):
         archivo = sitio / "empresa" / f"{x['slug']}.html"
         try:
             n = nodos(archivo)
@@ -2506,8 +2720,13 @@ def comprobar_jsonld(sitio: Path, publicadas: list[dict], instituciones: list[di
         if set(n) != {"Organization", "BreadcrumbList", "WebPage"}:
             errores.append(f"{x['slug']}: nodos {sorted(n)}")
             continue
-        if n["Organization"]["url"] != url_externa(x["web"]):
+        if x.get("web") and n["Organization"].get("url") != url_externa(x["web"]):
             errores.append(f"{x['slug']}: Organization.url no es el sitio de la empresa")
+        if x.get("estado") == "historica":
+            if n["Organization"].get("dissolutionDate") != str((x.get("cierre") or {}).get("anio")):
+                errores.append(f"{x['slug']}: histórica sin dissolutionDate correcta")
+        elif "dissolutionDate" in n["Organization"]:
+            errores.append(f"{x['slug']}: dissolve una empresa que sigue publicada")
         if n["WebPage"]["dateModified"] != x["ultima_revision"]:
             errores.append(f"{x['slug']}: dateModified ≠ ultima_revision")
         if len(n["BreadcrumbList"]["itemListElement"]) != 3:
@@ -2585,6 +2804,7 @@ def render_base(
         .replace("__NAV_INICIO__", ' aria-current="true"' if activo == "inicio" else "")
         .replace("__NAV_ECO__", ' aria-current="page"' if activo == "eco" else "")
         .replace("__NAV_MAPA__", ' aria-current="page"' if activo == "mapa" else "")
+        .replace("__NAV_ARCHIVO__", f'<li><a href="{root}{PAGINA_ARCHIVO}"{CH_ARCHIVO}>Archivo</a></li>' if HAY_ARCHIVO else "")
     )
 
 
@@ -2615,15 +2835,19 @@ def validar_personas_compartidas(data: dict) -> list[str]:
 
 
 def main() -> int:
-    global LOGOS, AMIGOS
+    global LOGOS, AMIGOS, HAY_ARCHIVO
     data = cargar()
     LOGOS = cargar_logos()
     AMIGOS = cargar_sitios_amigos()
     todas = data["empresas"]
     publicadas = [x for x in todas if x.get("estado") == "publicada"]
     publicadas.sort(key=lambda x: (PROVINCIAS.index(x["provincia"]), x["nombre"]))
+    historicas = [x for x in todas if x.get("estado") == "historica"]
+    historicas.sort(key=lambda x: (-((x.get("cierre") or {}).get("anio") or 0), x["nombre"]))
+    HAY_ARCHIVO = bool(historicas)
 
-    errores = validar(todas) + validar_vinculos(data) + validar_personas_compartidas(data)
+    errores = (validar(todas) + validar_historica(todas) + validar_vinculos(data)
+               + validar_personas_compartidas(data))
     if errores:
         print("ERRORES DE VALIDACIÓN:")
         for err in errores:
@@ -2644,14 +2868,16 @@ def main() -> int:
     (SITIO / "index.html").write_text(pagina_index(publicadas, data, base), encoding="utf-8")
     (SITIO / "ecosistema.html").write_text(pagina_ecosistema(data, base), encoding="utf-8")
     (SITIO / PAGINA_MAPA).write_text(pagina_mapa(publicadas, base), encoding="utf-8")
-    for x in publicadas:
+    for x in publicadas + historicas:
         (SITIO / "empresa" / f"{x['slug']}.html").write_text(pagina_ficha(x, publicadas, base), encoding="utf-8")
+    if historicas:
+        (SITIO / PAGINA_ARCHIVO).write_text(pagina_archivo(historicas, publicadas, base), encoding="utf-8")
 
     (SITIO / "404.html").write_text(pagina_404(base, len(publicadas)), encoding="utf-8")
-    (SITIO / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
+    (SITIO / "sitemap.xml").write_text(sitemap(publicadas, historicas), encoding="utf-8")
     (SITIO / "robots.txt").write_text(robots(publicadas), encoding="utf-8")
     (SITIO / "vercel.json").write_text(redirects_vercel(), encoding="utf-8")
-    (SITIO / "llms.txt").write_text(llms_txt(publicadas, data), encoding="utf-8")
+    (SITIO / "llms.txt").write_text(llms_txt(publicadas, data, historicas), encoding="utf-8")
     (SITIO / "rubros.json").write_text(rubros_json(publicadas), encoding="utf-8")
 
     pendientes, json_crudo = [], []
@@ -2670,7 +2896,7 @@ def main() -> int:
         print("ERROR: JSON embebido con '<' sin escapar en:", ", ".join(json_crudo))
         return 1
 
-    errores_ld = comprobar_jsonld(SITIO, publicadas, data.get("instituciones") or [])
+    errores_ld = comprobar_jsonld(SITIO, publicadas, data.get("instituciones") or [], historicas)
     if errores_ld:
         print("ERROR: JSON-LD inconsistente con la página:")
         for err in errores_ld:
@@ -2686,7 +2912,7 @@ def main() -> int:
 
     borradores = [x for x in todas if x.get("estado") == "borrador"]
     archivadas = [x for x in todas if x.get("estado") == "archivada"]
-    print(f"OK · {len(publicadas)} fichas publicadas · {len(borradores)} en borrador · {len(archivadas)} archivadas")
+    print(f"OK · {len(publicadas)} fichas publicadas · {len(historicas)} históricas · {len(borradores)} en borrador · {len(archivadas)} archivadas")
     for p in PROVINCIAS:
         print(f"   {p}: {sum(1 for x in publicadas if x['provincia'] == p)}")
     print(f"   exportan: {sum(1 for x in publicadas if x.get('exporta') == 'si')}")
@@ -2696,7 +2922,8 @@ def main() -> int:
     print(f"   sitios amigos: {len(AMIGOS)}")
     print(f"   JSON-LD: {len(publicadas)} fichas + índice + ecosistema verificados")
     print(f"   mapa: {len(publicadas)} empresas enlazadas en las dos vistas, verificado")
-    print(f"   páginas: {len(publicadas) + 4} html (incluye mapa y 404) + sitemap + robots")
+    print(f"   páginas: {len(publicadas) + 4 + len(historicas) + (1 if historicas else 0)} html (incluye mapa, 404"
+          f"{', archivo' if historicas else ''}) + sitemap + robots")
     print(f"   salida: {SITIO}")
     return 0
 

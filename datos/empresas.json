@@ -723,7 +723,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Auplit y Flitmo son marcas de GAJO S.A.S. (política de privacidad de Auplit + pie de Flitmo): una sola ficha. Premios Sadosky 2024: Startup del Año. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Start Up del Año (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Auplit y Flitmo son marcas de GAJO S.A.S. (política de privacidad de Auplit + pie de Flitmo): una sola ficha. Premios Sadosky 2024: Startup del Año. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Start Up del Año (2024, ITSitio). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "personas": [
     {
      "nombre": "Jorge Aguilera",
@@ -939,7 +939,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "camara",
-   "notas_internas": "Ubicación con respaldo débil (registrado el 2026-11-30): su sitio no publica dirección en ninguna página y LinkedIn declara la sede en Acassuso, Buenos Aires. Lo que la ata a San Luis es la membresía de CISTIC y una nota propia de 2018 («En San Luis, hay equipo», beclevercorp.com/novedades). Se deja publicada como presencia comercial en Cuyo, pero si el criterio es sede principal, corresponde archivarla. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2021 en Compromiso con la Calidad (2021, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Ubicación con respaldo débil (registrado el 2026-11-30): su sitio no publica dirección en ninguna página y LinkedIn declara la sede en Acassuso, Buenos Aires. Lo que la ata a San Luis es la membresía de CISTIC y una nota propia de 2018 («En San Luis, hay equipo», beclevercorp.com/novedades). Se deja publicada como presencia comercial en Cuyo, pero si el criterio es sede principal, corresponde archivarla. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2021 en Compromiso con la Calidad (2021, ITSitio). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "logros": [
     {
      "tipo": "premio",
@@ -959,13 +959,10 @@
    "provincia": "Mendoza",
    "ciudad": "Mendoza",
    "web": "",
-   "descripcion": "Fábrica de software mendocina fundada en 2002; Globant la compró en 2019 y la integró a su operación.",
+   "descripcion": "Fábrica de software fundada en 2002 con sede en Mendoza y oficinas en Lima y Boston; Globant la absorbió en 2019.",
    "vertical": "software",
    "tipo_oferta": "servicios",
-   "exporta": "si",
-   "mercados": [
-    "EE. UU."
-   ],
+   "exporta": "sin dato",
    "adquirida_por": "Globant",
    "adquirida_en": 2019,
    "contacto": {},
@@ -973,8 +970,7 @@
     "descripcion": "verificada",
     "adquirida_por": "verificada",
     "adquirida_en": "verificada",
-    "exporta": "inferida",
-    "mercados": "inferida"
+    "cierre": "verificada"
    },
    "fuentes": [
     {
@@ -993,16 +989,24 @@
      "fecha": "2026-12-01"
     },
     {
-     "campo": "exporta",
-     "url": "https://www.mdzol.com/dinero/2023/5/18/luis-robbio-no-todos-deben-ser-programadores-pero-si-saber-algo-de-computacion-345406.html",
-     "fecha": "2026-12-01"
+     "campo": "cierre",
+     "url": "https://stayrelevant.globant.com/es/culture/great-new-things/globant-adquiere-belatrix/",
+     "fecha": "2026-12-09"
     }
    ],
-   "estado": "archivada",
-   "ultima_revision": "2026-12-01",
+   "estado": "historica",
+   "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-01 y archivada en el mismo acto: no se publica ficha porque **la reemplaza Globant (Mendoza)**, que ocupa el mismo domicilio (Gutiérrez 50) y la misma operación desde la integración de 2019. Se conserva el registro para no volver a cargarla en un barrido y para el caso «nacida en Cuyo y adquirida». Fundada en 2002 por Luis Robbio, la primera de Mendoza en exportar servicios de software; al momento de la compra tenía ~1.200 personas y sucursal en Silicon Valley, y la operación se anunció en agosto de 2019 por USD 65 M. `web` vacío a propósito: belatrix.com responde hoy con un challenge de Cloudflare («Just a moment…») y no hay contenido verificable; el sitio del comprador es globant.com.",
-   "adquirida_por_slug": "globant"
+   "notas_internas": "Alta 2026-12-01 y archivada en el mismo acto: no se publica ficha porque **la reemplaza Globant (Mendoza)**, que ocupa el mismo domicilio (Gutiérrez 50) y la misma operación desde la integración de 2019. Se conserva el registro para no volver a cargarla en un barrido y para el caso «nacida en Cuyo y adquirida». Fundada en 2002 por Luis Robbio, la primera de Mendoza en exportar servicios de software; al momento de la compra tenía ~1.200 personas y sucursal en Silicon Valley, y la operación se anunció en agosto de 2019 por USD 65 M. `web` vacío a propósito: belatrix.com responde hoy con un challenge de Cloudflare («Just a moment…») y no hay contenido verificable; el sitio del comprador es globant.com. | Tanda histórica 2026-12-09: pasa de `archivada` a `historica` como primer caso del estado nuevo. Cierre: absorbida por Globant en 2019 (Globant blog, 16/08/2019). Los dominios belatrixsoft.com y belatrix.com.ar ya no resuelven (chequeo del 2026-12-09), así que la ficha va sin `web` y el build lo permite sólo en estado histórico. La operación de Globant en Mendoza sigue (ver ficha `globant`), que es la razón por la que `adquirida_por` no alcanza para cerrar una ficha: acá el cierre es de la marca.",
+   "adquirida_por_slug": "globant",
+   "cierre": {
+    "anio": 2019,
+    "motivo": "absorbida",
+    "fuente": {
+     "nombre": "Globant, «Globant adquiere Belatrix Software» (16/08/2019)",
+     "url": "https://stayrelevant.globant.com/es/culture/great-new-things/globant-adquiere-belatrix/"
+    }
+   }
   },
   {
    "slug": "bigmedia",
@@ -1327,7 +1331,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "camara",
-   "notas_internas": "La home declara «Ciudad de Mendoza». El mail está ofuscado en el HTML ([email protected]): se pide por el sitio. Servicio educativo, no fábrica de software. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Innovación en la Formación de Talento (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "La home declara «Ciudad de Mendoza». El mail está ofuscado en el HTML ([email protected]): se pide por el sitio. Servicio educativo, no fábrica de software. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Innovación en la Formación de Talento (2024, ITSitio). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "logros": [
     {
      "tipo": "premio",
@@ -1389,7 +1393,7 @@
      }
     }
    ],
-   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2026 en Empresa Start Up del Año (2026, Los Andes). Revisión a mano pendiente en el frontend (verificación doble)."
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2026 en Empresa Start Up del Año (2026, Los Andes). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`."
   },
   {
    "tipo_entidad": "empresa",
@@ -3464,7 +3468,7 @@
      }
     }
    ],
-   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Scale Up del Año e Innovación Transformadora (2024, ITSitio). Revisión a mano pendiente en el frontend (verificación doble)."
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Finalista de los Premios Sadosky 2024 en Scale Up del Año e Innovación Transformadora (2024, ITSitio). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`."
   },
   {
    "slug": "intersat",
@@ -3721,7 +3725,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Diario Huarpe y del Sur Diario: app sanjuanina. LinkedIn «Kahuapp»: fundada en 2023, San Juan. Producto: KahuApp + KahuTag + Kahu Partners. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por HIT Endeavor 2026 para representar a San Juan (2026, Con la Gente). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-03 por recomendación de Facu Schiavi (@Facu_Schiavi) en X. Diario Huarpe y del Sur Diario: app sanjuanina. LinkedIn «Kahuapp»: fundada en 2023, San Juan. Producto: KahuApp + KahuTag + Kahu Partners. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por HIT Endeavor 2026 para representar a San Juan (2026, Con la Gente). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "personas": [
     {
      "nombre": "Juan Ignacio Olivares Chicahuala",
@@ -4045,7 +4049,7 @@
      }
     }
    ],
-   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Logística e Industria 4.0 (2026, Gobierno de Mendoza). Revisión a mano pendiente en el frontend (verificación doble)."
+   "notas_internas": " Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Logística e Industria 4.0 (2026, Gobierno de Mendoza). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`."
   },
   {
    "slug": "mercado-san-juan",
@@ -7348,7 +7352,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "referido",
-   "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. Editorial virtual que convierte colegios K-12 en escuelas de educación técnica: programación web, modelado 3D, edición multimedia y robótica, con plataforma 24/7, capacitación docente y panel para familias. Colegios en Ecuador, Argentina, México, Guatemala y Perú (declarado en el sitio) → `exporta: si`, mercados LATAM. Fundada en 2021 (JSON-LD del sitio y LinkedIn); LinkedIn declara 2 empleados. Su home muestra el apoyo de Start-Up Chile (BIG4) y CORFO, Endeavor, San Juan Lab y el MIT TR35 LatAm —no se cargan como campos porque el modelo de ficha no tiene «aceleradoras»—. El CECI trae contacto@vinciu.com y el 264 672-3180; se publica sólo hola@vinciu.com, que es el que está en su sitio. Logo: wordmark SVG inline del encabezado (`app-logo`, currentColor), extraído y fijado en blanco, con placa oscura. Personas: **Francisco Domínguez**, fundador y CEO (el JSON-LD del sitio lo declara `founder` y su LinkedIn dice «CEO & Founder at VinciU»). **Cristian Lucero** va como COO —cargo que declara el LinkedIn de la empresa— y sin sello: La Nación (20/06/2022) cuenta que se sumó como socio junto a Franco Terenti, no como fundador. Los otros dos fundadores que menciona esa nota no están nombrados: no se completan por deducción. **Franco Terenti** entra el 2026-12-07 como **ex cofundador**: su sitio declara «VinciU 2019-2024, CTO & Co-Founder», y va con `desde`/`hasta`, al final del panel y con el estado «Ya no está» —criterio de Eze: la ficha mapea personas y vínculos, no sólo la plantilla actual—. Los años son los que declara su sitio; LinkedIn dice CTO desde 2021 y la nota de La Nación lo cuenta como socio que se sumó, así que la relación es de cofundador con período, no de cargo vigente. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por Start-Up Chile (2022, EcoCuyo). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-07 a pedido de Eze, que la encontró en el mapeo del CECI. Editorial virtual que convierte colegios K-12 en escuelas de educación técnica: programación web, modelado 3D, edición multimedia y robótica, con plataforma 24/7, capacitación docente y panel para familias. Colegios en Ecuador, Argentina, México, Guatemala y Perú (declarado en el sitio) → `exporta: si`, mercados LATAM. Fundada en 2021 (JSON-LD del sitio y LinkedIn); LinkedIn declara 2 empleados. Su home muestra el apoyo de Start-Up Chile (BIG4) y CORFO, Endeavor, San Juan Lab y el MIT TR35 LatAm —no se cargan como campos porque el modelo de ficha no tiene «aceleradoras»—. El CECI trae contacto@vinciu.com y el 264 672-3180; se publica sólo hola@vinciu.com, que es el que está en su sitio. Logo: wordmark SVG inline del encabezado (`app-logo`, currentColor), extraído y fijado en blanco, con placa oscura. Personas: **Francisco Domínguez**, fundador y CEO (el JSON-LD del sitio lo declara `founder` y su LinkedIn dice «CEO & Founder at VinciU»). **Cristian Lucero** va como COO —cargo que declara el LinkedIn de la empresa— y sin sello: La Nación (20/06/2022) cuenta que se sumó como socio junto a Franco Terenti, no como fundador. Los otros dos fundadores que menciona esa nota no están nombrados: no se completan por deducción. **Franco Terenti** entra el 2026-12-07 como **ex cofundador**: su sitio declara «VinciU 2019-2024, CTO & Co-Founder», y va con `desde`/`hasta`, al final del panel y con el estado «Ya no está» —criterio de Eze: la ficha mapea personas y vínculos, no sólo la plantilla actual—. Los años son los que declara su sitio; LinkedIn dice CTO desde 2021 y la nota de La Nación lo cuenta como socio que se sumó, así que la relación es de cofundador con período, no de cargo vigente. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Seleccionada por Start-Up Chile (2022, EcoCuyo). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "personas": [
     {
      "nombre": "Francisco Domínguez",
@@ -8031,7 +8035,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda. Rubro: `construccion` (antes `contech`), por pedido de Eze del 2026-12-08: el rubro se nombra como el sector —construcción— y no con el anglicismo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en Emprende U 2026, categoría Universitarios (2026, Cámara de Diputados de Mendoza). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08. Ecocuyo (19/08/2026): «Emanuel Ricaldi y Sebastián Zaragoza son los creadores de Escala ConTech»; Ricaldi estudia Ingeniería Industrial en la Universidad de Mendoza. El sitio declara incubación en la Incubadora UNCuyo y declaración de interés provincial. Rubro `contech` abierto en esta tanda. Rubro: `construccion` (antes `contech`), por pedido de Eze del 2026-12-08: el rubro se nombra como el sector —construcción— y no con el anglicismo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en Emprende U 2026, categoría Universitarios (2026, Cámara de Diputados de Mendoza). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "linkedin": "linkedin.com/company/escala-contech",
    "logros": [
     {
@@ -8296,7 +8300,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08, corregida el mismo día. El panel de personas sale de la sección «Quiénes somos» del sitio: «Somos cuatro ingenieros de la Patagonia… Empezamos Sentinel en la universidad», con cargo y LinkedIn de cada uno (Lautaro Silva CEO, Franco Riquero CDO, Alexis Ramundo CTO, Martín Toledano CFO). Rubro: `cleantech` por criterio de Eze —el negocio es el ambiente y la prevención, no el hardware que lo mide—; `iot` quedó como sinónimo secundario y los perfiles se verificaron contra el headline antes de enlazarlos. LinkedIn de la empresa: linkedin.com/company/sentinel-technologies-1a7a87362 (1-10 empleados, fundada 2025). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador de los Premios Sadosky 2025 en Innovación Transformadora (2025, Inversor Latam); Finalista de los Premios Verdes 2026 en Green Tech (2026, Premios Verdes). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08, corregida el mismo día. El panel de personas sale de la sección «Quiénes somos» del sitio: «Somos cuatro ingenieros de la Patagonia… Empezamos Sentinel en la universidad», con cargo y LinkedIn de cada uno (Lautaro Silva CEO, Franco Riquero CDO, Alexis Ramundo CTO, Martín Toledano CFO). Rubro: `cleantech` por criterio de Eze —el negocio es el ambiente y la prevención, no el hardware que lo mide—; `iot` quedó como sinónimo secundario y los perfiles se verificaron contra el headline antes de enlazarlos. LinkedIn de la empresa: linkedin.com/company/sentinel-technologies-1a7a87362 (1-10 empleados, fundada 2025). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador de los Premios Sadosky 2025 en Innovación Transformadora (2025, Inversor Latam); Finalista de los Premios Verdes 2026 en Green Tech (2026, Premios Verdes). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "linkedin": "linkedin.com/company/sentinel-technologies-1a7a87362",
    "personas": [
     {
@@ -8466,7 +8470,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08 (tanda 2), corregida el mismo día. Su LinkedIn declara la sede principal en Mendoza (con oficinas en Luján de Cuyo y Bahía Blanca), así que la ficha deja `origen: prensa` y pasa a radicación simple por «verificada»: la empresa opera desde Mendoza. Rubro: Biotechnology research en LinkedIn. Panel de personas vacío a propósito: la prensa nombra al equipo —María José Laciar, Kevin Alcalde, Laura Hidalgo, Desiree Lepori y Mike «Tango» Bravo— pero no publica cargos. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Desafío Vino la Idea de Wines of Argentina (2024, Enolife). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08 (tanda 2), corregida el mismo día. Su LinkedIn declara la sede principal en Mendoza (con oficinas en Luján de Cuyo y Bahía Blanca), así que la ficha deja `origen: prensa` y pasa a radicación simple por «verificada»: la empresa opera desde Mendoza. Rubro: Biotechnology research en LinkedIn. Panel de personas vacío a propósito: la prensa nombra al equipo —María José Laciar, Kevin Alcalde, Laura Hidalgo, Desiree Lepori y Mike «Tango» Bravo— pero no publica cargos. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Desafío Vino la Idea de Wines of Argentina (2024, Enolife). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "linkedin": "linkedin.com/company/4m3bio",
    "logros": [
     {
@@ -8552,7 +8556,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "propia",
-   "notas_internas": "Alta 2026-12-08 (tanda 2). La Facultad de Ciencias Agrarias de la UNCuyo publica que la start-up se radicó en sus laboratorios (Chacras de Coria, Luján de Cuyo) y que Paz Álvarez, nacida en Mendoza, es cofundadora y CEO; la empresa se mudó desde Rosario a Mendoza en 2023. El sitio no publica domicilio: la ciudad queda en Mendoza y la dirección real de la sede (FCA) vive en esta nota. Sin teléfono. Su perfil de LinkedIn confirma «CEO & Cofounder at Zavia Bio» y el de la empresa es linkedin.com/company/zaviabio (1-10 empleados). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Innovadores menores de 35 de Latinoamérica 2023 de MIT Technology Review (2023, El Sol). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08 (tanda 2). La Facultad de Ciencias Agrarias de la UNCuyo publica que la start-up se radicó en sus laboratorios (Chacras de Coria, Luján de Cuyo) y que Paz Álvarez, nacida en Mendoza, es cofundadora y CEO; la empresa se mudó desde Rosario a Mendoza en 2023. El sitio no publica domicilio: la ciudad queda en Mendoza y la dirección real de la sede (FCA) vive en esta nota. Sin teléfono. Su perfil de LinkedIn confirma «CEO & Cofounder at Zavia Bio» y el de la empresa es linkedin.com/company/zaviabio (1-10 empleados). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Innovadores menores de 35 de Latinoamérica 2023 de MIT Technology Review (2023, El Sol). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "linkedin": "linkedin.com/company/zaviabio",
    "logros": [
     {
@@ -8737,7 +8741,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3, insumo Mendoza Tech Archive). Radicación mendocina en tres fuentes propias: LinkedIn de la empresa («Mendoza, Mendoza»), el sitio («Oficinas: Rodríguez Peña 1710, Luzuriaga, Maipú, Mendoza») y LinkedIn de la CEO. El domicilio fiscal de la página de equipo (Dumesnil 1465, Córdoba) quedó fuera de la ficha: la ciudad es la oficina que la empresa declara como operativa. El sitio es una SPA: la descripción y el panel de personas se leyeron en Chromium renderizado, no en el HTML. Ezequiel Gatti y Fredo Landaveri van sin LinkedIn porque no se confirmó que el perfil encontrado sea el suyo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en los Premios a la Innovación de Mendoza, en Innovación Tecnológica (2026, Portal TIC); Ganador de Escalar el Impacto, el programa de Banco Galicia y Mayma (2025, EcoBiz). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08 (tanda 3, insumo Mendoza Tech Archive). Radicación mendocina en tres fuentes propias: LinkedIn de la empresa («Mendoza, Mendoza»), el sitio («Oficinas: Rodríguez Peña 1710, Luzuriaga, Maipú, Mendoza») y LinkedIn de la CEO. El domicilio fiscal de la página de equipo (Dumesnil 1465, Córdoba) quedó fuera de la ficha: la ciudad es la oficina que la empresa declara como operativa. El sitio es una SPA: la descripción y el panel de personas se leyeron en Chromium renderizado, no en el HTML. Ezequiel Gatti y Fredo Landaveri van sin LinkedIn porque no se confirmó que el perfil encontrado sea el suyo. Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Primer puesto en los Premios a la Innovación de Mendoza, en Innovación Tecnológica (2026, Portal TIC); Ganador de Escalar el Impacto, el programa de Banco Galicia y Mayma (2025, EcoBiz). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "logros": [
     {
      "tipo": "premio",
@@ -8838,7 +8842,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3). Radicación: LinkedIn de la empresa («Maipu, Mendoza»). El teléfono que publica el sitio (261 555 1234) es el número de la demo y no se carga. Premios declarados en el sitio: Premio Polo TIC 2026 (empresa privada con mayor impacto) y Pilares Startup Challenge 2026 (health tech). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Health Tech (2026, Gobierno de Mendoza). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08 (tanda 3). Radicación: LinkedIn de la empresa («Maipu, Mendoza»). El teléfono que publica el sitio (261 555 1234) es el número de la demo y no se carga. Premios declarados en el sitio: Premio Polo TIC 2026 (empresa privada con mayor impacto) y Pilares Startup Challenge 2026 (health tech). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Ganador del Premio Pilares Startup Challenge en Health Tech (2026, Gobierno de Mendoza). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "logros": [
     {
      "tipo": "premio",
@@ -9693,7 +9697,7 @@
    "estado": "publicada",
    "ultima_revision": "2026-12-09",
    "fuente_alta": "competidor",
-   "notas_internas": "Alta 2026-12-08 (tanda 3). El archivo traía «PREDETECT AI (Innovaducate LABS + BioBoxMed)»: PREDETECT es el producto de lectura de mamografías con IA que ganó el 2º puesto del premio de la Fundación UNCuyo, pero no tiene sitio propio (§2.1.5), así que la ficha es de la empresa. Radicación: LinkedIn de Innovaducate («mendoza, mendoza, argentina», 2022) y prensa provincial (Mendoza Post, mendoza.edu.ar). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Distinción de la Cámara de Senadores de Mendoza por su aporte a la formación docente en IA (2024, Mendoza Post). Revisión a mano pendiente en el frontend (verificación doble).",
+   "notas_internas": "Alta 2026-12-08 (tanda 3). El archivo traía «PREDETECT AI (Innovaducate LABS + BioBoxMed)»: PREDETECT es el producto de lectura de mamografías con IA que ganó el 2º puesto del premio de la Fundación UNCuyo, pero no tiene sitio propio (§2.1.5), así que la ficha es de la empresa. Radicación: LinkedIn de Innovaducate («mendoza, mendoza, argentina», 2022) y prensa provincial (Mendoza Post, mendoza.edu.ar). Logros cargados el 2026-12-09 desde `31_logros-candidatos.md`: Distinción de la Cámara de Senadores de Mendoza por su aporte a la formación docente en IA (2024, Mendoza Post). Revisión a mano cerrada por Eze el 2026-12-09, sin cambios; deployado en `e380b6d`.",
    "logros": [
     {
      "tipo": "premio",
@@ -10071,6 +10075,919 @@
      "persona": "Maira Mateo"
     }
    ]
+  },
+  {
+   "slug": "latinad",
+   "nombre": "LatinAd",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "latinad.com",
+   "descripcion": "Gestiona publicidad en pantallas digitales: inventario, CMS, compra programática y audiencia para medios y agencias de 40 países.",
+   "vertical": "marketing",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas",
+    "datos",
+    "api"
+   ],
+   "anio_fundacion": 2013,
+   "exporta": true,
+   "mercados": [
+    "Chile",
+    "Colombia",
+    "México",
+    "Perú",
+    "Uruguay",
+    "Costa Rica",
+    "Estados Unidos",
+    "+40 países"
+   ],
+   "contacto": {
+    "email": "hola@latinad.com"
+   },
+   "personas": [
+    {
+     "nombre": "Juan Ignacio Álvarez",
+     "slug": "juan-ignacio-alvarez",
+     "rol": "CEO y cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/juan-ignacio-alvarez-lescano/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/juan-ignacio-alvarez-lescano/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "nombre": "Nicolás Pennesi",
+     "slug": "nicolas-pennesi",
+     "rol": "CTO y cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/nicolaspennesi/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/nicolaspennesi/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "slug": "andres-zabala",
+     "nombre": "Andrés Zabala",
+     "rol": "CFO",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/andres--zabala/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/andres--zabala/",
+     "fuente": "LinkedIn"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "anio_fundacion": "verificada",
+    "mercados": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://latinad.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://latinad.com/nosotros",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://latinad.com/nosotros",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://latinad.com/nosotros",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://latinad.com/nosotros",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "mercados",
+     "url": "https://latinad.com/nosotros",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/latinad/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4, lead de `datos/mta_leads.csv` del archivo Mendoza Tech Archive; la ficha se escribió leyendo latinad.com, no su ficha). «Nuestra historia»: en 2013 Juan Ignacio Álvarez y Nicolás Pennesi, ingenieros de la Universidad de Mendoza, empiezan Publinet; rebranding a LatinAd en 2021. Contactos publica «Oficina central: Mendoza, Argentina» y oficinas en Santiago, Bogotá, CDMX, Montevideo, Lima, San José y Delaware. El archivo la traía como SaaS/Marketplace/Martech: es una plataforma DOOH (publicidad exterior digital), así que va a `marketing`. Ignacio Mirchak (tercer fundador según el archivo) no figura en el sitio: no se carga sin fuente. | LinkedIn 2026-12-09: la página declara sede en Delaware y fundación en 2018; la ficha conserva 2013 y la oficina central de Mendoza según el sitio. Se sumó a Andrés Zabala (CFO), que el sitio no listaba.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/latinad/"
+  },
+  {
+   "slug": "obra-clara",
+   "nombre": "Obra Clara",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "obraclara.com.ar",
+   "descripcion": "Documenta la obra y ordena la comunicación entre inspectores y contratistas, con control de plazos y búsqueda asistida por IA.",
+   "vertical": "construccion",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas",
+    "ia",
+    "gestion-documental"
+   ],
+   "desarrollado_por": "novaflow",
+   "contacto": {
+    "telefono": "+54 9 261 271-6329"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "stack": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.obraclara.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.obraclara.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.obraclara.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "stack",
+     "url": "https://www.obraclara.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/novaflowargentina/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). Radicación: el pie del sitio publica «Obra Clara · Parte del ecosistema NovaFlow · Mendoza, Argentina» y el teléfono es 261. El archivo la ubicaba en Maipú, pero Maipú aparece en los testimonios (Obras Sanitarias Maipú), no como sede: queda `Mendoza`. `desarrollado_por: novaflow` se sostiene en las dos puntas: obraclara.com.ar dice que es parte del ecosistema y novaflow.com.ar la lista en «Nuestros productos» con su propia página. Sin panel de personas: el archivo nombra tres (Omar Moreno, Analía Cartagena, Paulino Cartagena) y el sitio no publica equipo.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/novaflowargentina/",
+   "personas": [
+    {
+     "slug": "omar-sebastian-moreno",
+     "nombre": "Omar Sebastián Moreno",
+     "rol": "Fundador de NovaFlow",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/omar-s-moreno/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/omar-s-moreno/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    },
+    {
+     "slug": "analia-cartagena",
+     "nombre": "Analía Cartagena",
+     "rol": "Cofundadora de NovaFlow",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/analia-cartagena/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/analia-cartagena/",
+     "fuente": "LinkedIn",
+     "sello": "Fundadora"
+    }
+   ]
+  },
+  {
+   "slug": "novaflow",
+   "nombre": "NovaFlow",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "novaflow.com.ar",
+   "descripcion": "Automatiza procesos de constructoras y PyMEs con aplicaciones a medida y tableros de datos en tiempo real.",
+   "vertical": "construccion",
+   "tipo_oferta": "mixto",
+   "stack": [
+    "datos",
+    "saas"
+   ],
+   "desarrolla": [
+    "obra-clara"
+   ],
+   "contacto": {
+    "email": "contacto@novaflow.com.ar"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://novaflow.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://novaflow.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://novaflow.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/novaflowargentina/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). El sitio se renderiza con JS (SPA): la evidencia sale del DOM en Chromium, no del HTML. Declara «Mendoza, con alcance nacional», «+50 proyectos entregados» y publica contacto@novaflow.com.ar; el teléfono que muestra (261 555-1234) parece de ejemplo y no se carga. Su línea es diagnóstico, BI, desarrollo a medida e integraciones —servicios— más dos productos propios, Obra Clara y NovaFlow Obras: de ahí `mixto` y `construccion`. Rubro: el sector que atiende es la obra, no `consultoria`.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/novaflowargentina/",
+   "personas": [
+    {
+     "slug": "omar-sebastian-moreno",
+     "nombre": "Omar Sebastián Moreno",
+     "rol": "Fundador y responsable de tecnología y estrategia",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/omar-s-moreno/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/omar-s-moreno/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    },
+    {
+     "slug": "analia-cartagena",
+     "nombre": "Analía Cartagena",
+     "rol": "Cofundadora y CTO",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/analia-cartagena/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/analia-cartagena/",
+     "fuente": "LinkedIn",
+     "sello": "Fundadora"
+    }
+   ]
+  },
+  {
+   "slug": "andescrowd",
+   "nombre": "Andescrowd",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Godoy Cruz",
+   "web": "andescrowd.com",
+   "descripcion": "Factoring y crowdlending: la pyme cede facturas o contratos, cobra antes y el inversor financia directo desde la plataforma.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas",
+    "api"
+   ],
+   "contacto": {
+    "email": "info@andescrowd.com"
+   },
+   "personas": [
+    {
+     "nombre": "Diego Ledda",
+     "slug": "diego-ledda",
+     "rol": "Cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/diego-ledda-64134713/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/diego-ledda-64134713/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "nombre": "Carlos Moyano",
+     "slug": "carlos-moyano",
+     "rol": "Cofundador y presidente",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/carlos-moyano-58872b34/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/carlos-moyano-58872b34/",
+     "fuente": "LinkedIn"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://andescrowd.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://andescrowd.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://andescrowd.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://andescrowd.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/andescrowd/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). Radicación en la home: «PLANTA UNO Coworking · Ceretti 244, M5501 Godoy Cruz, Mendoza» (CP 5501 = Godoy Cruz) + info@andescrowd.com. Equipo publicado en la home con cargo: Diego Ledda «CEO & Co Founder», Carlos Moyano «CCO & Co Founder» (el archivo lo daba como Presidente: gana el sitio), más José Zalazar (CTO) y Agustín Gotte (Senior Developer), que no se cargan porque el criterio del panel es fundadores y referentes con cargo —se suman si Eze los quiere—. | LinkedIn 2026-12-09: Diego Ledda figura como «Co Founder» y Carlos Moyano como «Co Founder y Presidente»; el sitio llamaba CEO y CCO a ambos. Se publica el cargo del perfil.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/andescrowd/"
+  },
+  {
+   "slug": "ohana",
+   "nombre": "Ohana Inversiones",
+   "razon_social": "CHIMPAY S.A.",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "ohana.digital",
+   "descripcion": "Administra carteras y fondos comunes de inversión para personas y empresas: perfil de riesgo, aportes y seguimiento desde la app.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas"
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "razon_social": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://ohana.digital/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://ohana.digital/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://ohana.digital/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/ohanadig/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). Razón social y sede salen del pie: «CHIMPAY S.A. · CUIT 30-71415972-7 · Espejo 111, Piso 3. Ciudad de Mendoza, Argentina» (el CUIT queda acá, no se publica). Sin contacto directo: el sitio sólo ofrece formulario y las redes; el panel «faltan datos» lo pide. Sin panel de personas: el archivo nombra a Leonel Camsen y Mariela Rerdanoski y el sitio no publica equipo. | LinkedIn 2026-12-09: la página declara Leonel Camsen (cofundador y presidente ejecutivo) y Fernando Galante (CEO), que también dirige Chimpay Inversiones.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/ohanadig/",
+   "personas": [
+    {
+     "slug": "leonel-camsen",
+     "nombre": "Leonel Camsen",
+     "rol": "Cofundador y presidente ejecutivo",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/leonelcamsen/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/leonelcamsen/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    },
+    {
+     "slug": "fernando-galante",
+     "nombre": "Fernando Galante",
+     "rol": "CEO",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/fernando-galante-b380857/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/fernando-galante-b380857/",
+     "fuente": "LinkedIn"
+    }
+   ]
+  },
+  {
+   "slug": "welfi",
+   "nombre": "Welfi",
+   "razon_social": "MAQCAPITALES S.A.S.",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "welfi.com.ar",
+   "descripcion": "Robo advisor por objetivos: recomienda, ejecuta y rebalancea una cartera según la meta, como agente registrado en la CNV.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas"
+   ],
+   "anio_fundacion": 2021,
+   "contacto": {
+    "email": "hola@welfi.com.ar"
+   },
+   "personas": [
+    {
+     "nombre": "Tomás Ametlla",
+     "slug": "tomas-ametlla",
+     "rol": "CEO y cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/tom%C3%A1s-ametlla-28841a140/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/tom%C3%A1s-ametlla-28841a140/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "nombre": "Federico Robbio",
+     "slug": "federico-robbio",
+     "rol": "COO y cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/federicorobbio/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/federicorobbio/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "slug": "francisco-quiros-casucci",
+     "nombre": "Francisco Quiros Casucci",
+     "rol": "CPO y cofundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/francisco-quiros-casucci-47730b122/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/francisco-quiros-casucci-47730b122/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "razon_social": "verificada",
+    "anio_fundacion": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://welfi.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://welfi.com.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://welfi.com.ar/prensa",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://welfi.com.ar/prensa",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://welfi.com.ar/prensa",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://welfi.com.ar/prensa",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/welfi/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). La página `/prensa` es la fuente de los datos duros: «Razón social MAQCAPITALES S.A.S. · Fundación 2021, Mendoza, Argentina · Fundadores Tomás Ametlla (cofundador y CEO) y Federico Robbio (cofundador y COO) · hola@welfi.com.ar». El archivo daba a Francisco Quiros Casucci como cofundador: contradice a la empresa, gana la empresa. El sitio declara la matrícula CNV N°1305 del agente asesor global de inversiones. Prensa mendocina que lo respalda: iProfesional y Mendoza Today.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/welfi/"
+  },
+  {
+   "slug": "crowdi",
+   "nombre": "Crowdi",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "crowdi.ar",
+   "origen": "prensa",
+   "descripcion": "Fracciona y digitaliza proyectos inmobiliarios para que el desarrollador fondee la obra y venda unidades por un canal propio.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas"
+   ],
+   "contacto": {
+    "email": "contacto@crowdi.io"
+   },
+   "personas": [
+    {
+     "nombre": "Pablo Eitner",
+     "slug": "pablo-eitner",
+     "rol": "CEO y cofundador",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/pabloeitnermontanez/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/pabloeitnermontanez/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "nombre": "Carlos Javier Solchaga",
+     "slug": "carlos-solchaga",
+     "rol": "Cofundador y CTO",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/carlosjaviersolchaga/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/carlosjaviersolchaga/",
+     "fuente": "LinkedIn",
+     "desde": 2020,
+     "hasta": 2023
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "origen": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://crowdi.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://crowdi.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://crowdi.ar/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "origen",
+     "url": "https://ecocuyo.com/crowdi-la-nueva-plataforma-mendocina-de-inversion-inmobiaria-accesible-segura-y-100-online/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.losandes.com.ar/economia/crowdi-inverti-en-forma-inteligente-tu-dinero-con-las-mejores-alternativas-inmobiliarias/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/crowdi/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). El sitio no declara sede: opera en Argentina, Chile, Colombia, México, Uruguay y Perú y publica contacto@crowdi.io. El origen mendocino lo sostiene la prensa —Ecocuyo, «la nueva plataforma mendocina»; Los Andes, «sus fundadores son Pablo Eitner y Carlos Solchaga, mendocinos e ingenieros»— de ahí `origen: prensa`. El archivo la traía como Proptech/Fintech: el negocio es inversión fraccionada (tokenización), así que va a `fintech` y «proptech» queda como sinónimo del rubro en `RUBROS`. El año 2020 sale de F6S, no del sitio: se carga con esa fuente en notas, no como `anio_fundacion` verificado. | LinkedIn 2026-12-09: la página de la empresa declara sede en Ciudad de Mendoza y a Pablo Eitner como CEO. Carlos Javier Solchaga declara «Co-Founder & Chief Technology Officer, Crowdi» de octubre de 2020 a diciembre de 2023 (3 años y 2 meses, Mendoza): se publica con período y estado «Ya no está», no como parte del equipo de hoy. Hoy es director asociado en Accenture y cofundador de Drinksify.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/crowdi/"
+  },
+  {
+   "slug": "inncome",
+   "nombre": "Inncome",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "inncome.net",
+   "descripcion": "Emite seguros de accidentes personales por día, 100 % online: el usuario paga sólo los días de cobertura que necesita.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas"
+   ],
+   "contacto": {
+    "email": "info@inncome.net",
+    "telefono": "+54 261 386-7452"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://inncome.net/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://inncome.net/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://inncome.net/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/inncome-dev/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). Pie del sitio: «Inncome · Dirección Montevideo 230 – Ciudad de Mendoza · Contacto 261 386-7452 · info@inncome.net», más la matrícula SSN 96990. El archivo habla de `insurtech`; la taxonomía no tiene ese rubro y el negocio es financiero-asegurador, así que va a `fintech` («insurtech» no está en RUBROS: si Eze quiere el rubro propio hacen falta tres fichas). Sin panel de personas: el archivo nombra a Camila Belén Dimarco y Sebastián Barrera y el sitio no publica equipo. | LinkedIn 2026-12-09: la página declara 2022 como año de fundación y a Sebastián Barrera (cofundador) y Camila Belén Dimarco (cofundadora) como ejecutivos.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/inncome-dev/",
+   "personas": [
+    {
+     "slug": "sebastian-barrera",
+     "nombre": "Sebastián Barrera",
+     "rol": "CEO y cofundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/sebastian-barrera-a92b9b144/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/sebastian-barrera-a92b9b144/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    },
+    {
+     "slug": "camila-belen-dimarco",
+     "nombre": "Camila Belén Dimarco",
+     "rol": "Cofundadora",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/camila-belen-dimarco-287429351/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/camila-belen-dimarco-287429351/",
+     "fuente": "LinkedIn",
+     "sello": "Fundadora"
+    }
+   ]
+  },
+  {
+   "slug": "yam",
+   "nombre": "YAM Capital Humano",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Guaymallén",
+   "web": "yamcapitalhumano.com",
+   "descripcion": "Gestiona el capital humano por módulos: legajo, recibos con firma digital, licencias, fichadas y comunicación interna.",
+   "vertical": "rrhh",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas",
+    "mobile"
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "stack": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.yamcapitalhumano.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.yamcapitalhumano.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "stack",
+     "url": "https://www.yamcapitalhumano.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/yam-capital-humano/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). Radicación en la política de privacidad: «Blanco Encalada 780, Dorrego, Guaymallén, Mendoza, Código Postal 5519». Sin contacto directo: el mail del sitio está ofuscado (`[email protected]`) y no hay teléfono publicado; el canal es el formulario de demo y el login. El sitio declara «más de 200 clientes» y cuatro idiomas (ES/EN/PT/FR). Sin panel de personas: el archivo nombra a Enrique Pont y Diego Menéndez y el sitio no publica equipo. | LinkedIn 2026-12-09: la página declara 2014 como año de fundación y a Diego Javier Menéndez como fundador y CTO.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/yam-capital-humano/",
+   "personas": [
+    {
+     "slug": "diego-javier-menendez",
+     "nombre": "Diego Javier Menéndez",
+     "rol": "Fundador y CTO",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/diego-javier-menendez/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/diego-javier-menendez/",
+     "fuente": "LinkedIn",
+     "sello": "Fundador"
+    }
+   ]
+  },
+  {
+   "slug": "vitto",
+   "nombre": "Vitto AgTech",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "vitto-tech.com",
+   "descripcion": "Ayuda a cooperativas y organizaciones del agro a relevar, priorizar y adoptar innovación con una plataforma de datos e IA.",
+   "vertical": "agro",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "ia",
+    "datos"
+   ],
+   "contacto": {
+    "email": "contact@vitto-tech.com"
+   },
+   "personas": [
+    {
+     "nombre": "María Florencia Hoffmann",
+     "slug": "florencia-hoffmann",
+     "rol": "Cofundadora y CEO",
+     "sello": "Fundadora",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/mfhoffmann/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/mfhoffmann/",
+     "fuente": "LinkedIn"
+    },
+    {
+     "slug": "stephanie-marchesseau",
+     "nombre": "Stéphanie Marchesseau",
+     "rol": "Cofundadora, CPO y CTO",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/stephanie-marchesseau-51862752/"
+      }
+     ],
+     "fuente_url": "https://www.linkedin.com/in/stephanie-marchesseau-51862752/",
+     "fuente": "LinkedIn",
+     "sello": "Fundadora"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://vitto-tech.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://vitto-tech.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://vitto-tech.com/",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "personas",
+     "url": "https://vitto-tech.com/about",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/vitto-tech/",
+     "fecha": "2026-12-09"
+    }
+   ],
+   "fuente_alta": "competidor",
+   "notas_internas": "Alta 2026-12-09 (tanda 4). El sitio se publica en inglés y castellano y se define como «Agricultural Intelligence & Farmer Engagement Platform». Radicación: el propio sitio recoge la prensa que la llama «startup mendocina que lidera la innovación agrícola con IA» y «startup dedicada al sector agrícola, nacida en Mendoza»; además ganó el premio Polo TIC 2025 y fue finalista de los Agritech Innovation Awards. El archivo la ubicaba en General San Martín y el sitio no publica localidad: queda `Mendoza`. El panel de personas se cargó desde `/about`, que publica nombre, cargo y credenciales de las dos fundadoras. | LinkedIn 2026-12-09: la página es «Vitto Agtech» (fundada 2024) y la cofundadora aparece como Stéphanie Marchesseau, no como «Stéphanie Le Prado» según el About del sitio; se publica el nombre del perfil y queda la discrepancia acá.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-09",
+   "linkedin": "https://www.linkedin.com/company/vitto-tech/"
   }
  ],
  "instituciones": [

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAM Capital Humano — RRHH en Mendoza · Tech Cuyo</title>
+<meta name="description" content="Gestiona el capital humano por módulos: legajo, recibos con firma digital, licencias, fichadas y comunicación interna.">
+<link rel="canonical" href="https://techcuyo.ar/empresa/yam.html">
+<meta property="og:url" content="https://techcuyo.ar/empresa/yam.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://techcuyo.ar/empresa/yam.html#organizacion","name":"YAM Capital Humano","description":"Gestiona el capital humano por módulos: legajo, recibos con firma digital, licencias, fichadas y comunicación interna.","address":{"@type":"PostalAddress","addressLocality":"Guaymallén","addressRegion":"Mendoza","addressCountry":"AR"},"knowsAbout":["RRHH","SaaS","Mobile"],"url":"https://yamcapitalhumano.com","sameAs":["https://www.linkedin.com/company/yam-capital-humano/"]},{"@type":"BreadcrumbList","@id":"https://techcuyo.ar/empresa/yam.html#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Directorio","item":"https://techcuyo.ar/#directorio"},{"@type":"ListItem","position":2,"name":"RRHH","item":"https://techcuyo.ar/?v=rrhh#directorio"},{"@type":"ListItem","position":3,"name":"YAM Capital Humano"}]},{"@type":"WebPage","@id":"https://techcuyo.ar/empresa/yam.html","url":"https://techcuyo.ar/empresa/yam.html","name":"YAM Capital Humano — RRHH en Mendoza · Tech Cuyo","inLanguage":"es-AR","dateModified":"2026-12-09","isPartOf":{"@id":"https://techcuyo.ar/#sitio"},"breadcrumb":{"@id":"https://techcuyo.ar/empresa/yam.html#migas"},"mainEntity":{"@id":"https://techcuyo.ar/empresa/yam.html#organizacion"}}]}</script>
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>(function(r){r.classList.replace('no-js','js');try{var t=localStorage.getItem('tc-tema');if(t==='claro'||t==='oscuro')r.setAttribute('data-tema',t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="../estilos.css">
+<!-- Favicon: el ícono de la marca. SVG para los navegadores modernos (con variante oscura), ICO 16/32/48
+     para Safari y los clientes que piden /favicon.ico, y el touch de iOS. Los raster los genera
+     herramientas/iconos_marca.py desde la misma geometría. -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../index.html#directorio" aria-current="true">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+        <li><a href="../mapa-empresas-tech-cuyo.html" class="nav-mapa"><span class="nav-mapa-largo">Descargá el mapa</span><span class="nav-mapa-corto">Mapa</span><span class="sello">Nuevo!</span></a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <button type="button" class="tema-boton solo-js" data-tema-boton aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="boton boton--chico" href="../index.html#sumar">Sumá tu empresa</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<div class="ficha-pagina">
+  <div class="envoltura">
+    <nav class="migas" aria-label="Migas de pan">
+      <ol>
+        <li><a href="../index.html#directorio">Directorio</a></li>
+        <li><a href="../index.html?v=rrhh#directorio">RRHH</a></li>
+        <li aria-current="page">YAM Capital Humano</li>
+      </ol>
+    </nav>
+    <a class="volver" id="volver" href="../index.html#directorio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Volver a los resultados</a>
+
+
+    <header class="ficha-cabecera">
+      <div class="placa placa--grande" style="--w:73px"><img src="../logos/yam.png" alt="" width="257" height="145" decoding="async"></div>
+      <div class="ficha-titulo">
+        <h1>YAM Capital Humano</h1>
+        
+        <ul class="etiquetas"><li><a class="etiqueta etiqueta--marca" href="../index.html?v=rrhh#directorio">RRHH</a></li><li><a class="etiqueta" href="../index.html?o=producto#directorio">Producto propio</a></li><li><a class="etiqueta" href="../index.html?p=mendoza#directorio">Guaymallén, Mendoza</a></li></ul>
+      </div>
+      <div class="ficha-acciones"><a class="boton" href="https://yamcapitalhumano.com?ref=techcuyo.ar" target="_blank" rel="noopener">Visitar sitio<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></div>
+    </header>
+
+    <p class="ficha-lead">Gestiona el capital humano por módulos: legajo, recibos con firma digital, licencias, fichadas y comunicación interna.</p>
+
+    <div class="ficha-grilla">
+      <div class="ficha-principal">
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos"><div><dt>Rubro</dt><dd><a href="../index.html?v=rrhh#directorio">RRHH</a></dd></div><div><dt>Tipo de oferta</dt><dd>Producto propio</dd></div><div><dt>Ubicación</dt><dd>Guaymallén, Mendoza</dd></div></dl></section>
+        <section class="panel" aria-labelledby="t-stack"><h2 id="t-stack">Tecnologías y capacidades</h2><div class="grupo-stack"><h3>Capacidades y sectores</h3><ul class="chips"><li>SaaS</li><li>Mobile</li></ul></div></section>
+        <section class="panel" aria-labelledby="t-personas"><h2 id="t-personas">Personas</h2><ul class="personas"><li class="persona"><div class="persona-identidad"><p class="persona-nombre">Diego Javier Menéndez<span class="persona-sello">Fundador</span></p><p class="persona-rol">Fundador y CTO</p></div><ul class="persona-redes"><li><a href="https://www.linkedin.com/in/diego-javier-menendez/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span><span class="vo"> (se abre en otra pestaña)</span></a></li></ul><p class="persona-fuente">Fuente: <a href="https://www.linkedin.com/in/diego-javier-menendez/?ref=techcuyo.ar" target="_blank" rel="noopener">LinkedIn</a></p></li></ul></section>
+        
+        <section class="panel panel--faltante" aria-labelledby="t-faltan"><h2 id="t-faltan">A esta ficha le faltan datos</h2><p>Todavía no sabemos si exporta. No lo inventamos: lo pedimos.</p><a class="boton boton--fantasma" href="mailto:techcuyo@gmail.com?subject=Completar%20ficha%3A%20YAM%20Capital%20Humano">¿Trabajás en YAM Capital Humano? Completá la ficha</a></section>
+      </div>
+      <aside class="ficha-lateral" aria-label="Contacto y confianza">
+        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">Contacto</h2><ul class="contactos"><li><a href="https://yamcapitalhumano.com?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><span class="tipo">Sitio web</span><span class="valor">yamcapitalhumano.com</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li><li><a href="https://www.linkedin.com/company/yam-capital-humano/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span><span class="tipo">LinkedIn</span><span class="valor">linkedin.com/company/yam-capital-humano</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li></ul></section>
+        <section class="panel" aria-labelledby="t-confianza">
+          <h2 id="t-confianza">Confianza</h2>
+          <ul class="confianza"><li><span>Descripción</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Sitio</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Rubro</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Tipo de oferta</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Stack</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li></ul>
+          <p class="leyenda"><b>Verificada:</b> la contrastamos contra el sitio de la empresa u otra fuente pública. <b>Declarada:</b> la informa la propia empresa. <b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. Sin fuente, un dato no se publica.</p>
+          <p class="revision">Última revisión <time datetime="2026-12-09">9 dic 2026</time></p>
+          <h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes"><li><a href="https://www.yamcapitalhumano.com/?ref=techcuyo.ar" target="_blank" rel="noopener">yamcapitalhumano.com</a> · sitio · <time datetime="2026-12-09">9 dic 2026</time></li><li><a href="https://www.yamcapitalhumano.com/?ref=techcuyo.ar" target="_blank" rel="noopener">yamcapitalhumano.com</a> · descripción · <time datetime="2026-12-09">9 dic 2026</time></li><li><a href="https://www.yamcapitalhumano.com/?ref=techcuyo.ar" target="_blank" rel="noopener">yamcapitalhumano.com</a> · stack · <time datetime="2026-12-09">9 dic 2026</time></li><li><a href="https://www.linkedin.com/company/yam-capital-humano/?ref=techcuyo.ar" target="_blank" rel="noopener">linkedin.com/company/yam-capital-humano</a> · linkedin de la empresa · <time datetime="2026-12-09">9 dic 2026</time></li></ul>
+          <a class="enlace-sutil" href="mailto:techcuyo@gmail.com?subject=Correcci%C3%B3n%20de%20ficha%3A%20YAM%20Capital%20Humano">¿Ves un error? Avisanos</a>
+        </section>
+      </aside>
+    </div>
+    <section class="similares" aria-labelledby="t-similares">
+      <h2 id="t-similares">Más empresas de RRHH</h2>
+      <ul class="fichas" role="list">
+          <li class="ficha aparece" style="--i:0" data-slug="domestique" data-p="san-juan" data-v="rrhh" data-o="servicios" data-x="" data-q="domestique selecciona y coloca personal domestico en san juan: define el perfil, filtra candidatos y acompana la contratacion. san juan san juan rrhh servicios a medida domestique.com.ar">
+            <div class="placa" style="--w:88px"><img src="../logos/domestique.png" alt="" width="284" height="110" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">RRHH</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/domestique.html">Domestique</a></h3>
+              <p class="ficha-desc">Selecciona y coloca personal doméstico en San Juan: define el perfil, filtra candidatos y acompaña la contratación.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">domestique.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:1" data-slug="leotta" data-p="san-juan" data-v="rrhh" data-o="servicios" data-x="" data-q="fatima leotta consultoria en talento y organizacion para empresas tech: diseno de equipos, contratacion y desarrollo. san juan san juan rrhh servicios a medida fatimaleotta.com">
+            <div class="placa" style="--w:158px"><img src="../logos/leotta.png" alt="" width="447" height="54" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">RRHH</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/leotta.html">Fátima Leotta</a></h3>
+              <p class="ficha-desc">Consultoría en talento y organización para empresas tech: diseño de equipos, contratación y desarrollo.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">fatimaleotta.com</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:2" data-slug="nexus-talento-humano" data-p="san-juan" data-v="rrhh" data-o="servicios" data-x="" data-q="nexus talento humano selecciona personal y administra el area de rrhh de empresas de san juan, por busqueda o en forma permanente. san juan san juan rrhh servicios a medida nexustalentohumano.com.ar">
+            <div class="placa" style="--w:58px"><img src="../logos/nexus-talento-humano.png" alt="" width="145" height="128" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">RRHH</span><span aria-hidden="true">·</span><span>San Juan</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/nexus-talento-humano.html">Nexus Talento Humano</a></h3>
+              <p class="ficha-desc">Selecciona personal y administra el área de RRHH de empresas de San Juan, por búsqueda o en forma permanente.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">nexustalentohumano.com.ar</span></div>
+          </li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>(function(){var a=document.getElementById('volver');try{var q=sessionStorage.getItem('tc-directorio');if(q&&q.charAt(0)==='?')a.href='../index.html'+q+'#directorio'}catch(e){}})()</script>
+</main>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio verificado de empresas de tecnología de Mendoza, San Juan y San Luis.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="../index.html#directorio">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+        <li><a href="../mapa-empresas-tech-cuyo.html">Mapa</a></li>
+        <li><a href="../archivo-empresas-tech-cuyo.html">Archivo</a></li>
+        <li><a href="../index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
+    </nav>
+    <section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
+      <ul>
+        <li><a href="https://rosariostartups.com?ref=techcuyo.ar" target="_blank" rel="noopener">Rosario Startups<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.instagram.com/enlasnubes.stream?ref=techcuyo.ar" target="_blank" rel="noopener">En las Nubes, San Juan<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </section>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza/" target="_blank" rel="noopener">Juanma</a></p>
+  </div>
+</footer>
+<script>
+// Botón de tema: alterna claro/oscuro y guarda la elección. Sin elección guardada manda el sistema.
+(function () {
+  var r = document.documentElement;
+  var b = document.querySelector('[data-tema-boton]');
+  if (!b) return;
+  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function actual() { return r.getAttribute('data-tema') || (sistemaOscuro.matches ? 'oscuro' : 'claro'); }
+  function sincronizar() {
+    var texto = actual() === 'oscuro' ? 'Usar modo claro' : 'Usar modo oscuro';
+    b.setAttribute('aria-label', texto);
+    b.title = texto;
+    var papel = getComputedStyle(r).getPropertyValue('--papel').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', papel); });
+  }
+  b.addEventListener('click', function () {
+    var t = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    r.setAttribute('data-tema', t);
+    try { localStorage.setItem('tc-tema', t); } catch (e) {}
+    sincronizar();
+  });
+  if (sistemaOscuro.addEventListener) sistemaOscuro.addEventListener('change', sincronizar);
+  sincronizar();
+})();
+</script>
+</body>
+</html>

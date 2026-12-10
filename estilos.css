@@ -677,3 +677,37 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
   .persona-redes{margin-top:var(--e-2)}
 }
 @media (max-width:640px){.video{grid-template-columns:1fr}}
+
+/* ── Fichas históricas y archivo ────────────────────────────────────────────────
+   Una empresa que dejó de operar no desaparece: se apaga. La ficha sigue entera, en gris,
+   con una banda que dice qué pasó, desde cuándo y con qué fuente. No cuenta en las cifras
+   del directorio y no se ofrece al lado de las vivas. */
+.ficha--historica{box-shadow:none;border-style:dashed}
+.ficha--historica .placa{background:var(--superficie-2);border-bottom-color:var(--linea)}
+.ficha--historica .placa img,.ficha--historica .mini-placa img{filter:grayscale(1);opacity:.55}
+.ficha--historica .monograma{opacity:.4}
+.ficha--historica .ficha-nombre,.ficha--historica .ficha-desc{color:var(--tinta-2)}
+.ficha--historica .ficha-meta .rubro{color:var(--tinta-2)}
+.ficha--historica:hover{transform:none;box-shadow:none;border-color:var(--linea-fuerte)}
+.sello--historica{background:transparent;color:var(--tinta-2);border:1px dashed var(--linea-fuerte)}
+.ficha-pagina--historica .placa--grande img{filter:grayscale(1);opacity:.6}
+.ficha-pagina--historica .placa--grande{background:var(--superficie-2)}
+.ficha-pagina--historica .ficha-lead{color:var(--tinta-2)}
+.aviso-historica{margin-block:var(--e-4) 0;padding:var(--e-4) var(--e-5);border:1px dashed var(--linea-fuerte);border-left-width:4px;border-radius:var(--r-2);background:var(--superficie-2);color:var(--tinta-2);font-size:var(--t-sm);max-width:72ch}
+.aviso-historica p{margin:0}
+.aviso-historica p+p{margin-top:var(--e-2)}
+.aviso-historica__titulo{margin:0 0 var(--e-2)!important;display:flex;align-items:center;gap:7px;font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
+.aviso-historica__titulo svg{width:16px;height:16px;flex:none;color:var(--tinta-2)}
+.archivo .sobretitulo svg{width:16px;height:16px;flex:none;color:var(--tinta-2)}
+.aviso-historica__pies{font-size:var(--t-xs)}
+.aviso-historica a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
+.contacto-nota{margin:0;color:var(--tinta-2);font-size:var(--t-sm);line-height:1.6;max-width:40ch}
+.contacto-nota a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
+.archivo{padding-block:var(--e-7) var(--e-8)}
+.archivo h1{font-family:var(--f-display);font-size:var(--t-4xl);line-height:1.05;margin:var(--e-3) 0 var(--e-4)}
+.archivo-bajada{font-size:var(--t-lg);line-height:1.5;max-width:62ch;color:var(--tinta-2);margin:0 0 var(--e-4)}
+.archivo-meta{font:500 var(--t-sm)/1.5 var(--f-datos);color:var(--tinta-2);margin:0 0 var(--e-6)}
+.archivo-meta a{color:var(--tinta)}
+.archivo .fichas{margin-top:var(--e-5)}
+.archivo-pie{margin-top:var(--e-6);font-size:var(--t-sm);color:var(--tinta-2)}
+.archivo-pie a{color:var(--tinta)}

@@ -2768,6 +2768,186 @@
         0.401,
         0.371
       ]
+    },
+    "latinad": {
+      "slug": "latinad",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "latinad.png",
+      "url": "https://latinad.com/wp-content/uploads/2025/01/logo-latinad-white-52px.png",
+      "motivo": "img-logo",
+      "w": 302,
+      "h": 52,
+      "fmt": "png",
+      "puntos": 85,
+      "tinta": [
+        0.003,
+        0.081
+      ],
+      "fondo": "oscuro"
+    },
+    "obra-clara": {
+      "slug": "obra-clara",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "obra-clara.svg",
+      "url": "https://obraclara.com.ar/_next/static/media/logo_obraclara_transparente.9f15fe88.svg",
+      "motivo": "img-logo-svg",
+      "w": 1030,
+      "h": 690,
+      "fmt": "svg",
+      "puntos": 113,
+      "tinta": [
+        0.086,
+        0.065
+      ],
+      "fondo": "claro"
+    },
+    "novaflow": {
+      "slug": "novaflow",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "novaflow.png",
+      "url": "https://novaflow.com.ar/og-image.png (isotipo recortado)",
+      "motivo": "manual",
+      "w": 63,
+      "h": 145,
+      "fmt": "png",
+      "puntos": 44,
+      "tinta": [
+        0.054,
+        0.055
+      ],
+      "fondo": "claro"
+    },
+    "andescrowd": {
+      "slug": "andescrowd",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "andescrowd.svg",
+      "url": "https://andescrowd.com/wp-content/uploads/2024/12/andescrowd-logo.svg",
+      "motivo": "json-ld",
+      "w": 112,
+      "h": 70,
+      "fmt": "svg",
+      "puntos": 78,
+      "tinta": [
+        0.012,
+        0.062
+      ],
+      "fondo": "oscuro"
+    },
+    "ohana": {
+      "slug": "ohana",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "ohana.png",
+      "url": "https://ohana.digital/wp-content/uploads/2024/04/Logo-Ohana-Inversiones-azul.png",
+      "motivo": "img-logo",
+      "w": 2457,
+      "h": 971,
+      "fmt": "png",
+      "puntos": 99,
+      "tinta": [
+        0.192,
+        0.143
+      ],
+      "fondo": "claro"
+    },
+    "welfi": {
+      "slug": "welfi",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "welfi.svg",
+      "url": "https://welfi.com.ar/assets/landing/logos/logo-azul.svg",
+      "motivo": "img-logo-svg",
+      "w": 85,
+      "h": 25,
+      "fmt": "svg",
+      "puntos": 113,
+      "tinta": [
+        0.035,
+        0.032
+      ],
+      "fondo": "oscuro"
+    },
+    "crowdi": {
+      "slug": "crowdi",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "crowdi.png",
+      "url": "https://crowdi.ar/assets/img/logo_email_top.png",
+      "motivo": "img-logo",
+      "w": 400,
+      "h": 90,
+      "fmt": "png",
+      "puntos": 92,
+      "tinta": [
+        0.132,
+        0.122
+      ],
+      "fondo": "claro"
+    },
+    "inncome": {
+      "slug": "inncome",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": true,
+      "archivo": "inncome.png",
+      "url": "https://inncome.net/images/logo/logoinncome.png",
+      "motivo": "img-logo",
+      "w": 937,
+      "h": 211,
+      "fmt": "png",
+      "puntos": 74,
+      "tinta": [
+        0.03,
+        0.093
+      ],
+      "fondo": "oscuro"
+    },
+    "yam": {
+      "slug": "yam",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "yam.png",
+      "url": "https://yamcapitalhumano.com/assets/img/brand/yam-logo.png?v=1778530618",
+      "motivo": "img-logo",
+      "w": 257,
+      "h": 145,
+      "fmt": "png",
+      "puntos": 95,
+      "tinta": [
+        0.126,
+        0.124
+      ],
+      "fondo": "claro"
+    },
+    "vitto": {
+      "slug": "vitto",
+      "estado": "ok",
+      "cert_ok": true,
+      "claro": false,
+      "archivo": "vitto.png",
+      "url": "https://vitto-tech.com/assets/img/LogoVittoSB.png",
+      "motivo": "json-ld",
+      "w": 500,
+      "h": 500,
+      "fmt": "png",
+      "puntos": 74,
+      "tinta": [
+        0.117,
+        0.179
+      ],
+      "fondo": "claro"
     }
   },
   "sin_logo": []

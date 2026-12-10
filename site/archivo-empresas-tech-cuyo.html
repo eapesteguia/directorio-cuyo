@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresas de tecnología de Cuyo que cerraron — Archivo · Tech Cuyo</title>
+<meta name="description" content="Archivo del directorio: 1 empresas de tecnología de Cuyo que dejaron de operar, con la ficha y la fuente del cierre.">
+<link rel="canonical" href="https://techcuyo.ar/archivo-empresas-tech-cuyo.html">
+<meta property="og:url" content="https://techcuyo.ar/archivo-empresas-tech-cuyo.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://techcuyo.ar/archivo-empresas-tech-cuyo.html","url":"https://techcuyo.ar/archivo-empresas-tech-cuyo.html","name":"Empresas de tecnología de Cuyo que cerraron — Archivo · Tech Cuyo","inLanguage":"es-AR","about":"Empresas de tecnología de Cuyo que dejaron de operar","hasPart":[{"@type":"Organization","@id":"https://techcuyo.ar/empresa/belatrix.html#organizacion","name":"Belatrix Software"}]}]}</script>
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>(function(r){r.classList.replace('no-js','js');try{var t=localStorage.getItem('tc-tema');if(t==='claro'||t==='oscuro')r.setAttribute('data-tema',t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="estilos.css">
+<!-- Favicon: el ícono de la marca. SVG para los navegadores modernos (con variante oscura), ICO 16/32/48
+     para Safari y los clientes que piden /favicon.ico, y el touch de iOS. Los raster los genera
+     herramientas/iconos_marca.py desde la misma geometría. -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="index.html#directorio" aria-current="true">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+        <li><a href="mapa-empresas-tech-cuyo.html" class="nav-mapa"><span class="nav-mapa-largo">Descargá el mapa</span><span class="nav-mapa-corto">Mapa</span><span class="sello">Nuevo!</span></a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <button type="button" class="tema-boton solo-js" data-tema-boton aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="boton boton--chico" href="index.html#sumar">Sumá tu empresa</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<section class="archivo" aria-labelledby="titulo-archivo">
+  <div class="envoltura">
+    <p class="sobretitulo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V10a5 5 0 0 1 10 0v10"/><path d="M4.5 20h15"/><path d="M10.9 6.2h2.2M12 5.1v2.2"/><path d="M9.3 12.4h5.4M9.3 15.3h5.4"/></svg>1 ficha · archivo del ecosistema</p>
+    <h1 id="titulo-archivo">Archivo</h1>
+    <p class="archivo-bajada">Empresas que tuvieron ficha en el directorio y dejaron de operar. No son descartes: son
+    registro. La ficha se conserva con los datos de su última revisión para que el ecosistema no pierda la memoria de
+    quién estuvo —y quién aprendió qué— y para que un agente que busca una empresa que ya no existe encuentre la
+    respuesta en vez de un 404.</p>
+    <p class="archivo-meta">absorbida: 1 · Las 164 empresas activas están en el
+    <a href="index.html#directorio">directorio</a>.</p>
+    <ul class="fichas" role="list">
+          <li class="ficha aparece ficha--historica" style="--i:0" data-slug="belatrix" data-p="mendoza" data-v="software" data-o="servicios" data-x="" data-q="belatrix software fabrica de software fundada en 2002 con sede en mendoza y oficinas en lima y boston; globant la absorbio en 2019. mendoza mendoza software servicios a medida">
+            <div class="placa"><span class="monograma" aria-hidden="true">B</span></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">Software</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="empresa/belatrix.html">Belatrix Software</a></h3>
+              <p class="ficha-desc">Fábrica de software fundada en 2002 con sede en Mendoza y oficinas en Lima y Boston; Globant la absorbió en 2019.</p>
+              
+            </div>
+            <div class="ficha-pie"><span></span><span class="sello sello--adquirida" title="Adquirida por Globant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h5v17M13 21V11h4a2 2 0 0 1 2 2v8M6.5 8h2M6.5 12h2M6.5 16h2"/></svg>Adquirida</span><span class="sello sello--historica"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V10a5 5 0 0 1 10 0v10"/><path d="M4.5 20h15"/><path d="M10.9 6.2h2.2M12 5.1v2.2"/><path d="M9.3 12.4h5.4M9.3 15.3h5.4"/></svg>Histórica</span></div>
+          </li>
+    </ul>
+    <p class="archivo-pie">¿Conocés una empresa de Cuyo que cerró y no está acá? <a href="mailto:techcuyo@gmail.com">Escribinos</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio verificado de empresas de tecnología de Mendoza, San Juan y San Luis.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="index.html#directorio">Empresas</a></li>
+        <li><a href="ecosistema.html">Ecosistema</a></li>
+        <li><a href="mapa-empresas-tech-cuyo.html">Mapa</a></li>
+        <li><a href="archivo-empresas-tech-cuyo.html">Archivo</a></li>
+        <li><a href="index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
+    </nav>
+    <section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
+      <ul>
+        <li><a href="https://rosariostartups.com?ref=techcuyo.ar" target="_blank" rel="noopener">Rosario Startups<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.instagram.com/enlasnubes.stream?ref=techcuyo.ar" target="_blank" rel="noopener">En las Nubes, San Juan<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </section>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza/" target="_blank" rel="noopener">Juanma</a></p>
+  </div>
+</footer>
+<script>
+// Botón de tema: alterna claro/oscuro y guarda la elección. Sin elección guardada manda el sistema.
+(function () {
+  var r = document.documentElement;
+  var b = document.querySelector('[data-tema-boton]');
+  if (!b) return;
+  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function actual() { return r.getAttribute('data-tema') || (sistemaOscuro.matches ? 'oscuro' : 'claro'); }
+  function sincronizar() {
+    var texto = actual() === 'oscuro' ? 'Usar modo claro' : 'Usar modo oscuro';
+    b.setAttribute('aria-label', texto);
+    b.title = texto;
+    var papel = getComputedStyle(r).getPropertyValue('--papel').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', papel); });
+  }
+  b.addEventListener('click', function () {
+    var t = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    r.setAttribute('data-tema', t);
+    try { localStorage.setItem('tc-tema', t); } catch (e) {}
+    sincronizar();
+  });
+  if (sistemaOscuro.addEventListener) sistemaOscuro.addEventListener('change', sincronizar);
+  sincronizar();
+})();
+</script>
+</body>
+</html>
