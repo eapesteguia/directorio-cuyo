@@ -99,7 +99,7 @@ STACK = {
     "3d": "3D", "api": "APIs", "aws": "AWS", "azure": "Azure", "blockchain": "Blockchain", "chatbots": "Chatbots",
     "cloud": "Cloud", "comunidad": "Comunidad", "conectividad": "Conectividad", "cursos": "Cursos",
     "datos": "Datos", "devops": "DevOps", "dotnet": ".NET", "drones": "Drones", "ecommerce": "E-commerce",
-    "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firmware": "Firmware",
+    "electronica": "Electrónica", "erp": "ERP", "fibra": "Fibra óptica", "firma-digital": "Firma digital", "firmware": "Firmware",
     "flotas": "Gestión de flotas", "genexus": "GeneXus", "gestion-documental": "Gestión documental", "godot": "Godot", "govtech": "GovTech",
     "hardware": "Hardware", "ia": "IA", "iiot": "IIoT", "instrumentacion": "Instrumentación",
     "iot": "IoT", "isp": "ISP", "java": "Java", "low-code": "Low-code", "machine-learning": "Machine learning",
@@ -133,6 +133,7 @@ CONFIANZA_CAMPOS = {
     "cierre": "Cierre",
     "logros": "Reconocimientos",
     "personas": "Personas", "videos": "Video", "linkedin": "LinkedIn de la empresa",
+    "instagram": "Instagram de la empresa",
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
@@ -1513,6 +1514,8 @@ def contactos_empresa(x: dict) -> str:
         items.append((ICONO["telefono"], "Teléfono", c["telefono"], "tel:" + re.sub(r"[^\d+]", "", c["telefono"]), False))
     if x.get("linkedin"):
         items.append((ICONO["perfil"], "LinkedIn", dominio(x["linkedin"]), url_con_ref(x["linkedin"]), True))
+    if x.get("instagram"):
+        items.append((ICONO["instagram"], "Instagram", dominio(x["instagram"]), url_con_ref(x["instagram"]), True))
     if c.get("formulario"):
         items.append((ICONO["formulario"], "Formulario", dominio(c["formulario"]), url_con_ref(c["formulario"]), True))
     ir = ICONO["externo"].replace("<svg ", '<svg class="ir" ', 1)
@@ -2654,8 +2657,9 @@ def organizacion(x: dict) -> dict:
         nodo["url"] = url_externa(x["web"])
     if razon and normalizar(razon) != normalizar(x["nombre"]):
         nodo["alternateName"] = razon
-    if x.get("linkedin"):
-        nodo["sameAs"] = [url_externa(x["linkedin"])]
+    redes = [url_externa(u) for u in (x.get("linkedin"), x.get("instagram")) if u]
+    if redes:
+        nodo["sameAs"] = redes
     if x.get("anio_fundacion"):
         nodo["foundingDate"] = str(x["anio_fundacion"])
     # Ficha histórica: la organización ya no existe, y schema.org tiene el campo para decirlo.

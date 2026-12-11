@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>(function(w){try{
+var m=/[?&]interno=([01])/.exec(location.search);
+if(m)localStorage.setItem('tc-interno',m[1]==='1'?'1':'');
+w.__tcInterno=localStorage.getItem('tc-interno')==='1';
+}catch(e){}})(window);</script><script>if(!window.__tcInterno){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-7SX0HHQCDY';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+window.gtag=gtag;gtag('js',new Date());gtag('config','G-7SX0HHQCDY');
+// Clic de salida, medido por nosotros y no por la "medición mejorada" de GA4: con los toggles
+// prendidos, gtag.js registra sus listeners pero no emite el evento `click` de salida (medido el
+// 2026-12-04 con Chromium, enlace normal y target=_blank: cero hits). Acá el evento se manda solo
+// cuando el destino lleva `ref=techcuyo.ar`, y viaja con el slug de la ficha: es el dato que arma
+// el ranking de "qué empresa se lleva los clics". Sin slug (índice, ecosistema) va vacío.
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+  if(!a)return;
+  var href=a.href||'';
+  if(href.indexOf('ref=techcuyo.ar')<0)return;
+  var m=/\/empresa\/([^\/]+)\.html/.exec(location.pathname);
+  var dominio='';try{dominio=new URL(href).hostname}catch(e){}
+  gtag('event','clic_salida',{empresa:m?m[1]:'',link_url:href,link_domain:dominio});
+},{capture:true});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARA GPS — IoT en Mendoza · Tech Cuyo</title>
+<meta name="description" content="Telemetría y seguimiento satelital de flotas con hardware y firmware propios: monitoreo, combustible y mantenimiento en una plataforma.">
+<link rel="canonical" href="https://techcuyo.ar/empresa/wara-gps.html">
+<meta property="og:url" content="https://techcuyo.ar/empresa/wara-gps.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://techcuyo.ar/empresa/wara-gps.html#organizacion","name":"WARA GPS","description":"Telemetría y seguimiento satelital de flotas con hardware y firmware propios: monitoreo, combustible y mantenimiento en una plataforma.","address":{"@type":"PostalAddress","addressLocality":"Mendoza","addressRegion":"Mendoza","addressCountry":"AR"},"knowsAbout":["IoT","Hardware","Firmware","Gestión de flotas","Sensores","APIs"],"url":"https://waragps.com","alternateName":"BLO, Bienestar, Logística y Organización S.A.","sameAs":["https://www.linkedin.com/company/wara-gps/"],"foundingDate":"2014"},{"@type":"BreadcrumbList","@id":"https://techcuyo.ar/empresa/wara-gps.html#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Directorio","item":"https://techcuyo.ar/#directorio"},{"@type":"ListItem","position":2,"name":"IoT","item":"https://techcuyo.ar/?v=iot#directorio"},{"@type":"ListItem","position":3,"name":"WARA GPS"}]},{"@type":"WebPage","@id":"https://techcuyo.ar/empresa/wara-gps.html","url":"https://techcuyo.ar/empresa/wara-gps.html","name":"WARA GPS — IoT en Mendoza · Tech Cuyo","inLanguage":"es-AR","dateModified":"2026-12-11","isPartOf":{"@id":"https://techcuyo.ar/#sitio"},"breadcrumb":{"@id":"https://techcuyo.ar/empresa/wara-gps.html#migas"},"mainEntity":{"@id":"https://techcuyo.ar/empresa/wara-gps.html#organizacion"}}]}</script>
+<meta name="color-scheme" content="light dark">
+<!-- theme-color repite el token "papel" (claro y oscuro) de estilos.css: si cambia el token, cambiarlo acá. -->
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1215" media="(prefers-color-scheme: dark)">
+<script>(function(r){r.classList.replace('no-js','js');try{var t=localStorage.getItem('tc-tema');if(t==='claro'||t==='oscuro')r.setAttribute('data-tema',t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="../estilos.css">
+<!-- Favicon: el ícono de la marca. SVG para los navegadores modernos (con variante oscura), ICO 16/32/48
+     para Safari y los clientes que piden /favicon.ico, y el touch de iOS. Los raster los genera
+     herramientas/iconos_marca.py desde la misma geometría. -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Ícono de la marca, definido una vez y usado en la cabecera y el pie. Los colores son tokens:
+     dentro de <use> heredan los de la página, así que cambia solo con el modo oscuro. -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="marca-icono" viewBox="0 0 32 32"><circle cx="23" cy="10" r="4.5" style="fill:var(--ocre)"/><path d="M1.5 27.5 11.5 9.5l5.2 8.6 3.6-5.1 10.2 14.5z" style="fill:var(--marca)"/><path d="m11.5 9.5 2.7 4.5-1.6-.8-1.4 1.4-1.5-1.3z" style="fill:var(--papel)"/></symbol></svg>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../index.html#directorio" aria-current="true">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+        <li><a href="../mapa-empresas-tech-cuyo.html" class="nav-mapa"><span class="nav-mapa-largo">Descargá el mapa</span><span class="nav-mapa-corto">Mapa</span><span class="sello">Nuevo!</span></a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <button type="button" class="tema-boton solo-js" data-tema-boton aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="boton boton--chico" href="../index.html#sumar">Sumá tu empresa</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<div class="ficha-pagina">
+  <div class="envoltura">
+    <nav class="migas" aria-label="Migas de pan">
+      <ol>
+        <li><a href="../index.html#directorio">Directorio</a></li>
+        <li><a href="../index.html?v=iot#directorio">IoT</a></li>
+        <li aria-current="page">WARA GPS</li>
+      </ol>
+    </nav>
+    <a class="volver" id="volver" href="../index.html#directorio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Volver a los resultados</a>
+
+
+    <header class="ficha-cabecera">
+      <div class="placa placa--grande placa--oscura" style="--w:103px"><img src="../logos/wara-gps.svg" alt="" width="1613" height="452" decoding="async"></div>
+      <div class="ficha-titulo">
+        <h1>WARA GPS</h1>
+        <p class="razon">BLO, Bienestar, Logística y Organización S.A.</p>
+        <ul class="etiquetas"><li><a class="etiqueta etiqueta--marca" href="../index.html?v=iot#directorio">IoT</a></li><li><a class="etiqueta" href="../index.html?o=mixto#directorio">Servicios y producto</a></li><li><a class="etiqueta" href="../index.html?p=mendoza#directorio">Mendoza</a></li></ul>
+      </div>
+      <div class="ficha-acciones"><a class="boton" href="https://waragps.com?ref=techcuyo.ar" target="_blank" rel="noopener">Visitar sitio<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a><a class="boton boton--fantasma" href="mailto:info@waragps.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Escribir</a></div>
+    </header>
+
+    <p class="ficha-lead">Telemetría y seguimiento satelital de flotas con hardware y firmware propios: monitoreo, combustible y mantenimiento en una plataforma.</p>
+
+    <div class="ficha-grilla">
+      <div class="ficha-principal">
+        <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Datos de la empresa</h2><dl class="datos"><div><dt>Rubro</dt><dd><a href="../index.html?v=iot#directorio">IoT</a></dd></div><div><dt>Tipo de oferta</dt><dd>Servicios y producto</dd></div><div><dt>Ubicación</dt><dd>Mendoza</dd></div><div><dt>Razón social</dt><dd>BLO, Bienestar, Logística y Organización S.A.</dd></div><div><dt>Fundación</dt><dd>2014</dd></div></dl></section>
+        <section class="panel" aria-labelledby="t-stack"><h2 id="t-stack">Tecnologías y capacidades</h2><div class="grupo-stack"><h3>Tecnologías</h3><ul class="chips"><li>Firmware</li><li>APIs</li></ul></div><div class="grupo-stack"><h3>Capacidades y sectores</h3><ul class="chips"><li>IoT</li><li>Hardware</li><li>Gestión de flotas</li><li>Sensores</li></ul></div></section>
+        <section class="panel" aria-labelledby="t-personas"><h2 id="t-personas">Personas</h2><ul class="personas"><li class="persona"><div class="persona-identidad"><p class="persona-nombre">Emmanuel Egea</p><p class="persona-rol">CEO · <span class="persona-periodo">desde 2015</span></p></div><ul class="persona-redes"><li><a href="https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span><span class="vo"> (se abre en otra pestaña)</span></a></li></ul><p class="persona-fuente">Fuente: <a href="https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/?ref=techcuyo.ar" target="_blank" rel="noopener">LinkedIn</a></p></li></ul></section>
+        
+
+        <section class="panel panel--faltante" aria-labelledby="t-faltan"><h2 id="t-faltan">A esta ficha le faltan datos</h2><p>Todavía no sabemos si exporta. No lo inventamos: lo pedimos.</p><a class="boton boton--fantasma" href="mailto:techcuyo@gmail.com?subject=Completar%20ficha%3A%20WARA%20GPS">¿Trabajás en WARA GPS? Completá la ficha</a></section>
+      </div>
+      <aside class="ficha-lateral" aria-label="Contacto y confianza">
+        <section class="panel" aria-labelledby="t-contacto"><h2 id="t-contacto">Contacto</h2><ul class="contactos"><li><a href="https://waragps.com?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><span class="tipo">Sitio web</span><span class="valor">waragps.com</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li><li><a href="mailto:info@waragps.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><span class="tipo">Email</span><span class="valor">info@waragps.com</span></span></a></li><li><a href="tel:+5492617207199"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span class="tipo">Teléfono</span><span class="valor">+54 9 261 720-7199</span></span></a></li><li><a href="https://www.linkedin.com/company/wara-gps/?ref=techcuyo.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span><span class="tipo">LinkedIn</span><span class="valor">linkedin.com/company/wara-gps</span></span><svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li></ul></section>
+        <section class="panel" aria-labelledby="t-confianza">
+          <h2 id="t-confianza">Confianza</h2>
+          <ul class="confianza"><li><span>Descripción</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Sitio</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Rubro</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Tipo de oferta</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Contacto</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Stack</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Razón social</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>LinkedIn de la empresa</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Personas</span><span class="estado estado--verificada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Verificada</span></li><li><span>Año de fundación</span><span class="estado estado--declarada"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5h10v6.5H7.5L4.5 13v-3H3z"/></svg>Declarada</span></li></ul>
+          <p class="leyenda"><b>Verificada:</b> la contrastamos contra el sitio de la empresa u otra fuente pública. <b>Declarada:</b> la informa la propia empresa. <b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. Sin fuente, un dato no se publica.</p>
+          <p class="revision">Última revisión <time datetime="2026-12-11">11 dic 2026</time></p>
+          <h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes"><li><a href="https://waragps.com/?ref=techcuyo.ar" target="_blank" rel="noopener">waragps.com</a> · sitio · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://waragps.com/nosotros/?ref=techcuyo.ar" target="_blank" rel="noopener">waragps.com/nosotros</a> · descripción · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://waragps.com/contacto/?ref=techcuyo.ar" target="_blank" rel="noopener">waragps.com/contacto</a> · contacto · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://waragps.com/terminos-y-condiciones/?ref=techcuyo.ar" target="_blank" rel="noopener">waragps.com/terminos-y-condiciones</a> · razón social · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://waragps.com/soluciones/?ref=techcuyo.ar" target="_blank" rel="noopener">waragps.com/soluciones</a> · rubro · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://www.linkedin.com/company/wara-gps/?ref=techcuyo.ar" target="_blank" rel="noopener">linkedin.com/company/wara-gps</a> · linkedin de la empresa · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/?ref=techcuyo.ar" target="_blank" rel="noopener">linkedin.com/in/emmanuel-egea-control-seguimiento-flotas</a> · personas · <time datetime="2026-12-11">11 dic 2026</time></li><li><a href="https://www.linkedin.com/company/wara-gps/?ref=techcuyo.ar" target="_blank" rel="noopener">linkedin.com/company/wara-gps</a> · año de fundación · <time datetime="2026-12-11">11 dic 2026</time></li></ul>
+          <a class="enlace-sutil" href="mailto:techcuyo@gmail.com?subject=Correcci%C3%B3n%20de%20ficha%3A%20WARA%20GPS">¿Ves un error? Avisanos</a>
+        </section>
+      </aside>
+    </div>
+    <section class="similares" aria-labelledby="t-similares">
+      <h2 id="t-similares">Más empresas de IoT</h2>
+      <ul class="fichas" role="list">
+          <li class="ficha aparece" style="--i:0" data-slug="col-sa" data-p="mendoza" data-v="iot" data-o="mixto" data-x="" data-q="col s.a. opera una plataforma de control y logistica satelital de moviles y cargas, con custodia y recupero de cargas robadas. mendoza mendoza iot servicios y producto colsa.com.ar">
+            <div class="placa" style="--w:54px"><img src="../logos/col-sa.png" alt="" width="192" height="192" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/col-sa.html">COL S.A.</a></h3>
+              <p class="ficha-desc">Opera una plataforma de control y logística satelital de móviles y cargas, con custodia y recupero de cargas robadas.</p>
+              
+            </div>
+            <div class="ficha-pie"><span class="dominio">colsa.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:1" data-slug="coradir" data-p="san-luis" data-v="iot" data-o="hardware" data-x="" data-q="coradir fabrica en san luis informatica, iluminacion led y movilidad electrica, con desarrollo propio. san luis san luis iot hardware coradir.com.ar electronica electronica">
+            <div class="placa placa--oscura" style="--w:122px"><img src="../logos/coradir.png" alt="" width="344" height="69" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>San Luis</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/coradir.html">Coradir</a></h3>
+              <p class="ficha-desc">Fabrica en San Luis informática, iluminación LED y movilidad eléctrica, con desarrollo propio.</p>
+              <ul class="stack" aria-label="Stack"><li>Electrónica</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">coradir.com.ar</span></div>
+          </li>
+          <li class="ficha aparece" style="--i:2" data-slug="cuencotech" data-p="mendoza" data-v="iot" data-o="servicios" data-x="" data-q="cuencotech cuenco tech s.a. integra iot, conectividad, ciberseguridad y movilidad para digitalizar empresas, gobiernos y barrios. godoy cruz mendoza iot servicios a medida cuencotech.com iot conectividad iot conectividad">
+            <div class="placa placa--oscura" style="--w:82px"><img src="../logos/cuencotech.png" alt="" width="153" height="69" loading="lazy" decoding="async"></div>
+            <div class="ficha-cuerpo">
+              <p class="ficha-meta"><span class="rubro">IoT</span><span aria-hidden="true">·</span><span>Godoy Cruz, Mendoza</span></p>
+              <h3 class="ficha-nombre"><a class="ficha-enlace" href="../empresa/cuencotech.html">CuencoTech</a></h3>
+              <p class="ficha-desc">Integra IoT, conectividad, ciberseguridad y movilidad para digitalizar empresas, gobiernos y barrios.</p>
+              <ul class="stack" aria-label="Stack"><li>IoT</li><li>Conectividad</li></ul>
+            </div>
+            <div class="ficha-pie"><span class="dominio">cuencotech.com</span></div>
+          </li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>(function(){var a=document.getElementById('volver');try{var q=sessionStorage.getItem('tc-directorio');if(q&&q.charAt(0)==='?')a.href='../index.html'+q+'#directorio'}catch(e){}})()</script>
+</main>
+<footer class="pie">
+  <div class="envoltura pie-grilla">
+    <div>
+      <a class="marca-sitio" href="../index.html" aria-label="Tech Cuyo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#marca-icono"/></svg><span aria-hidden="true">Tech <b>Cuyo</b></span></a>
+      <p class="pie-texto">Directorio verificado de empresas de tecnología de Mendoza, San Juan y San Luis.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <ul>
+        <li><a href="../index.html#directorio">Empresas</a></li>
+        <li><a href="../ecosistema.html">Ecosistema</a></li>
+        <li><a href="../mapa-empresas-tech-cuyo.html">Mapa</a></li>
+        <li><a href="../archivo-empresas-tech-cuyo.html">Archivo</a></li>
+        <li><a href="../index.html#sumar">Sumá tu empresa</a></li>
+        <li><a href="mailto:techcuyo@gmail.com">Contacto</a></li>
+      </ul>
+    </nav>
+    <section class="pie-amigos" aria-labelledby="pie-amigos-titulo">
+      <h2 id="pie-amigos-titulo">Sitios amigos</h2>
+      <ul>
+        <li><a href="https://rosariostartups.com?ref=techcuyo.ar" target="_blank" rel="noopener">Rosario Startups<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.instagram.com/enlasnubes.stream?ref=techcuyo.ar" target="_blank" rel="noopener">En las Nubes, San Juan<svg class="ir" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="vo"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </section>
+    <p class="firma">Hecho con <span class="zonda" role="img" aria-label="Viento Zonda" title="Viento Zonda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span> en San Juan por <a href="https://www.linkedin.com/in/eapesteguia/" target="_blank" rel="noopener">Eze</a> y <a href="https://www.linkedin.com/in/juan-manuel-ariza/" target="_blank" rel="noopener">Juanma</a></p>
+  </div>
+</footer>
+<script>
+// Botón de tema: alterna claro/oscuro y guarda la elección. Sin elección guardada manda el sistema.
+(function () {
+  var r = document.documentElement;
+  var b = document.querySelector('[data-tema-boton]');
+  if (!b) return;
+  var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function actual() { return r.getAttribute('data-tema') || (sistemaOscuro.matches ? 'oscuro' : 'claro'); }
+  function sincronizar() {
+    var texto = actual() === 'oscuro' ? 'Usar modo claro' : 'Usar modo oscuro';
+    b.setAttribute('aria-label', texto);
+    b.title = texto;
+    var papel = getComputedStyle(r).getPropertyValue('--papel').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', papel); });
+  }
+  b.addEventListener('click', function () {
+    var t = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    r.setAttribute('data-tema', t);
+    try { localStorage.setItem('tc-tema', t); } catch (e) {}
+    sincronizar();
+  });
+  if (sistemaOscuro.addEventListener) sistemaOscuro.addEventListener('change', sincronizar);
+  sincronizar();
+})();
+</script>
+</body>
+</html>

@@ -3641,29 +3641,97 @@
   {
    "slug": "kafe",
    "nombre": "Kafé Sistemas",
-   "razon_social": "Kafe Sistemas S.R.L.",
+   "razon_social": "Kafé Sistemas S.R.L.",
    "tipo_entidad": "empresa",
    "provincia": "Mendoza",
    "ciudad": "Mendoza",
    "web": "kafesistemas.com",
-   "descripcion": "Digitaliza expedientes y procesos documentales para gobiernos y organizaciones.",
+   "descripcion": "Digitaliza procesos y gestiones para gobiernos y organizaciones con GOP, firma digital y blockchain. Además, implementa y da soporte.",
    "vertical": "saas",
-   "tipo_oferta": "producto",
+   "tipo_oferta": "mixto",
    "stack": [
-    "gestion-documental"
+    "gestion-documental",
+    "govtech",
+    "firma-digital",
+    "blockchain"
    ],
+   "anio_fundacion": 2018,
+   "exporta": "si",
+   "mercados": [
+    "Perú"
+   ],
+   "contacto": {
+    "email": "contacto@kafesistemas.com",
+    "telefono": "+54 9 261 277-7955"
+   },
+   "linkedin": "https://www.linkedin.com/company/kafe-sistemas",
    "confianza": {
-    "descripcion": "verificada"
+    "descripcion": "declarada",
+    "razon_social": "declarada",
+    "anio_fundacion": "verificada",
+    "exporta": "verificada",
+    "mercados": "verificada",
+    "tipo_oferta": "declarada",
+    "stack": "verificada",
+    "contacto": "verificada",
+    "linkedin": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada"
    },
    "fuentes": [
     {
      "campo": "sitio",
      "url": "https://kafesistemas.com",
-     "fecha": "2026-11-27"
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "mail de Florencia Méndez (Kafé Sistemas) a techcuyo@gmail.com, 2026-12-09",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "razon_social",
+     "url": "mail de Florencia Méndez, 2026-12-09",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://kafesistemas.com («Fundada en 2018»), mail de Florencia Méndez",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "exporta",
+     "url": "https://kafesistemas.com («más de 18 entidades de Argentina y Perú»), mail de Florencia Méndez",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "mercados",
+     "url": "https://kafesistemas.com, mail de Florencia Méndez",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "tipo_oferta",
+     "url": "mail de Florencia Méndez, 2026-12-09",
+     "fecha": "2026-12-09"
+    },
+    {
+     "campo": "stack",
+     "url": "https://kafesistemas.com (GOP, Firma digital, Kolmena), mail de Florencia Méndez",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://kafesistemas.com (contacto@ y +54 9 2612777955)",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/kafe-sistemas (abierto con navegador: «Kafe Sistemas Latam»)",
+     "fecha": "2026-12-11"
     }
    ],
    "estado": "publicada",
-   "ultima_revision": "2026-11-27",
+   "ultima_revision": "2026-12-11",
    "fuente_alta": "camara"
   },
   {
@@ -11480,6 +11548,1010 @@
    "notas_internas": "Alta 2026-12-10: llegó referida —Rodrigo, su dueño, contactó a Juanma para sumar la empresa—. Radicación en el sitio: «Innovation from San Juan to the world», «Team based in San Juan, Argentina» y la oficina central en Av. José Ignacio de la Roza Oeste 123, San Juan (no se publica la calle: sólo ciudad y provincia, como el resto de las fichas con domicilio). Contacto: info@clouding.com.ar y +54 9 264 661 0606. Servicios: AWS, Azure, GCP, Data & Analytics, RPA, Infrastructure as Code (Terraform, Ansible), DevOps y CI/CD, Cloud Security y PMO as a Service; declara 50+ proyectos y 15+ ingenieros certificados. | SIN PANEL DE PERSONAS: Eze nombra a Rodrigo como dueño, pero el sitio no publica equipo y no hay perfil que lo vincule a Clouding —el «Rodrigo G.» de LinkedIn que aparece en la búsqueda trabaja en Dept y es de Quilmes—. El panel se llena cuando la empresa o él lo confirmen; no se inventa. | El sitio está en inglés y no publica CUIT ni razón social: queda como `Clouding`, sin `razon_social`. | Stack revisado el 2026-12-10 a pedido de Eze: AWS entra como tecnología (el sitio lo pone primero en su oferta, con migraciones, serverless y Well-Architected Framework), junto a Azure y Cloud; DevOps y Seguridad van como capacidades —son prácticas, no plataformas— y Datos ya estaba como capacidad por Data & Analytics (Big Data, ETL y tableros). Terraform, Ansible, RPA y PMaaS no tienen etiqueta en el stack cerrado y no se cargan.",
    "estado": "publicada",
    "ultima_revision": "2026-12-10"
+  },
+  {
+   "slug": "itiers",
+   "nombre": "Itiers Data Sense",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "itiers.com",
+   "descripcion": "Consultora de datos e IA: pipelines, analítica y software a medida para que cada organización decida con su propia información.",
+   "vertical": "datos",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "datos",
+    "ia",
+    "api",
+    "machine-learning"
+   ],
+   "anio_fundacion": 2003,
+   "contacto": {
+    "email": "hola@itiers.com",
+    "telefono": "+54 9 261 417-1612"
+   },
+   "linkedin": "https://www.linkedin.com/company/itiers",
+   "personas": [
+    {
+     "nombre": "Juan Pablo Moldero",
+     "slug": "juan-pablo-moldero",
+     "rol": "Cofundador y CEO",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/juanpm",
+     "sello": "Fundador",
+     "desde": 2003,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/juanpm"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "anio_fundacion": "declarada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.itiers.com/es",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.itiers.com/es",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.itiers.com/es",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/juanpm",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/company/itiers",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/itiers",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio declara «más de 20 años de trayectoria» y publica Av. Perú 1841, Mendoza, hola@itiers.com y +54 9 261 417-1612 en la home. El LinkedIn de la empresa (ITiers Business Technologies, fundada 2003, 11-50 empleados) da otra sede: Rioja 979, 1º oficina 3, Capital. Discrepancia anotada: gana el sitio, que es lo que publica la empresa hoy. Juan Pablo Moldero figura como cofundador y CEO desde octubre de 2003 en su propio perfil.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "wara-gps",
+   "nombre": "WARA GPS",
+   "razon_social": "BLO, Bienestar, Logística y Organización S.A.",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "waragps.com",
+   "descripcion": "Telemetría y seguimiento satelital de flotas con hardware y firmware propios: monitoreo, combustible y mantenimiento en una plataforma.",
+   "vertical": "iot",
+   "tipo_oferta": "mixto",
+   "stack": [
+    "iot",
+    "hardware",
+    "firmware",
+    "flotas",
+    "sensores",
+    "api"
+   ],
+   "contacto": {
+    "email": "info@waragps.com",
+    "telefono": "+54 9 261 720-7199"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "stack": "verificada",
+    "razon_social": "verificada",
+    "linkedin": "verificada",
+    "personas": "verificada",
+    "anio_fundacion": "declarada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://waragps.com/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://waragps.com/nosotros/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://waragps.com/contacto/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://waragps.com/terminos-y-condiciones/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "vertical",
+     "url": "https://waragps.com/soluciones/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/wara-gps/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/company/wara-gps/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). Los términos y condiciones publican la razón social BLO, Bienestar, Logística y Organización S.A. (CUIT 30-71543213-3) y la sede: Juan B. Justo 651, Ciudad de Mendoza. La home declara 8.783+ unidades monitoreadas, 723+ clientes activos y operación en cuatro países (Argentina, Chile, Uruguay y Brasil), con hardware diseñado in-house desde 2021 y firmware propio sobre bus CAN. El equipo no se publica: el panel de personas queda vacío a propósito.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor",
+   "linkedin": "https://www.linkedin.com/company/wara-gps/",
+   "anio_fundacion": 2014,
+   "personas": [
+    {
+     "nombre": "Emmanuel Egea",
+     "slug": "emmanuel-egea",
+     "rol": "CEO",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/",
+     "desde": 2015,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/emmanuel-egea-control-seguimiento-flotas/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "global-solutions",
+   "nombre": "Global Solutions",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "San Rafael",
+   "web": "gsolutions.com.ar",
+   "descripcion": "Tercerización de procesos comerciales y de atención con IA y datos, más desarrollo de software para gobiernos y cooperativas.",
+   "vertical": "software",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "ia",
+    "datos",
+    "govtech",
+    "api",
+    "chatbots"
+   ],
+   "contacto": {
+    "email": "experiencia@gsolutions.com.ar"
+   },
+   "linkedin": "https://www.linkedin.com/company/gsolutions-mas",
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "stack": "verificada",
+    "linkedin": "verificada",
+    "personas": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://gsolutions.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://gsolutions.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://gsolutions.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/gsolutions-mas",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://gsolutions.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/florencia-fiochetti/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio se presenta como «Hub de Conversión Inteligente» y publica dos sedes: San Rafael (San Lorenzo 50, sede central) y una oficina en Mendoza capital. El LinkedIn de la empresa (Global Solutions GS+, 51-200 empleados) agrega Parque TIC Godoy Cruz 205. El CSV del archivo la traía como «SeedCore (Global Solutions)»: se cargó con el nombre que usa la empresa. Rubro del catálogo de Cancillería y del propio sitio: software a medida, IA y plataformas de gestión pública.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor",
+   "personas": [
+    {
+     "nombre": "Adrián Mornacco",
+     "slug": "adrian-mornacco",
+     "rol": "Cofundador",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://ar.linkedin.com/in/adri%C3%A1n-mornacco-97324264"
+      }
+     ]
+    },
+    {
+     "nombre": "Paz Molina",
+     "slug": "paz-molina",
+     "rol": "Cofundadora",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "sello": "Fundador",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://ar.linkedin.com/in/paz-molina-b554201a2"
+      }
+     ]
+    },
+    {
+     "nombre": "Germán Cruzate",
+     "slug": "german-cruzate",
+     "rol": "Asesor estratégico",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/german-cruzate-03673831a/"
+      }
+     ]
+    },
+    {
+     "nombre": "Florencia Fiochetti",
+     "slug": "florencia-fiochetti",
+     "rol": "Gerente de Tecnología",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/florencia-fiochetti/"
+      }
+     ]
+    },
+    {
+     "nombre": "Mauricio Schmid",
+     "slug": "mauricio-schmid",
+     "rol": "Gerente de Operaciones",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/mauricio-schmid/"
+      }
+     ]
+    },
+    {
+     "nombre": "Mayra González",
+     "slug": "mayra-gonzalez",
+     "rol": "Gerente de Finanzas",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/mayra-gonzalez-76b6629b/"
+      }
+     ]
+    },
+    {
+     "nombre": "Maira Rivas",
+     "slug": "maira-rivas",
+     "rol": "Gerente de Área Legal Laboral",
+     "fuente": "Sitio, sección Equipo",
+     "fuente_url": "https://gsolutions.ar/",
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/maira-rivas-751029347/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "techmo",
+   "nombre": "TechMo",
+   "razon_social": "TechMo S.A.S.",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "San Rafael",
+   "web": "techmo.global",
+   "descripcion": "Fintech de movilidad: créditos prendarios, seguros y compraventa de autos en una misma plataforma, con financiamiento propio y de bancos.",
+   "vertical": "fintech",
+   "tipo_oferta": "producto",
+   "stack": [
+    "api",
+    "mobile",
+    "datos"
+   ],
+   "anio_fundacion": 2022,
+   "contacto": {
+    "email": "info@techmo.global"
+   },
+   "linkedin": "https://www.linkedin.com/company/tech-mo",
+   "personas": [
+    {
+     "nombre": "Néstor García",
+     "slug": "nestor-garcia",
+     "rol": "CEO y fundador",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/nestorgarcia/",
+     "sello": "Fundador",
+     "desde": 2022,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/nestorgarcia/"
+      }
+     ]
+    },
+    {
+     "nombre": "Franco Wauters",
+     "slug": "franco-wauters",
+     "rol": "COO y socio",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/franco-wauters-b1a13b219/",
+     "desde": 2023,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/franco-wauters-b1a13b219/"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "razon_social": "verificada",
+    "anio_fundacion": "verificada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://techmo.global/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://techmo.global/contacto/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://techmo.global/terminos/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://techmo.global/terminos/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.somospymes.com.ar/tecnologia/techmo-la-fintech-que-amplia-las-posibilidades-comprar-vehiculos-n5397948",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/company/tech-mo",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/tech-mo",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/nestorgarcia/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/franco-wauters-b1a13b219/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). Los términos publican el domicilio legal: Ballofet 283, San Rafael, Mendoza; razón social TechMo S.A.S. (CUIT 30-71788798-7) y el mail info@techmo.global. La empresa nació en 2022 de la mano de Néstor García y Franco Wauters (Somos Pymes), y el LinkedIn la ubica en San Rafael con 11-50 empleados. Los mismos términos mencionan a MKT INVERSIONES S.A. en la cláusula de modificaciones: no se publica como razón social porque la empresa declara TechMo S.A.S. Producto: créditos prendarios, seguros y marketplace de autos, con simulador propio. Franco Wauters figura en LinkedIn como COO y socio desde enero de 2023, no como cofundador: la prensa (Somos Pymes) lo nombra entre los fundadores de 2022 y su perfil no. Se publica sin sello, como socio, y queda la discrepancia para que Eze decida.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "linkprove",
+   "nombre": "Linkprove",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Godoy Cruz",
+   "web": "linkprove.org",
+   "descripcion": "Consultora que aplica teoría de grafos y ciencia de datos a redes logísticas, urbanas y organizacionales para decidir con modelos.",
+   "vertical": "datos",
+   "tipo_oferta": "consultoria",
+   "stack": [
+    "datos",
+    "ia",
+    "machine-learning",
+    "api"
+   ],
+   "contacto": {
+    "email": "admin@linkprove.org"
+   },
+   "linkedin": "https://www.linkedin.com/company/linkprove",
+   "personas": [
+    {
+     "nombre": "Mauricio Salcedo",
+     "slug": "mauricio-salcedo",
+     "rol": "CTO y fundador",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/mauriciosalcedo-cto",
+     "sello": "Fundador",
+     "desde": 2022,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/mauriciosalcedo-cto"
+      }
+     ]
+    },
+    {
+     "nombre": "Rodolfo Gabriel Echegaray",
+     "slug": "rodolfo-gabriel-echegaray",
+     "rol": "Cofundador y CFO",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/rodolfo-gabriel-echegaray",
+     "sello": "Fundador",
+     "desde": 2024,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/rodolfo-gabriel-echegaray"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.linkprove.org/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.linkprove.org/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.linkprove.org/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/mauriciosalcedo-cto",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/rodolfo-gabriel-echegaray",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/linkprove",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio publica «Mendoza, Argentina», admin@linkprove.org y tres líneas de trabajo: redes logísticas, redes urbanas y redes organizacionales. El año de fundación no se publica: el LinkedIn de la empresa dice 2024 y el perfil del CTO dice enero de 2022 como fundador; el CFO entró en julio de 2024, así que se omitió `anio_fundacion` y cada persona conserva su `desde`. El CSV la ubicaba en Godoy Cruz, igual que el perfil del CFO.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "punta-martech",
+   "nombre": "Punta Martech",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "somospunta.com",
+   "descripcion": "Agencia de performance y martech: pauta, datos y automatización para escalar las ventas de pymes y marcas de Mendoza.",
+   "vertical": "marketing",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "datos",
+    "ia",
+    "api"
+   ],
+   "anio_fundacion": 2024,
+   "linkedin": "https://www.linkedin.com/company/punta-martech/",
+   "personas": [
+    {
+     "nombre": "Fernando Prato",
+     "slug": "fernando-prato",
+     "rol": "Director y fundador",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/fernandoprato89123",
+     "sello": "Fundador",
+     "desde": 2024,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/fernandoprato89123"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "anio_fundacion": "declarada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://somospunta.com/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://somospunta.com/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/fernandoprato89123",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/in/fernandoprato89123",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/punta-martech/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio dice «MENDOZA · ARGENTINA» y «creamos el #1 ecosistema de marketing digital de Mendoza»; las cifras que muestra (+40 negocios transformados, +8 años de experiencia) son copy propio y no se publican como dato. No hay mail en el sitio: el canal es un formulario. Fernando Prato figura como director desde noviembre de 2024 en LinkedIn, y una nota de Nites Travel Lab lo presenta como fundador de Punta Martech.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "demas",
+   "nombre": "deMas",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Godoy Cruz",
+   "web": "demas.app",
+   "descripcion": "Marketplace de usados entre personas, con verificación de identidad y pagos protegidos para comprar y vender sin riesgo de estafa.",
+   "vertical": "ecommerce",
+   "tipo_oferta": "producto",
+   "stack": [
+    "mobile",
+    "api",
+    "ecommerce",
+    "qr"
+   ],
+   "anio_fundacion": 2025,
+   "contacto": {
+    "email": "info@demas.app"
+   },
+   "linkedin": "https://www.linkedin.com/company/demasapp",
+   "personas": [
+    {
+     "nombre": "Rosario Antonacci",
+     "slug": "rosario-antonacci",
+     "rol": "Fundadora",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/rosario-antonacci",
+     "sello": "Fundador",
+     "desde": 2025,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/rosario-antonacci"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "anio_fundacion": "verificada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://demas.app/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.linkedin.com/company/demasapp",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://demas.app/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/rosario-antonacci",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.linkedin.com/company/demasapp",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/demasapp",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio publica «Godoy Cruz, Mendoza», info@demas.app y «el marketplace de usados con pagos protegidos, hecho en Mendoza por una emprendedora argentina». Rosario Antonacci lo fundó en abril de 2025 y ganó la categoría Revelación Joven de los Premios Polo TIC 2026 (Ecocuyo, 2026). La ficha de producto no publica catálogo: las publicaciones que muestra la home son de demostración.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "ttm-desarrollos",
+   "nombre": "TTM Desarrollos Tecnológicos",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Maipú",
+   "web": "ttmdesarrollos.com.ar",
+   "descripcion": "Ingeniería electrónica propia: sensores de nivel de combustible, lectores CAN y equipos a medida para transporte e industria.",
+   "vertical": "iot",
+   "tipo_oferta": "hardware",
+   "stack": [
+    "hardware",
+    "firmware",
+    "electronica",
+    "sensores",
+    "iot",
+    "instrumentacion"
+   ],
+   "linkedin": "https://www.linkedin.com/company/ttm-desarrollos-electr%C3%B3nicos",
+   "personas": [
+    {
+     "nombre": "Gabriel Rodríguez",
+     "slug": "gabriel-rodriguez",
+     "rol": "Socio fundador y director",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/gabriel-rodriguez-22a23b52/",
+     "sello": "Fundador",
+     "desde": 2008,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/gabriel-rodriguez-22a23b52/"
+      }
+     ]
+    },
+    {
+     "nombre": "Emiliano Cejas",
+     "slug": "emiliano-cejas",
+     "rol": "Desarrollo de hardware y software",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/emiliano-cejas-7a51a552/",
+     "sello": "Fundador",
+     "desde": 2007,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/emiliano-cejas-7a51a552/"
+      }
+     ]
+    },
+    {
+     "nombre": "Mauricio De Casas",
+     "slug": "mauricio-de-casas",
+     "rol": "Cofundador",
+     "fuente": "Unidiversidad, edición U N°7 (PDF)",
+     "fuente_url": "https://www.unidiversidad.com.ar/upload/edicion-u-07.pdf",
+     "sello": "Fundador"
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "linkedin": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "http://ttmdesarrollos.com.ar/wp/simc",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://ttmdesarrollos.com.ar/wp/home/ttm-desarrollos",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.unidiversidad.com.ar/upload/edicion-u-07.pdf",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://www.linkedin.com/company/ttm-desarrollos-electr%C3%B3nicos",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/ttm-desarrollos-electr%C3%B3nicos",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/gabriel-rodriguez-22a23b52/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/emiliano-cejas-7a51a552/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). La sede sale del LinkedIn de la empresa: Rodríguez Peña 2115, Maipú, Mendoza 5515 (HQ). El sitio no publica dirección ni mail: el canal es un formulario y el folleto de SimC (PDF alojado en mendoza.gov.ar) describe el sensor capacitivo de nivel de combustible. Los tres fundadores son ingenieros electrónicos de la Universidad de Mendoza que armaron la firma antes de egresar y pasaron por la Incubadora UNCuyo, donde la empresa figura como graduada (Unidiversidad, edición U N°7). Línea de productos: SimC (combustible), DLT (lectura de parámetros CAN/OBD) y desarrollos a medida.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
+  },
+  {
+   "slug": "devfactory",
+   "nombre": "devFactory",
+   "razon_social": "DEVY SAS",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Luján de Cuyo",
+   "web": "devfactory.ar",
+   "descripcion": "ERP SaaS con IA para pymes: ventas, inventario, producción y finanzas en una sola plataforma, con asientos y caja automáticos.",
+   "vertical": "saas",
+   "tipo_oferta": "producto",
+   "stack": [
+    "saas",
+    "ia",
+    "aws",
+    "cloud",
+    "api",
+    "erp"
+   ],
+   "anio_fundacion": 2024,
+   "contacto": {
+    "email": "contact@devfactory.ar",
+    "telefono": "+54 261 525-0354"
+   },
+   "personas": [
+    {
+     "nombre": "Matías Armani",
+     "slug": "matias-armani",
+     "rol": "Fundador y CEO",
+     "fuente": "LinkedIn",
+     "fuente_url": "https://www.linkedin.com/in/matiasarmani/",
+     "sello": "Fundador",
+     "desde": 2024,
+     "enlaces": [
+      {
+       "tipo": "linkedin",
+       "url": "https://www.linkedin.com/in/matiasarmani/"
+      }
+     ]
+    }
+   ],
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "personas": "verificada",
+    "stack": "verificada",
+    "razon_social": "verificada",
+    "anio_fundacion": "declarada",
+    "linkedin": "verificada",
+    "instagram": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://devfactory.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/devfactory",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://devfactory.ar/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/devfactory",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "razon_social",
+     "url": "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/devfactory",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "anio_fundacion",
+     "url": "https://www.cronista.com/apertura/empresas/quien-sera-el-proximo-unicornio-argentino-las-startups-que-ya-estan-en-la-carrera/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://competitividadmendoza.com.ar/agencia-innovacion/catalogo-empresas/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "linkedin",
+     "url": "https://www.linkedin.com/company/devfactory-official/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "personas",
+     "url": "https://www.linkedin.com/in/matiasarmani/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "instagram",
+     "url": "https://devfactory.ar/",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El catálogo de proveedores del Kit Digital Mendoza publica razón social DEVY SAS (CUIT 30-71895445-9) y domicilio La Puntilla, Luján de Cuyo; Cancillería confirma DEVY SAS y a Matías Armani como CEO y fundador. El año de fundación tiene tres versiones: 2023 (prensa reproducida en el sitio), 2024 (Crónica) y 2025 (Cancillería); se publica 2024 como declarado y queda la discrepancia anotada. El sitio publica contact@devfactory.ar y +54 261 525-0354. Producto: devy (ERP), devy AI y devy BI, sobre AWS; fue finalista del programa NAVES Argentina 2025. Instagram: el sitio enlaza @devFactory_ en el pie; es el canal que más usan según Eze.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor",
+   "linkedin": "https://www.linkedin.com/company/devfactory-official/",
+   "instagram": "https://instagram.com/devFactory_"
+  },
+  {
+   "slug": "virtual-solutions",
+   "nombre": "Virtual Solutions",
+   "tipo_entidad": "empresa",
+   "provincia": "Mendoza",
+   "ciudad": "Mendoza",
+   "web": "www.virtualsolutions.tech",
+   "descripcion": "Agencia de IA: asistentes virtuales 24/7, sitios que convierten, automatizaciones y CRM para pymes y comercios.",
+   "vertical": "datos",
+   "tipo_oferta": "servicios",
+   "stack": [
+    "ia",
+    "chatbots",
+    "api",
+    "low-code"
+   ],
+   "contacto": {
+    "email": "info@virtualsolutions.tech",
+    "telefono": "0800-345-0030"
+   },
+   "confianza": {
+    "descripcion": "verificada",
+    "sitio": "verificada",
+    "vertical": "verificada",
+    "tipo_oferta": "verificada",
+    "contacto": "verificada",
+    "stack": "verificada"
+   },
+   "fuentes": [
+    {
+     "campo": "sitio",
+     "url": "https://www.virtualsolutions.tech/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "descripcion",
+     "url": "https://www.virtualsolutions.tech/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "contacto",
+     "url": "https://www.virtualsolutions.tech/",
+     "fecha": "2026-12-11"
+    },
+    {
+     "campo": "sitio",
+     "url": "https://www.virtualsolutions.tech/privacidad",
+     "fecha": "2026-12-11"
+    }
+   ],
+   "notas_internas": "Alta 2026-12-11 (tanda 5 del archivo). El sitio publica info@virtualsolutions.tech, el 0800-345-0030 y el pie «Hecho en Mendoza para toda Latinoamérica · Mendoza, Argentina» (también en /privacidad). La Ciudad de Mendoza la seleccionó en la tercera edición del Torneo de Emprendedores 2026, donde se describe como soluciones digitales para automatizar atención, ventas y turnos con web, IA, CRM y automatizaciones. No publica equipo: el panel de personas queda vacío a propósito. El dominio sin www no resuelve: el sitio vive en www.virtualsolutions.tech y así se publica `web`, para que el enlace del panel de contacto abra.",
+   "estado": "publicada",
+   "ultima_revision": "2026-12-11",
+   "fuente_alta": "competidor"
   }
  ],
  "instituciones": [
