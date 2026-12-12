@@ -553,6 +553,8 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 .fuentes-titulo{margin-top:var(--e-3);font:600 var(--t-xs)/1.4 var(--f-datos);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
 .fuentes{overflow-wrap:anywhere;margin-top:var(--e-1);display:grid;gap:4px;font:var(--t-xs)/1.5 var(--f-datos);color:var(--tinta-2)}
 .fuentes a{color:var(--tinta)}
+/* Detalle que venía pegado a la URL de la fuente: se muestra como texto al lado del enlace, no dentro del href. */
+.fuente-detalle{font-style:italic}
 .enlace-sutil{display:inline-block;margin-top:var(--e-4);font-size:var(--t-sm);color:var(--tinta-2)}
 .enlace-sutil:hover{color:var(--tinta)}
 .similares{margin-top:var(--e-8);padding-top:var(--e-6);border-top:1px solid var(--linea)}

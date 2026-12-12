@@ -300,6 +300,26 @@ ATRIBUTOS_EXTERNO = ' target="_blank" rel="noopener"'
 VO = '<span class="vo"> (se abre en otra pestaña)</span>'
 
 
+URL_LIMPIA = re.compile(r"^https?://\S+$", re.I)
+URL_CON_DETALLE = re.compile(r"^(https?://\S+)\s+\((.*)\)$", re.I | re.S)
+
+
+def url_fuente(destino: str) -> tuple[str, str]:
+    """Separa una `fuentes[].url` en (url, detalle).
+
+    El campo es una URL, pero se cargó con el detalle pegado —`https://sitio (contexto de la fuente)`— y
+    eso producía un `href` con espacios y paréntesis que no resolvía. Devuelve la parte enlazable y el
+    detalle para mostrarlo como texto; si no es una URL, la url vuelve vacía y el llamador publica texto.
+    """
+    d = (destino or "").strip()
+    if URL_LIMPIA.match(d):
+        return d, ""
+    m = URL_CON_DETALLE.match(d)
+    if m:
+        return m.group(1), m.group(2).strip()
+    return "", d
+
+
 def url_con_ref(u: str) -> str:
     """Agrega ?ref=techcuyo.ar sin tocar query ni fragmento que el destino ya traiga."""
     url = (u or "").strip()
@@ -1613,8 +1633,13 @@ def confianza_empresa(x: dict) -> str:
         if clave in vistas:  # la misma fuente cargada dos veces se lista una sola vez
             continue
         vistas.add(clave)
-        enlace = (f'<a href="{e(url_con_ref(destino))}"{ATRIBUTOS_EXTERNO}>{e(dominio(destino))}</a>'
-                  if re.match(r"https?://", destino, re.I) else e(destino))
+        url, detalle = url_fuente(destino)
+        if url:
+            enlace = f'<a href="{e(url_con_ref(url))}"{ATRIBUTOS_EXTERNO}>{e(dominio(url))}</a>'
+            if detalle:
+                enlace += f' <span class="fuente-detalle">{e(detalle)}</span>'
+        else:
+            enlace = e(detalle)  # no es una URL: se publica como texto, nunca como enlace roto
         partes = [enlace, e(CONFIANZA_CAMPOS[f["campo"]].lower())]
         if f.get("fecha"):
             partes.append(f'<time datetime="{e(f["fecha"])}">{fecha_corta(f["fecha"])}</time>')
