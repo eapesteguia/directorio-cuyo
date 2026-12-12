@@ -390,6 +390,12 @@ li.ficha[id]{scroll-margin-top:88px}
 .sello--logros{background:var(--superficie);color:var(--ocre);box-shadow:inset 0 0 0 1px var(--ocre)}
 /* Ícono de "sale del sitio" al pie (tarjetas de instituciones). */
 .ficha-pie .ir{width:14px;height:14px;flex:none}
+/* Validación de la empresa. No es una pastilla más del pie —las pastillas dicen qué es la empresa
+   (exporta, está en el PIC, la compraron)— sino la procedencia del dato, y por eso va en una línea
+   propia al ras del borde inferior, centrada y sin fecha: el día se explica en la ficha. Criterio y
+   qué NO promete, en 02_ficha.md §2.7. */
+.ficha-fuente{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;margin:0;padding:5px var(--e-4);background:var(--marca-lavado);color:var(--marca-tinta);font:600 var(--t-xs)/1.4 var(--f-texto)}
+.ficha-fuente svg{width:12px;height:12px;flex:none}
 /* Sin enlace no hay a dónde ir: la tarjeta no se levanta con el hover. */
 .ficha--estatica:hover{transform:none;box-shadow:var(--sombra-1);border-color:var(--linea)}
 
@@ -457,6 +463,11 @@ li.ficha[id]{scroll-margin-top:88px}
 .placa--grande{width:208px;height:124px;border:1px solid var(--linea);border-radius:var(--r-3)}
 .placa--grande img{width:min(calc(var(--w,120px) * 1.15),84%)}
 .placa--grande .monograma{width:72px;height:72px;font-size:var(--t-3xl)}
+/* Sello de validación sobre el logo: la segunda señal de la tarjeta, junto con la línea de origen.
+   Va adentro de la placa (10 px del borde) para no depender del `overflow:hidden` de la ficha. */
+.placa--validada{position:relative}
+.placa-check{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:var(--sobre-marca);box-shadow:0 0 0 2px var(--superficie)}
+.placa-check svg{width:13px;height:13px}
 .ficha-titulo{min-width:0}
 .ficha-titulo h1{font-size:var(--t-3xl);overflow-wrap:break-word}
 .razon{margin-top:var(--e-1);font:var(--t-sm)/1.5 var(--f-datos);color:var(--tinta-2)}
@@ -525,6 +536,12 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 .estado--verificada{background:var(--marca-lavado);color:var(--marca-tinta)}
 .estado--declarada{background:var(--superficie-2);color:var(--tinta-2);box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
 .estado--inferida{background:var(--ocre-lavado);color:var(--ocre)}
+/* La fila de la empresa encabeza el panel Confianza: no describe un campo, describe la ficha, y su
+   evidencia es la palabra de la empresa (no nuestra lectura). Mismo lenguaje visual que la banda. */
+.confianza-empresa{background:var(--marca-lavado);margin-bottom:var(--e-2);padding:var(--e-2) var(--e-3)!important;border-radius:var(--r-1)}
+.confianza-empresa span:first-child{color:var(--marca-tinta);font-weight:600;font-size:var(--t-xs);white-space:nowrap}
+.estado--empresa{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--marca-tinta);font:600 var(--t-xs)/1.4 var(--f-datos)}
+.estado--empresa svg{width:12px;height:12px}
 .leyenda{margin-top:var(--e-3);font-size:var(--t-xs);color:var(--tinta-2);line-height:1.5}
 .leyenda b{color:var(--tinta);font-weight:600}
 /* Aviso de origen: la única razón por la que una ficha sin sede verificada está publicada. */
@@ -718,6 +735,11 @@ a.etiqueta:hover{border-color:var(--marca);color:var(--marca-tinta)}
 .archivo .sobretitulo svg{width:16px;height:16px;flex:none;color:var(--tinta-2)}
 .aviso-historica__pies{font-size:var(--t-xs)}
 .aviso-historica a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
+/* Banda de la ficha validada: una línea, con el sello al costado. Hermana del aviso de origen y del
+   histórico, con el color de la marca en vez del gris. 02_ficha.md §2.7. */
+.aviso-validada{display:flex;align-items:center;gap:7px;margin:var(--e-4) 0;padding:var(--e-2) var(--e-4);border:1px solid var(--marca-lavado);border-left:4px solid var(--marca);border-radius:var(--r-2);background:var(--marca-lavado);color:var(--marca-tinta);font:600 var(--t-sm)/1.4 var(--f-texto);max-width:72ch}
+.aviso-validada p{margin:0}
+.aviso-validada svg{width:15px;height:15px;flex:none}
 .contacto-nota{margin:0;color:var(--tinta-2);font-size:var(--t-sm);line-height:1.6;max-width:40ch}
 .contacto-nota a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
 .archivo{padding-block:var(--e-7) var(--e-8)}

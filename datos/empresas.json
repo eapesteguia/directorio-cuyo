@@ -3685,53 +3685,18 @@
      "fecha": "2026-12-11"
     },
     {
-     "campo": "descripcion",
-     "url": "mail de Florencia Méndez (Kafé Sistemas) a techcuyo@gmail.com, 2026-12-09",
-     "fecha": "2026-12-09"
-    },
-    {
-     "campo": "razon_social",
-     "url": "mail de Florencia Méndez, 2026-12-09",
-     "fecha": "2026-12-09"
-    },
-    {
-     "campo": "anio_fundacion",
-     "url": "https://kafesistemas.com («Fundada en 2018»), mail de Florencia Méndez",
-     "fecha": "2026-12-11"
-    },
-    {
-     "campo": "exporta",
-     "url": "https://kafesistemas.com («más de 18 entidades de Argentina y Perú»), mail de Florencia Méndez",
-     "fecha": "2026-12-11"
-    },
-    {
-     "campo": "mercados",
-     "url": "https://kafesistemas.com, mail de Florencia Méndez",
-     "fecha": "2026-12-11"
-    },
-    {
-     "campo": "tipo_oferta",
-     "url": "mail de Florencia Méndez, 2026-12-09",
-     "fecha": "2026-12-09"
-    },
-    {
-     "campo": "stack",
-     "url": "https://kafesistemas.com (GOP, Firma digital, Kolmena), mail de Florencia Méndez",
-     "fecha": "2026-12-11"
-    },
-    {
-     "campo": "contacto",
-     "url": "https://kafesistemas.com (contacto@ y +54 9 2612777955)",
-     "fecha": "2026-12-11"
-    },
-    {
      "campo": "linkedin",
-     "url": "https://www.linkedin.com/company/kafe-sistemas (abierto con navegador: «Kafe Sistemas Latam»)",
+     "url": "https://www.linkedin.com/company/kafe-sistemas",
      "fecha": "2026-12-11"
     }
    ],
    "estado": "publicada",
    "ultima_revision": "2026-12-11",
+   "validada_por_empresa": {
+    "fecha": "2026-12-09",
+    "via": "mail"
+   },
+   "notas_internas": "Ficha pedida por la empresa (contacto por mail del 2026-12-09): de ahí salieron descripción, razón social y tipo de oferta, que siguen `declarada`. `validada_por_empresa` se apoya en ese mismo contacto. **La página publicada el 2026-12-11 no fue revisada por ellos todavía.** El 2026-12-12 la empresa pidió que no se publicaran el nombre ni el correo de la persona que escribió ni el detalle de lo que compartió (02_ficha.md §2.1.4): se retiraron de `fuentes` y del panel. Del LinkedIn se conserva el dato interno: abierto con navegador, «Kafe Sistemas Latam». Cuando la empresa confirme la página, se mueve la fecha de validación.",
    "fuente_alta": "camara"
   },
   {

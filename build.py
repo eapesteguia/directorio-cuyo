@@ -137,6 +137,19 @@ CONFIANZA_CAMPOS = {
 }
 ESTADOS_CONFIANZA = ("verificada", "declarada", "inferida")
 
+# La empresa confirma los datos de su propia ficha. No es un estado de `confianza` —ahí manda la
+# evidencia del directorio— sino la contracara: la voz de la empresa sobre el dato publicado. Se
+# muestra como línea de origen en la tarjeta y como banda + fila en el panel de la ficha.
+# Semántica y qué NO promete: `02_ficha.md` §2.7. Cómo llegó el dato, cerrado para que la banda no
+# invente el canal: el texto se arma con este rótulo.
+VIAS_VALIDACION = {
+    "mail": "por mail",
+    "formulario": "por formulario",
+    "llamada": "por teléfono",
+    "reunion": "en una reunión",
+    "web": "desde su propio sitio",
+}
+
 # Origen en Cuyo: la empresa nació en la provincia —fundador documentado o prensa— aunque hoy no se
 # pueda confirmar que siga operando ahí. Excepción a «el directorio publica donde opera hoy»: cambia
 # la etiqueta de provincia por «Nacida en <provincia>» y suma una línea al panel
@@ -172,9 +185,10 @@ UNIVERSO_ORIGEN = (None,) + tuple(sorted(ORIGEN_MOTIVOS))
 # del home ("Contrastamos contra el sitio de la empresa") y de cómo se cargaron los datos (lo
 # "declarado" cita lo que la empresa informa de sí misma en un padrón o perfil).
 LEYENDA_CONFIANZA = (
-    "<b>Verificada:</b> la contrastamos contra el sitio de la empresa u otra fuente pública. "
-    "<b>Declarada:</b> la informa la propia empresa. "
-    "<b>Inferida:</b> la dedujimos de su sitio y puede estar incompleta. "
+    "<b>Validada:</b> la empresa aportó los datos. "
+    "<b>Verificada:</b> la contrastamos contra el sitio oficial o redes. "
+    "<b>Declarada:</b> la informa la empresa en otra fuente pública. "
+    "<b>Inferida:</b> la dedujimos y puede estar incompleta. "
     "Sin fuente, un dato no se publica."
 )
 
@@ -248,6 +262,11 @@ MAX_DESC = 140
 # CUIT, CUIL y DNI no se publican: son dato de referencia interna, no de ficha. El build frena
 # si aparecen en un campo que se muestra (descripción o personas). Regla en `02_ficha.md` §2.1.4.
 PII_PUBLICO = re.compile(r"\b(?:CUIT|CUIL|DNI)\b|\b\d{2}[-\s]?\d{8}[-\s]?\d\b", re.I)
+
+# Correo del directorio: el único ajeno al dominio de la empresa que puede aparecer en una fuente
+# publicada, porque lo escribimos nosotros. Cualquier otro correo en `fuentes` es el de alguien que
+# escribió a pedir un cambio y no se publica (02_ficha.md §2.1.4).
+CORREO_DIRECTORIO = "techcuyo@gmail.com"
 
 
 def e(t: str) -> str:
@@ -380,21 +399,27 @@ def logo_de(x: dict) -> dict | None:
     }
 
 
-def placa(x: dict, root: str, clase: str = "placa", etiqueta: str = "div", perezoso: bool = True) -> str:
+def placa(x: dict, root: str, clase: str = "placa", etiqueta: str = "div", perezoso: bool = True,
+          check: bool = False) -> str:
     """Placa de tamaño fijo con el logo (o la inicial). alt vacío: el nombre está al lado.
 
     `perezoso=False` para la placa grande de la página de empresa: está arriba de todo y no
-    tiene sentido demorarla.
+    tiene sentido demorarla. `check=True` suma el sello de validación en la esquina: en la tarjeta
+    la marca va dos veces —el sello sobre el logo y la línea de origen—, que es el experimento.
     """
     lg = logo_de(x)
+    sello = (f'<span class="placa-check" role="img" aria-label="Validada por la empresa" '
+             f'title="La empresa validó estos datos">{ICONO["check"]}</span>'
+             if check else "")
+    marca = " placa--validada" if check else ""
     if not lg:
-        return (f'<{etiqueta} class="{clase}"><span class="monograma" aria-hidden="true">'
-                f'{e(inicial(x["nombre"]))}</span></{etiqueta}>')
+        return (f'<{etiqueta} class="{clase}{marca}"><span class="monograma" aria-hidden="true">'
+                f'{e(inicial(x["nombre"]))}</span>{sello}</{etiqueta}>')
     oscura = " placa--oscura" if lg["oscura"] else ""
     carga = ' loading="lazy"' if perezoso else ""
-    return (f'<{etiqueta} class="{clase}{oscura}" style="--w:{lg["ancho"]}px">'
+    return (f'<{etiqueta} class="{clase}{oscura}{marca}" style="--w:{lg["ancho"]}px">'
             f'<img src="{root}logos/{e(lg["archivo"])}" alt="" width="{lg["w"]}" height="{lg["h"]}"'
-            f'{carga} decoding="async"></{etiqueta}>')
+            f'{carga} decoding="async">{sello}</{etiqueta}>')
 
 
 def validar(empresas: list[dict]) -> list[str]:
@@ -478,6 +503,33 @@ def validar(empresas: list[dict]) -> list[str]:
         for f in x.get("fuentes") or []:
             if f.get("campo") not in CONFIANZA_CAMPOS:
                 errores.append(f"{x.get('slug')}: fuente de un campo desconocido {f.get('campo')!r} (agregalo a CONFIANZA_CAMPOS)")
+            # Regla de privacidad (02_ficha.md §2.1.4): una fuente pública no cita el correo de una
+            # persona. Se admite el del dominio de la empresa fichada y el del directorio; cualquier
+            # otro es el mail de alguien que escribió, y eso no se publica.
+            propios = {dominio(x["web"]).lower()} if x.get("web") else set()
+            for correo in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", f.get("url") or ""):
+                correo = correo.lower()
+                if correo != CORREO_DIRECTORIO and correo.split("@")[-1] not in propios:
+                    errores.append(f"{x.get('slug')}: la fuente publica un correo ajeno ({correo}): "
+                                   "va sin el correo de la persona (02_ficha.md §2.1.4)")
+        v = x.get("validada_por_empresa")
+        if v is not None:
+            # La marca dice «la empresa confirmó estos datos»: sin fecha y sin canal no hay nada que decir.
+            if not isinstance(v, dict):
+                errores.append(f"{x.get('slug')}: validada_por_empresa tiene que ser {{fecha, via}}")
+            else:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v.get("fecha") or "")):
+                    errores.append(f"{x.get('slug')}: validada_por_empresa sin fecha ISO (AAAA-MM-DD)")
+                if v.get("via") not in VIAS_VALIDACION:
+                    errores.append(f"{x.get('slug')}: validada_por_empresa con via desconocida {v.get('via')!r} "
+                                   f"(usar {', '.join(VIAS_VALIDACION)})")
+                if x.get("estado") != "publicada":
+                    errores.append(f"{x.get('slug')}: validada_por_empresa sólo en fichas publicadas")
+                # La trazabilidad de la validación es interna: no se publica el nombre de quien
+                # escribió ni el detalle de lo que compartió (02_ficha.md §2.1.4). El build exige
+                # que la fecha quede anotada en `notas_internas`, que es lo que la sostiene.
+                if v.get("fecha") and str(v.get("fecha")) not in (x.get("notas_internas") or ""):
+                    errores.append(f"{x.get('slug')}: validada_por_empresa sin la fecha en notas_internas")
         if x.get("provincia") not in PROVINCIAS:
             errores.append(f"{x.get('slug')}: provincia inválida")
         if x.get("origen") is not None:
@@ -789,17 +841,23 @@ def tarjeta(x: dict, root: str, i: int = 0) -> str:
     historica = x.get("estado") == "historica"
     if historica:
         sello += f'<span class="sello sello--historica">{ICONO["tumba"]}Histórica</span>'
+    # Línea de origen: la marca va abajo del pie, no como una pastilla más. Las pastillas dicen
+    # qué es la empresa (exporta, está en el PIC, la compraron); esta dice de dónde sale el dato.
+    # Sin fecha: el día de la validación vive en la ficha, donde hay lugar para explicarlo.
+    validada = x.get("validada_por_empresa")
+    linea_validada = (f'\n            <p class="ficha-fuente">{ICONO["check"]}Validada por la empresa</p>'
+                      if validada else "")
     clase = "ficha aparece ficha--historica" if historica else "ficha aparece"
     pie = (f'<span class="dominio">{e(dominio(x["web"]))}</span>' if x.get("web") else "<span></span>")
     return f"""          <li class="{clase}" style="--i:{min(i, 10)}" data-slug="{e(x['slug'])}" data-p="{PROV_SLUG[x['provincia']]}" data-v="{e(x['vertical'])}" data-o="{e(x['tipo_oferta'])}" data-x="{'1' if exporta else ''}" data-q="{e(texto_busqueda(x))}">
-            {placa(x, root)}
+            {placa(x, root, check=bool(x.get("validada_por_empresa")))}
             <div class="ficha-cuerpo">
               <p class="ficha-meta"><span class="rubro">{e(VERTICALES[x['vertical']])}</span><span aria-hidden="true">·</span><span>{e(lugar(x))}</span></p>
               <h3 class="ficha-nombre"><a class="ficha-enlace" href="{root}empresa/{e(x['slug'])}.html">{e(x['nombre'])}</a></h3>
               <p class="ficha-desc">{e(x['descripcion'])}</p>
               {stack}
             </div>
-            <div class="ficha-pie">{pie}{sello}</div>
+            <div class="ficha-pie">{pie}{sello}</div>{linea_validada}
           </li>"""
 
 
@@ -1534,8 +1592,16 @@ def contactos_empresa(x: dict) -> str:
 
 
 def confianza_empresa(x: dict) -> str:
-    """Estado por campo, leyenda, fecha de revisión y fuentes. validar() ya garantizó claves y estados."""
-    filas = "".join(
+    """Estado por campo, leyenda, fecha de revisión y fuentes. validar() ya garantizó claves y estados.
+
+    Con `validada_por_empresa` la ficha **no publica el estado campo por campo**: la empresa es la
+    fuente primaria y el detalle sobra (02_ficha.md §2.7). Queda el hecho, la leyenda de la cuarta
+    categoría y las fuentes públicas.
+    """
+    validada = x.get("validada_por_empresa")
+    # La leyenda es global: las cuatro categorías se explican en todas las fichas, para que el
+    # vocabulario del panel se aprenda una vez (02_ficha.md §2.7).
+    filas = "" if validada else "".join(
         f'<li><span>{e(CONFIANZA_CAMPOS[campo])}</span>'
         f'<span class="estado estado--{estado}">{ESTADO_ICONO[estado]}{estado.capitalize()}</span></li>'
         for campo, estado in (x.get("confianza") or {}).items()
@@ -1556,6 +1622,12 @@ def confianza_empresa(x: dict) -> str:
     fuentes_html = (f'<h3 class="fuentes-titulo">Fuentes</h3><ul class="fuentes">{"".join(fuentes)}</ul>'
                     if fuentes else "")
     revision = x["ultima_revision"]
+    # Fila de la empresa: va arriba de todo porque es la única que no habla de un campo, sino de
+    # la ficha entera. El chip no es un `estado--*` de confianza: la evidencia acá es la palabra
+    # de la empresa, no la nuestra.
+    fila_empresa = (f'<li class="confianza-empresa"><span>Validada por la empresa</span>'
+                    f'<span class="estado estado--empresa">{ICONO["check"]}{e(fecha_corta(validada["fecha"]))}</span>'
+                    f'</li>') if validada else ""
     origen = ""
     if x.get("origen"):
         origen = (f'\n          <p class="aviso-origen">{ICONO["origen"]}<span>Nació en {e(lugar(x))}, pero '
@@ -1563,7 +1635,7 @@ def confianza_empresa(x: dict) -> str:
                   f'la ficha se publica por su origen.</span></p>')
     return f"""<section class="panel" aria-labelledby="t-confianza">
           <h2 id="t-confianza">Confianza</h2>
-          <ul class="confianza">{filas}</ul>
+          <ul class="confianza">{fila_empresa}{filas}</ul>
           <p class="leyenda">{LEYENDA_CONFIANZA}</p>{origen}
           <p class="revision">Última revisión <time datetime="{e(revision)}">{fecha_corta(revision)}</time></p>
           {fuentes_html}
@@ -1643,6 +1715,20 @@ def aviso_historica(x: dict, root: str) -> str:
     </aside>"""
 
 
+def aviso_validada(x: dict) -> str:
+    """Banda de la ficha validada: una línea, el hecho y la fecha.
+
+    Sin canal ni CTA: si la ficha está validada, con la empresa ya hay contacto directo, y pedirle
+    al visitante que «pida la validación» en una ficha que ya la tiene no tiene destinatario. El
+    detalle de lo que la empresa compartió no se publica (02_ficha.md §2.1.4).
+    """
+    v = x.get("validada_por_empresa")
+    if not v:
+        return ""
+    return (f'\n    <aside class="aviso-validada" role="note">{ICONO["check"]}'
+            f'<p>Ficha validada por la empresa el {e(fecha_corta(v["fecha"]))}</p></aside>')
+
+
 def nota_contacto_historica(x: dict) -> str:
     """Sin contacto no se deja el panel vacío: se explica por qué no hay a quién escribir."""
     return ('La empresa ya no opera, así que no publicamos un canal de contacto. Si tenés un dato del cierre '
@@ -1692,7 +1778,7 @@ def pagina_ficha(x: dict, publicadas: list[dict], base: str,
       </ol>
     </nav>
     <a class="volver" id="volver" href="{root}{PAGINA_ARCHIVO if x.get('estado') == 'historica' else 'index.html#directorio'}">{ICONO["volver"]}{'Volver al archivo' if x.get('estado') == 'historica' else 'Volver a los resultados'}</a>
-{aviso_historica(x, root)}
+{aviso_historica(x, root)}{aviso_validada(x)}
 
     <header class="ficha-cabecera">
       {placa(x, root, "placa placa--grande", perezoso=False)}
