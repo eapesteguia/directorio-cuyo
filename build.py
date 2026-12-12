@@ -600,10 +600,16 @@ def fecha_mes(iso: str) -> str:
     return f"{MESES[int(mes) - 1]} {anio}"
 
 
-def dominio(web: str) -> str:
-    """Dominio legible: sin protocolo, sin www y sin barra final."""
+def dominio(web: str, corto: bool = False) -> str:
+    """Dominio legible: sin protocolo, sin www y sin barra final.
+
+    `corto=True` —sólo para el pie de las tarjetas del ecosistema— se queda con el host y «/…» cuando el destino
+    es una sección con un path largo: esa etiqueta no es una URL y no puede comerse dos líneas del pie. En las
+    fichas de empresa, donde el enlace es el dato, el path se publica completo."""
     w = re.sub(r"^https?://", "", (web or "").strip(), flags=re.I)
-    return re.sub(r"^www\.", "", w, flags=re.I).rstrip("/")
+    w = re.sub(r"^www\.", "", w, flags=re.I).rstrip("/")
+    host, _, path = w.partition("/")
+    return f"{host}/…" if corto and len(path) > 20 else w
 
 
 def lugar(x: dict) -> str:
@@ -1844,7 +1850,7 @@ def institucion(i: dict) -> str:
     if not destino:
         return (f'<li class="ficha ficha--estatica"{ancla}><div class="ficha-cuerpo"><h3 class="ficha-nombre">{e(i["nombre"])}</h3>'
                 f'<p class="ficha-desc">{e(i["detalle"])}</p></div></li>')
-    pie_txt = dominio(i["web"]) if i.get("web") else f'Fuente: {fuente.get("nombre") or dominio(destino)}'
+    pie_txt = dominio(i["web"], corto=True) if i.get("web") else f'Fuente: {fuente.get("nombre") or dominio(destino)}' 
     return (f'<li class="ficha"{ancla}><div class="ficha-cuerpo"><h3 class="ficha-nombre">'
             f'<a class="ficha-enlace" href="{e(url_con_ref(destino))}"{ATRIBUTOS_EXTERNO}>'
             f'{e(i["nombre"])}{VO}</a></h3>'
@@ -1854,16 +1860,20 @@ def institucion(i: dict) -> str:
 
 def pagina_ecosistema(data: dict, base: str) -> str:
     inst = data.get("instituciones", [])
+    # Orden de las filas. Lo institucional arriba (quiénes son y qué sostienen el ecosistema: cámaras,
+    # consorcios, parques, redes federales, universidades y plataformas) y después lo que se mueve —programas,
+    # comunidades, eventos— hasta los medios. Redes, universidades y plataformas subieron detrás de Parques el
+    # 2026-12-11: estaban tan abajo que no se veían (pedido de Eze).
     grupos = [
         ("cámara", "Cámaras y asociaciones"),
         ("consorcio", "Consorcios"),
         ("parque", "Parques tecnológicos"),
-        ("ecosistema", "Programas y redes"),
-        ("comunidad", "Comunidades"),
-        ("evento", "Eventos"),
         ("red", "Redes federales"),
         ("universidad", "Universidades"),
         ("plataforma", "Plataformas internacionales"),
+        ("ecosistema", "Programas y redes"),
+        ("comunidad", "Comunidades"),
+        ("evento", "Eventos"),
         ("medio", "Medios"),
     ]
     # Cada grupo es una fila del registro: título y cantidad a la izquierda, tarjetas a la derecha.
@@ -1897,7 +1907,7 @@ def pagina_ecosistema(data: dict, base: str) -> str:
   <div class="envoltura">
     <p class="sobretitulo aparece" style="--i:0">El ecosistema · Mendoza · San Juan · San Luis</p>
     <h1 id="titulo-eco" class="aparece" style="--i:1">Las organizaciones del <em>ecosistema tech de Cuyo.</em></h1>
-    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas, comunidades, universidades y medios de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
+    <p class="bajada aparece" style="--i:2">Cámaras, consorcios, parques, programas, comunidades, eventos, universidades y medios de Mendoza, San Juan y San Luis. También plataformas internacionales que impulsan el desarrollo regional.</p>
     <dl class="registro-linea aparece" style="--i:3">{registro_html}</dl>
   </div>
 </section>
@@ -1910,8 +1920,8 @@ def pagina_ecosistema(data: dict, base: str) -> str:
 
     return render_base(
         base,
-        titulo="Ecosistema tech de Cuyo — cámaras, parques, comunidades, universidades y medios · Tech Cuyo",
-        descripcion="Cámaras, consorcios, parques tecnológicos, programas, comunidades, universidades, medios y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
+        titulo="Ecosistema tech de Cuyo — cámaras, parques, comunidades, eventos, universidades y medios · Tech Cuyo",
+        descripcion="Cámaras, consorcios, parques tecnológicos, programas, comunidades, eventos, universidades, medios y plataformas internacionales del ecosistema tech de Mendoza, San Juan y San Luis.",
         contenido=contenido,
         root="",
         activo="eco",

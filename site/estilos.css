@@ -364,6 +364,10 @@ kbd{font:500 var(--t-xs)/1.4 var(--f-datos);padding:1px 7px;border:1px solid var
 .ficha-meta .rubro{color:var(--marca-tinta);font-weight:600}
 .ficha-nombre{font-size:var(--t-xl);line-height:1.15}
 .ficha-desc{font-size:var(--t-sm);color:var(--tinta-2);line-height:1.55}
+/* Eventos del ecosistema: ninguna ficha pasa de cuatro líneas de descripción. Arriba de eso el visitante no lee:
+   escanea el nombre y el dominio. El corte es red de seguridad; el texto se escribe para entrar en cuatro.
+   Va sólo en el grupo «Eventos»: el resto de las fichas del ecosistema conserva su texto largo. */
+section[aria-labelledby="grupo-evento"] .ficha-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .stack{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:var(--e-2)}
 .stack li{padding:1px 8px;border:1px solid var(--linea);border-radius:var(--r-1);font:500 var(--t-xs)/1.6 var(--f-datos);color:var(--tinta-2);background:var(--superficie)}
 .ficha-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e-2);min-height:44px;padding:var(--e-2) var(--e-4);border-top:1px dashed var(--linea);font:var(--t-xs)/1.4 var(--f-datos);color:var(--tinta-2)}

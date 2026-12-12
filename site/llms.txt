@@ -1,7 +1,7 @@
 # Tech Cuyo
 
 > Verified directory of technology companies in Mendoza, San Juan and San Luis
-> (Argentina): 178 company profiles and 36 ecosystem organizations.
+> (Argentina): 178 company profiles and 48 ecosystem organizations.
 > Every profile is built by hand from the source (company site, LinkedIn, press) and
 > reviewed; it is not a scrape of someone else's directory.
 
@@ -11,7 +11,7 @@
   they export and whether they are hiring. Coverage: Mendoza 109 · San Juan 58 · San Luis 11.
 - 1 historical profiles: companies that had a profile and no longer
   operate, kept as a record with the date and source of closure.
-- 36 ecosystem organizations: chambers, clusters, tech hubs, public
+- 48 ecosystem organizations: chambers, clusters, tech hubs, public
   programs, universities and events.
 
 ## Main pages

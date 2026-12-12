@@ -12649,10 +12649,97 @@
    ]
   },
   {
-   "nombre": "Cuyo Tech Week",
+   "nombre": "Demo Day Incubadora UNCuyo",
    "tipo": "evento",
-   "web": "",
-   "detalle": "Semana de eventos tech de la región, organizada desde Mendoza.",
+   "web": "https://www.uncuyo.edu.ar/vinculacion/categorias/index/desarrollo",
+   "detalle": "Cierre de la incubadora de la UNCUYO: los equipos presentan ante jurado. Edición 2026: 17 de noviembre.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Eventos del Polo TIC Mendoza",
+   "tipo": "evento",
+   "web": "https://poloticmendoza.org/",
+   "detalle": "Agenda del Polo TIC: Cuyo Tech Week (oct), Chicas Tec (abr), Maker Day, Premios Polo TIC y After Emprendedor (nov).",
+   "vinculos": []
+  },
+  {
+   "nombre": "Experiencia Endeavor Cuyo",
+   "tipo": "evento",
+   "web": "https://www.endeavor.org.ar/eventos/",
+   "detalle": "Encuentro de emprendimiento de Endeavor: charlas, mentores y Club del Pitch. Edición 2026.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Foro de Inversiones y Negocios Mendoza",
+   "tipo": "evento",
+   "web": "https://foroinversionesmendoza.com/",
+   "detalle": "Inversiones y negocios en la semana de Vendimia, con mesas sectoriales e Innova Invest. La 8.ª edición, en 2027.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Hackathon EduTech Mendoza",
+   "tipo": "evento",
+   "web": "https://www.hackathonedutech.com.ar/",
+   "detalle": "Hackathon de tecnología educativa para estudiantes. Edición 2026: 150 participantes.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Hackeando San Juan",
+   "tipo": "evento",
+   "web": "https://www.diariodecuyo.com.ar/hackeando-san-juan-a76607",
+   "detalle": "IA aplicada a las empresas de San Juan: minería, agrifood, logística y salud. Edición 2026: 26 de junio, 400 asistentes.",
+   "vinculos": []
+  },
+  {
+   "nombre": "LevelUP Game Dev",
+   "tipo": "evento",
+   "web": "https://www.instagram.com/p/DgfGzKkEWu0/",
+   "detalle": "Jornada de game dev en el Parque TIC: charlas técnicas, showcase mendocino y networking. Edición 2026: 11 de diciembre.",
+   "vinculos": []
+  },
+  {
+   "nombre": "MEGAJAM",
+   "tipo": "evento",
+   "web": "https://mendozagames.itch.io/",
+   "detalle": "La game jam de MEGA, dos veces al año —invierno y primavera—: equipos arman un juego desde cero en un fin de semana.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Oficios Tech Day",
+   "tipo": "evento",
+   "web": "https://oficiostechday.com/",
+   "detalle": "Oficios y tecnología con stands, foros y networking en la Nave Cultural. Edición 2026: 19 de octubre.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Semana Global del Emprendimiento",
+   "tipo": "evento",
+   "fuente": {
+    "nombre": "Los Andes",
+    "url": "https://www.losandes.com.ar/economia/semana-global-del-emprendimiento-mendoza-reunira-empresas-y-referentes-impulsar-nuevos-negocios-n6015252"
+   },
+   "detalle": "Jornada del ecosistema emprendedor en la Nave Cultural. Edición 2026: 23 de noviembre, 600 participantes.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Sitevinitech",
+   "tipo": "evento",
+   "web": "https://sitevinitech.com.ar/",
+   "detalle": "Feria de tecnología para la industria vitivinícola y agrícola. Última edición: marzo de 2026.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Underc0de Day",
+   "tipo": "evento",
+   "web": "https://underc0deday.com/",
+   "detalle": "El encuentro tecnológico gratuito más grande de Cuyo. Edición 2026: 12 de octubre, Espacio Arizu.",
+   "vinculos": []
+  },
+  {
+   "nombre": "Vendimia Tech",
+   "tipo": "evento",
+   "web": "https://vendimiatech.com/",
+   "detalle": "Semana de encuentros tech en Chacras de Coria. Edición 2026 en marzo; la 2027, del 15 al 20 de marzo.",
    "vinculos": []
   },
   {
